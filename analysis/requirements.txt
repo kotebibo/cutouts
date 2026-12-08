@@ -1,0 +1,8 @@
+# Python 3.11. Versions used for the analysis and for web/scripts/build_data.py.
+# Rebuilding the site data needs only numpy and pyarrow; the analysis scripts need all of these.
+numpy==2.4.6
+pandas==3.1.2
+pyarrow==26.0.1
+igraph==1.0.0
+scipy==1.17.1
+requests==2.34.2

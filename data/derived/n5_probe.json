@@ -1,0 +1,193 @@
+{
+ "picks": [
+  {
+   "known_history": 64,
+   "status": "ok",
+   "token": "HL4CAG8oX6ersj7Umr9sCUzQnWbZu1PjkjMyGSw6bonk"
+  },
+  {
+   "known_history": 96,
+   "status": "ok",
+   "token": "5BmwqzsezNCTQWoBju2W5CiY624mpdv7WgZigmTGpump"
+  },
+  {
+   "known_history": 338,
+   "status": "ok",
+   "token": "7MRnL3fGeEEcsacs3L7d4QiJ9U7uVdrFMDqYVwRtB1sH"
+  },
+  {
+   "known_history": 411,
+   "status": "ok",
+   "token": "26RXm1Dw8msy7Y3dqyPkd85wvT6b3Jhy7oZVtrxKWb7d"
+  },
+  {
+   "known_history": 643,
+   "status": "ok",
+   "token": "ELJBMTo4UeDyjNeEa3pn8drE5AAWKuVm1mFoYioersma"
+  },
+  {
+   "known_history": 777,
+   "status": "ok",
+   "token": "3kpn3i8i1QJfpj4xYhaXZk5VrUm6tj1hkZAeLZJKiyMd"
+  },
+  {
+   "known_history": 1283,
+   "status": "ok",
+   "token": "EBQw5B6hPZfm17jUjZkaFRQKHxthuiqUMLEGQF8PJVVr"
+  },
+  {
+   "known_history": 1615,
+   "status": "ok",
+   "token": "4qyGuFypYvzQAkhRZcETHK8usSfSsU9LuHMb2Vyepump"
+  },
+  {
+   "known_history": 5022,
+   "status": "skipped_over_2000",
+   "token": "J1FzSK994tauaHKPWhZmiYxV6zpdtVP4zvPS1FCopump"
+  },
+  {
+   "known_history": 5998,
+   "status": "skipped_over_2000",
+   "token": "WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp"
+  }
+ ],
+ "route2": {
+  "available": true,
+  "sample": "{'data': [{'signature': '4mfBUgSKL3XkwB2F3k8J95Wk2cZW8Twy6J7CCKTcMENmknyFokPzvvc3BYhFFor1fyuV5nbBMNSqFgS22F39vmHt', 'slot': 446103084, 'transactionIndex': 234, 'err': None, 'memo': None, 'blockTime': "
+ },
+ "route1": [
+  {
+   "too_large": false,
+   "pages": 1,
+   "history": 64,
+   "first_minute_txs": 36,
+   "buyers": 19,
+   "calls": 37,
+   "seconds": 16.62,
+   "seconds_paging": 0.33,
+   "projected_seconds_at_5_per_s": 7.4,
+   "token": "HL4CAG8oX6ersj7Umr9sCUzQnWbZu1PjkjMyGSw6bonk",
+   "known_history_union": 64,
+   "known_status": "ok"
+  },
+  {
+   "too_large": false,
+   "pages": 1,
+   "history": 96,
+   "first_minute_txs": 5,
+   "buyers": 3,
+   "calls": 6,
+   "seconds": 2.56,
+   "seconds_paging": 0.48,
+   "projected_seconds_at_5_per_s": 1.2,
+   "token": "5BmwqzsezNCTQWoBju2W5CiY624mpdv7WgZigmTGpump",
+   "known_history_union": 96,
+   "known_status": "ok"
+  },
+  {
+   "too_large": false,
+   "pages": 1,
+   "history": 338,
+   "first_minute_txs": 130,
+   "buyers": 105,
+   "calls": 136,
+   "seconds": 73.92,
+   "seconds_paging": 4.27,
+   "projected_seconds_at_5_per_s": 27.2,
+   "token": "7MRnL3fGeEEcsacs3L7d4QiJ9U7uVdrFMDqYVwRtB1sH",
+   "known_history_union": 338,
+   "known_status": "ok"
+  },
+  {
+   "too_large": false,
+   "pages": 1,
+   "history": 410,
+   "first_minute_txs": 5,
+   "buyers": 2,
+   "calls": 6,
+   "seconds": 4.06,
+   "seconds_paging": 1.41,
+   "projected_seconds_at_5_per_s": 1.2,
+   "token": "26RXm1Dw8msy7Y3dqyPkd85wvT6b3Jhy7oZVtrxKWb7d",
+   "known_history_union": 411,
+   "known_status": "ok"
+  },
+  {
+   "too_large": false,
+   "pages": 1,
+   "history": 643,
+   "first_minute_txs": 136,
+   "buyers": 104,
+   "calls": 139,
+   "seconds": 68.08,
+   "seconds_paging": 2.31,
+   "projected_seconds_at_5_per_s": 27.8,
+   "token": "ELJBMTo4UeDyjNeEa3pn8drE5AAWKuVm1mFoYioersma",
+   "known_history_union": 643,
+   "known_status": "ok"
+  },
+  {
+   "too_large": false,
+   "pages": 1,
+   "history": 777,
+   "first_minute_txs": 299,
+   "buyers": 128,
+   "calls": 304,
+   "seconds": 151.17,
+   "seconds_paging": 2.11,
+   "projected_seconds_at_5_per_s": 60.8,
+   "token": "3kpn3i8i1QJfpj4xYhaXZk5VrUm6tj1hkZAeLZJKiyMd",
+   "known_history_union": 777,
+   "known_status": "ok"
+  },
+  {
+   "too_large": false,
+   "pages": 2,
+   "history": 1282,
+   "first_minute_txs": 62,
+   "buyers": 14,
+   "calls": 64,
+   "seconds": 38.64,
+   "seconds_paging": 5.16,
+   "projected_seconds_at_5_per_s": 12.8,
+   "token": "EBQw5B6hPZfm17jUjZkaFRQKHxthuiqUMLEGQF8PJVVr",
+   "known_history_union": 1283,
+   "known_status": "ok"
+  },
+  {
+   "too_large": false,
+   "pages": 2,
+   "history": 1615,
+   "first_minute_txs": 132,
+   "buyers": 45,
+   "calls": 134,
+   "seconds": 67.88,
+   "seconds_paging": 6.22,
+   "projected_seconds_at_5_per_s": 26.8,
+   "token": "4qyGuFypYvzQAkhRZcETHK8usSfSsU9LuHMb2Vyepump",
+   "known_history_union": 1615,
+   "known_status": "ok"
+  },
+  {
+   "too_large": true,
+   "pages": 30,
+   "signatures_seen": 30000,
+   "calls": 30,
+   "seconds": 79.73,
+   "token": "J1FzSK994tauaHKPWhZmiYxV6zpdtVP4zvPS1FCopump",
+   "known_history_union": 5022,
+   "known_status": "skipped_over_2000"
+  },
+  {
+   "too_large": true,
+   "pages": 30,
+   "signatures_seen": 30000,
+   "calls": 30,
+   "seconds": 85.25,
+   "token": "WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp",
+   "known_history_union": 5998,
+   "known_status": "skipped_over_2000"
+  }
+ ],
+ "probe_calls": 887
+}
