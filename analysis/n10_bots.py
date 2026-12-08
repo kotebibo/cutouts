@@ -12,7 +12,7 @@ Holder bots and buy bots (services that sell holder counts and buy counts) leave
   amounts  : the 5 most common exact SOL amounts hold 50% or more of the pool's first-minute buys
   fresh    : median age at first buy under 1 day
   no sells : under 25% of pool wallets with trader records ever sold
-RPC ledger data/derived/rpc_calls_bots.json (cap 3,000 calls), 2 calls/s. Writes data/derived/bots.json.
+RPC ledger data/derived/rpc_calls_bots.json (cap 3,000 calls), 5 calls/s (2 while the night read ran). Writes data/derived/bots.json.
 """
 import collections
 import json
@@ -133,7 +133,7 @@ def main():
         rng = random.Random(11)
         s_pool = rng.sample(seen, min(SAMPLE, len(seen)))
         s_base = rng.sample(base, min(SAMPLE, len(base)))
-        cl = R.RPC(rate_per_s=2.0, cap=3000, ledger=C.DER / "rpc_calls_bots.json")
+        cl = R.RPC(rate_per_s=5.0, cap=3000, ledger=C.DER / "rpc_calls_bots.json")
         out["ages"] = {"pool_wallets_seen_at_launch": ages(cl, s_pool, first_buy), "core1_buyers_not_in_a_pool": ages(cl, s_base, first_buy)}
         cl.save()
         out["rpc_calls_bots_ledger"] = cl.calls

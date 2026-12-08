@@ -10,7 +10,7 @@ FRAMING (01:45, from the owner): the product is a check for bought crowds, with 
 | # | Task | Status | Result |
 |---|---|---|---|
 | 0 | Setup: checklist, git init, .gitignore, pre-commit key scan | done | git repo (main), .gitignore covers .env*, data/raw, venvs, research/**/raw; pre-commit hook runs analysis/keyscan.py (307 files, 0 secrets at baseline) |
-| 1 | Background chain read: 20 largest cores (not core 1) x 30 tokens, plus 60 more from core 1 | running | analysis/n1_fetch.py started 01:06 (pid 4720), adaptive 5/s (3-6), log data/derived/night1_fetch.log |
+| 1 | Background chain read: 20 largest cores (not core 1) x 30 tokens, plus 60 more from core 1 | done | finished 03:02: 20 largest cores (not core 1) 30/30 each, core 1 120/120; skipped over 2,000 txs counted per core (data/derived/night1_sample.json); main RPC ledger 73,129 (47 HTTP 429s in all); batched first-minute reads from 02:20 |
 | 2 | Launch findings on the site (per-core numbers, badge, core 1 comparison) | done (recompute at end) | core panel: badge + numbers + core 1 beside; data from launch_cores.parquet; site agent; committed a186933 |
 | 3 | Families (251 name pairs + first-minute buyer overlap 10%+), colour by family | done (recompute at end) | families = Louvain on pair graph (5 families first pass); colour by family + family on core panel |
 | 4 | Live launch lookup: 30-minute probe, then build or skip | done (replaced by B) | probe: 10 of 10 tokens under 10 s (1.45-9.67 s, 2-5 calls) with ascending-order slot ranges -> built |
@@ -37,7 +37,7 @@ FRAMING (01:45, from the owner): the product is a check for bought crowds, with 
 ## Skills plan (added at the owner's request, 01:05)
 | Task | Skills | Why |
 |---|---|---|
-| 1 | none | existing tested fetch code |
+| 1 | none | done | finished 03:02: 20 largest cores (not core 1) 30/30 each, core 1 120/120; skipped over 2,000 txs counted per core (data/derived/night1_sample.json); main RPC ledger 73,129 (47 HTTP 429s in all); batched first-minute reads from 02:20 |
 | 2 | frontend-design-guidelines, number-formatting | done (recompute at end) | core panel: badge + numbers + core 1 beside; data from launch_cores.parquet; site agent; committed a186933 |
 | 3 | dataviz | done (recompute at end) | families = Louvain on pair graph (5 families first pass); colour by family + family on core panel |
 | 4 | security-review (only if the route is built) | done (replaced by B) | probe: 10 of 10 tokens under 10 s (1.45-9.67 s, 2-5 calls) with ascending-order slot ranges -> built |

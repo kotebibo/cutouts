@@ -9,7 +9,7 @@ transactionDetails "signatures", sortOrder "asc", filters blockTime >= t0, limit
 saved history, reading those transactions in order until a sell (at most 40). Tokens whose saved creator was already
 right keep their saved result; tokens read after 02:20 (creator_sell_path "deferred_to_creator_fix") are
 always searched here.
-RPC ledger data/derived/rpc_calls_creator.json (cap 6,000), 2 calls/s. Cached per token in data/raw/rpc/creator_fix/.
+RPC ledger data/derived/rpc_calls_creator.json (cap 6,000), 5 calls/s (2 while the night read ran). Cached per token in data/raw/rpc/creator_fix/.
 Writes data/derived/creator_fix.json: token -> {creator, saved_creator, changed, sell_delay_s, sell_path}.
 """
 import json
@@ -67,7 +67,7 @@ def first_sell(cl, a, rec, creator):
 
 
 def main():
-    cl = R.RPC(rate_per_s=2.0, cap=6000, ledger=C.DER / "rpc_calls_creator.json")
+    cl = R.RPC(rate_per_s=5.0, cap=6000, ledger=C.DER / "rpc_calls_creator.json")
     out, changed = {}, 0
     for p in sorted((C.RAW / "rpc" / "token").glob("*.json")):
         rec = Q.jload(p)
