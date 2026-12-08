@@ -1,0 +1,2221 @@
+{
+ "26RXm1Dw8msy7Y3dqyPkd85wvT6b3Jhy7oZVtrxKWb7d": {
+  "creator": "BY4Q4q956hcNyrHaPe2oz1NJFgFozd8rwWXshxoz26oB",
+  "saved_creator": "BY4Q4q956hcNyrHaPe2oz1NJFgFozd8rwWXshxoz26oB",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "27dtK1Xbn8d6oufqh7X6owsa6HE8Cgfhy1c8Uk5zpump": {
+  "creator": "3ep8j4RVF5uPAkn4mgsMsL3an1CoSWYuWFhJPLWeSoup",
+  "saved_creator": "Gygj9QQby4j2jryqyqBHvLP7ctv2SaANgh4sCb69BUpA",
+  "changed": true,
+  "sell_delay_s": 5,
+  "sell_path": "first_minute"
+ },
+ "27xWVL94QxjERLBnmvPZLAyTGGff1GdgPeJ5Fp8fpump": {
+  "creator": "5kUs8zrB19qnhqVPkDts1qozJsWj5wD7ympeAd1sebC",
+  "saved_creator": "5kUs8zrB19qnhqVPkDts1qozJsWj5wD7ympeAd1sebC",
+  "changed": false,
+  "sell_delay_s": 6,
+  "sell_path": "creator_history"
+ },
+ "2G5xDaHhFJynnK9ZQ6Y7fzzuHKC863mWzkjBUDQyCETe": {
+  "creator": "Cz18mh5AgnhB8huy7NnAygndZfacijoBWFwsbi4PwED1",
+  "saved_creator": "Cz18mh5AgnhB8huy7NnAygndZfacijoBWFwsbi4PwED1",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "2hBMTNj5m4HVRUi7oj8BxtVwLyNBdRUBBQ465DnbQ9Y7": {
+  "creator": "3d9GY76bFejPohs3rvRy7B6xrsS8oVZzAiveB39WU6gQ",
+  "saved_creator": "GjP2f5MM2sRKTvu8CpNxbgNWuKfS88xdevKRz32nne5s",
+  "changed": true,
+  "sell_delay_s": 154,
+  "sell_path": "creator_history_asc"
+ },
+ "2ix5DeipvUqF4ubxbWzbJnY8jrxaj5FTEAWkinmBUZNw": {
+  "creator": "HrFtpRq6WdDiPhj3x5KWzSzfeN2qkNKVMrndVwYHaZtk",
+  "saved_creator": "HrFtpRq6WdDiPhj3x5KWzSzfeN2qkNKVMrndVwYHaZtk",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "2KCXuwZA8jCCgUzBmJSKXrYFRkDoeHcXL8sCnQNW4WjD": {
+  "creator": "BkQRKQHcKYGFLmGdMDvbAo2DYWHE1eG6nb2BzQkMHbfP",
+  "saved_creator": "BkQRKQHcKYGFLmGdMDvbAo2DYWHE1eG6nb2BzQkMHbfP",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "2kYJrtLrxLaunJi88L2qcgbSch9c8JT3Qb1HhST2mGaR": {
+  "creator": "9h3GKoKKM2mJ9QTarV3QtzVphPC78cJvCRHX3Wan8yxv",
+  "saved_creator": "9h3GKoKKM2mJ9QTarV3QtzVphPC78cJvCRHX3Wan8yxv",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "2rXuUNkT8VzwTmYKg9zkU7djsJLdU9hhbZviT8Gvf1pG": {
+  "creator": "Fs4GNcb9aeMJPeMB5c8585sQiFBxbTtFixj9vGghbzo1",
+  "saved_creator": "Fs4GNcb9aeMJPeMB5c8585sQiFBxbTtFixj9vGghbzo1",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "2TitakEuWt2ABKPkZtUssyeQVjC1myMHtu85XQF5KMd3": {
+  "creator": "4Wcqkf3Mu3ZkzDeu6qgkvrbE1CToVvfMQN6Ro8RYKhWS",
+  "saved_creator": "4Wcqkf3Mu3ZkzDeu6qgkvrbE1CToVvfMQN6Ro8RYKhWS",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "2vS2dE11qqVbLbBFQPA1QShoyXKvAmgtP45GBWqGpump": {
+  "creator": "33skFW3L2mobJepzHtaC8KPozC2SijX2xCffpJcdK3VZ",
+  "saved_creator": "FiFawHqxeTVBhv6YbqbLwDVuvokRpPUM1bNwAyxhGc6W",
+  "changed": true,
+  "sell_delay_s": 97,
+  "sell_path": "creator_history_asc"
+ },
+ "2vS4MSxfC1jRrmzUm365NwgHdaSyqv9JZfKNbUMzpump": {
+  "creator": "4BYjXY3RS1wKVo89g9rJQF76TWiwVxZBHRhdzCed563R",
+  "saved_creator": "6anjqMeWigQFo5wpciARAunVQUXTqoat8w8fFWarCkpc",
+  "changed": true,
+  "sell_delay_s": 29304,
+  "sell_path": "creator_history_asc"
+ },
+ "2wrqeKvid93d922n1qD9sqLoHramBqFxmKqgZzSxzWvu": {
+  "creator": "4nxuc321V1wQM1kMJdSoTs2devg6vNiE5Ho7iEMyqUPQ",
+  "saved_creator": "4nxuc321V1wQM1kMJdSoTs2devg6vNiE5Ho7iEMyqUPQ",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "2WVrR81NeG2s5ocTjfuQp8Nox2a5qPLqR3qMhHSjnL1L": {
+  "creator": "9xWgeapGamUPVvzf1yejw33aHGMvem4pTuhCnrUsZj46",
+  "saved_creator": "9xWgeapGamUPVvzf1yejw33aHGMvem4pTuhCnrUsZj46",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "2XJ8wqZHg2KJT2pZztqhr2Eo6gtVbumAtji7hbejkZ6g": {
+  "creator": "DaE2jidQj4x31MdFgBefCh53zaWLxAr4N4mQphbvjXdn",
+  "saved_creator": "DaE2jidQj4x31MdFgBefCh53zaWLxAr4N4mQphbvjXdn",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "31FG2Na8Xzvs7EoPmebxPTV4t9wRSxmTBSZ3FBhYpump": {
+  "creator": "9kELRiER4bQgQVfUcZDgWf4ETpShKoGtps227m94Cmob",
+  "saved_creator": "9kELRiER4bQgQVfUcZDgWf4ETpShKoGtps227m94Cmob",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "34h6CGDmDUPQKrkL7bM36BZuVGQVazRz57fQML4szZ6A": {
+  "creator": "3iryqujDqrUQzQadCRrvapF5zs3eGGZ7EoVM6iXgSWEH",
+  "saved_creator": "3iryqujDqrUQzQadCRrvapF5zs3eGGZ7EoVM6iXgSWEH",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "38CvnUixVWt3y6PifhSh46VNme8k557zTa8j249y8Rbu": {
+  "creator": "FPzwMMDWBiJyctEexvWEVAB28rd986rxQsURRsuZKYni",
+  "saved_creator": "FPzwMMDWBiJyctEexvWEVAB28rd986rxQsURRsuZKYni",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "39k7LBiPbYo3B4MVAfDBrA7YFReLooJLBXTR44BvCf57": {
+  "creator": "AJSpMTqbYC4nN6X94L3LsKSC7oLrcqQsFNG3Jxmd9Xsh",
+  "saved_creator": "9EX53TQEgd74wuoue8MbWfdh8LvJGBmoCzbbv23r6poW",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "3A8W2XWMHsvzfphX1DQSwJTgNt33rck2s28NRv3Xpump": {
+  "creator": "7ixfwjyW2jHmcMtxv4tPkidgZvNWqu5wJ2LjGPG8cCb8",
+  "saved_creator": "7ixfwjyW2jHmcMtxv4tPkidgZvNWqu5wJ2LjGPG8cCb8",
+  "changed": false,
+  "sell_delay_s": 52,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "3CwtRhh9ZfKtDqfZ37kYQnBXYSEggQbKAJstjXQDWw4h": {
+  "creator": "448Bxsb5faFte3mXmJTNB1BWBgGW1j4Md1wkEvxUZJCK",
+  "saved_creator": "448Bxsb5faFte3mXmJTNB1BWBgGW1j4Md1wkEvxUZJCK",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "3izGDfUaLXkkW6dxYktqtEqbD4SBY2aCYQaXNertJdu6": {
+  "creator": "F3GNxSs3WUJCNn8fA3pFvJQCrK6gRjsrd9HgLScuyCuG",
+  "saved_creator": "F3GNxSs3WUJCNn8fA3pFvJQCrK6gRjsrd9HgLScuyCuG",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "3kGHhtszdspcZesgJDeEJEm5aRNLpgS6e1zprE7cpump": {
+  "creator": "AckteTrEnLKPvsTqE6CbZ3XLthfVAEnBMc5o4CGaNK5x",
+  "saved_creator": "DxgkWcGRH5LPzNcBHCCWNLGMQR6UbGcMhNoKTRvAWtaD",
+  "changed": true,
+  "sell_delay_s": 7,
+  "sell_path": "first_minute"
+ },
+ "3kpn3i8i1QJfpj4xYhaXZk5VrUm6tj1hkZAeLZJKiyMd": {
+  "creator": "A1NfsSi6aE9aobZXtbxjkoiEhVxmr6UbbXqy3bkatsoi",
+  "saved_creator": "A1NfsSi6aE9aobZXtbxjkoiEhVxmr6UbbXqy3bkatsoi",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "3MMTUb7PzSEA8bg8Kin13qA7otQLW8yVivuMhEfepump": {
+  "creator": "Cq3GtkgCCs9mE45rSAL9pWCSrXLbpN3536UksS2wGXzH",
+  "saved_creator": "Cq3GtkgCCs9mE45rSAL9pWCSrXLbpN3536UksS2wGXzH",
+  "changed": false,
+  "sell_delay_s": 4194209,
+  "sell_path": "creator_history"
+ },
+ "3PdhRXU2YXrULurq2gxFScT5Cg41PmQNrgEQpoBneoBd": {
+  "creator": "6qtFTvPWWJpyCpGL8aYHuLNsgFHqshKCVeHNpdk2JQcj",
+  "saved_creator": "6qtFTvPWWJpyCpGL8aYHuLNsgFHqshKCVeHNpdk2JQcj",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "3RATF5ku4eSjjxf4o7wCrPVMNmSyqoRahijmtWrH1HP1": {
+  "creator": "FBZAZvJswwMwz2RMBa61ta7EJTQsxDpqUGJoLSBJuB9T",
+  "saved_creator": "2WpevKDieGDw6fFq9UVktvU3pRSnWYS9GdofEq58p93t",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "3rCSLPJxSAMUiH3fkBxbjutbz3Q83GVhj1XdDcT6pump": {
+  "creator": "5Mw2GemeHsEkBt8cqRVQ67Z1bFuFufLC4ZH9uKzYE1W6",
+  "saved_creator": "5Mw2GemeHsEkBt8cqRVQ67Z1bFuFufLC4ZH9uKzYE1W6",
+  "changed": false,
+  "sell_delay_s": 43,
+  "sell_path": "creator_history"
+ },
+ "3RncLhzUHkhf5dkdihAibU974xwXD7gUuUgDUCmSnt2Y": {
+  "creator": "Bt7h5AwQJYpfWjFeB54B5Rw6FafnqrUwFNoiKRdHuwqZ",
+  "saved_creator": "CuM4VhBMaHuaZ6viLwbGAbmDhPCvuqay3aNzQSQ8KVBe",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "3tmbYz9pnBQtweTTU1VGnNE6v7v8y8Dowzh1h6vgYTJW": {
+  "creator": "6qLCeDHwsZK1rZqNxeBUSLwhD95Ey8kMUiMp9dkgsNTR",
+  "saved_creator": "GjP2f5MM2sRKTvu8CpNxbgNWuKfS88xdevKRz32nne5s",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "3Tyt8GrgdFFYJv5Ruse1BgYicTi7ZLqLCSpM3ZNHdnh8": {
+  "creator": "AZQgwnmSxXs4BcqgcDAVKcRFMxhzsbSTWEjsyDfFAeT4",
+  "saved_creator": "AZQgwnmSxXs4BcqgcDAVKcRFMxhzsbSTWEjsyDfFAeT4",
+  "changed": false,
+  "sell_delay_s": 224,
+  "sell_path": "creator_history"
+ },
+ "3VUWKCtKEmAQczRNLALD2xKynUCwWXaaQhjp3x3Toc2p": {
+  "creator": "F4afwqjjabcTFAxg8nTKj8AUrAVdtHMK1PfJYbbKVGFa",
+  "saved_creator": "GDMiovwGnCsmWTnT3F5fQPkwazxPHxhCVgiTWJocDf3j",
+  "changed": true,
+  "sell_delay_s": 248,
+  "sell_path": "creator_history_asc"
+ },
+ "3XTj2BuzYyQY9sVVUgGAvr3wXw2VA9n7MCZuck3qpump": {
+  "creator": "FKe2sRCMzLPTJvArXeTonxAH259C6JotdsaHhbrKN54v",
+  "saved_creator": "FKe2sRCMzLPTJvArXeTonxAH259C6JotdsaHhbrKN54v",
+  "changed": false,
+  "sell_delay_s": 26,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "3YPxavs4BY556bF6y6dyKAjZnqLMpLEi7eM4wq7GcduQ": {
+  "creator": "G9c8vJRidtUH5xkd1VswBRFtLfPYkHAhdM3MoVeV8umd",
+  "saved_creator": "G9c8vJRidtUH5xkd1VswBRFtLfPYkHAhdM3MoVeV8umd",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "3z1MWwEVBQAEFCKtPLCtLahC77nqZQAfcnsRcRiLpump": {
+  "creator": "ArLugmai8XHkZY4cvz3hM3jPeEwz7FA7CgZUSXQtZq1X",
+  "saved_creator": "ArLugmai8XHkZY4cvz3hM3jPeEwz7FA7CgZUSXQtZq1X",
+  "changed": false,
+  "sell_delay_s": 28,
+  "sell_path": "creator_history"
+ },
+ "42k183563ZLk2yhVoQwUWTcKva1DJrQr8jx3y6faBoxA": {
+  "creator": "EPWAjVjNRxkUh3aiMfcsiiuPcKPUnK87NSGjLHpTYJMh",
+  "saved_creator": "EPWAjVjNRxkUh3aiMfcsiiuPcKPUnK87NSGjLHpTYJMh",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "46JNsgbN5TCNCqYKodbSuwiEFM1V8ihH3zqDri3Apump": {
+  "creator": "4CqZxsAerQBjhwmCCxutgonXsqg33RK1tv4DLNhwGBjx",
+  "saved_creator": "8QvkXm4V7wSg9CTfqdM5sLu2aji3qZTV5AXwJDoZL7ec",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "4CgopPKkqxJwujuXz4k6btuRLaKXgTD2rXbZZkWn76aF": {
+  "creator": "H5E4Q5UgedV1YiDXMT48XRbc1VD2XWfYUApRA6W2md4L",
+  "saved_creator": "H5E4Q5UgedV1YiDXMT48XRbc1VD2XWfYUApRA6W2md4L",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "4FtbM7XF7SecHwSmM7Q9jb9gFpUP4Wb3zc7iuNm3Loop": {
+  "creator": "8Fq6biMxaGzNdGheZ2QLtLvnWsJEJBqZUPWAchp7s9dY",
+  "saved_creator": "4TPXDL9uqaZSYAT8jLFKmE1yPRkeFVSzAyeshH5zjz5y",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "4gF4Q8VfHZoATwW3XGQ1MyzDPLbnygtcbAMVoGsPYpos": {
+  "creator": "91tuedCCaHtHfpGdYF49iCTT1XD9AVLctrt6XTivKd83",
+  "saved_creator": "91tuedCCaHtHfpGdYF49iCTT1XD9AVLctrt6XTivKd83",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "4gVS985UzBuPPyH7V1SJt8aioaet2d2Cz4N6v4UpHSkC": {
+  "creator": "GAebp3ntABpG2QVfyQ49ftkfEy9PqgyF3nfCBWdnbfdL",
+  "saved_creator": "GAebp3ntABpG2QVfyQ49ftkfEy9PqgyF3nfCBWdnbfdL",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "4h5LwnV248hPw1Z9qUxnyxxKfHQkfheyocx1JLWxpump": {
+  "creator": "3EcSoDcLgSVVzxEJ4U3BnYE7Z4eMxwLThQJ7XcWd4PrT",
+  "saved_creator": "7ALkpSEiC2fXtTKM3AuN5Dy3dDG2L2pLnMGp9myCPr8e",
+  "changed": true,
+  "sell_delay_s": 2215897,
+  "sell_path": "creator_history_asc"
+ },
+ "4MV2NecVE7cNSe2ip2Q3frpBLd2rZCnCDvLcmWqxpump": {
+  "creator": "DQBStqFW9afWUuGKDkKg3RxhLynTnSK7rDi1THWHTRy8",
+  "saved_creator": "DQBStqFW9afWUuGKDkKg3RxhLynTnSK7rDi1THWHTRy8",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "4PM9289pjYF15ZbuKbRveB4X1EdfWEJfjyzJiyrbGCQg": {
+  "creator": "9h3GKoKKM2mJ9QTarV3QtzVphPC78cJvCRHX3Wan8yxv",
+  "saved_creator": "9h3GKoKKM2mJ9QTarV3QtzVphPC78cJvCRHX3Wan8yxv",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "4qyGuFypYvzQAkhRZcETHK8usSfSsU9LuHMb2Vyepump": {
+  "creator": "BEHRV5Q8yETWzFzRLATAf6nY7EYtHHq6LaHjs1k6UHAJ",
+  "saved_creator": "CkLT4ADywSJkXPhwjfnQSd2ujWv8eb5FLKxN1FejvELr",
+  "changed": true,
+  "sell_delay_s": 2,
+  "sell_path": "first_minute"
+ },
+ "4TwS3U98TC5hSdVt7PADmPJDpkUr9QvKhSVM7z3bUpHs": {
+  "creator": "G3NhXR163hNZU4puoX6tp3XgaAoVF3ms5DgjDhEwEAvb",
+  "saved_creator": "G3NhXR163hNZU4puoX6tp3XgaAoVF3ms5DgjDhEwEAvb",
+  "changed": false,
+  "sell_delay_s": 819,
+  "sell_path": "creator_history"
+ },
+ "4vtgMGQqfQJwtj62AHxUDu9aQW1E5prcpgYsLpYHmoon": {
+  "creator": "J4ZcAjdmSJQozpeQyyhDCB7w8EUoBtKG5qWXEYWi2Tc2",
+  "saved_creator": "J4ZcAjdmSJQozpeQyyhDCB7w8EUoBtKG5qWXEYWi2Tc2",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "4wHpKE1vsM4nzzpU8PHo6HzTHRxFHwFFq7hmMYx4pump": {
+  "creator": "EyZTodLxBTmDSpXDgXgwZs3a9RyrbqGGGoLEaJTZHgKA",
+  "saved_creator": "AqMoKz922NEWTfqHankMJBYK6iKqe6CqLasVf85hfRsW",
+  "changed": true,
+  "sell_delay_s": 2,
+  "sell_path": "first_minute"
+ },
+ "524eWq9PoDwoWTKn6VB7e7EgZ1a6mduFwfAUJLJFiWKX": {
+  "creator": "3fMgpcTa9wqsPapnMsq25mw2bigUaruuVvnwK4n7sN4q",
+  "saved_creator": "3fMgpcTa9wqsPapnMsq25mw2bigUaruuVvnwK4n7sN4q",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "52CAEmcg6b9bxXuFtpnyZgiG4zWqGkRQYCZXC19Hpump": {
+  "creator": "AS3LrPvdh9dfaN8QYZyBEzLmSLadVfurVnkc4u2gMm2",
+  "saved_creator": "AS3LrPvdh9dfaN8QYZyBEzLmSLadVfurVnkc4u2gMm2",
+  "changed": false,
+  "sell_delay_s": 73,
+  "sell_path": "creator_history"
+ },
+ "52t749k32P1TC6xt4xBNkbZZfgjfv5yovTej5a6TERtm": {
+  "creator": "A7KCJUG9UGyXC1mTCMpUNZAb7YzZhnCth31XtXFwt8i1",
+  "saved_creator": "A7KCJUG9UGyXC1mTCMpUNZAb7YzZhnCth31XtXFwt8i1",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "56qkzhX7Ue8AcaFhPCMPt4mC7w1WDUMCaJpycHqmmoon": {
+  "creator": "GtLBESbP2QcKt74NZCKzTXkx8fhK8JxxfGWa6QVxVtE3",
+  "saved_creator": "GtLBESbP2QcKt74NZCKzTXkx8fhK8JxxfGWa6QVxVtE3",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "5A48naZqibjyj3kryY2ubK1QgFPneh3ayBGvMAhys21M": {
+  "creator": "maVzN1vnufBCvj6JmciiNaSocsHJNyrT1JLSJ8VUdVq",
+  "saved_creator": "maVzN1vnufBCvj6JmciiNaSocsHJNyrT1JLSJ8VUdVq",
+  "changed": false,
+  "sell_delay_s": 1753,
+  "sell_path": "creator_history"
+ },
+ "5b98qJLikqW19SobTwwQ3a5k9VuSVgxUHdEs1y5atQr7": {
+  "creator": "6rW1Vxb1Jgnnj5mhdHNFhfn2aGRNxbsMqo2EBUAFQFRB",
+  "saved_creator": "6rW1Vxb1Jgnnj5mhdHNFhfn2aGRNxbsMqo2EBUAFQFRB",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "5BmwqzsezNCTQWoBju2W5CiY624mpdv7WgZigmTGpump": {
+  "creator": "3vkGEiPTAiLQbNedMYa6WZBHcWJQDuJZihSHoSEpVXmZ",
+  "saved_creator": "3vkGEiPTAiLQbNedMYa6WZBHcWJQDuJZihSHoSEpVXmZ",
+  "changed": false,
+  "sell_delay_s": 555,
+  "sell_path": "creator_history"
+ },
+ "5DASVQukKTrzziSAcZnnmX8AxHWMo3uZd1h6Esv3pump": {
+  "creator": "13XfHNQTeQ4yMkk7SX5rWTdfW8PDkYCB7hgkGCxJrZ8N",
+  "saved_creator": "Gygj9QQby4j2jryqyqBHvLP7ctv2SaANgh4sCb69BUpA",
+  "changed": true,
+  "sell_delay_s": 3,
+  "sell_path": "first_minute"
+ },
+ "5Ea4d1ZYMamn8peQnppPXRE6UmqPkfn7r1JoWrHQKUM5": {
+  "creator": "6H8Utd8z8yxkjx5buatekbH7bw2xpVPVWVLxy6AjVZEx",
+  "saved_creator": "6H8Utd8z8yxkjx5buatekbH7bw2xpVPVWVLxy6AjVZEx",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "5ekV2cj1Zb7RntP6vjcENc1iPYg3664FXPsva4Jvpump": {
+  "creator": "7ttyTk7DyFX3rE2HN8kPe5REV8FtrkPjq9hHRKoxv1D8",
+  "saved_creator": "7PedQZmcjFdgTxA2L94JhY9r6swfRrysCxpnPeJ1SwR7",
+  "changed": true,
+  "sell_delay_s": 149,
+  "sell_path": "creator_history_asc"
+ },
+ "5gwHy5vrw534KxLiTk4bw7XeqQbeUPVkNWc7sh1ZP5p2": {
+  "creator": "G2Joth2XJYyiKLPDjPEhg96JnyuvLjEVAaokMp1ExDjM",
+  "saved_creator": "G2Joth2XJYyiKLPDjPEhg96JnyuvLjEVAaokMp1ExDjM",
+  "changed": false,
+  "sell_delay_s": 2594,
+  "sell_path": "creator_history"
+ },
+ "5i8z3P9SE4cqbqWQszzMk1bvSijbtQf3u2cDnkzNDvxi": {
+  "creator": "BC3cvpfwDNmwVcN2mBHNZPHi1XApQKzahDXWeJnLnppK",
+  "saved_creator": "BC3cvpfwDNmwVcN2mBHNZPHi1XApQKzahDXWeJnLnppK",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "5kgY8DgdWZ98DTK3ucmw2At3JnspZ4LMkWhNVzALmoon": {
+  "creator": "FXTzC6P2wX3sAjQV4yU9aeZaFdWv4SKoWBKfaMVjTKd2",
+  "saved_creator": "FXTzC6P2wX3sAjQV4yU9aeZaFdWv4SKoWBKfaMVjTKd2",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "5kz2WoUW9msFNTpyQx16xZfQXfMUaPC8oZR23pB8c6G7": {
+  "creator": "7gxxeqZ8WMp3qCXXo9LbkZ1eyG9jWrsGGggiJB6gmrvz",
+  "saved_creator": "7gxxeqZ8WMp3qCXXo9LbkZ1eyG9jWrsGGggiJB6gmrvz",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "5MR9tL6KQYYNCecFAhNaYihq5SJ4EgL4pqQ3HRY7n9Hc": {
+  "creator": "GAsPB38wa8UZ2nF7xSoNmt98q4JyLAo7xzPn8bMrNBdJ",
+  "saved_creator": "GAsPB38wa8UZ2nF7xSoNmt98q4JyLAo7xzPn8bMrNBdJ",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "5mT4JTz2GEyuYvsGwbzWAvgUvxaRCRFcdqHR3JWBxHQm": {
+  "creator": "71gNBjLmyWnD8EtvLi9ffHb4BqmmicjhKo6CbPthjB3P",
+  "saved_creator": "3L5xBeUXGMutEvCV1s3sS4f2Z6miPtRaWErCjTgnMoi8",
+  "changed": true,
+  "sell_delay_s": 6,
+  "sell_path": "first_minute"
+ },
+ "5Nv8gYzJc5CfBFu9aSNNhtACLEd36XWfcELu6nuw2b6d": {
+  "creator": "EVUP28Zfn1vFDwMANLxnawGSxK8tziCV6v5Z8axyJzfp",
+  "saved_creator": "8TPACXaKotSZ7WXktfmKDRhgoypyGXNzo1ctr2YBzxLc",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "5s9tsPXLGh7kskSHFG1mpsRDT1TgoGfuVMoGSF9c6SVV": {
+  "creator": "3ycwToPKzXQ9sqF63EXuPy6g4qaLca2W8ZBff57idvoL",
+  "saved_creator": "3ycwToPKzXQ9sqF63EXuPy6g4qaLca2W8ZBff57idvoL",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "5sFNxPGsk2jrWsAtMTwBUmaeYLSBA4rGXUVaY1fMHKz7": {
+  "creator": "J9EYtn22nE82oBCtAGYDyw7mcVy8YnHj1oTPLYPVkH7",
+  "saved_creator": "J9EYtn22nE82oBCtAGYDyw7mcVy8YnHj1oTPLYPVkH7",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "5SXnsLuG7CHnLfCF1BYuY9ffjE2tMznVda42ehwUmoUB": {
+  "creator": "GEiwwdEDv24zsfzKd6ACDSShJ6SifiFxUhnJnn4cAajm",
+  "saved_creator": "GjP2f5MM2sRKTvu8CpNxbgNWuKfS88xdevKRz32nne5s",
+  "changed": true,
+  "sell_delay_s": 260,
+  "sell_path": "creator_history_asc"
+ },
+ "5tYCVh1HCnUSBDaLTJRSDrjPYsTsqxG2mM4GmyEupump": {
+  "creator": "DbG7RyLFBWXpEWgfKUA8qByvBZEZ3chqGh9TLkpjpF3b",
+  "saved_creator": "4XYMGFndHMUSD7wUb4upytSNNsEmNjrjxUXyErLdbBSU",
+  "changed": true,
+  "sell_delay_s": 2,
+  "sell_path": "first_minute"
+ },
+ "5v4tJYmUvEZa5wTnw5TxspwECxtYg8DrTpEMW9Nz6R3k": {
+  "creator": "6NuQFWkNgFjRG2q2FQM7cjPHgcWkDEwrZxerqeq7jWV9",
+  "saved_creator": "2wc4FcYnmhoECvPbVdD5swmmuD83dY9zzGM6jpzZbF6H",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found_capped"
+ },
+ "5WNPqQEEN6Wt7Y2J1Vi9vHvYYgyREXum59RF47ZqUAJ": {
+  "creator": "FpPESKapvcVfX8DsJ7VKnY5WYwwBszjshDhJMAaZX8kA",
+  "saved_creator": "FpPESKapvcVfX8DsJ7VKnY5WYwwBszjshDhJMAaZX8kA",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "5yaKNYo1vTyAEoQHhm1is571j54o2G2hXsj8TGWK8Tv5": {
+  "creator": "GzDoHBVCKnSzVx8GMoLnew2d4xNo1aPrq51AzkLT7jAv",
+  "saved_creator": "2WpevKDieGDw6fFq9UVktvU3pRSnWYS9GdofEq58p93t",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "5zfWjFkGQ2WcqZDrjE7P8TCaK1hBGo3jYPVwXPdFfGrU": {
+  "creator": "6GqCQk5FHn2g4ZzcjfHL9QbmRqFMAPb17VbhAE8b9Nyu",
+  "saved_creator": "6GqCQk5FHn2g4ZzcjfHL9QbmRqFMAPb17VbhAE8b9Nyu",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "5Zvsk6nPKc6PkcCYXR1ziUEegiLvimgMTJPqhBvLnjt2": {
+  "creator": "8GHN1zKspVmZcHZxj7KVtjVNyzfiS5Gssqatp8fz3QQ5",
+  "saved_creator": "8GHN1zKspVmZcHZxj7KVtjVNyzfiS5Gssqatp8fz3QQ5",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "6A2EZ1w6paCh7XBYqiXNqsfj4Jao6PR6HekbQQiCpump": {
+  "creator": "9YMzmJvR52EAgaJJ3sYBQq7nPmcx6C3NPHPdDdL6QroL",
+  "saved_creator": "9YMzmJvR52EAgaJJ3sYBQq7nPmcx6C3NPHPdDdL6QroL",
+  "changed": false,
+  "sell_delay_s": 431691,
+  "sell_path": "creator_history"
+ },
+ "6AtMHMBhfgpKEgCicQ5JP4NpZ8yzpA8mJPA5xihGqgSD": {
+  "creator": "EwMDMTsr2ePZAd47pAhyFVAF2pCCSjUqcC87TSpRw6XB",
+  "saved_creator": "6QUoQhUNrUXq7tEdhCw9rN2Yi8ekH549rj8defYBN3LL",
+  "changed": true,
+  "sell_delay_s": 368,
+  "sell_path": "creator_history_asc"
+ },
+ "6DVxBPQzDHiRTZ3AmEj6E1q7Kwd2B6QzhwR57bcaDGoS": {
+  "creator": "7RWJfLeEX1ARzTrsni7J4erFXD1ac2mzYwEAx7T5ssb",
+  "saved_creator": "7RWJfLeEX1ARzTrsni7J4erFXD1ac2mzYwEAx7T5ssb",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "6eN4wwTm5Rfw8csdea2XwkhquxDFBEdfeXujQoXe3K9r": {
+  "creator": "E8LwxTmPc47fuXtjiT2xP1KBPdKLtJ3qXa1FMkWKYgoP",
+  "saved_creator": "CWy9qYxwFmCSr3foPDt84f9iwEcTi3BV9BiJtAi5ZFc1",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "6EPQ1zxcTSCLrA9iExE3UJ8EhNxtZjYzBnviPpMCpump": {
+  "creator": "DLE1UWcbZ84CiK8HXciMBzKJHyTY7Wf22eovXcCvXD5",
+  "saved_creator": "DLE1UWcbZ84CiK8HXciMBzKJHyTY7Wf22eovXcCvXD5",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "6fHqdm9M2nyDJivRYAGtdnubajKF8B9wui84kUnkSJWh": {
+  "creator": "98dnzhGWCoBJuok86qNX7W26uzDN6PXgeXVevTn25Wer",
+  "saved_creator": "98dnzhGWCoBJuok86qNX7W26uzDN6PXgeXVevTn25Wer",
+  "changed": false,
+  "sell_delay_s": 191,
+  "sell_path": "creator_history"
+ },
+ "6KduZ7BQghPjFXunmgsSzxDo7NiBrzMS4Jm2hXpLEkZD": {
+  "creator": "CW3PMCZpw48pEEqtvUfhCcnfJAEQCmq4EnpxRZVbRyRN",
+  "saved_creator": "CW3PMCZpw48pEEqtvUfhCcnfJAEQCmq4EnpxRZVbRyRN",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "6Knz9rFmqUD8hNbpkCNTEsNAuAegYkBPvE3SfCEBpump": {
+  "creator": "BgPinr7jHp6MeXgoNwNeHqgziKvw54FJPqY9NRyYLxjP",
+  "saved_creator": "BgPinr7jHp6MeXgoNwNeHqgziKvw54FJPqY9NRyYLxjP",
+  "changed": false,
+  "sell_delay_s": 638,
+  "sell_path": "creator_history"
+ },
+ "6Lq7BNiZ78RFBs5rxZxYcLfCQotiX7XPApYaMGPepump": {
+  "creator": "Ah2SU5r1AnBoFHaDrTtcFeFPed5sbN13iCvVse8Kwt17",
+  "saved_creator": "Ah2SU5r1AnBoFHaDrTtcFeFPed5sbN13iCvVse8Kwt17",
+  "changed": false,
+  "sell_delay_s": 24192,
+  "sell_path": "creator_history"
+ },
+ "6LWtwP84xZ3BuAjoa3X5T5Mp1a5P4U7qiHm2nqX3pump": {
+  "creator": "94zqV85hNuppScvNDc8FDASwVk1vi6DWh7jBcoTQfq7b",
+  "saved_creator": "94zqV85hNuppScvNDc8FDASwVk1vi6DWh7jBcoTQfq7b",
+  "changed": false,
+  "sell_delay_s": 208,
+  "sell_path": "creator_history"
+ },
+ "6N8EktFqxDSue851833yN8Adf5t6PrMypDNWkgFqpump": {
+  "creator": "GXhm3get3pkHoyKkSrfQkwKsFT9DzJDK4daw72htP5pC",
+  "saved_creator": "GXhm3get3pkHoyKkSrfQkwKsFT9DzJDK4daw72htP5pC",
+  "changed": false,
+  "sell_delay_s": 709,
+  "sell_path": "creator_history"
+ },
+ "6Rtjdfnga8m44qD21ri3JvXrNuUAgJqETLsGawXxpump": {
+  "creator": "2d99oHjHUkL1rBPBzPZ4PLo9H19trdRkQqGjEbw44b4B",
+  "saved_creator": "2d99oHjHUkL1rBPBzPZ4PLo9H19trdRkQqGjEbw44b4B",
+  "changed": false,
+  "sell_delay_s": 50,
+  "sell_path": "creator_history"
+ },
+ "6TES8QminB65zysHPa6oTSmUcfu8NMFb3pPwh9CuuKQp": {
+  "creator": "3Rjg9Fqb2Jdi8YpRm7Uoco2Vh8ZBRESZYoT16ojSCcnv",
+  "saved_creator": "3Rjg9Fqb2Jdi8YpRm7Uoco2Vh8ZBRESZYoT16ojSCcnv",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "6Tj2Q6z4jnCTFKgTMu6NB89SfkFJFisSGkZaNWWrZ6t2": {
+  "creator": "AQH3tTnQEdtVARSkrmq3ZNUsN72e3zxYHzFDUHEBMQ91",
+  "saved_creator": "AQH3tTnQEdtVARSkrmq3ZNUsN72e3zxYHzFDUHEBMQ91",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "6TsLGxJJHHUH1ir7NPQNYkNPf3PDaBikpToV6LxLMRFs": {
+  "creator": "HUhJzp2AifLwrfb5TWkV2rWp9YCZbiJAHN6M6N5G3eLs",
+  "saved_creator": "6QUoQhUNrUXq7tEdhCw9rN2Yi8ekH549rj8defYBN3LL",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "6tuUKyZzf72LfwSDSzuCuf1845vcNwCzmVuEnCkCpump": {
+  "creator": "6qQEFgBvocTGx2WYvCxVgNrc8xHtARUVfbz1vLUcit5h",
+  "saved_creator": "6qQEFgBvocTGx2WYvCxVgNrc8xHtARUVfbz1vLUcit5h",
+  "changed": false,
+  "sell_delay_s": 87,
+  "sell_path": "creator_history"
+ },
+ "6TXUsj19kyxGKKGuWk5Yp68SdaDL1Mvu7KbUKe9hoKDZ": {
+  "creator": "FvbdsuZDVXwiuU75tsafc4H6TXT3i2a1YFJWdGMqaC8s",
+  "saved_creator": "FvbdsuZDVXwiuU75tsafc4H6TXT3i2a1YFJWdGMqaC8s",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "6uE4XwCKgWBkZWs2W9BEuuaiJLQ2dr55bcQ1L8cMtaue": {
+  "creator": "GBhBMGNE1MECFpaEYyoYGw65DyzmB3VxpQ3ZYzD5CVmn",
+  "saved_creator": "GBhBMGNE1MECFpaEYyoYGw65DyzmB3VxpQ3ZYzD5CVmn",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "6XnT5b8SbMpXLe4vqANwA85i7TXkZ5qWpUNZvwSTDPFA": {
+  "creator": "EzfNDtXmBSVZQapNvCtcQdvwXiFTG9rCrjQh7xQTzMHJ",
+  "saved_creator": "EzfNDtXmBSVZQapNvCtcQdvwXiFTG9rCrjQh7xQTzMHJ",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "71QSzsLcLVpZf5C5W69a6w2fRZnHwEtSamWbXzY3R5qP": {
+  "creator": "5ro1UfRs2rcGgJL4xZjFaSbQgP4AA8HiT1JrswBHxTeC",
+  "saved_creator": "5ro1UfRs2rcGgJL4xZjFaSbQgP4AA8HiT1JrswBHxTeC",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "72oi1TiL2Gc6QJMqFN44Ph3AHEotVCaeoNui9b3jbonk": {
+  "creator": "DzvHfAVgVX2d91vCNdDsjkEgokfgxQUjjGuFEhs2b6YN",
+  "saved_creator": "DzvHfAVgVX2d91vCNdDsjkEgokfgxQUjjGuFEhs2b6YN",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "79D5vqeeTcFQmrsVj9e4MyKThU9ksJpEXGb5wHqcueKs": {
+  "creator": "FdzxXf29T6D9D19jJACH6Sqa7Jw3drMqc3haHtcoGfGL",
+  "saved_creator": "E8Hp4AzVi3GtuYbjLGnaiLnceGYTvBwHssYH3xKkCPZr",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "79U9aW8Nppvz7qW1XLoTqMNjpwB8tW7cjxkm5hZQpA4Z": {
+  "creator": "Acp7wNgoW3rdKYqJGouYWeCyTy1DWNpjsM8gvgCjbiNi",
+  "saved_creator": "Acp7wNgoW3rdKYqJGouYWeCyTy1DWNpjsM8gvgCjbiNi",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "7GLJNXS64zVk5cJVx5dAcE3jRU2VDgwzaWPq8H9FZ7LY": {
+  "creator": "FE5Tr8c6cRqB89Ait4uTa26wUxuMwWVCG54fTVC1dtZe",
+  "saved_creator": "FE5Tr8c6cRqB89Ait4uTa26wUxuMwWVCG54fTVC1dtZe",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "7GrT3n3tGqc6g9p2mVhPcUP1zjpA6PKgnnmTEMSqatEW": {
+  "creator": "dtrzJPj7yDdvm6eRqBAgxsK2sMJeD9HhBEBB3XMedXy",
+  "saved_creator": "3zNWpeRBZY7c5eS5fYboheQP5juPqD525qixxbjiVhEQ",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found_capped"
+ },
+ "7hovfanjjYFAVigZV4xuD1rUMFEHepvwD3ZUSnebe8H1": {
+  "creator": "GJEBAn4tpgVYUaFNAK1zDhhXmqq3JLfs8tJQfkhDytKp",
+  "saved_creator": "GJEBAn4tpgVYUaFNAK1zDhhXmqq3JLfs8tJQfkhDytKp",
+  "changed": false,
+  "sell_delay_s": 241,
+  "sell_path": "creator_history"
+ },
+ "7JasrHKYhPPwUEkt5SjrZ4QzZGdSXSHvbDowcZRtwLNh": {
+  "creator": "EXJzDsmLco1fmHePT6GqQrxea6Tu9yxeSPZjVRqjkM6d",
+  "saved_creator": "9v8YqaUozMa8Ct94JSYkzSM4MZFi7fRdseejvf4zBnE3",
+  "changed": true,
+  "sell_delay_s": 235,
+  "sell_path": "creator_history_asc"
+ },
+ "7JPmNZF9s5Cq4Bux1QT3483FKvZiC8cVjHrqiWtuSLop": {
+  "creator": "HTaXq8pgJni7AFb1q4DKFhy6thAJe9X724sUk7zKuUKC",
+  "saved_creator": "Bz733VU2bXTPtmvrse9XaiZs21CvXW4RsYAcKUf2vdQr",
+  "changed": true,
+  "sell_delay_s": 1,
+  "sell_path": "first_minute"
+ },
+ "7MRnL3fGeEEcsacs3L7d4QiJ9U7uVdrFMDqYVwRtB1sH": {
+  "creator": "8MugZpNLZ7j1SaVe9m8BiBMKwSmvLMiYGXsdbNc7XmWy",
+  "saved_creator": "8MugZpNLZ7j1SaVe9m8BiBMKwSmvLMiYGXsdbNc7XmWy",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "7n6RWL1u3D5HwJGJ4gnyuxJTYgG6SvyoTgg1AyKa9ZNf": {
+  "creator": "E2QajytyVcQEejxeBrXnugXus6n2Q85LizHk2j9e2aiz",
+  "saved_creator": "E2QajytyVcQEejxeBrXnugXus6n2Q85LizHk2j9e2aiz",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "7Pgfx7rZZePGqwqsrcfxcPMr2ow5TsJXVzXZavSFpump": {
+  "creator": "3QsuQtczCa7WQQK7LvFu2m8CDFazzwqxmcVDUts6ZMpP",
+  "saved_creator": "3QsuQtczCa7WQQK7LvFu2m8CDFazzwqxmcVDUts6ZMpP",
+  "changed": false,
+  "sell_delay_s": 38,
+  "sell_path": "creator_history"
+ },
+ "7Q1EokP9TXjCggj6kr5MjJ1uTKpL9kzv2NnjoaA9ZFtU": {
+  "creator": "6NuQFWkNgFjRG2q2FQM7cjPHgcWkDEwrZxerqeq7jWV9",
+  "saved_creator": "4BKrBVt4LvMFJmwbfihLLHQH6HqzoG6Ud4D5pEif1Ujt",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found_capped"
+ },
+ "7R9cSWMeLNW7H3hvXNby6vPFUHKM52QUKQiggT2tpump": {
+  "creator": "2RiXUim36gqWkvs3uWMMmQCpR11wXSkg1vnH2rB1WjkP",
+  "saved_creator": "2UcS1C7PoEodaZ4hBu3QjSBvTmii73AAPSuMFER4tfEb",
+  "changed": true,
+  "sell_delay_s": 1085728,
+  "sell_path": "creator_history_asc"
+ },
+ "81iXcHLon2ALabWJuRxaVtqvj41u2qHLbgyEcLVnpump": {
+  "creator": "H9TMtTxBL84rqpX8uqC3TpTgM9BmE3bJDPzStFk8U1Th",
+  "saved_creator": "B6JzZ91DHJ9T4gFRURVYNT3c51t6pmDKdYMRLkzChXeK",
+  "changed": true,
+  "sell_delay_s": 44,
+  "sell_path": "first_minute"
+ },
+ "821z1dG2saS4xpT1rAtcXdiSBwKxgEx1w8MeHgvG3c5y": {
+  "creator": "2LdJxuP6vRhNr2sBYCMKkTAQUPa2Mk4E156ec3dYgB7B",
+  "saved_creator": "2LdJxuP6vRhNr2sBYCMKkTAQUPa2Mk4E156ec3dYgB7B",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "87WJNEccXwhhg6wCNydAqwkhfQ3ZfqtYDwUBf4cRPbNR": {
+  "creator": "ED8KMuKJVwahYHbVMrZvtk26PNoxnie2a7h6jWeYeb9i",
+  "saved_creator": "ED8KMuKJVwahYHbVMrZvtk26PNoxnie2a7h6jWeYeb9i",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "8A8w2a7PQQHtxfdstdmjXi5mCB7tWKQs2AYNHZpDpump": {
+  "creator": "5qviRDruQKqFy5CgzP5VS61KU6HxnP7x8KQwUtMmCYF9",
+  "saved_creator": "5qviRDruQKqFy5CgzP5VS61KU6HxnP7x8KQwUtMmCYF9",
+  "changed": false,
+  "sell_delay_s": 43,
+  "sell_path": "creator_history"
+ },
+ "8af5KR5EWeRsJtyy3Ae7Lz3TEpjTAYzmfuJMgwpBpump": {
+  "creator": "AisyukogZZenmY7URXRpgMT3BV8Y9CDudsGwYnRRtwpu",
+  "saved_creator": "AisyukogZZenmY7URXRpgMT3BV8Y9CDudsGwYnRRtwpu",
+  "changed": false,
+  "sell_delay_s": 6387,
+  "sell_path": "creator_history"
+ },
+ "8b1atiwonjfYqvUB3kUNK2rtGi6zNQpqeJ6LsXv7pump": {
+  "creator": "2VpmFNarKqGyRrzkXxNQmh4yTFkdr7ojcM7F7squa11H",
+  "saved_creator": "2VpmFNarKqGyRrzkXxNQmh4yTFkdr7ojcM7F7squa11H",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "8cQyxvdKa6X3YaqFL9vcnsKzXJRfkcMTSoncEYxVQjXN": {
+  "creator": "5hpJ8pGaRfW8hoWRKdpGQKKrq42HjNVLNEvtEwYC89XS",
+  "saved_creator": "5hpJ8pGaRfW8hoWRKdpGQKKrq42HjNVLNEvtEwYC89XS",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "8dtu2r1HLaGtvTst7L1PrKPcHrnhCjvu6SV1Xhgbpump": {
+  "creator": "BshaBS4t3G1phJdjHf67xmU6opkrx9xYt1UNLKhxWs44",
+  "saved_creator": "BshaBS4t3G1phJdjHf67xmU6opkrx9xYt1UNLKhxWs44",
+  "changed": false,
+  "sell_delay_s": 329,
+  "sell_path": "creator_history"
+ },
+ "8fCe47n7MWHLVZk8mNSLnihqR9ZQQiFgZujknAJHjfKC": {
+  "creator": "FTN16LjScAUZJX9TxoZartcXFLfHnK3Pa3tVgsHmpNft",
+  "saved_creator": "3KcPSJ8ouE7H1feoWHmhDwXhLnXhpxP6R6713uytFmBM",
+  "changed": true,
+  "sell_delay_s": 189,
+  "sell_path": "creator_history_asc"
+ },
+ "8h9qBnSQb3QsgfzB4Louy2HkzLUp4Qc49muMzfYYGt8k": {
+  "creator": "ADC63yRomtpGZhEZ5v7NtVnRwqNYKuH9g7fBn6qkzV89",
+  "saved_creator": "F6z9mMKEXCDJnHSCmqnoJYEFbYVxk6D3ojow7imXRJV4",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "8i5YGffHJB3c393yaQDuWg3NPM1owRavvehzzCavhLhW": {
+  "creator": "CcYqaH4hkjmXh771WdnTFJTKrsGWVLF24fMJfuPKGMKx",
+  "saved_creator": "CcYqaH4hkjmXh771WdnTFJTKrsGWVLF24fMJfuPKGMKx",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "8iWWRVByNYLqmuhap8KgT1rCABj33WJWAh9arGtApump": {
+  "creator": "7TdE3fvRWmvLstSwG91MVmwivEYXeGmQWZfLEuKQsgHi",
+  "saved_creator": "Gygj9QQby4j2jryqyqBHvLP7ctv2SaANgh4sCb69BUpA",
+  "changed": true,
+  "sell_delay_s": 2606,
+  "sell_path": "creator_history_asc"
+ },
+ "8j2anTv8CGB7uvCRnQ8nJW8t92pNwrtb1D4L9bVKpump": {
+  "creator": "9sab3SpZYTjZCf7awzkE8cm8rtPY4cEqzNju2akChnXQ",
+  "saved_creator": "9sab3SpZYTjZCf7awzkE8cm8rtPY4cEqzNju2akChnXQ",
+  "changed": false,
+  "sell_delay_s": 4159318,
+  "sell_path": "creator_history_capped"
+ },
+ "8mgbskepKxqze9WVLL2yWD8aRQ35717ayKgh19HrWNrU": {
+  "creator": "Aqjf7akBcr77bWHoL2FfCoZduDyrykr3jShvvvMpKVP9",
+  "saved_creator": "Aqjf7akBcr77bWHoL2FfCoZduDyrykr3jShvvvMpKVP9",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "8nm1gnjPp34Q3DJgyg2JdQjwCQzHkixHRE2L3gnTpump": {
+  "creator": "3VaEsL4gtuExvjDTqahnwSdu2payBX2uM6xwJYTWHsvg",
+  "saved_creator": "3VaEsL4gtuExvjDTqahnwSdu2payBX2uM6xwJYTWHsvg",
+  "changed": false,
+  "sell_delay_s": 127,
+  "sell_path": "creator_history"
+ },
+ "8p98N4UiL6UkD5yxS6qib7ne87Ch8QwmK6di2rwY31i1": {
+  "creator": "2tTawYqYvSG8CDuMuFcM8gJFu5MEm7RSsV1ArLAXUuVU",
+  "saved_creator": "CWy9qYxwFmCSr3foPDt84f9iwEcTi3BV9BiJtAi5ZFc1",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "8pUJUSN3is2JQZUihehtVttsoMrkuPoQY38Cgse6Vopx": {
+  "creator": "5s9AXk1MoAicsHX9GTriXq5UELyiERUvJ6qe6vXNZo3F",
+  "saved_creator": "5s9AXk1MoAicsHX9GTriXq5UELyiERUvJ6qe6vXNZo3F",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "8rYzsMz5FHEhubgoHdmoPKFrTSTALq5J8TMjcDWnpump": {
+  "creator": "4kQeEH3bcN4vqqJypQrgMcgETXYug1iTSUx5MaJSvr9b",
+  "saved_creator": "78Qkt6pnSvDAfDLPG97At5ksFLdPqgNUKRKtGh9g1e5D",
+  "changed": true,
+  "sell_delay_s": 33,
+  "sell_path": "first_minute"
+ },
+ "8sHGhnvcsSs3ixjXPYnfYUndXcmW9fSxvXLEPKZ8wX4S": {
+  "creator": "HTcQ7ZgL9SFdaEcXpW9ys7vWcsuPiUxhDN91wUYqAApw",
+  "saved_creator": "HTcQ7ZgL9SFdaEcXpW9ys7vWcsuPiUxhDN91wUYqAApw",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "8x7qrdJULEuG2RWGGRbL5G3GQQXP7rgmNFm4E37e7TDZ": {
+  "creator": "6ytU2YK72AiaKQgnev5TkkY6mDpUkuaKVrzZLKM2pw3",
+  "saved_creator": "9v8YqaUozMa8Ct94JSYkzSM4MZFi7fRdseejvf4zBnE3",
+  "changed": true,
+  "sell_delay_s": 295,
+  "sell_path": "creator_history_asc"
+ },
+ "8XNUpeT1vbX8TWu2o7fTQT78jzTrKyNGdA1bWXDKx2qc": {
+  "creator": "GAebp3ntABpG2QVfyQ49ftkfEy9PqgyF3nfCBWdnbfdL",
+  "saved_creator": "GAebp3ntABpG2QVfyQ49ftkfEy9PqgyF3nfCBWdnbfdL",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "91Rdd6VfAD7EwXQWaDyKshUSAoWmLvn8GJLhQEp8RnCJ": {
+  "creator": "B9udZYt8ZExVbXSNGUSREXVsAWJd83ee9CdQEQstseBC",
+  "saved_creator": "B9udZYt8ZExVbXSNGUSREXVsAWJd83ee9CdQEQstseBC",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "92SzpJhyiwQAPszRmY7tUAZyUhnmCed5xVQEhA7ppump": {
+  "creator": "Fvcm7LCdh5iDGgCLFrDswycqCL213XCSLxUYpgLXKUV3",
+  "saved_creator": "2UcS1C7PoEodaZ4hBu3QjSBvTmii73AAPSuMFER4tfEb",
+  "changed": true,
+  "sell_delay_s": 3809,
+  "sell_path": "creator_history_asc"
+ },
+ "97usUFRZNT1cwEnd99PfuZkNxnr9RjhfNgU3rua8Von5": {
+  "creator": "2NRrt1pEr7W5dpY6kQZe7dQ137pn12nWhZQoXb6bUmUi",
+  "saved_creator": "35QbHzEjACEHq12f6Cz4wM5yTbVLcdHdgWufxNvFG16X",
+  "changed": true,
+  "sell_delay_s": 211,
+  "sell_path": "creator_history_asc"
+ },
+ "9AJ9HuXaW1HZHPvtREiRUtAKa4r2kPJ5PSPBU3vXjRY6": {
+  "creator": "8CSLJhe43THLb7LiANmJ2FuWyGDkmyJ5LYzgbpkjAgBy",
+  "saved_creator": "8CSLJhe43THLb7LiANmJ2FuWyGDkmyJ5LYzgbpkjAgBy",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "9BNWEqeqCa8vqHqPe61UJmRxaWT3HMj9oier4Cb1GHzD": {
+  "creator": "DjcZoPGFGDJVd3XXgpi7TKBvuYcLUe93DoV38odPMJpb",
+  "saved_creator": "CWy9qYxwFmCSr3foPDt84f9iwEcTi3BV9BiJtAi5ZFc1",
+  "changed": true,
+  "sell_delay_s": 406,
+  "sell_path": "creator_history_asc"
+ },
+ "9D35PmEQwLRUBwwdebLepe743ULwAWYjzAjCtpC2pump": {
+  "creator": "7qzYME6Jpaon2gKgQTN9v6zh9XXio4Xz982QtfDAHyR9",
+  "saved_creator": "BuekUk3YMmm7Agnb4ni1qMCmShVpeBTdQZYNyihyzr7u",
+  "changed": true,
+  "sell_delay_s": 3119841,
+  "sell_path": "creator_history_asc"
+ },
+ "9dCdjSG1vJZjDhJC9Fs9goAGUfRyJDeEWSvQEV5r1ccQ": {
+  "creator": "2ciywt2CpcDZ5WNNK9r4So38BASFFW8nKirj3WRJ3Pdc",
+  "saved_creator": "2ciywt2CpcDZ5WNNK9r4So38BASFFW8nKirj3WRJ3Pdc",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "9KvEKZk7m63g1DNc6PhCWyxhRgy3jJoHsaXqf3D4BtYB": {
+  "creator": "BPhC1QYNLpoGLhrNrSsy2F6rYqVmY6U5Kd5y6CmrQn8w",
+  "saved_creator": "BPhC1QYNLpoGLhrNrSsy2F6rYqVmY6U5Kd5y6CmrQn8w",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "9Lc8RgqZTMUzyESvgd5RnDhEQ1XNmiWWnniPMRUWmhbq": {
+  "creator": "9EdLRX9WPGUA2yoBP1d7S9rGj2nD1g7m1PdBE2XwJR7X",
+  "saved_creator": "9EdLRX9WPGUA2yoBP1d7S9rGj2nD1g7m1PdBE2XwJR7X",
+  "changed": false,
+  "sell_delay_s": 112,
+  "sell_path": "creator_history"
+ },
+ "9MZYktPSgykkhq5GGtSHJzCHL6jbSW5zR5XKJ8eSpump": {
+  "creator": "C78L1yvsF4hbygeDbRtddf9ddEX9Y54Y1Yve3NN99HRh",
+  "saved_creator": "C78L1yvsF4hbygeDbRtddf9ddEX9Y54Y1Yve3NN99HRh",
+  "changed": false,
+  "sell_delay_s": 16,
+  "sell_path": "creator_history"
+ },
+ "9PG8MEdf5EPXTkVRXtHNuA5bTbNQRDxEgthSEkGN3zCT": {
+  "creator": "BgUByMMsP6XPvS7JNtaQb4kc4BinYyTT1jb3tu8w5ksc",
+  "saved_creator": "BgUByMMsP6XPvS7JNtaQb4kc4BinYyTT1jb3tu8w5ksc",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "9QoHUeEYr1AiLSik9SmFjPsQzmRtdAjpxv364G9wsBu8": {
+  "creator": "6iGUuAsd4ecvdkdMKHSR5CEnLH4UqjkijXRY3V6eA6X8",
+  "saved_creator": "DUTWWvcaGBqw3m4GTb9vR7xLxhjpvgk3gCMNQzXAfj9T",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found_capped"
+ },
+ "9UKAMFHtsEjhmx18d1aaGnY6vQXeCNxzsJJrcQkfiLbd": {
+  "creator": "9sW23GBop2TgD3pMxcaTAJrvvop7JV7qNZBTyqA2PExu",
+  "saved_creator": "9sW23GBop2TgD3pMxcaTAJrvvop7JV7qNZBTyqA2PExu",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "A6WDwCemvHwpbEs14EpKg1Xgd7qHHtxydgtNWZ4Nbiy2": {
+  "creator": "DStSpsq6gnp5tsV6XhWYvoAPWH2Cyk7zRxjk6bWKUJeB",
+  "saved_creator": "DStSpsq6gnp5tsV6XhWYvoAPWH2Cyk7zRxjk6bWKUJeB",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "A7NCUxR7ZGtRWcFgpZ5ZsYPJCcvuzVHM7dnQXhXjJERD": {
+  "creator": "AGm6UsaKQ7P9dU947BM3PYVeaqUdhNmg8ebXucdLd9fb",
+  "saved_creator": "AWpmvBFxNd2oGZufQD2v7RuPpFukj1d5bbDSToKFQvS1",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "A7pAA61QQfCnQabbAeyKf7YJuhh2LfDyrNPr3vH11umV": {
+  "creator": "3ycwToPKzXQ9sqF63EXuPy6g4qaLca2W8ZBff57idvoL",
+  "saved_creator": "3ycwToPKzXQ9sqF63EXuPy6g4qaLca2W8ZBff57idvoL",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "A8kv91h8G3FA8qg29yHG2NSMZ1GkqNtVyE9QdYcthzbP": {
+  "creator": "5NhBPk9xcBrvL2NTmxHmeSopecPB2o987BJAiSe5DK7d",
+  "saved_creator": "5NhBPk9xcBrvL2NTmxHmeSopecPB2o987BJAiSe5DK7d",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "AajstVH37ucpJVxCprMN9KWiUcj524KJKgc9dXLUpump": {
+  "creator": "4fZFcK8ms3bFMpo1ACzEUz8bH741fQW4zhAMGd5yZMHu",
+  "saved_creator": "Fhbh1DTUDKt6qu9zVg8Q5VgnZa1WWWbxBxG6pCoJoggA",
+  "changed": true,
+  "sell_delay_s": 2,
+  "sell_path": "first_minute"
+ },
+ "AB5bdjTjsxaGsW3w7teMazDL5bftNj4HEaEP2SJaYzfs": {
+  "creator": "7GGSxwBAwJ1upYLKVQQ9Yd19tPoALamadWU24Z66nMsS",
+  "saved_creator": "7GGSxwBAwJ1upYLKVQQ9Yd19tPoALamadWU24Z66nMsS",
+  "changed": false,
+  "sell_delay_s": 141,
+  "sell_path": "creator_history"
+ },
+ "Abf9Y4n67NYkuY3dWCLe32X63Y7TfAYHVjcYQZ2vSSnz": {
+  "creator": "3yQtRhEN14iG8ZHYzAkDpQ6YpcLW3qxw3eP9uKfZq4ys",
+  "saved_creator": "3yQtRhEN14iG8ZHYzAkDpQ6YpcLW3qxw3eP9uKfZq4ys",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "Ac2PKhGSmDdrGueX28SKi9G7gpidRba4rvkkfGCGNE1R": {
+  "creator": "D4yeD1Kt9ezp9SCszk7yJt9NurYC75wA4t7aGWkEAHVp",
+  "saved_creator": "Hkm9m53BVZsV3SRf23zzq6BVEpcsfz2M6Ucsa837Nzk7",
+  "changed": true,
+  "sell_delay_s": 122,
+  "sell_path": "creator_history_asc"
+ },
+ "AGj2T2pjGNK73g3PUPYC5VrjNRhSxMaTX2M498RmFWrJ": {
+  "creator": "F9mPTuMVAmcM36CuTZeEoNE9juJyvtXvzv6eTEG7aE6B",
+  "saved_creator": "F9mPTuMVAmcM36CuTZeEoNE9juJyvtXvzv6eTEG7aE6B",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "AGmK3VPDrmrMwvPp6RHxMpk4aVeTDxwHTebE5BdWQSp": {
+  "creator": "Akes6Kmqu7wMQjNqPTG6ns6Nb67poS5GC6LTomWvexQd",
+  "saved_creator": "Akes6Kmqu7wMQjNqPTG6ns6Nb67poS5GC6LTomWvexQd",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "Ahi7cGfLJCzkewxWWL9cxJfLHtBjegS7aS2KKFq8Ng44": {
+  "creator": "FJ6vLfxtAc5ZAa4C1a1W6UJzXA532r9xfEiarVmiCS5V",
+  "saved_creator": "FJ6vLfxtAc5ZAa4C1a1W6UJzXA532r9xfEiarVmiCS5V",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "AiZ2DvdxeMxaQp3wYFPqac2wp3Q1B8rdjZXatfAgPPhk": {
+  "creator": "FPxLjR2FCzJAsR7Qx3uXg88d5jXHZs9m8VSyTic3Wcgy",
+  "saved_creator": "6QUoQhUNrUXq7tEdhCw9rN2Yi8ekH549rj8defYBN3LL",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "AMeZRjPEuwbtviVcVqbhk58oCaBwFTGDSGB3Sz2Rd9kr": {
+  "creator": "4Cb9pYB82TbtpGQANMsJtoHpbe8oHrMsDumCtdJJCU3n",
+  "saved_creator": "Bgcrbz4BvTdajCbRgAKbwVU4hQcHPYy9Nk5rL9xpA8eu",
+  "changed": true,
+  "sell_delay_s": 3339,
+  "sell_path": "creator_history_asc"
+ },
+ "AnUUcFw8gp4njp9DkdEdWGKZ95GYNqE9GjgyHPZ9P2NG": {
+  "creator": "C5Su31u36j4MiPC9DqoBF2iSkemA2Y4QaRP2Zt8FkBnc",
+  "saved_creator": "C5Su31u36j4MiPC9DqoBF2iSkemA2Y4QaRP2Zt8FkBnc",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "AoiARavrH6oEgBFQqVccEJjmYReoghF3wuuj1fiCT8nr": {
+  "creator": "CwnkKotAJtL6wbDdZTmfSgstf4YDELLp8C3WfAnCdkL9",
+  "saved_creator": "CwnkKotAJtL6wbDdZTmfSgstf4YDELLp8C3WfAnCdkL9",
+  "changed": false,
+  "sell_delay_s": 38,
+  "sell_path": "creator_history"
+ },
+ "AqkdqFxHwM7RNvYGeuYvxZaRazZdZZyf5fymidM7SdcC": {
+  "creator": "7gxxeqZ8WMp3qCXXo9LbkZ1eyG9jWrsGGggiJB6gmrvz",
+  "saved_creator": "7gxxeqZ8WMp3qCXXo9LbkZ1eyG9jWrsGGggiJB6gmrvz",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "AQtqAFojngJkyHhdjHHayULfftgSw1vTK7mYgBf7pump": {
+  "creator": "8jLubgAyS3MgiXfsRoE9VP3E5RPosNszvYcK4aMTf2AX",
+  "saved_creator": "Gygj9QQby4j2jryqyqBHvLP7ctv2SaANgh4sCb69BUpA",
+  "changed": true,
+  "sell_delay_s": 4136,
+  "sell_path": "creator_history_asc"
+ },
+ "ArK9ekVefFVA85aVsBo1xsWqLJKEpc8w5hM3zDjS5zn3": {
+  "creator": "CgFQrSxgqXTH3FrxrQCEc3gYZCKR1jYvWChfDyxrT8PN",
+  "saved_creator": "FP3PpMsAkBGx3foDrmZaR7ZNr96d1ZBi3umsWadB9Zxm",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "ArxzrNhWDTzGKNfTScgVnTpG9U24g6s1xDJqTzbuCTGa": {
+  "creator": "2gBRRpuQTBFVT3Ye1PbvEyuNtKYvFaLg9eZMRFhW4tkX",
+  "saved_creator": "2gBRRpuQTBFVT3Ye1PbvEyuNtKYvFaLg9eZMRFhW4tkX",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "ASDh1ZQFqrSTc3x1AjvaEpTazRp6ePrcHZ5KShi5UJoA": {
+  "creator": "9h3GKoKKM2mJ9QTarV3QtzVphPC78cJvCRHX3Wan8yxv",
+  "saved_creator": "49KEreNubABATL8SpT5umSd4Le4RSkyLisXQe8BfNvDZ",
+  "changed": true,
+  "sell_delay_s": 83,
+  "sell_path": "creator_history_asc"
+ },
+ "ASsxweHocU57oKswfXdzkJUYLtFAAFHHxM4dBvCCP5Y7": {
+  "creator": "ArkdCAPErAo6KdVDTFA32YKnqaD7jfXsESFoyxQzDgnu",
+  "saved_creator": "DZCDuaAdx1HZuqweJasaQLqgsPZ7R8His7oSYtWpXFtL",
+  "changed": true,
+  "sell_delay_s": 3,
+  "sell_path": "first_minute"
+ },
+ "AvVsDqysnRoxzC4GtQwu9M1LA41ymWgcuxUH9emYKeQW": {
+  "creator": "73toysRprebBCubXbro6pToNsJvtbNxqZUps1c3AaE93",
+  "saved_creator": "2WpevKDieGDw6fFq9UVktvU3pRSnWYS9GdofEq58p93t",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found_capped"
+ },
+ "AW39LyzJ3p6sY33neWmkGfEpcrttreUexZA8G4aKpump": {
+  "creator": "7yBYNDR9yzeAAaeBCuMtgPML4Y3jCB7yPHrLUYcpbBGT",
+  "saved_creator": "7yBYNDR9yzeAAaeBCuMtgPML4Y3jCB7yPHrLUYcpbBGT",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "AxW83nbpbxihFzTe8FVn8UZuP3McrvtPoiJ67TE1RQbH": {
+  "creator": "Djpxwm9NTyXtYYL7ZtVeDrxGVv4pgoriJM4BBe82gUXZ",
+  "saved_creator": "GQhp1metiEge237QfN6rLtFENiz9BW2RCV3s3KPEbWdJ",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "AzeAkFRFfs97yuFAfbdV2ibfgkhKA8B5VxfhkPeiyQc4": {
+  "creator": "8CvtVEHAkEf6VzxDLy2J8NGLvnRGZSwiiUr58JRXzF56",
+  "saved_creator": "8CvtVEHAkEf6VzxDLy2J8NGLvnRGZSwiiUr58JRXzF56",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "B2phrcvtXeDgadhMcdAUSydhaRCaTBfEvZRAjycCrLeD": {
+  "creator": "GGTStgT4xB4PiCc4qTGheFYAXAWz6vUWnLzkcLpKSMjq",
+  "saved_creator": "GGTStgT4xB4PiCc4qTGheFYAXAWz6vUWnLzkcLpKSMjq",
+  "changed": false,
+  "sell_delay_s": 328,
+  "sell_path": "creator_history"
+ },
+ "B9R123dJxzmdr1Mb8Dvj76udyjviYuag7d8NXhf8kfeQ": {
+  "creator": "G6Gp9YK2LK7KDkdya8BpYrA5UxRpNPbjmuxHRxwbQNtT",
+  "saved_creator": "G6Gp9YK2LK7KDkdya8BpYrA5UxRpNPbjmuxHRxwbQNtT",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "BBci61dnHjr1dFwyqVmape8tebzryca2dkEf1474HMrF": {
+  "creator": "XxfqBhMPSdhPDoZ4g1j98uctC2nCVv81U7xM5EZZFXm",
+  "saved_creator": "GDMiovwGnCsmWTnT3F5fQPkwazxPHxhCVgiTWJocDf3j",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "BC5xr3apV6A8pBouct3qNM8yTJSnCsR7yGyYhtB8nWRN": {
+  "creator": "9iDBbpiLDSCypq32KHvL1gtzBAUbNm3ZRcG2eic7uaZj",
+  "saved_creator": "CWy9qYxwFmCSr3foPDt84f9iwEcTi3BV9BiJtAi5ZFc1",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "BF3jKLYdt1ywNeEWsK8YzC4j17WhJ7CK1TBNKjxMMGuk": {
+  "creator": "CHUHw1hyzEbtjWR3oar399CsscrLjc8y42KqqNJ9sfJJ",
+  "saved_creator": "CHUHw1hyzEbtjWR3oar399CsscrLjc8y42KqqNJ9sfJJ",
+  "changed": false,
+  "sell_delay_s": 130,
+  "sell_path": "creator_history"
+ },
+ "BgC98cu8xhLXog94WofF4RsJFhWn6MtWtwefEReypump": {
+  "creator": "BRHrVudHUAHHGBBdoka1qdhpQe3DoadYN7kBLnQVzgTo",
+  "saved_creator": "CyRjC5TTGUjReMthc5DXPti5bcY8vgoUGJ29eXWpwxKW",
+  "changed": true,
+  "sell_delay_s": 33189,
+  "sell_path": "creator_history_asc"
+ },
+ "BkTqn4Yn7kJGEF8eGLkyU5pie4eKiPxxSEY3MPAXniiz": {
+  "creator": "F9mPTuMVAmcM36CuTZeEoNE9juJyvtXvzv6eTEG7aE6B",
+  "saved_creator": "F9mPTuMVAmcM36CuTZeEoNE9juJyvtXvzv6eTEG7aE6B",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "BmSnhu8fJpMEJL5Qj3Athv3fWDzZ9jAjuSzqWAB57Pvz": {
+  "creator": "ADwqCLv9EhumbZzkfUEGMp7vjFcqo8txtkajDsmxRy2o",
+  "saved_creator": "49KEreNubABATL8SpT5umSd4Le4RSkyLisXQe8BfNvDZ",
+  "changed": true,
+  "sell_delay_s": 152,
+  "sell_path": "creator_history_asc"
+ },
+ "BPFjAkBE5QXHEnfXHh7ECCDUPA9MChXBmX9ufgQYKPvo": {
+  "creator": "4u5JbtZ2fPeKEeomCoBp8dcPKBkQz51rNbt2V5grTzxc",
+  "saved_creator": "4u5JbtZ2fPeKEeomCoBp8dcPKBkQz51rNbt2V5grTzxc",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "BPpGaXrMyGKW9RRdf5Q57q3c2UHpgLJDxyKzeAtVaMkR": {
+  "creator": "8ioK4gq7wYi7uFPQx131JKVed6453JKvwSnsMECXhexk",
+  "saved_creator": "7oDFfJ8FegJC5ksRqNeZ6ChJmpgGntNMRvhjn9CkQ2A",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "BPywQZNMJUzmmqtH1d4Bpc8CaeaXQYg967SZn2cRpump": {
+  "creator": "12a29aVxjxikhRu2KKDhkC2DF6yygCDxuJACuDuMjMjB",
+  "saved_creator": "12a29aVxjxikhRu2KKDhkC2DF6yygCDxuJACuDuMjMjB",
+  "changed": false,
+  "sell_delay_s": 395594,
+  "sell_path": "creator_history"
+ },
+ "BsfbRQYFXkx6fN7BfdmXBgtsugpRbU231N6aEkYeLUKq": {
+  "creator": "9mYeDrv2MvDJ8JXCD55iD72yLcynZ9G9N5cGgYrv9u2X",
+  "saved_creator": "CWy9qYxwFmCSr3foPDt84f9iwEcTi3BV9BiJtAi5ZFc1",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "bsh8YvWySaG9nKRBhsh1WWn68Y3DxzWWKQhXWZCpump": {
+  "creator": "ssANQJ26Fe3wgvVjTFngHZ5qeGvyHodLfCWq9hr29Ds",
+  "saved_creator": "ssANQJ26Fe3wgvVjTFngHZ5qeGvyHodLfCWq9hr29Ds",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "BUz2uPVAyAvgrypxDEWCQ8gBvvGzCJuUoKDW32tjpnoQ": {
+  "creator": "4exaocibVQw55gFfD67Au5V8o3Bi3vmGeZr55pUdiFm7",
+  "saved_creator": "2WpevKDieGDw6fFq9UVktvU3pRSnWYS9GdofEq58p93t",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "bX29sADfxjLQCbZ7TzbN7eU9Ywm8nRfiLB7XxBktJQx": {
+  "creator": "9MFoZ41YL8FE7pS1gxFixxqU7jMdSDWiCWXUSAdcfc24",
+  "saved_creator": "9MFoZ41YL8FE7pS1gxFixxqU7jMdSDWiCWXUSAdcfc24",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "BY7gutQAueotWsq7DhVbCJSxqqBZCyY2UHcf6yfRXr7H": {
+  "creator": "A5gG3FFfPccZ7AwAAegDs1LrpB9HkRCd75ggurV45ej5",
+  "saved_creator": "CWy9qYxwFmCSr3foPDt84f9iwEcTi3BV9BiJtAi5ZFc1",
+  "changed": true,
+  "sell_delay_s": 189,
+  "sell_path": "creator_history_asc"
+ },
+ "ByX5yfyZuFsHfP3Y8u9pxW4xMok1cWB63Yj9VDdgpump": {
+  "creator": "5yYkte9xWzeR3EF2p9VJbn5ZLiedgddpGHic5Lu27htv",
+  "saved_creator": "5yYkte9xWzeR3EF2p9VJbn5ZLiedgddpGHic5Lu27htv",
+  "changed": false,
+  "sell_delay_s": 1944,
+  "sell_path": "creator_history"
+ },
+ "C9APnFF5VZE4CrWxJXiozFMwsos5orQagEm3R135XF5Z": {
+  "creator": "BaG7Yh9wwPbKiuqVYxVyt1caeUmdz75NcX7DLzYiYCRk",
+  "saved_creator": "BaG7Yh9wwPbKiuqVYxVyt1caeUmdz75NcX7DLzYiYCRk",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "CbC4oqRiEpL8UFVpb5e5Wvqti1Pke3zY3i9AzDFEb87g": {
+  "creator": "NMVXLGSVrvcP9RS7iRy8BkbrueyNKzLGZD5rhKMVYXy",
+  "saved_creator": "NMVXLGSVrvcP9RS7iRy8BkbrueyNKzLGZD5rhKMVYXy",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "Cbr8aZg5Dga6k48J2Gs2TNFJ6DR41VhsgsweC6WvNVGR": {
+  "creator": "8hnHyC7jRcL5RwVNw7ccH45khh845QUZ92FhEgatmrJV",
+  "saved_creator": "FFqhWGJCUiWta7Ek9me2wgMnm9FCDUhPpkP6CexME9VG",
+  "changed": true,
+  "sell_delay_s": 173,
+  "sell_path": "creator_history_asc"
+ },
+ "Ccfm9xfZTwe8brnuM5ppXkRH6p8fG4cuz8zNTbm9YWws": {
+  "creator": "3qpcTBdhPPfCfhX4mqDqxU65yFKXmHBUNfaRw4oLAhdS",
+  "saved_creator": "CWy9qYxwFmCSr3foPDt84f9iwEcTi3BV9BiJtAi5ZFc1",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "CD7rYMmFpzCRF4qmAfTeNYYMLQPuSx82JMXkLc2no11a": {
+  "creator": "J9EYtn22nE82oBCtAGYDyw7mcVy8YnHj1oTPLYPVkH7",
+  "saved_creator": "J9EYtn22nE82oBCtAGYDyw7mcVy8YnHj1oTPLYPVkH7",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "CE5Vs8B9UcuB7svhEqnD8a4YGs9BW2K4K6nr9M493JP": {
+  "creator": "GZ71M11zqnfuhXsHETXRFkmEQH39zT8sA38mXZJ6Pihj",
+  "saved_creator": "GZ71M11zqnfuhXsHETXRFkmEQH39zT8sA38mXZJ6Pihj",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "CgPkzoUiqpzbgqtTuhkAdnBWDf5KMYLyLvAhUBtrnrdm": {
+  "creator": "9FDTMgky2uoE1eDDSmsZMkDaELWt6Q3Gg1ve5TNyAAbc",
+  "saved_creator": "9FDTMgky2uoE1eDDSmsZMkDaELWt6Q3Gg1ve5TNyAAbc",
+  "changed": false,
+  "sell_delay_s": 14793,
+  "sell_path": "creator_history"
+ },
+ "CJvTGWsMvJkQ6o8Qv7snUn6HUb24gg8qX5kYquHbSExH": {
+  "creator": "82XYW5vuD9irRXaFpW7hK4noLtQpiZW8ifiXb7T8BjYD",
+  "saved_creator": "2DoHGfBeQTLqryhJ8uFrDrhxqdJhAkYSH5e5RgU9vkxF",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "Ckjef9PmMVMt3YWpHGmsiu1XdcoDHJZ5BCnL5TbgDZrX": {
+  "creator": "C4UvcLYdsCMTH2xTNFXMZcTzDyzLbqhxUtuv5Ws4s6Ws",
+  "saved_creator": "C4UvcLYdsCMTH2xTNFXMZcTzDyzLbqhxUtuv5Ws4s6Ws",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "CkYTkFZkDAuXrxbsef9B9jG3ovvV7Jd6oyHa4QZuDLQz": {
+  "creator": "m4x5tLNQn7LEouFgmJToSEiRP8ohhz6Ch7bPeMR9t7Z",
+  "saved_creator": "m4x5tLNQn7LEouFgmJToSEiRP8ohhz6Ch7bPeMR9t7Z",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "CLUtSBYryfSKBsnkugECBbMRy6JqsW5ioe1roU2wpump": {
+  "creator": "C8dVwvroyf8MHPD9PCnshux9miciaL6n9KgTPuEmjkeS",
+  "saved_creator": "AmN88ff21osxR5CWnawN3GWDbpKtReCzDABdGWQvdLyB",
+  "changed": true,
+  "sell_delay_s": 3,
+  "sell_path": "first_minute"
+ },
+ "CMdGokpGLwdKcKFWuB2iBwmR3wuHkJW3hFZ5hx7TFoUR": {
+  "creator": "BSHffgBRcc87LwaxEN71L213S2rM4y8yrRZU4vgqTN6C",
+  "saved_creator": "9EX53TQEgd74wuoue8MbWfdh8LvJGBmoCzbbv23r6poW",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "CNmDN2Ab1ZEYU48n2A4pi6hTNE84WXxi7DopyULTpump": {
+  "creator": "2jDhnjhpad7VXyutwmq5i2CfJGSWeqKwPopP9eaBRKvP",
+  "saved_creator": "G9PvVCC9SDb2rKmN7scaH9B5UDFKggJeAL9NZRRzsk4F",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "CWbQ1FnzhUGp9Pjci4LKKHoNaATe1xDcf8Puj1uApump": {
+  "creator": "DQBStqFW9afWUuGKDkKg3RxhLynTnSK7rDi1THWHTRy8",
+  "saved_creator": "DQBStqFW9afWUuGKDkKg3RxhLynTnSK7rDi1THWHTRy8",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "CXGMAeAttzywCUCi8M5MP4LYoLbsfTKXPmnZxMLNDj17": {
+  "creator": "5s9AXk1MoAicsHX9GTriXq5UELyiERUvJ6qe6vXNZo3F",
+  "saved_creator": "5s9AXk1MoAicsHX9GTriXq5UELyiERUvJ6qe6vXNZo3F",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "CyX9KBjw7ZmmYQ55D6uqv74ja1NCNpLmqX8KsUpZTvWg": {
+  "creator": "GEiwwdEDv24zsfzKd6ACDSShJ6SifiFxUhnJnn4cAajm",
+  "saved_creator": "35QbHzEjACEHq12f6Cz4wM5yTbVLcdHdgWufxNvFG16X",
+  "changed": true,
+  "sell_delay_s": 197,
+  "sell_path": "creator_history_asc"
+ },
+ "CZTPNf3tumZweQo7Mj9ZQvYCJBY4mmvRtz1KR2bqfNgv": {
+  "creator": "EyT6TDTvBDjnCueR7EMfPrvEqkcxrEjouP9NanP2YBJ",
+  "saved_creator": "EyT6TDTvBDjnCueR7EMfPrvEqkcxrEjouP9NanP2YBJ",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "D2gFbUzj28fsnvph7eooDsfVA6qQxCAHKw7gRH1M3Aqu": {
+  "creator": "A3Dp34bQqx8vQp3kediGYv7VtzRBZFKdn71fi4TPheBA",
+  "saved_creator": "9v8YqaUozMa8Ct94JSYkzSM4MZFi7fRdseejvf4zBnE3",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "D6PEzriENMHs9VtGXPMQr1RHnKWjQrjfd2D7UyyaUEKH": {
+  "creator": "7VtLPpiAzPJPXYWcmJG53LNgCNrUGbAER371F8hsiRGV",
+  "saved_creator": "7VtLPpiAzPJPXYWcmJG53LNgCNrUGbAER371F8hsiRGV",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "DBCiCuo56Z6Luh6PmvEbShdNgygkbAei2svrTTFUnkwZ": {
+  "creator": "H6L5iCJMQrgjzZmqoUwwc5M9atnCQtMjNWLxKgwywYz9",
+  "saved_creator": "H6L5iCJMQrgjzZmqoUwwc5M9atnCQtMjNWLxKgwywYz9",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "DDjKoRsh2j9wt7sAxxsxqxQr68ynpX4UEZfGWcvNhNeq": {
+  "creator": "32RjA9fUHGXffEtB3v7HK9tt9SATMUSYdTmP12cZ2v87",
+  "saved_creator": "2WpevKDieGDw6fFq9UVktvU3pRSnWYS9GdofEq58p93t",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "DgQaapTWkZxytHHLWvqQsZeUaacvf3iDotqpujKrVrDH": {
+  "creator": "BgDbszvyuyHrDrGHocPkf3KDA5EkWr6fQGJMe7pKALWE",
+  "saved_creator": "BgDbszvyuyHrDrGHocPkf3KDA5EkWr6fQGJMe7pKALWE",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "DhfNDfCdsERSCPGKkPGabGB1ezocQdvhuRR5n98Yeypj": {
+  "creator": "3SoxHBPTWu7ZXDSRmtw6hw83th1utZ4QH7PMDh2MaH7A",
+  "saved_creator": "3SoxHBPTWu7ZXDSRmtw6hw83th1utZ4QH7PMDh2MaH7A",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "DjEpmfZB9SHnW8RfCSA7cVJpkQJBT9xhf3w2MWxgvSZy": {
+  "creator": "EXJzDsmLco1fmHePT6GqQrxea6Tu9yxeSPZjVRqjkM6d",
+  "saved_creator": "EXJzDsmLco1fmHePT6GqQrxea6Tu9yxeSPZjVRqjkM6d",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "DoD3CoGhp6RK56Mh4vQ1esGnwJ8JjaSXFXoTQDctJjyF": {
+  "creator": "5zSUE3vxSkZaE8S1EJ4oYAJwMxozCWojgceVpe8aeVSP",
+  "saved_creator": "9v8YqaUozMa8Ct94JSYkzSM4MZFi7fRdseejvf4zBnE3",
+  "changed": true,
+  "sell_delay_s": 266,
+  "sell_path": "creator_history_asc"
+ },
+ "DPKrEp1UYcSMKaVPooyMC1HoQPrKFabqQ9QeTmstpump": {
+  "creator": "7SdfMnEJvs21oYxuxvS1WbKDc4m9LydutVEEyPA1SrJn",
+  "saved_creator": "7SdfMnEJvs21oYxuxvS1WbKDc4m9LydutVEEyPA1SrJn",
+  "changed": false,
+  "sell_delay_s": 10,
+  "sell_path": "creator_history"
+ },
+ "Dq1w74syGKCGv4heu9NdByX6rd3Y2zW8CBMoGTebnwSe": {
+  "creator": "8i3SPQxcT66uSq8TUvWHSmEpZFCx1C8JRZtkPfUpEQn8",
+  "saved_creator": "8i3SPQxcT66uSq8TUvWHSmEpZFCx1C8JRZtkPfUpEQn8",
+  "changed": false,
+  "sell_delay_s": 426,
+  "sell_path": "creator_history"
+ },
+ "Dq55uAtmuEkoSjXw2B8wYJndu6o7myMm5sNv4Z1douBW": {
+  "creator": "GgWWBL9RcBFprF9edXeouAcsCCy7CSMMKMVB8ApKohVW",
+  "saved_creator": "DXenfCJ4ab2fjpfnB4MBh8GsxLqJb5TqFfFeqbz6yDY3",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "DrjL5a3wxxDTkDyeajeSR8tXJFmjRRg8bggKMTvvYcXY": {
+  "creator": "4Hn7w9AaM22qZtX4QtYhDKfCiHt7e2Lqk4diGzcE1x17",
+  "saved_creator": "Ffcpewoo1KnDdJHxR9cns5UyyXuSFH9MAXNEiZe7wD6b",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "drSg7uFgmA9qRajoiqBJm1CrBxYmqYNA9ZLugFeYFyG": {
+  "creator": "6P8dGv677dnaVzZ38xBjosfb5u1Dvg1mRG1SMeozMiq8",
+  "saved_creator": "6P8dGv677dnaVzZ38xBjosfb5u1Dvg1mRG1SMeozMiq8",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "Ds33utmikcZCdrt8HBdTguCF4SYRtXD6RFsyRfvTkjaq": {
+  "creator": "CazR4VQdtNBspLgtD8RBgxRUougMVvfR8qLHyicrDW6s",
+  "saved_creator": "CazR4VQdtNBspLgtD8RBgxRUougMVvfR8qLHyicrDW6s",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "DS9qGyS8UeKyXKRUno3ob21esGG3cc7JCbWSP63spump": {
+  "creator": "9cJAu1AMFtqWBfDQzjboDk8iGLBLoAf9853zPXgAsXVc",
+  "saved_creator": "9cJAu1AMFtqWBfDQzjboDk8iGLBLoAf9853zPXgAsXVc",
+  "changed": false,
+  "sell_delay_s": 80,
+  "sell_path": "creator_history"
+ },
+ "DVoBpYHPC3QEzTD2EPnHofZSVhHZ2c2f5HURdQZEphGT": {
+  "creator": "7UXv5hYK6DvaXBRaU7iEeEHem6T8aL3jfmB8DBuFT856",
+  "saved_creator": "7UXv5hYK6DvaXBRaU7iEeEHem6T8aL3jfmB8DBuFT856",
+  "changed": false,
+  "sell_delay_s": 100,
+  "sell_path": "creator_history"
+ },
+ "Dzpr18MjoyNkTrwmdug8RHZHNmgjjjh23JNWNkF4MaZg": {
+  "creator": "AQH3tTnQEdtVARSkrmq3ZNUsN72e3zxYHzFDUHEBMQ91",
+  "saved_creator": "FGc4nxczrpbnViJctYVS8ojPFPSzZo7MEy9f2hhQbPFv",
+  "changed": true,
+  "sell_delay_s": 43,
+  "sell_path": "first_minute"
+ },
+ "E2SSBxkfnQSWefSDhWB54xhCh9naoKJR8fQne3f5pump": {
+  "creator": "iU2xrrMwJVhVHucYTBHuCA3uPPSpbtjgPbxXLas8URJ",
+  "saved_creator": "iU2xrrMwJVhVHucYTBHuCA3uPPSpbtjgPbxXLas8URJ",
+  "changed": false,
+  "sell_delay_s": 871685,
+  "sell_path": "creator_history"
+ },
+ "E4EzVwKwxSdziB9okYErajg5d6PPvEohvUqkoLq8Lzdn": {
+  "creator": "8c9dCLyXVL2nM4q4zTitM8PUnZ4t4sq9mMAtAsDeBXiM",
+  "saved_creator": "8c9dCLyXVL2nM4q4zTitM8PUnZ4t4sq9mMAtAsDeBXiM",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "Ea88fL3rJg1otqERA6v99dC1Qob63H2di1cG68Bupump": {
+  "creator": "A3K5yvsyfKEsmN9niLxs4A9zYxcoYEkoH51H9gum4Yvj",
+  "saved_creator": "2D6Lu61MPPH39reBbXMCqLU1Vqjeo7SXwrTfs5eP5BwW",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "EBQw5B6hPZfm17jUjZkaFRQKHxthuiqUMLEGQF8PJVVr": {
+  "creator": "GGVpKTC26UZo4fFknKcwygbiBjCm1Q8N2ZpzDMW6WVeY",
+  "saved_creator": "8jMyWpt6LCnA2jEzEucjZeLqZTin2BmypzrfGXJgaBxS",
+  "changed": true,
+  "sell_delay_s": 20,
+  "sell_path": "first_minute"
+ },
+ "EBs7dUrre38DP1fzwUmEdnHjyZgEf4ieJf6mbftKxCQy": {
+  "creator": "3ycwToPKzXQ9sqF63EXuPy6g4qaLca2W8ZBff57idvoL",
+  "saved_creator": "3ycwToPKzXQ9sqF63EXuPy6g4qaLca2W8ZBff57idvoL",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "ECRFJBatFvfudEwYnRPMKXdkXrn4MQdy3fRHZTQppump": {
+  "creator": "ByrirosnmBF6M7aSb8nJmaKu1Pn8r3pHqQAj9u17VoTk",
+  "saved_creator": "ByrirosnmBF6M7aSb8nJmaKu1Pn8r3pHqQAj9u17VoTk",
+  "changed": false,
+  "sell_delay_s": 12,
+  "sell_path": "creator_history"
+ },
+ "EesYUVHKuto3aGFZug5REGs1qdq9wtUwAE4E5TUepump": {
+  "creator": "4DHVBR2i43TBc2NQX19VEQjim6iSz2q7unhaHb55PCo4",
+  "saved_creator": "4DHVBR2i43TBc2NQX19VEQjim6iSz2q7unhaHb55PCo4",
+  "changed": false,
+  "sell_delay_s": 299732,
+  "sell_path": "creator_history"
+ },
+ "EFGf6fE3t2FmPbTL9aDRLoPGRTGYEk96k8G8DkjYmoon": {
+  "creator": "DRHzqDUTVRnSnWZjmU9bVY9rBDCSfJ3KgoKWgjdWUduT",
+  "saved_creator": "DRHzqDUTVRnSnWZjmU9bVY9rBDCSfJ3KgoKWgjdWUduT",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "EfLmJd95PEnwkjbFWfZjSHdcj1GRJLJQHpDoQJN1tBdR": {
+  "creator": "FLoYyutt26U11GQathGRpBFops3CGeuUJLKoz4enYFuj",
+  "saved_creator": "FLoYyutt26U11GQathGRpBFops3CGeuUJLKoz4enYFuj",
+  "changed": false,
+  "sell_delay_s": 16612,
+  "sell_path": "creator_history"
+ },
+ "Efx1FvcDuZJw3eedecRiGFQyrBRXsYffX1JVd4Les69p": {
+  "creator": "2KuoHLCPNoy8SFNWTWDH7269xLGF9CEEyYEEa5r5A7f2",
+  "saved_creator": "2KuoHLCPNoy8SFNWTWDH7269xLGF9CEEyYEEa5r5A7f2",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "EHcSdt9jpsV7MJSeoSvuuYE3hfD2BU3hWNC8LKBQpump": {
+  "creator": "5ge6zntZo7ZDHqBMtJx35CV8z2XfMbG5M61CDw8uRf5k",
+  "saved_creator": "5ge6zntZo7ZDHqBMtJx35CV8z2XfMbG5M61CDw8uRf5k",
+  "changed": false,
+  "sell_delay_s": 12,
+  "sell_path": "creator_history"
+ },
+ "Ektw6pS3rToW6osKx8DumBX6eeXUtd7sdwPw8cWQbSsb": {
+  "creator": "7KBs1rF7obBbx97jj1aUFYLVxwsJ7M4giQNgZWUoj9Nh",
+  "saved_creator": "GQhp1metiEge237QfN6rLtFENiz9BW2RCV3s3KPEbWdJ",
+  "changed": true,
+  "sell_delay_s": 246,
+  "sell_path": "creator_history_asc"
+ },
+ "ELJBMTo4UeDyjNeEa3pn8drE5AAWKuVm1mFoYioersma": {
+  "creator": "C7izXtpscpMTDi9Jdvcup2WDgUiCwvqFzk1zBCW12Fvu",
+  "saved_creator": "2WpevKDieGDw6fFq9UVktvU3pRSnWYS9GdofEq58p93t",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found_capped"
+ },
+ "EMS92TM3xMt1CM8EyNsM3mghc2pjQoN5iDBkKDEqBVPy": {
+  "creator": "3fQGpj5zx9KMYuTxCNpkWsd9n6MX3TxhEfzaLoMqSo2L",
+  "saved_creator": "3fQGpj5zx9KMYuTxCNpkWsd9n6MX3TxhEfzaLoMqSo2L",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "EpM2jxVYQc66Xqx3h2BWALKsCFpvhFPTsJBtoLRCyT9k": {
+  "creator": "9CZYtpG9NBQJd2nMneHTAb9wJJSxH1gkX6hbBrGDWSXk",
+  "saved_creator": "9CZYtpG9NBQJd2nMneHTAb9wJJSxH1gkX6hbBrGDWSXk",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "EQGpAPwFjMMqoA9c1WGBovhtM5pcofWQmjUfEHMMd3Gg": {
+  "creator": "FFgr5vquSozKYi6mL3ZXHgfpEHsMBkmgvvKG2ptwLLDQ",
+  "saved_creator": "FFgr5vquSozKYi6mL3ZXHgfpEHsMBkmgvvKG2ptwLLDQ",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "EQH5VbPHY83gG6Y1ZY9A5cQh8CFrjrHywj3ZCeDr7J1N": {
+  "creator": "EVevTeqvFPK5cMRoV44wGnfTCwenboyKtif7hP6nv8Wn",
+  "saved_creator": "EVevTeqvFPK5cMRoV44wGnfTCwenboyKtif7hP6nv8Wn",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "ErahEE9wcNFDasz1ZiEMuNQ15sEdRzAZDQrAvEnLBhh1": {
+  "creator": "7kuhCAPxXD5N9xFJi5RQg1aGxaBANhVraCEJXy3UnRW2",
+  "saved_creator": "2WpevKDieGDw6fFq9UVktvU3pRSnWYS9GdofEq58p93t",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "EuwuKoEJEic2sx1B53S7NkMh5f9v6Wqrn9UwY7zKUEMx": {
+  "creator": "6ytU2YK72AiaKQgnev5TkkY6mDpUkuaKVrzZLKM2pw3",
+  "saved_creator": "GonzYBmkVpdVvad5mDGTEa6PoYN9Cq9dVuX3cybkDavj",
+  "changed": true,
+  "sell_delay_s": 264,
+  "sell_path": "creator_history_asc"
+ },
+ "EVZydysVFKNosTQMnMQ6xFR3v5z2fuE1wqDrcURWPaZ3": {
+  "creator": "7E8FVrrr9f8A6ev8e4wxCRhoEuo5UQMLBwC8CmuPjzo1",
+  "saved_creator": "7E8FVrrr9f8A6ev8e4wxCRhoEuo5UQMLBwC8CmuPjzo1",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "EXmb7VhycPxihDUVEE4tcLB5o8TnPrF9tqntNCuaAas8": {
+  "creator": "FuSgLxcmSVa4TQ1vzFJUgFduYmdqSJrhUwDc2ZBKs3xo",
+  "saved_creator": "FuSgLxcmSVa4TQ1vzFJUgFduYmdqSJrhUwDc2ZBKs3xo",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "EYNpp456hDYLv6brrjoQnWAwCS4Y5oZUAvxM91Q57sYi": {
+  "creator": "G14dUfLGRMKx4AxzzXk45pPBasPVw6X8JG5U9p9dbYVE",
+  "saved_creator": "2WpevKDieGDw6fFq9UVktvU3pRSnWYS9GdofEq58p93t",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "EZNVaYctnjcK66C7DaHQzWo5m2w2AYX2G1y3unYXpump": {
+  "creator": "3tUmuF1oeMVRhV4rYVzz6cGNtTtjy4VNape7hfStHMYC",
+  "saved_creator": "3tUmuF1oeMVRhV4rYVzz6cGNtTtjy4VNape7hfStHMYC",
+  "changed": false,
+  "sell_delay_s": 1625,
+  "sell_path": "creator_history"
+ },
+ "F23ELpZT7VX3tkujapxQA27eFULnSPDaisDf3Pih5m7U": {
+  "creator": "CahsDcBKVN1vE6mdCWrixLS59rdrfxXQXg4E99uF3jGn",
+  "saved_creator": "CahsDcBKVN1vE6mdCWrixLS59rdrfxXQXg4E99uF3jGn",
+  "changed": false,
+  "sell_delay_s": 332,
+  "sell_path": "creator_history"
+ },
+ "F2B8U2zuu1JUu4FTzXTRLKwDLjUynuA1YEtdkmXTKo1g": {
+  "creator": "FvbdsuZDVXwiuU75tsafc4H6TXT3i2a1YFJWdGMqaC8s",
+  "saved_creator": "EcPAkPg6jkVxrR6XK5qpKEKsAPJeE9Vva9gKzPNM6Lk4",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found_capped"
+ },
+ "F2QBgJi6HajAhmgSU2XPLQHj7gfxpMrHxrjKmo7Zpump": {
+  "creator": "A4dDQpjGgkJvfmeH98hVyssSViPzqgUhZcjSyw2oHYuo",
+  "saved_creator": "A4dDQpjGgkJvfmeH98hVyssSViPzqgUhZcjSyw2oHYuo",
+  "changed": false,
+  "sell_delay_s": 2,
+  "sell_path": "creator_history"
+ },
+ "FbJNEu78Qr2p68SqwMs22JfPfkzR12USpieQrucopump": {
+  "creator": "BVD4uc4BC92frVp5VXeq113HD4c3xkarjW66XXf4GtTG",
+  "saved_creator": "BVD4uc4BC92frVp5VXeq113HD4c3xkarjW66XXf4GtTG",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "FbugjHZCzX7FkSZpgsXtaCdg7oe9qp9X942UDXNe1JcX": {
+  "creator": "HeMWN63157d6K5B6wypn4FQAYYEhVAbDFtnkpMwbkyvm",
+  "saved_creator": "HeMWN63157d6K5B6wypn4FQAYYEhVAbDFtnkpMwbkyvm",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "Fd6opj7PDDQzDWb3N9PmmwuEh1xFfogBVwxzJJKth8gE": {
+  "creator": "6GqCQk5FHn2g4ZzcjfHL9QbmRqFMAPb17VbhAE8b9Nyu",
+  "saved_creator": "9aH5mDVGAfYQrnTwpW2WdhkjVJfJFKowW3SpzhQVKeFz",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found_capped"
+ },
+ "Fe5yVB4c1vedg9gJLnv9zMHkrwURTwzHqFvmYh2gxi7U": {
+  "creator": "FjW8mfDhjnYYyTrqDJTGF9VjpXq6MSq5RJRNZmbzmTMN",
+  "saved_creator": "GjP2f5MM2sRKTvu8CpNxbgNWuKfS88xdevKRz32nne5s",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "FeKQCvnVZP4Rs7hsFBB8AxT8NGfwr82mt1383SKMq7Ya": {
+  "creator": "NMVXLGSVrvcP9RS7iRy8BkbrueyNKzLGZD5rhKMVYXy",
+  "saved_creator": "NMVXLGSVrvcP9RS7iRy8BkbrueyNKzLGZD5rhKMVYXy",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "FH5m1p7iVRZtFdeA4ZmhkFYFkdQ9iusRwxVm1RraELhG": {
+  "creator": "NMVXLGSVrvcP9RS7iRy8BkbrueyNKzLGZD5rhKMVYXy",
+  "saved_creator": "NMVXLGSVrvcP9RS7iRy8BkbrueyNKzLGZD5rhKMVYXy",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "FhdhZnw6NQpiZGDD2w3WtKe1ZseLA73tgzsMjXYtpump": {
+  "creator": "DeV54XtrULKkxJZ4fiP15HxRd87QmR84JDP3TjWMn3yu",
+  "saved_creator": "DeV54XtrULKkxJZ4fiP15HxRd87QmR84JDP3TjWMn3yu",
+  "changed": false,
+  "sell_delay_s": 124,
+  "sell_path": "creator_history"
+ },
+ "FjeCFkT2PT2r11JcDni3Euagjk3fT7XrZmq448ErV34F": {
+  "creator": "1UuWqxxuNY26k9yNTqwFLDCnUMgoxuXsBkacg7mjjKt",
+  "saved_creator": "1UuWqxxuNY26k9yNTqwFLDCnUMgoxuXsBkacg7mjjKt",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "FkQ58C7aNM7ecSSVgWc9Vdto6QiSsHvXUC2mNryYTVUU": {
+  "creator": "HgXKk2khcKv7VYzWgiajPBnW7X3GgEMvJN3uqcVYR276",
+  "saved_creator": "HgXKk2khcKv7VYzWgiajPBnW7X3GgEMvJN3uqcVYR276",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "FPLSpqSnL5dnRTbD5sTT4ap6L2eUCGuuhYKk3drKt835": {
+  "creator": "HsQGUrQfWnFuKViD41azoDuDBZPgckHe6N3TCgiLanp5",
+  "saved_creator": "HsQGUrQfWnFuKViD41azoDuDBZPgckHe6N3TCgiLanp5",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "FPZZtyAYskXPxq5TtPTQwzCGWfuv7wTrY6V4E1NpS6Pg": {
+  "creator": "Gciu5p9hXW3yjVaDR37EYsrW3e1AR3o2LtTcbTERiAPB",
+  "saved_creator": "Gciu5p9hXW3yjVaDR37EYsrW3e1AR3o2LtTcbTERiAPB",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "FqT3ToLXBKH6iSbi5UJM6XeCKtpPNicGm3tuEKjwkbHz": {
+  "creator": "AQH3tTnQEdtVARSkrmq3ZNUsN72e3zxYHzFDUHEBMQ91",
+  "saved_creator": "AQH3tTnQEdtVARSkrmq3ZNUsN72e3zxYHzFDUHEBMQ91",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "FTR8magD674azfqg2MFRL7uKZpcuYMvNoYT4zMKLpump": {
+  "creator": "6GFkVFQkz7SbdYfuSJLc99XSab61KKHnCea8zXiSf933",
+  "saved_creator": "6GFkVFQkz7SbdYfuSJLc99XSab61KKHnCea8zXiSf933",
+  "changed": false,
+  "sell_delay_s": 33,
+  "sell_path": "creator_history"
+ },
+ "FuKFaLURyShycgfi5NeoshASYFzK4pNSyreJggqFpump": {
+  "creator": "5equeakAtojMjzmFo6L98if6Yu8g7xdUQHDWwwNk324E",
+  "saved_creator": "5equeakAtojMjzmFo6L98if6Yu8g7xdUQHDWwwNk324E",
+  "changed": false,
+  "sell_delay_s": 53217,
+  "sell_path": "creator_history"
+ },
+ "G4D8RZbSp9A6PQ85Ezrtbki6i6qyhQ5Sh4tyt4K2YRQt": {
+  "creator": "7pN8b2urz5Pkwn129gMakVDS8uYibbr1unV9xLo2obt2",
+  "saved_creator": "7pN8b2urz5Pkwn129gMakVDS8uYibbr1unV9xLo2obt2",
+  "changed": false,
+  "sell_delay_s": 2623,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "GDiTuHGXSykWXAEoJ2X56iADfhtM4v3QNKPV9W9qpump": {
+  "creator": "A9CWLKHnZMfSMfTj5WsdeFH7pyrK8muP74yUN8Jboo2W",
+  "saved_creator": "A9CWLKHnZMfSMfTj5WsdeFH7pyrK8muP74yUN8Jboo2W",
+  "changed": false,
+  "sell_delay_s": 7,
+  "sell_path": "creator_history"
+ },
+ "Ge98F8ynJY4uxt4qHXkV4417FyyrZUn6ZFbYxJKh2NDg": {
+  "creator": "6zrEy9XwFTxoZ6v7xnVzAAExNBPuvmMRvSYhYNNDzm77",
+  "saved_creator": "6zrEy9XwFTxoZ6v7xnVzAAExNBPuvmMRvSYhYNNDzm77",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "Gf3J2fVxmcw2qDkg54PNwQcHFYBDBYBTSorsP7uxrBEA": {
+  "creator": "3dhvUNK6RnfZCZ52ccRu6EVEDSkU3tVDgTXjNAVLCV36",
+  "saved_creator": "CWy9qYxwFmCSr3foPDt84f9iwEcTi3BV9BiJtAi5ZFc1",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "GfRZTZ4k86ccqtSWNujeRX282XiKEUhma1vBrb1z2Td3": {
+  "creator": "HqG2oCWgkP4QnNVcVzcKoftxWRgDq1KYnbRjtPu1oQ1M",
+  "saved_creator": "HqG2oCWgkP4QnNVcVzcKoftxWRgDq1KYnbRjtPu1oQ1M",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "GfuVeSo4fB5v8ApDo8Gwwc71qsADp14Rn1yHwx6QKT4A": {
+  "creator": "63D3JaVmk31oLRdEweYY63Hrc3Pc2L2MPBR3Ad52kRXi",
+  "saved_creator": "AopdiFdCvoP84YYGzfnLcmtehtiWKet3fzxTZbq9Qtke",
+  "changed": true,
+  "sell_delay_s": 40,
+  "sell_path": "first_minute"
+ },
+ "Gg4p7yB5TKkJzxNPMDafL4kKS4tDgThWB6ik2gBifteC": {
+  "creator": "3BJJ2GqMrCoDs95khr5Y8NL2h5N2gK5st1XQoXjTjxbY",
+  "saved_creator": "9v8YqaUozMa8Ct94JSYkzSM4MZFi7fRdseejvf4zBnE3",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "GGhDLfTAAJc2ZkRDAySYaeZTB238kTAFWx1sD9pkpump": {
+  "creator": "9uEWhfKa5kpyWLHD85tVnyvqnAZmGzwwRVSsX1jnzHdq",
+  "saved_creator": "9uEWhfKa5kpyWLHD85tVnyvqnAZmGzwwRVSsX1jnzHdq",
+  "changed": false,
+  "sell_delay_s": 58,
+  "sell_path": "creator_history"
+ },
+ "GHXPCd9oGZimZgSYzxT1c8CLvrTZxLGQW9TFHX28Ar3b": {
+  "creator": "FVa8Y1T94pkqUvXtzby1TwDDG6f4yUgrMyZcMDV7EJMx",
+  "saved_creator": "FVa8Y1T94pkqUvXtzby1TwDDG6f4yUgrMyZcMDV7EJMx",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "GKNeu4LrNmord5inMCyMgmefTe4wFJoQ5zFckEJrpump": {
+  "creator": "3Z8Mb55fHT9DYpH56GwDUTU43HHGBsTBiJjoAX6Hm6nv",
+  "saved_creator": "J137zJ6Dbzt51aGGMRh2AjWT217auxqeiiEHyN2HQa4Z",
+  "changed": true,
+  "sell_delay_s": 3,
+  "sell_path": "first_minute"
+ },
+ "GkriLszMBdC9zGX5yV6pCkThcsaR2QAHQHzAeBDTHkhG": {
+  "creator": "7LdKnn3xUscZhmdJAxxiTr6HmwK27kAj4QkXBn8199XH",
+  "saved_creator": "7LdKnn3xUscZhmdJAxxiTr6HmwK27kAj4QkXBn8199XH",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "GLGapyJANAuLiFi4wnQTvJEVaqibtsVFQv9pzHH9pump": {
+  "creator": "4b54egzHbyq3ibma5a3HjW6mSLUZyw4AgDnKZFkoBLDo",
+  "saved_creator": "4b54egzHbyq3ibma5a3HjW6mSLUZyw4AgDnKZFkoBLDo",
+  "changed": false,
+  "sell_delay_s": 19,
+  "sell_path": "creator_history"
+ },
+ "GLTwcjm5Ekb7nZqXiRiB4Q5vG5cqBiaLAgbdJnmPAJbX": {
+  "creator": "NMVXLGSVrvcP9RS7iRy8BkbrueyNKzLGZD5rhKMVYXy",
+  "saved_creator": "NMVXLGSVrvcP9RS7iRy8BkbrueyNKzLGZD5rhKMVYXy",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "GMYyptCwfPP4cENNWYLUTeiX5iSzgF6CJXqb71Z3DfF6": {
+  "creator": "HwTscM3r5o6rTTvWEk7Y2UGYPAW4gzAbWSH43r2fMpys",
+  "saved_creator": "HwTscM3r5o6rTTvWEk7Y2UGYPAW4gzAbWSH43r2fMpys",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "GMZGjE7pwT1pdYrWee4bxTezUHnhQcNpyg6SSkhNKvM8": {
+  "creator": "E8t3bxVBEmNuE8vuzNZgr44vhfE8pcmDeb3mDiEDoxk5",
+  "saved_creator": "GjP2f5MM2sRKTvu8CpNxbgNWuKfS88xdevKRz32nne5s",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "Go1ZCUxsWijiGXJXQ79eEJve49AmkYHCvr4MryBapump": {
+  "creator": "2FXLLEi9gKXPrDC8xHJHaKuUXdjSrKq6Vu6Y5r2syqTi",
+  "saved_creator": "2FXLLEi9gKXPrDC8xHJHaKuUXdjSrKq6Vu6Y5r2syqTi",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "GoEEeDYTWfqDLbSCxjuTbJT2WPHdcUA42K6qZ7QJpump": {
+  "creator": "DekRxVqvbegFriepEdM2JTfWKN3JFQvnKskQAMCTz2gn",
+  "saved_creator": "Gygj9QQby4j2jryqyqBHvLP7ctv2SaANgh4sCb69BUpA",
+  "changed": true,
+  "sell_delay_s": 103,
+  "sell_path": "creator_history_asc"
+ },
+ "GP77BzvjMJ7uXC9C2rFpbU8AaiiNNC1SWgcpbF9oTfwn": {
+  "creator": "8Cx1rnLT2pDJXXE3C1FNye9qzW6foPfxTd84VX16sdfV",
+  "saved_creator": "8Cx1rnLT2pDJXXE3C1FNye9qzW6foPfxTd84VX16sdfV",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "GPf4HKrFr5Q7JxG1YXDWdwinzMSRib9xyZXJocZMvx6T": {
+  "creator": "2SHxxAoVtsVbT3enfiXcabTfzuWcPwJWG2kxZRTH5dC9",
+  "saved_creator": "2SHxxAoVtsVbT3enfiXcabTfzuWcPwJWG2kxZRTH5dC9",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "GpUonesPTrAW3fJqSzKoYnJAV9S1mZs7Bz1Sez1Epump": {
+  "creator": "AbTGZEhWM3tCLHMqJj93PeaASD81ZxPKN8iRTFUq64Ro",
+  "saved_creator": "Gygj9QQby4j2jryqyqBHvLP7ctv2SaANgh4sCb69BUpA",
+  "changed": true,
+  "sell_delay_s": 1991613,
+  "sell_path": "creator_history_asc"
+ },
+ "GQPoiQ17X12UzBisiV7kHyxE8zDLexRsXrPeNdsGpokH": {
+  "creator": "GeUnv1jmtviRbR7Gu1JnXSGkUMUgFVBHuEVQVpTaUX1W",
+  "saved_creator": "424dpHGa8XRe5T2Czg2Nc4JSbLQGbR43q8LoYD13CFuy",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found_capped"
+ },
+ "GQXVN9pFMkRQj3PLTJof5gAFNwJKwJ4R5uYs1Zc8FmC6": {
+  "creator": "F9mPTuMVAmcM36CuTZeEoNE9juJyvtXvzv6eTEG7aE6B",
+  "saved_creator": "HvdeWEMTK7dFzTFCzn1ycuFjdqHHrXzVFPZccnedgm7j",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found_capped"
+ },
+ "Gr7UTDoeizg5qPCPVyUfy46fn1QK6xj72dZKKozrpump": {
+  "creator": "DZQ3meEUpkpwuFSRB1uwjkow3D8n92deufwyxMSvPdV6",
+  "saved_creator": "DZQ3meEUpkpwuFSRB1uwjkow3D8n92deufwyxMSvPdV6",
+  "changed": false,
+  "sell_delay_s": 90,
+  "sell_path": "creator_history"
+ },
+ "Gs3npvNHsRk6xES5MmMmYYUKDh5jN6GoXjPdnA2Lpump": {
+  "creator": "CrU5jGYXeTrL7c9zdB6zYK1QhS7joyNAoo3chPBZrHdp",
+  "saved_creator": "3zNWpeRBZY7c5eS5fYboheQP5juPqD525qixxbjiVhEQ",
+  "changed": true,
+  "sell_delay_s": 20,
+  "sell_path": "first_minute"
+ },
+ "GshvKbh8inf7sP71V21iE5SXLXUk3m2kWFKAKvncpump": {
+  "creator": "AknpQHyqgdjEzSc85Ee3xuMFkAbDyiYNkEMVZgigJ6w5",
+  "saved_creator": "7PtVk5TZ8J9ohTVS6r2kLzrY33JzShaS3RC6ycC1NNEG",
+  "changed": true,
+  "sell_delay_s": 299220,
+  "sell_path": "creator_history_asc"
+ },
+ "GsYqGj2SwSbUHBGSH7YMa9pVSRXhDLcKz6PEvjbJpump": {
+  "creator": "EUBVEfECaW8kBM9g5T8BUCDwQvkbHWwzQjs9rMjaADZ4",
+  "saved_creator": "EUBVEfECaW8kBM9g5T8BUCDwQvkbHWwzQjs9rMjaADZ4",
+  "changed": false,
+  "sell_delay_s": 22,
+  "sell_path": "creator_history"
+ },
+ "GszbcLFGxnyr3YmA2LKNj1SfKsYguA8x9kzMmy4N7wA9": {
+  "creator": "3Rjg9Fqb2Jdi8YpRm7Uoco2Vh8ZBRESZYoT16ojSCcnv",
+  "saved_creator": "3Rjg9Fqb2Jdi8YpRm7Uoco2Vh8ZBRESZYoT16ojSCcnv",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "H1YrRykexYEgsm9yjuptvdd3Ka9q6zqVZCRi8nYvJR6M": {
+  "creator": "81U9uMhUjnZrXoKEVSLCaLuoU5GKs9y2eM3TNVTf2vWY",
+  "saved_creator": "81U9uMhUjnZrXoKEVSLCaLuoU5GKs9y2eM3TNVTf2vWY",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "H7dhMZ2kELpdNseitLSJENHm5XNom7CLykxGvLnmuU1p": {
+  "creator": "7Pfp6C8XooaUheexA4uiakTYMUkoGzvGJnLSaf6Eyr86",
+  "saved_creator": "7Pfp6C8XooaUheexA4uiakTYMUkoGzvGJnLSaf6Eyr86",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "HA9di5hbBaWNr2LMdDcTcUCVrHTC5v6LXP8MJZ5mDFTN": {
+  "creator": "Atiyp4AwJoQ7XYwLpQvz3hWTKVqWoX3QaVGFxecw7nDf",
+  "saved_creator": "Atiyp4AwJoQ7XYwLpQvz3hWTKVqWoX3QaVGFxecw7nDf",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "Hbh8oQrGWesdq1cGEDCMyjWWWJL4gHm6o9K3udq3pump": {
+  "creator": "GATFnYY6xnBkUAVuVxnmKqcVehKH4ArYgbx8AX9TzSRM",
+  "saved_creator": "GATFnYY6xnBkUAVuVxnmKqcVehKH4ArYgbx8AX9TzSRM",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "HeAehYLmmYtwheL1fSE3rZXgDLrsM4AjFGJHqmGbFT8s": {
+  "creator": "5s9AXk1MoAicsHX9GTriXq5UELyiERUvJ6qe6vXNZo3F",
+  "saved_creator": "GjP2f5MM2sRKTvu8CpNxbgNWuKfS88xdevKRz32nne5s",
+  "changed": true,
+  "sell_delay_s": 175,
+  "sell_path": "creator_history_asc"
+ },
+ "Hj6fkTKhwoGwTQ3Dzv46KLJmSyW9TU1XarLWzpQmUhy5": {
+  "creator": "2sRezbyvB4L2hMSnpHXpydHSt9hnTYQ2SHJZMsqV3guK",
+  "saved_creator": "2WpevKDieGDw6fFq9UVktvU3pRSnWYS9GdofEq58p93t",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "HL4CAG8oX6ersj7Umr9sCUzQnWbZu1PjkjMyGSw6bonk": {
+  "creator": "Fht3xTRPwXvhuspzNCeR3fcZNkr8dxmnnB4epjrKXSiw",
+  "saved_creator": "Fht3xTRPwXvhuspzNCeR3fcZNkr8dxmnnB4epjrKXSiw",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "HP4k3mthzK9umc9b2G6k4eNpCzFgNv7j824ZtEH7pump": {
+  "creator": "A62SpULzuA3QHP8qDPDMrvPCsQHyq3kpj3t5nwz519Ua",
+  "saved_creator": "A62SpULzuA3QHP8qDPDMrvPCsQHyq3kpj3t5nwz519Ua",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "Hsc7bHUveFycqgFBGen1ngjyj1dfFyZLYhU3fzsHwBxE": {
+  "creator": "9jYfKbd8wYmW4uNa7Tv1336isC5iMwZbLwNKyN78CBQy",
+  "saved_creator": "GDMiovwGnCsmWTnT3F5fQPkwazxPHxhCVgiTWJocDf3j",
+  "changed": true,
+  "sell_delay_s": 198,
+  "sell_path": "creator_history_asc"
+ },
+ "HTXH8DLknfVTH2Bw8toRWZ36EmyLbxZsNNyYHFumH4xf": {
+  "creator": "C7izXtpscpMTDi9Jdvcup2WDgUiCwvqFzk1zBCW12Fvu",
+  "saved_creator": "9v8YqaUozMa8Ct94JSYkzSM4MZFi7fRdseejvf4zBnE3",
+  "changed": true,
+  "sell_delay_s": 47,
+  "sell_path": "first_minute"
+ },
+ "Hu6D3RbD5w4VWC7rFfA7UUKLJH7WKF1FtsEMsKVhb21S": {
+  "creator": "GqPE1zrAqcM8ZJAgD7VejYLLkBnrYA5GkLCVSv9wJLMY",
+  "saved_creator": "CWy9qYxwFmCSr3foPDt84f9iwEcTi3BV9BiJtAi5ZFc1",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "HVn4kAkx9Mk2Z61EsdaorNxkw5UX3NDvo6Ho81GLcJCo": {
+  "creator": "AKrj6kCKGoHXzQsifbTqDSbxfRKQnez8gK9kxeiyWicX",
+  "saved_creator": "FumtZYfNiyaWYEUTkiBGE4AMTE66cH5nA2fTwDKcGQzQ",
+  "changed": true,
+  "sell_delay_s": 56,
+  "sell_path": "first_minute"
+ },
+ "HXArLhkjkN1tphsmF28hBFgrSRXhZMp4dRqYtWhtpump": {
+  "creator": "9hnNc5BoVXmR3MhYtKHzRqEqrbyeVTa1JKVUBAXjusKN",
+  "saved_creator": "3FGDZUZZ1P2qCaia6uoiNhLoVyNaAwXFzADTEV4PFQRz",
+  "changed": true,
+  "sell_delay_s": 1882524,
+  "sell_path": "creator_history_asc"
+ },
+ "HYRVihVoQ4feXxD1wQ7ML5C4rKYHtjRBdQXGLNmjpump": {
+  "creator": "3vMHhZbL613nmHvoDgq6DSm9gtB76HRkt82MeXWAj8qd",
+  "saved_creator": "3vMHhZbL613nmHvoDgq6DSm9gtB76HRkt82MeXWAj8qd",
+  "changed": false,
+  "sell_delay_s": 29,
+  "sell_path": "creator_history"
+ },
+ "ih9APnLDnm7MGe4nDDNV3JXRym1pEqeWLLXbyBzsafe": {
+  "creator": "FCpjeB4F7sjRT4qmy9Ux27p2JtLxFVaZwbdPu8qT5iw1",
+  "saved_creator": "FCpjeB4F7sjRT4qmy9Ux27p2JtLxFVaZwbdPu8qT5iw1",
+  "changed": false,
+  "sell_delay_s": 2648977,
+  "sell_path": "creator_history"
+ },
+ "j1ivsVQu62KzSHfVhsy5vLEBX8cMaXb8WiUGtNh5Su1": {
+  "creator": "AFBT5uQf8iWs9JoBPQrY9dMm6mZx98gxNrsNfsGSxU78",
+  "saved_creator": "AFBT5uQf8iWs9JoBPQrY9dMm6mZx98gxNrsNfsGSxU78",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "J6MsKptat797hHHGitiXLSh6Hz7pJerEMQGfxcrN469B": {
+  "creator": "AKGoXpT3kj9xgcb3x44u1a6H4HMosiSSM5uREFnoGwtY",
+  "saved_creator": "CWy9qYxwFmCSr3foPDt84f9iwEcTi3BV9BiJtAi5ZFc1",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "J7HuFxhaDW3S5kjPaaH1zGmXPuSb1n78C31HB4cHVuj7": {
+  "creator": "99SXfcCf7wRenkg4bGh5fPcTrqFFDDkuvmjkD6GkuphF",
+  "saved_creator": "99SXfcCf7wRenkg4bGh5fPcTrqFFDDkuvmjkD6GkuphF",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "J7te77xUzRvco3GLtDRupQCuCUXj5m5DjJDsdSVEyxGX": {
+  "creator": "8Y2nQ48h6Drohe2vPWFxzN35hc1NK9NYtbuWnSYr9F7L",
+  "saved_creator": "8Y2nQ48h6Drohe2vPWFxzN35hc1NK9NYtbuWnSYr9F7L",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "J9Hs9jajvzkYXG66mpi4FrteXiXCdVYwikdc1pzWpump": {
+  "creator": "3vnGEzM7eim77wYUxkM4ZJmPXh7xmcYfhdVLHm3ffR5W",
+  "saved_creator": "3vnGEzM7eim77wYUxkM4ZJmPXh7xmcYfhdVLHm3ffR5W",
+  "changed": false,
+  "sell_delay_s": 36813,
+  "sell_path": "creator_history"
+ },
+ "JAhBESS2FhvubTgeUBZPrRjwxdWy6AU4TNpcTJJFpump": {
+  "creator": "3QsuQtczCa7WQQK7LvFu2m8CDFazzwqxmcVDUts6ZMpP",
+  "saved_creator": "3QsuQtczCa7WQQK7LvFu2m8CDFazzwqxmcVDUts6ZMpP",
+  "changed": false,
+  "sell_delay_s": 74,
+  "sell_path": "creator_history"
+ },
+ "JD8Qj1iC4DDZ8g5Au6UoQQq6mAdciYXytxtks9V1pump": {
+  "creator": "6z1dasf8C1KDxg2y5NAgcSsGktzbgE1sf9R9PwRkoE3y",
+  "saved_creator": "3SCTSpoma6Lh5a1Vm8nC5YneGwMnKuNKyq5ozjVrQ8qp",
+  "changed": true,
+  "sell_delay_s": 1,
+  "sell_path": "first_minute"
+ },
+ "jeBa8LwkoKbtHJ3CyDELZVFyTKCNXbaE87LmxR3pump": {
+  "creator": "BAoJmpEfo7MQcUeeeH5rHm4ktLBubT5jLeUNhLYKVAak",
+  "saved_creator": "9qz7cWBqYBP2TnGfzMmxX64G4PQip7HtogjPBBnMhWpw",
+  "changed": true,
+  "sell_delay_s": 8,
+  "sell_path": "first_minute"
+ },
+ "Qp6SM3xo3yb1636Hv4TFM41d43sqZURzSpe3VhRBAGS": {
+  "creator": "C8wtXGf5RAqbt9N1fiL4MrCFWrdxYchjRiFfJB16LeJk",
+  "saved_creator": "C8wtXGf5RAqbt9N1fiL4MrCFWrdxYchjRiFfJB16LeJk",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "quqGLzgbh1TjtruV3N5g8rsEr3Li5UbYJ3xi3sxvN7x": {
+  "creator": "AB31TazfA1PyVqYNJ6oUy3XX3asxAwuN3ALwwEkvW9fj",
+  "saved_creator": "AB31TazfA1PyVqYNJ6oUy3XX3asxAwuN3ALwwEkvW9fj",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "rawR2MR9RnrgfLF5KCNP6VQq6kXRvYEM6GRR8RB8gmh": {
+  "creator": "C7izXtpscpMTDi9Jdvcup2WDgUiCwvqFzk1zBCW12Fvu",
+  "saved_creator": "7tzcxPojjHhzmB9esmggvnARJzkeBsKfJva7RRDxifEK",
+  "changed": true,
+  "sell_delay_s": 191,
+  "sell_path": "creator_history_asc"
+ },
+ "tkhfiafFMmD82hYoBBWSmePkwSRhxP9d2YBKymzpump": {
+  "creator": "FrW85H7TM9Mndx6XAw4XZ3JznvJWSgyZPnhWryPxxBn2",
+  "saved_creator": "FrW85H7TM9Mndx6XAw4XZ3JznvJWSgyZPnhWryPxxBn2",
+  "changed": false,
+  "sell_delay_s": 5,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "TxuRx9JDUocYmxCS7tU2fxAQnWHzvHiHhZW9j5YN7C1": {
+  "creator": "9rdysNZjipJo9j2cL7JoELeuDEPwvso95sNp2fgY8K8p",
+  "saved_creator": "9rdysNZjipJo9j2cL7JoELeuDEPwvso95sNp2fgY8K8p",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "Wtm3H6CWUw7kDA27jEwGwKBwxWaG5kiuuQxzJcSEwPb": {
+  "creator": "BZFf57UZsciHRBCMTNFvJ9RkTEAzFsvM28ULzih83Aod",
+  "saved_creator": "GQhp1metiEge237QfN6rLtFENiz9BW2RCV3s3KPEbWdJ",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "X2nxmt5GM6SrxGvbsd9SUw4EK8fmJZ4bdGjZavehetw": {
+  "creator": "AfHHEmAP3qns2ZtyF1VAbC7CeYGwT3cNXqnxuDBgHYcM",
+  "saved_creator": "AfHHEmAP3qns2ZtyF1VAbC7CeYGwT3cNXqnxuDBgHYcM",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history_capped+scan"
+ },
+ "xQkit8Xf3NSuycow3eA9ZA6f3X3JwrvsfEvHM9YoELM": {
+  "creator": "CCADWpyVt9Cs1SGK2TdCExCUg9uzzty3FLvP7yLru8qX",
+  "saved_creator": "CCADWpyVt9Cs1SGK2TdCExCUg9uzzty3FLvP7yLru8qX",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ },
+ "zDfiXeTCawscg9H6tY9APiTmdK1EFcZESS3XNp4dbE7": {
+  "creator": "Fnks1SgnF8aPbEMYAuVQL2xpP35byxzYtmMom6hRqf2X",
+  "saved_creator": "3KcPSJ8ouE7H1feoWHmhDwXhLnXhpxP6R6713uytFmBM",
+  "changed": true,
+  "sell_delay_s": null,
+  "sell_path": "not_found"
+ },
+ "zHeE5yo6M4gBXpwxB1E3QFaK8UnnWQt5uGKRo4jT1Su": {
+  "creator": "8fUgWoT6EyxYCBYKkPsDAFMw9M44UQ5NBuuaKG9soxWZ",
+  "saved_creator": "8fUgWoT6EyxYCBYKkPsDAFMw9M44UQ5NBuuaKG9soxWZ",
+  "changed": false,
+  "sell_delay_s": null,
+  "sell_path": "creator_history"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "cap": 6000,
+ "calls": 386,
+ "by_method": {
+  "getTransactionsForAddress": 88,
+  "getTransaction": 298
+ },
+ "statuses": {
+  "200": 386
+ },
+ "retries": 0,
+ "rate_limited": 0,
+ "rate_per_s_now": 2.0,
+ "updated_at": "2026-12-08T22:16:05.794494+00:00"
+}
