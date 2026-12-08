@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import LaunchChart from "./LaunchChart";
+import LookupBox from "@/components/lookup/LookupBox";
 import LaunchBadge from "./LaunchBadge";
 import { fact, factValue } from "@/lib/facts";
 import { int, usdP } from "@/lib/format";
@@ -55,9 +56,17 @@ export default function Intro() {
     }
   };
 
+  // open band: the full check (input, three example tokens, result card); closed band: one line linking to it
   const lookup = (
     <section id="lookup-slot" className="lookup-slot" aria-labelledby="lookup-h">
-      {/* LOOKUP SLOT: replaced by <LookupBox/> from components/lookup/ */}
+      <h2 id="lookup-h" className="lookup-h">
+        Check a token
+      </h2>
+      <LookupBox compact />
+    </section>
+  );
+  const lookupClosed = (
+    <section id="lookup-slot" className="lookup-slot" aria-labelledby="lookup-h">
       <h2 id="lookup-h" className="lookup-h">
         Check a token
       </h2>
@@ -70,7 +79,7 @@ export default function Intro() {
   if (!open) {
     return (
       <section className="intro intro-closed" aria-label="Token check and introduction">
-        {lookup}
+        {lookupClosed}
         <button className="intro-toggle" onClick={toggle} aria-expanded={false}>
           Show intro
         </button>

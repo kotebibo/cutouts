@@ -2,7 +2,8 @@
 
 Sample per core: the tokens picked in night task 1 (data/derived/night1_sample.json) when that core has been read
 tonight, otherwise the tokens picked in the proof round (data/derived/proof1_sample.json, groups old/mid/core1).
-First-minute buys: launch_parse.first_minute (same rules as research/mapproof.md, task 1).
+First-minute buys: launch_parse.first_minute (same rules as research/mapproof.md, task 1), with the creator
+corrected by analysis/n13_creator_fix.py (fee payer of the mint's initializing transaction) when that has run.
 
 Per core (launch_cores.parquet):
   tokens_read                  tokens read from the chain (2,000 or fewer transactions in mint + pools)
@@ -77,13 +78,29 @@ def hist(vals):
     return {"edges_log10_usd": EDGES, "counts": h, "zero": zero, "n": len(vals)}
 
 
-def read_tokens(c, picks, price):
-    """Per read token of core c: first-minute result plus its record. Returns list of (token, rec, fm or None)."""
+CREATOR_FIX = None
+
+
+def creator_fix():
+    """Corrected creators and their first sells (analysis/n13_creator_fix.py); empty when not run."""
+    global CREATOR_FIX
+    if CREATOR_FIX is None:
+        CREATOR_FIX = jload(C.DER / "creator_fix.json") or {}
+    return CREATOR_FIX
+
+
+def read_tokens(c, picks, price, fixed=True):
+    """Per read token of core c: first-minute result plus its record. Returns list of (token, rec, fm or None).
+    fixed: use the corrected creator and its first sell (rec gets creator / creator_sell replaced in a copy)."""
     out = []
     for a in picks:
         rec = L.token_record(a)
         if not rec or rec.get("status") != "ok":
             continue
+        cf = creator_fix().get(a) if fixed else None
+        if cf:
+            rec = dict(rec, creator=cf["creator"],
+                       creator_sell={"delay_s": cf["sell_delay_s"]} if cf["sell_delay_s"] is not None else None)
         fm = L.first_minute(a, rec, price) if rec.get("t0") else None
         out.append((a, rec, fm))
     return out
@@ -154,7 +171,7 @@ def check():
     sample = jload(C.DER / "proof1_sample.json")
     bad = 0
     for g in p1["groups"]:
-        s, _, _ = core_stats(read_tokens(g["core"], sample[g["key"]]["picked"], price))
+        s, _, _ = core_stats(read_tokens(g["core"], sample[g["key"]]["picked"], price, fixed=False))
         pairs = [("median_first60_buyers_per_token", s["median_first_minute_buyers"]), ("buys", s["buys"]),
                  ("median_buy_usd", s["median_buy_usd"]), ("share_buys_under_1usd", s["share_buys_under_1usd"]),
                  ("first60_buyers", s["first_minute_buyers"]), ("first60_on_2plus_sampled_same_core", s["buyers_recurring"])]

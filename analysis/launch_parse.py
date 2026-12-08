@@ -50,9 +50,10 @@ class Price:
         return float(self.v[i - 1] if abs(self.t[i - 1] - ts) <= abs(self.t[i] - ts) else self.v[i])
 
 
-def first_minute(a, rec, price):
-    """Returns {"buyers": set, "buys": [(wallet, usd, signer_usd or nan)], "creator_buy_usd", "small", "poolonly", "multi"}."""
-    creator = rec.get("creator")
+def first_minute(a, rec, price, creator=None):
+    """Returns {"buyers": set, "buys": [(wallet, usd, signer_usd or nan)], "creator_buy_usd", "small", "poolonly", "multi"}.
+    creator: the corrected creator (analysis/n13_creator_fix.py); default the saved one."""
+    creator = creator or rec.get("creator")
     buyers, buys, creator_buy, n_small, n_poolonly, n_multi = set(), [], 0.0, 0, 0, 0
     rows = []   # one per buy: wallet, t_offset_s, sol (None when the quote side is a stablecoin), usd, sig
     for s in rec.get("first60") or []:

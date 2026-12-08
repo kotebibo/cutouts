@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function LookupPage() {
   return (
     <div className="page page-doc">
-      <SiteHeader />
+      <SiteHeader current="lookup" />
       <main className={`doc ${s.main}`}>
         <h1>Token lookup</h1>
         <p className="doc-lede">
