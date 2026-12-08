@@ -3,6 +3,8 @@
 Status: todo, running, done, failed, skipped. One line of result each. Resume from the first task that is not done.
 Site name: Token Map (no other name given).
 
+EXTRAS (02:20, from the owner): X1-X4 in order, only after every other task is done and verified; do not start one that cannot be finished.
+
 FRAMING (01:45, from the owner): the product is a check for bought crowds, with the map as its evidence. Vocabulary: wallet pool, pool wallets, sub-cent buys. Never say a crowd was bought about a specific token; say what was observed. "Holder and buy counts can be bought" allowed on landing and methods only. Task 4's card is replaced by B; Task 5's order by C.
 
 | # | Task | Status | Result |
@@ -27,6 +29,10 @@ FRAMING (01:45, from the owner): the product is a check for bought crowds, with 
 | E | Framing: one-day census (last; probe 50 pools first; 10,000 CoinGecko calls) | todo | |
 | F | Framing: rewrite drafts and judge review | todo | (tasks 10 and 11 follow the new framing) |
 | 13 | NIGHT-REPORT.md, then Tasks 9 and 10 once more if time remains | todo | |
+| X1 | Extra (only after all tasks done and verified): wallet history line on the card + wallet page | todo | |
+| X2 | Extra: evidence links for every number on the card (Solscan tx, GeckoTerminal pool, map) or "not enough data" with why | todo | |
+| X3 | Extra: replay of the launch timeline (60 s in about 8 s, running counts), on the 3 landing examples | todo | |
+| X4 | Extra: share card 1200x675 per lookup (name, three headline numbers, timeline, site name), social preview, copy image | todo | |
 
 ## Skills plan (added at the owner's request, 01:05)
 | Task | Skills | Why |
