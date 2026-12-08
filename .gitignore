@@ -24,3 +24,8 @@ tmp/
 # virtual environments and raw responses inside research/
 **/.venv/
 research/**/raw/
+
+# live lookup runtime state (cache, rate limiter, lock)
+data/derived/lookup_cache/
+data/derived/lookup.lock
+data/derived/lookup_rate.json
