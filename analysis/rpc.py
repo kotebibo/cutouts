@@ -48,10 +48,17 @@ def _url():
 
 
 class RPC:
-    def __init__(self, rate_per_s=6.0, cap=CAP):
+    def __init__(self, rate_per_s=6.0, cap=CAP, ledger=None, min_rate=None, max_rate=None):
+        """min_rate/max_rate turn on an adaptive rate: each 429 slows the rate by 20% (not below min_rate); every 2,000
+        answers without a 429 raise it by 10% (not above max_rate). ledger: a separate ledger file for jobs that run at the
+        same time as another (their totals add up; each file counts only its own process)."""
         self._u = _url()
         self.gap, self.cap = 1.0 / rate_per_s, cap
-        old = json.loads(LEDGER.read_text(encoding="utf-8")) if LEDGER.exists() else {}
+        self.min_gap = 1.0 / min_rate if min_rate else None
+        self.max_gap = 1.0 / max_rate if max_rate else None
+        self.clean = 0
+        self.ledger = ledger or LEDGER
+        old = json.loads(self.ledger.read_text(encoding="utf-8")) if self.ledger.exists() else {}
         self.calls = old.get("calls", 0)
         self.by_method = collections.Counter(old.get("by_method", {}))
         self.statuses = collections.Counter(old.get("statuses", {}))
@@ -67,11 +74,11 @@ class RPC:
     def save(self):
         with self.lock:
             obj = {"cap": self.cap, "calls": self.calls, "by_method": dict(self.by_method), "statuses": dict(self.statuses),
-                   "retries": self.retries, "rate_limited": self.rate_limited,
+                   "retries": self.retries, "rate_limited": self.rate_limited, "rate_per_s_now": round(1.0 / self.gap, 2),
                    "updated_at": dt.datetime.now(dt.timezone.utc).isoformat()}
-        tmp = LEDGER.with_suffix(f".{os.getpid()}.tmp")
+        tmp = self.ledger.with_suffix(f".{os.getpid()}.tmp")
         tmp.write_text(json.dumps(obj, indent=1), encoding="utf-8")
-        os.replace(tmp, LEDGER)
+        os.replace(tmp, self.ledger)
 
     def _slot(self):
         with self.lock:
@@ -108,8 +115,15 @@ class RPC:
                 if is429:
                     self.rate_limited += 1
                     self.consec429 += 1
+                    self.clean = 0
+                    if self.min_gap:
+                        self.gap = min(self.min_gap, self.gap * 1.25)
                 else:
                     self.consec429 = 0
+                    self.clean += 1
+                    if self.max_gap and self.clean >= 2000:
+                        self.clean = 0
+                        self.gap = max(self.max_gap, self.gap / 1.1)
                 stop = self.consec429 >= 8 or sum(self.recent) >= 60
             if stop:
                 self.save()
