@@ -55,6 +55,25 @@ def fdec(x, d=2):
     return f"{x:.{d}f}"
 
 
+def fsol(x):
+    return f"{x:.2g} SOL" if x < 0.01 else f"{x:.3f} SOL"
+
+
+def fdays(x):
+    return f"{x:.1f} days"
+
+
+def B(*path):
+    d = J("bots.json")
+    for k in path:
+        d = d[k]
+    return d
+
+
+def matched(flag):
+    return "matched" if flag else "did not match"
+
+
 # ---------- recompute helpers (cached)
 _c = {}
 
@@ -144,6 +163,27 @@ FACTS = {
     "age_80_90_tokens": (lambda: int(((pd.Timestamp("2026-12-02 00:19:41", tz="UTC") - pd.to_datetime(tokens()["creation_time"], utc=True))
                                       .dt.total_seconds() / 86400).between(80, 90, inclusive="left").sum()), fint,
                          "research/review-2026-12-05-fix-round.md", r"80 to 90 days old"),
+    "pool_wallets_total": (lambda: J("n2.json")["pool_wallets_total"], fint, "research/launchmap.md", r"^Pool wallets"),
+    "pool_wallets_distinct": (lambda: J("n2.json")["pool_wallets_distinct"], fint, "research/launchmap.md", r"^Pool wallets"),
+    "pool_wallets_seen_at_launch": (lambda: J("n2.json")["pool_wallets_seen_at_launch"], fint, "research/launchmap.md", r"^Pool wallets"),
+    "related_pairs_raw": (lambda: J("proof2.json")["pairs_ge5_real"], fint, "research/mapproof.md", r"pairs sharing 5\+ names"),
+    "related_pairs_shuffled": (lambda: J("proof2.json")["pairs_ge5_shuffled_mean"], lambda x: f"{x:,.1f}", "research/mapproof.md", r"pairs sharing 5\+ names"),
+    "bots_top5_share": (lambda: B("amounts", "confirmed_pooled", "top5_share"), fpct, "research/launchmap.md", r"5 most common exact amounts"),
+    "bots_core1_top5_share": (lambda: B("amounts", "core1", "top5_share"), fpct, "research/launchmap.md", r"5 most common exact amounts"),
+    "bots_median_sol": (lambda: B("amounts", "confirmed_pooled", "median_sol"), fsol, "research/launchmap.md", r"median first-minute buy"),
+    "bots_core1_median_sol": (lambda: B("amounts", "core1", "median_sol"), fsol, "research/launchmap.md", r"median first-minute buy"),
+    "bots_under_0001_sol": (lambda: B("amounts", "confirmed_pooled", "share_under_0_001_sol"), fpct, "research/launchmap.md", r"under 0.001 SOL"),
+    "bots_core1_under_0001_sol": (lambda: B("amounts", "core1", "share_under_0_001_sol"), fpct, "research/launchmap.md", r"under 0.001 SOL"),
+    "bots_age_median": (lambda: B("ages", "pool_wallets_seen_at_launch", "median_days"), fdays, "research/launchmap.md", r"median wallet age"),
+    "bots_core1_age_median": (lambda: B("ages", "core1_buyers_not_in_a_pool", "median_days"), fdays, "research/launchmap.md", r"median wallet age"),
+    "bots_age_p25": (lambda: B("ages", "pool_wallets_seen_at_launch", "p25_days"), lambda x: f"{x:.1f}", "research/launchmap.md", r"25th to 75th"),
+    "bots_age_p75": (lambda: B("ages", "pool_wallets_seen_at_launch", "p75_days"), fdays, "research/launchmap.md", r"25th to 75th"),
+    "bots_age_under_1d": (lambda: B("ages", "pool_wallets_seen_at_launch", "share_under_1d"), fpct, "research/launchmap.md", r"under 1 day old"),
+    "bots_sold_share": (lambda: B("sold", "pool_wallets", "share_ever_sold"), fpct, "research/launchmap.md", r"ever sold"),
+    "bots_core1_sold_share": (lambda: B("sold", "core1_first_minute_buyers", "share_ever_sold"), fpct, "research/launchmap.md", r"ever sold"),
+    "bots_match_amounts": (lambda: B("matched", "fixed_tiny_amounts"), matched, "research/launchmap.md", r"fixed tiny amounts"),
+    "bots_match_fresh": (lambda: B("matched", "fresh_wallets"), matched, "research/launchmap.md", r"fresh wallets"),
+    "bots_match_sells": (lambda: B("matched", "never_selling"), matched, "research/launchmap.md", r"never selling"),
     "launch_cores_read": (lambda: int((launch()["tokens_read"] > 0).sum()), fint, "research/launchmap.md", r"Cores with tokens read"),
     "launch_tokens_read": (lambda: int(launch()["tokens_read"].sum()), fint, "research/launchmap.md", r"Tokens read"),
     "launch_skipped": (lambda: int(launch()["skipped_over_2000"].fillna(0).sum()), fint, "research/launchmap.md", r"skipped"),

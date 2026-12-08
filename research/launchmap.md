@@ -2,7 +2,7 @@
 
 Scripts: analysis/n1_fetch.py (chain read), launch_parse.py (first-minute rules, as research/mapproof.md task 1), n2_launch_cores.py, n3_families.py, n4_report.py. Outputs: data/derived/launch_cores.parquet, launch_buyers.parquet, launch_hist.json, families.parquet, family_pairs.parquet, n2.json, n3.json.
 
-Solana RPC ledger (data/derived/rpc_calls.json): 59,117 calls; HTTP 429 responses 44.
+Solana RPC ledger (data/derived/rpc_calls.json): 60,872 calls; HTTP 429 responses 46.
 
 ## Launch findings
 
@@ -67,4 +67,28 @@ Families: 5, holding 64 cores and 35,022 tokens; cores without a family: 72.
 | 3 | 14 | 3,654 | 6, 7, 14, 18, 29, 31, 55, 60, 62, 64, 66, 73, 76, 81 |
 | 4 | 18 | 3,358 | 13, 20, 21, 22, 27, 35, 39, 40, 42, 43, 48, 49, 50, 51, 56, 58, 72, 74 |
 | 5 | 4 | 437 | 37, 54, 63, 69 |
+
+## Wallet pools
+
+Pool wallets (linking wallets of the confirmed cores, one row per wallet and core): 5,328; distinct wallets: 5,139; distinct pool wallets seen buying in the first minute of a token read from the chain: 2,672. File: data/derived/wallet_pools.csv.
+
+## Does the pattern match holder and buy bots?
+
+Confirmed cores: 3, 5, 15, 39, 56. Script: analysis/n10_bots.py; RPC calls (data/derived/rpc_calls_bots.json): 1,000. Rules fixed before the numbers: top 5 exact SOL amounts hold 50%+ of buys; median wallet age at first buy under 1 day; under 25% of pool wallets ever sold.
+
+| measure | pool wallets / confirmed cores | core 1 (baseline) | bot trace |
+|---|---|---|---|
+| first-minute buys with a SOL amount | 8,439 | 1,284 |  |
+| distinct exact amounts | 7,541 | 1,042 |  |
+| share of buys at the 5 most common exact amounts | 5.5% | 4.4% | fixed tiny amounts: did not match |
+| median first-minute buy | 0.00061 SOL | 0.348 SOL |  |
+| share of buys under 0.001 SOL | 72.5% | 4.0% |  |
+| wallets sampled for age | 500 | 500 |  |
+| median wallet age at first observed launch buy | 40.9 days | 28.9 days | fresh wallets: did not match |
+| age, 25th to 75th percentile | 37.6 to 43.9 days | 8.9 to 119.7 days |  |
+| share under 1 day old | 0.8% | 7.6% |  |
+| wallets with a saved top-trader record | 4,820 | 950 |  |
+| share that ever sold | 86.8% | 97.7% | never selling: did not match |
+
+Most common exact amounts among the confirmed cores' first-minute buys: 5e-05 SOL (158), 0.001 SOL (116), 0.0003 SOL (91), 0.0001 SOL (53), 2e-05 SOL (47). Pool buyers with 2 or more first-minute buys that all have the same exact amount: 53 of 1,777.
 

@@ -13,6 +13,12 @@ from q5_report import n, pc, usd, f, table  # noqa: E402
 OUT = C.ROOT / "research" / "launchmap.md"
 
 
+def sol(x):
+    if x is None:
+        return "n/a"
+    return f"{x:.2g} SOL" if x < 0.01 else f"{x:.3f} SOL"
+
+
 def main():
     lc = pd.read_parquet(C.DER / "launch_cores.parquet")
     cores = pd.read_parquet(C.DER / "cores.parquet", columns=["core_id", "tokens"])
@@ -74,6 +80,52 @@ def main():
     L += table(["family", "cores", "tokens", "core ids"],
                [[n(x["family_id"]), n(x["n_cores"]), n(x["tokens"]), ", ".join(str(c) for c in x["cores"])] for x in n3["family_list"]])
     w("")
+    # wallet pools
+    n2 = json.loads((C.DER / "n2.json").read_text(encoding="utf-8"))
+    w("## Wallet pools")
+    w("")
+    w(f"Pool wallets (linking wallets of the confirmed cores, one row per wallet and core): {n(n2['pool_wallets_total'])}; "
+      f"distinct wallets: {n(n2['pool_wallets_distinct'])}; distinct pool wallets seen buying in the first minute of a token "
+      f"read from the chain: {n(n2['pool_wallets_seen_at_launch'])}. File: data/derived/wallet_pools.csv.")
+    w("")
+    # bot check
+    bp = C.DER / "bots.json"
+    if bp.exists():
+        b = json.loads(bp.read_text(encoding="utf-8"))
+        a, a1 = b["amounts"]["confirmed_pooled"], b["amounts"]["core1"]
+        g, g1 = b["ages"]["pool_wallets_seen_at_launch"], b["ages"]["core1_buyers_not_in_a_pool"]
+        so, so1 = b["sold"]["pool_wallets"], b["sold"]["core1_first_minute_buyers"]
+        r = b["rules"]
+        yn = lambda x: "matched" if x else "did not match"  # noqa: E731
+        w("## Does the pattern match holder and buy bots?")
+        w("")
+        w(f"Confirmed cores: {', '.join(str(c) for c in b['confirmed_cores'])}. Script: analysis/n10_bots.py; RPC calls "
+          f"(data/derived/rpc_calls_bots.json): {n(b['rpc_calls_bots_ledger'])}. Rules fixed before the numbers: top 5 exact "
+          f"SOL amounts hold {pc(r['top5_amount_share_min'], 0)}+ of buys; median wallet age at first buy under "
+          f"{r['median_age_days_max']:.0f} day; under {pc(r['ever_sold_share_max'], 0)} of pool wallets ever sold.")
+        w("")
+        L += table(["measure", "pool wallets / confirmed cores", "core 1 (baseline)", "bot trace"], [
+            ["first-minute buys with a SOL amount", n(a["buys_with_sol"]), n(a1["buys_with_sol"]), ""],
+            ["distinct exact amounts", n(a["distinct_amounts"]), n(a1["distinct_amounts"]), ""],
+            ["share of buys at the 5 most common exact amounts", pc(a["top5_share"]), pc(a1["top5_share"]),
+             f"fixed tiny amounts: {yn(b['matched']['fixed_tiny_amounts'])}"],
+            ["median first-minute buy", sol(a["median_sol"]), sol(a1["median_sol"]), ""],
+            ["share of buys under 0.001 SOL", pc(a["share_under_0_001_sol"]), pc(a1["share_under_0_001_sol"]), ""],
+            ["wallets sampled for age", n(g["with_first_tx"]), n(g1["with_first_tx"]), ""],
+            ["median wallet age at first observed launch buy", f"{g['median_days']:.1f} days", f"{g1['median_days']:.1f} days",
+             f"fresh wallets: {yn(b['matched']['fresh_wallets'])}"],
+            ["age, 25th to 75th percentile", f"{g['p25_days']:.1f} to {g['p75_days']:.1f} days",
+             f"{g1['p25_days']:.1f} to {g1['p75_days']:.1f} days", ""],
+            ["share under 1 day old", pc(g["share_under_1d"]), pc(g1["share_under_1d"]), ""],
+            ["wallets with a saved top-trader record", n(so["with_trader_record"]), n(so1["with_trader_record"]), ""],
+            ["share that ever sold", pc(so["share_ever_sold"]), pc(so1["share_ever_sold"]),
+             f"never selling: {yn(b['matched']['never_selling'])}"]])
+        w("")
+        top = ", ".join(f"{x['sol']:g} SOL ({n(x['buys'])})" for x in a["top10"][:5])
+        w(f"Most common exact amounts among the confirmed cores' first-minute buys: {top}. Pool buyers with 2 or more "
+          f"first-minute buys that all have the same exact amount: {n(b['amounts']['pool_buyers_with_2plus_buys_all_same_amount']['same_amount'])} "
+          f"of {n(b['amounts']['pool_buyers_with_2plus_buys_all_same_amount']['wallets'])}.")
+        w("")
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {OUT} ({len(L)} lines)")
 
