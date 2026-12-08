@@ -49,6 +49,7 @@ export function shareText(v: number | null | undefined): string {
   if (v === 0) return "0%";
   if (v > 0 && v < 0.001) return "<0.1%";
   if (v === 1) return "100%";
+  if (v < 1 && v > 0.999) return ">99.9%"; // never a false "100.0%"
   return `${(v * 100).toFixed(1)}%`;
 }
 

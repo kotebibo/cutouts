@@ -24,6 +24,7 @@ export const VOL_WINDOW_HOURS = 24;
 export const ACTIVE_MIN_USD = 1;
 /** Activity windows (days before the pull). */
 export const ACTIVE_WINDOW_SHORT_DAYS = 7;
+export const ACTIVE_WINDOW_LONG_DAYS = 30;
 
 // ---- links, hubs, cores
 /** Two tokens are linked when at least this many of the same wallets appear in both tokens' lists. */
@@ -69,6 +70,16 @@ export const SUB_CENT_USD = 0.01;
 export const POOL_MIN_TOKENS = 2;
 /** A launch counts as "seen" for a pool when at least this many of the pool's wallets are among its first-minute buyers. */
 export const POOL_LAUNCH_MIN_WALLETS = 5;
+
+// ---- sellable liquidity, the held-out check and the random-token button
+/** Sellable liquidity counts as low under this many USD on the SOL, USDC or USDT side (share_quote_liquidity_lt_100usd). */
+export const SELLABLE_LOW_USD = 100;
+/** Held-out check group A, and the check's random-token list: saved top lists holding at least this many wallets of one
+ *  pool (analysis/n14_holdout.py MIN_POOL, analysis/lookup_index.py RANDOM_MIN_POOL). */
+export const TOP_LIST_POOL_MIN_WALLETS = 5;
+/** Core stats: developers counted in the top-developer share, and the linking wallets in the top-wallet check. */
+export const TOP_DEVS_COUNTED = 3;
+export const TOP_LINKING_WALLETS_CHECKED = 20;
 
 // ---- related cores and families
 export const SHUFFLES = 200;

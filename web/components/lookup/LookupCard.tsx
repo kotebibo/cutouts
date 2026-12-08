@@ -2,11 +2,18 @@
 
 import { useState, type ReactNode } from "react";
 import { ATTRIBUTION, COINGECKO_URL } from "@/lib/dataset";
-import { utc } from "@/lib/format";
+import { decodeEntities, utc } from "@/lib/format";
+import { BADGE_MEDIAN_BUY_MAX_USD, LAUNCH_WINDOW_S, SUB_CENT_USD } from "@/lib/rules";
 import LaunchTimeline, { type Strip } from "./LaunchTimeline";
-import type { Core1Typical, FirstMinute, LookupResult, PoolRef, TopList } from "./types";
+import type { Core1Typical, FirstMinute, LookupResult, NameCheck, PoolRef, TopList } from "./types";
 import { Int, Money, Share, dayText, intText, secText } from "./fmt";
 import s from "./lookup.module.css";
+
+/** The under-$1 share's cut: the same $1 as the badge's median-buy rule (lib/rules.ts). */
+const UNDER_USD = BADGE_MEDIAN_BUY_MAX_USD;
+
+const plural = (n: number | null | undefined, one: string, many: string) => (n === 1 ? one : many);
+const decoded = (v: string | null | undefined) => (v ? decodeEntities(v) : v);
 
 /** Map link for a core (web/lib/url.ts: c = core id; age=all so the core shows at every token age). */
 export const coreHref = (core: number) => `/#c=${core}&age=all`;
@@ -77,7 +84,290 @@ function PoolSentence({ pool, what }: { pool: PoolRef; what: string }) {
   );
 }
 
-function FirstMinuteLine({ r, typical }: { r: LookupResult; typical: Core1Typical | null }) {
+/** "41 of 50 top traders" / "1 of 28 top holders" for a list that was read and has entries. */
+function listPart(t: TopList, what: string): ReactNode {
+  return (
+    <>
+      <strong>
+        <Int v={t.pool_wallets} />
+      </strong>{" "}
+      of <Int v={t.listed} /> top {what}
+    </>
+  );
+}
+
+const listed = (t: TopList | undefined): t is TopList => t?.status === "ok" && !!t.listed;
+
+/** Clause for a list that is missing: never read, or read with nobody on it. */
+const missing = (t: TopList | undefined, what: string) =>
+  !t || t.status !== "ok" ? `there is no saved top-${what} list` : `no top ${what}s are listed`;
+
+/** The pool holding the most of the token's top-list wallets (traders or holders), if any. */
+function topPool(r: LookupResult): PoolRef | null {
+  const tl = r.top_lists;
+  if (!tl || tl.status !== "ok") return null;
+  const a = tl.traders?.status === "ok" ? tl.traders.pool : null;
+  const b = tl.holders?.status === "ok" ? tl.holders.pool : null;
+  if (a && b) return b.wallets > a.wallets ? b : a;
+  return a ?? b ?? null;
+}
+
+/**
+ * One sentence on the saved top lists: "41 of 50 top traders and 1 of 28 top holders are pool wallets.", "None of its 50
+ * top traders and 13 top holders is a pool wallet.", or one list with a plain clause for the other.
+ */
+function TopListsSentence({ traders, holders }: { traders?: TopList; holders?: TopList }) {
+  const t = listed(traders) ? traders : null;
+  const h = listed(holders) ? holders : null;
+  if (!t && !h) return <>No top traders or holders are listed for this token.</>;
+  const hits = (t?.pool_wallets ?? 0) + (h?.pool_wallets ?? 0);
+  if (hits === 0) {
+    return (
+      <>
+        None of its {t && <><Int v={t.listed} /> top {plural(t.listed, "trader", "traders")}</>}
+        {t && h && " and "}
+        {h && <><Int v={h.listed} /> top {plural(h.listed, "holder", "holders")}</>} is a pool wallet
+        {!t && `; ${missing(traders, "trader")}`}
+        {!h && `; ${missing(holders, "holder")}`}.
+      </>
+    );
+  }
+  if (t && h) {
+    return (
+      <>
+        {listPart(t, "traders")} and {listPart(h, "holders")} are pool wallets.
+      </>
+    );
+  }
+  const one = (t ?? h)!;
+  return (
+    <>
+      {listPart(one, t ? "traders" : "holders")} are pool wallets; {t ? missing(holders, "holder") : missing(traders, "trader")}.
+    </>
+  );
+}
+
+/** "uses the symbol of Canton (CC), a coin listed on CoinGecko at a different Solana address" for a borrowed name. */
+function borrowedClause(nc: NameCheck | null): ReactNode {
+  if (!nc || nc.status !== "ok" || nc.result !== "borrowed" || !nc.coin) return null;
+  const c = nc.coin;
+  const what = nc.field === "both" ? "name and symbol" : nc.field === "symbol" ? "symbol" : "name";
+  return (
+    <>
+      uses the {what} of <strong>{decoded(c.name) ?? c.id ?? "a listed coin"}</strong>
+      {c.symbol ? ` (${decoded(c.symbol)})` : ""}, a coin listed on CoinGecko{" "}
+      {c.solana_address ? "at a different Solana address" : "with no Solana address on record"}
+    </>
+  );
+}
+
+/** "its main pool has $2.94 on the USDC side, against $21.4M reported" (or the plain fact that it has no such side). */
+function liquidityClause(r: LookupResult): ReactNode {
+  const lq = r.liquidity;
+  if (!lq || lq.status !== "ok" || lq.reported_usd === null || lq.reported_usd === undefined) return null;
+  if (lq.quote_usd === null || lq.quote_usd === undefined) {
+    if (lq.flag !== "no SOL/USDC/USDT side") return null;
+    return (
+      <>
+        its main pool has no SOL, USDC or USDT side (<Money v={lq.reported_usd} /> reported)
+      </>
+    );
+  }
+  return (
+    <>
+      its main pool has <Money v={lq.quote_usd} /> on the {lq.quote_token ?? "SOL, USDC or USDT"} side, against{" "}
+      <Money v={lq.reported_usd} /> reported
+    </>
+  );
+}
+
+/**
+ * What was observed, in plain numbers, above everything else on the card: the first minute (pool wallets among the
+ * buyers, the share of buys under $1 against core 1's), or the top lists when the first minute was not read, plus the
+ * name and liquidity when the token uses a listed coin's name. Describes what was seen, not who controls a wallet.
+ */
+function Summary({ r }: { r: LookupResult }) {
+  const fm = r.first_minute;
+  const c1share = r.core1?.share_buys_under_1usd;
+  const sentences: ReactNode[] = [];
+  if (fm.status === "ok") {
+    const n = fm.buyers ?? 0;
+    const p = fm.pool;
+    const total = fm.pool_wallets ?? 0;
+    const share = fm.share_buys_under_1usd;
+    if (n === 0) {
+      sentences.push(<>No wallet other than the creator bought in its first {LAUNCH_WINDOW_S} seconds.</>);
+    } else {
+      sentences.push(
+        <>
+          {p ? (
+            <>
+              <strong>
+                <Int v={p.wallets} /> of its <Int v={n} /> first-minute buyers
+              </strong>{" "}
+              {p.wallets === 1 ? "is a wallet" : "are wallets"} of{" "}
+              {p.own_core ? (
+                <>
+                  its own core&apos;s pool (<CoreLink core={p.core_id} />)
+                </>
+              ) : (
+                <>
+                  the <CoreLink core={p.core_id}>core {p.core_id} pool</CoreLink>
+                </>
+              )}
+              {p.launches_seen ? (
+                <>
+                  , a pool seen on <Int v={p.launches_seen} /> read {plural(p.launches_seen, "launch", "launches")}
+                </>
+              ) : null}
+              {total > p.wallets ? (
+                <>
+                  {" "}
+                  (and <Int v={total - p.wallets} /> in other pools)
+                </>
+              ) : null}
+            </>
+          ) : (
+            <>
+              None of its <Int v={n} /> first-minute {plural(n, "buyer", "buyers")} is a pool wallet of a confirmed core
+            </>
+          )}
+          {share !== null && share !== undefined ? (
+            <>
+              ;{" "}
+              <strong>
+                <Share v={share} /> of its first-minute buys were under ${UNDER_USD}
+              </strong>
+              {c1share !== null && c1share !== undefined && (
+                <>
+                  {" "}
+                  (core 1 launches: <Share v={c1share} />)
+                </>
+              )}
+            </>
+          ) : null}
+          .
+        </>,
+      );
+    }
+  } else {
+    const tl = r.top_lists;
+    const tp = topPool(r);
+    sentences.push(
+      fm.status === "not_read" ? (
+        <>Its first minute was not read from the chain in the saved sample.</>
+      ) : (
+        <>Its first minute could not be read (see First minute below).</>
+      ),
+    );
+    if (tl && tl.status === "ok") {
+      sentences.push(
+        <>
+          In its saved lists: <TopListsSentence traders={tl.traders} holders={tl.holders} />
+          {tp && (
+            <>
+              {" "}
+              Most of them are in{" "}
+              {tp.own_core ? (
+                <>
+                  its own core&apos;s pool (<CoreLink core={tp.core_id} />)
+                </>
+              ) : (
+                <>
+                  the <CoreLink core={tp.core_id}>core {tp.core_id} pool</CoreLink>
+                </>
+              )}
+              {tp.launches_seen ? (
+                <>
+                  , seen on <Int v={tp.launches_seen} /> read {plural(tp.launches_seen, "launch", "launches")}
+                </>
+              ) : null}
+              .
+            </>
+          )}
+        </>,
+      );
+    }
+  }
+  const borrowed = borrowedClause(r.name_check);
+  if (borrowed) {
+    const liq = liquidityClause(r);
+    sentences.push(
+      <>
+        It {borrowed}
+        {liq && <>; {liq}</>}.
+      </>,
+    );
+  }
+  if (fm.status !== "ok") sentences.push(<>The lines below give its name, sellable liquidity and last trading day.</>);
+  return (
+    <section className={s.summary} aria-labelledby="lk-sum">
+      <h3 id="lk-sum" className={s.visuallyHidden}>
+        Summary
+      </h3>
+      <p>
+        {sentences.map((x, i) => (
+          <span key={i}>
+            {i > 0 && " "}
+            {x}
+          </span>
+        ))}
+      </p>
+    </section>
+  );
+}
+
+/** First-minute strips (this token, and a typical core 1 launch) right under the summary. */
+function TimelineLead({ r, typical }: { r: LookupResult; typical: Core1Typical | null }) {
+  const fm = r.first_minute;
+  if (fm.status !== "ok") return null;
+  const strips: Strip[] = [
+    {
+      key: "token",
+      title: `This token: ${intText(fm.buys ?? 0)} first-minute buys by ${intText(fm.buyers ?? 0)} wallets`,
+      timeline: fm.timeline ?? [],
+      creatorSellS: fm.creator_sell_s,
+    },
+  ];
+  if (typical && typical.token !== r.token) {
+    strips.push({
+      key: "core1",
+      title: `Typical core 1 launch: ${intText(typical.buys)} buys by ${intText(typical.buyers)} wallets`,
+      timeline: typical.timeline,
+      creatorSellS: typical.creator_sell_s,
+    });
+  }
+  return (
+    <Line id="lk-tl" title="First minute, second by second" source={fmSource(fm)}>
+      <LaunchTimeline strips={strips} />
+    </Line>
+  );
+}
+
+/** First transaction, transactions in the window, the creator and its first sell. */
+function CreatorLine({ fm }: { fm: FirstMinute }) {
+  return (
+    <p className={s.muted}>
+      First transaction {fm.t0_epoch ? utc(fm.t0_epoch) : "--"}
+      {fm.transactions !== null && fm.transactions !== undefined && (
+        <>
+          ; <Int v={fm.transactions} /> successful transactions in the first {LAUNCH_WINDOW_S} seconds
+        </>
+      )}
+      . Creator (fee payer of the first successful transaction):{" "}
+      {fm.creator ? (
+        <code className={s.addrInline} title={fm.creator}>
+          {fm.creator.slice(0, 4)}…{fm.creator.slice(-4)}
+        </code>
+      ) : (
+        "not known"
+      )}
+      ; first sell {fm.creator_sell_s === null || fm.creator_sell_s === undefined ? "not found in the first minute" : `at ${secText(fm.creator_sell_s)}`}.
+    </p>
+  );
+}
+
+function FirstMinuteLine({ r }: { r: LookupResult }) {
   const fm = r.first_minute;
   const c1 = r.core1;
   if (fm.status !== "ok") {
@@ -92,25 +382,30 @@ function FirstMinuteLine({ r, typical }: { r: LookupResult; typical: Core1Typica
   const buys = fm.buys ?? 0;
   const subShare = fm.sub_cent_buys !== null && fm.sub_cent_buys !== undefined && buys ? fm.sub_cent_buys / buys : null;
   const others = (fm.pools ?? []).filter((p) => p.core_id !== fm.pool?.core_id);
-  const strips: Strip[] = [
-    {
-      key: "token",
-      title: `This token: ${intText(buys)} first-minute buys by ${intText(buyers)} wallets`,
-      timeline: fm.timeline ?? [],
-      creatorSellS: fm.creator_sell_s,
-    },
-  ];
-  if (typical && typical.token !== r.token) {
-    strips.push({
-      key: "core1",
-      title: `Typical core 1 launch: ${intText(typical.buys)} buys by ${intText(typical.buyers)} wallets`,
-      timeline: typical.timeline,
-      creatorSellS: typical.creator_sell_s,
-    });
+  if (buyers === 0) {
+    return (
+      <Line id="lk-fm" title="First minute" source={fmSource(fm)}>
+        <dl className={`${s.stats} ${s.stats4}`}>
+          <div className={s.stat}>
+            <dt>First-minute buyers</dt>
+            <dd className={s.big}>
+              <Int v={0} />
+            </dd>
+            <dd className={s.statSub}>creator left out</dd>
+          </div>
+        </dl>
+        <p className={s.muted}>
+          No wallet other than the creator bought in the first {LAUNCH_WINDOW_S} seconds, so pool wallets and buy sizes do
+          not apply. Core 1 launches for comparison: a median of <Int v={c1?.median_first_minute_buyers} /> first-minute
+          buyers, <Share v={c1?.share_buys_under_1usd} /> of buys under ${UNDER_USD}.
+        </p>
+        <CreatorLine fm={fm} />
+      </Line>
+    );
   }
   return (
     <Line id="lk-fm" title="First minute" source={fmSource(fm)}>
-      <dl className={s.stats}>
+      <dl className={`${s.stats} ${s.stats4}`}>
         <div className={s.stat}>
           <dt>First-minute buyers</dt>
           <dd className={s.big}>
@@ -118,15 +413,6 @@ function FirstMinuteLine({ r, typical }: { r: LookupResult; typical: Core1Typica
           </dd>
           <dd className={s.statSub}>
             <Int v={buys} /> buys, creator left out
-          </dd>
-        </div>
-        <div className={s.stat}>
-          <dt>Bought under $0.01</dt>
-          <dd className={s.big}>
-            <Int v={fm.sub_cent_buyers} /> <span className={s.of}>of {intText(buyers)}</span>
-          </dd>
-          <dd className={s.statSub}>
-            <Int v={fm.sub_cent_buys} /> sub-cent buys
           </dd>
         </div>
         <div className={s.stat}>
@@ -142,6 +428,25 @@ function FirstMinuteLine({ r, typical }: { r: LookupResult; typical: Core1Typica
             ) : (
               "in no confirmed core's pool"
             )}
+          </dd>
+        </div>
+        <div className={s.stat}>
+          <dt>Buys under ${UNDER_USD}</dt>
+          <dd className={s.big}>
+            <Share v={fm.share_buys_under_1usd} />
+          </dd>
+          <dd className={s.statSub}>
+            core 1 launches: <Share v={c1?.share_buys_under_1usd} />
+          </dd>
+        </div>
+        <div className={s.stat}>
+          <dt>Bought under ${SUB_CENT_USD}</dt>
+          <dd className={s.big}>
+            <Int v={fm.sub_cent_buyers} /> <span className={s.of}>of {intText(buyers)}</span>
+          </dd>
+          <dd className={s.statSub}>
+            <Int v={fm.sub_cent_buys} /> sub-cent {plural(fm.sub_cent_buys, "buy", "buys")} (<Share v={subShare} />; core 1:{" "}
+            <Share v={c1?.share_sub_cent_buys} />)
           </dd>
         </div>
       </dl>
@@ -185,7 +490,7 @@ function FirstMinuteLine({ r, typical }: { r: LookupResult; typical: Core1Typica
               </td>
             </tr>
             <tr>
-              <th scope="row">Buys under $1</th>
+              <th scope="row">Buys under ${UNDER_USD}</th>
               <td>
                 <Share v={fm.share_buys_under_1usd} />
               </td>
@@ -194,7 +499,7 @@ function FirstMinuteLine({ r, typical }: { r: LookupResult; typical: Core1Typica
               </td>
             </tr>
             <tr>
-              <th scope="row">Sub-cent buys (under $0.01)</th>
+              <th scope="row">Sub-cent buys (under ${SUB_CENT_USD})</th>
               <td>
                 <Share v={subShare} />
               </td>
@@ -214,69 +519,10 @@ function FirstMinuteLine({ r, typical }: { r: LookupResult; typical: Core1Typica
           </tbody>
         </table>
       )}
-      <LaunchTimeline strips={strips} />
-      <p className={s.muted}>
-        First transaction {fm.t0_epoch ? utc(fm.t0_epoch) : "--"}
-        {fm.transactions !== null && fm.transactions !== undefined && (
-          <>
-            ; <Int v={fm.transactions} /> successful transactions in the first 60 seconds
-          </>
-        )}
-        . Creator (fee payer of the first successful transaction):{" "}
-        {fm.creator ? (
-          <code className={s.addrInline} title={fm.creator}>
-            {fm.creator.slice(0, 4)}…{fm.creator.slice(-4)}
-          </code>
-        ) : (
-          "not known"
-        )}
-        ; first sell {fm.creator_sell_s === null || fm.creator_sell_s === undefined ? "not found in the first minute" : `at ${secText(fm.creator_sell_s)}`}.
-      </p>
+      <CreatorLine fm={fm} />
       {fm.note && <p className={s.muted}>{fm.note}</p>}
     </Line>
   );
-}
-
-const listed = (t: TopList | undefined): t is TopList => t?.status === "ok" && !!t.listed;
-
-function listPart(t: TopList, what: string): ReactNode {
-  return (
-    <>
-      <strong>
-        <Int v={t.pool_wallets} />
-      </strong>{" "}
-      of <Int v={t.listed} /> top {what}
-    </>
-  );
-}
-
-const missing = (t: TopList | undefined, what: string) =>
-  !t || t.status !== "ok" ? `no ${what} list is available` : `no top ${what} are listed`;
-
-/** "41 of 50 top traders and 1 of 28 top holders are pool wallets.", with a plain clause for a missing list. */
-function TopSentence({ traders, holders }: { traders?: TopList; holders?: TopList }) {
-  if (listed(traders) && listed(holders)) {
-    return (
-      <p>
-        {listPart(traders, "traders")} and {listPart(holders, "holders")} are pool wallets.
-      </p>
-    );
-  }
-  if (listed(traders)) {
-    return (
-      <p>
-        {listPart(traders, "traders")} are pool wallets; {missing(holders, "holders")}.
-      </p>
-    );
-  }
-  if (listed(holders)) {
-    return (
-      <p>
-        {listPart(holders, "holders")} are pool wallets; {missing(traders, "traders")}.
-      </p>
-    );
-  }
-  return <p className={s.muted}>No top traders or holders are listed for this token.</p>;
 }
 
 function TopListsLine({ r }: { r: LookupResult }) {
@@ -293,7 +539,9 @@ function TopListsLine({ r }: { r: LookupResult }) {
   const hp = tl.holders?.status === "ok" ? tl.holders.pool : null;
   return (
     <Line id="lk-top" title="Top traders and holders" source={src}>
-      <TopSentence traders={tl.traders} holders={tl.holders} />
+      <p>
+        <TopListsSentence traders={tl.traders} holders={tl.holders} />
+      </p>
       {tp && (
         <p>
           <PoolSentence pool={tp} what="top traders" />
@@ -320,7 +568,7 @@ function NameLine({ r }: { r: LookupResult }) {
     );
   }
   const c = nc.coin;
-  const coin = c ? `${c.name ?? c.id ?? "a listed coin"}${c.symbol ? ` (${c.symbol})` : ""}` : "";
+  const coin = c ? `${decoded(c.name) ?? c.id ?? "a listed coin"}${c.symbol ? ` (${decoded(c.symbol)})` : ""}` : "";
   let text: ReactNode = "No listed coin with this name or symbol.";
   if (nc.result === "borrowed" && c) {
     const what = nc.field === "both" ? "name and symbol" : nc.field === "symbol" ? "symbol" : "name";
@@ -435,7 +683,29 @@ function CopyButton({ text }: { text: string }) {
 
 const ORIGIN: Record<string, string> = { live: "Live lookup", static: "Saved snapshot", example: "Example, saved data" };
 
-/** One token's lookup result: five lines, each with its source, plus the first-minute timeline against core 1. */
+/** Card title: the token's name (and symbol), "Name hidden" when masked, or "No name on record". A static-host answer
+ *  carries no names (the snapshot files keep numbers only), so it says what the card is instead. */
+function Title({ r }: { r: LookupResult }) {
+  const ti = r.token_info;
+  const name = decoded(ti.name) || decoded(ti.symbol);
+  const sym = ti.name && ti.symbol && ti.symbol !== ti.name ? decoded(ti.symbol) : null;
+  if (name) {
+    return (
+      <>
+        {name}
+        {sym && <span className={s.symbol}> {sym}</span>}
+      </>
+    );
+  }
+  if (ti.name_masked) return <>Name hidden</>;
+  if (r.origin === "static") return <>Token in the dataset</>;
+  return <>No name on record</>;
+}
+
+/**
+ * One token's lookup result: a summary of what was observed, the first-minute timeline against a typical core 1
+ * launch, then the five detail lines, each with its source.
+ */
 export default function LookupCard({ result: r, typical }: { result: LookupResult; typical: Core1Typical | null }) {
   const ds = r.dataset;
   const chain = r.first_minute.source === "chain" || r.first_minute.source === "saved_chain_read";
@@ -444,14 +714,7 @@ export default function LookupCard({ result: r, typical }: { result: LookupResul
       <header className={s.cardHead}>
         <div className={s.headMain}>
           <h2 id="lk-title" className={s.cardTitle}>
-            {r.token_info.name ? (
-              <>
-                {r.token_info.name}
-                {r.token_info.symbol && <span className={s.symbol}> {r.token_info.symbol}</span>}
-              </>
-            ) : (
-              "Check result"
-            )}
+            <Title r={r} />
           </h2>
           {r.token_info.name_masked && (
             <p className={s.muted}>Name and symbol hidden: they contain a slur or explicit term. The address is unchanged.</p>
@@ -477,7 +740,9 @@ export default function LookupCard({ result: r, typical }: { result: LookupResul
           {r.origin && <span className={`${s.chip} ${s.chipDim}`}>{ORIGIN[r.origin] ?? r.origin}</span>}
         </div>
       </header>
-      <FirstMinuteLine r={r} typical={typical} />
+      <Summary r={r} />
+      <TimelineLead r={r} typical={typical} />
+      <FirstMinuteLine r={r} />
       <TopListsLine r={r} />
       <NameLine r={r} />
       <LiquidityLine r={r} />

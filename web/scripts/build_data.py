@@ -4,7 +4,7 @@ Run through `npm run build-data` (scripts/build-data.mjs finds Python), or direc
     <python> -I web/scripts/build_data.py [--derived DIR] [--out DIR]
 
 Reads (only what exists):
-    tokens.parquet       required; every column is exported, typed from the file's own schema
+    tokens.parquet       required; every column is exported (except DROP_TOKEN_COLS), typed from the file's own schema
     tokens_base.parquet  optional; adds pool_address and symbol (joined on token address)
     cores.parquet        optional; one row per core, all columns kept except HIDDEN_GROUP_COLS
     subcores.parquet     optional; one row per sub-core, same
@@ -68,6 +68,9 @@ CORE_COLS = ["stable_core_id", "core_id"]  # first one found in tokens.parquet i
 SUB_COL = "sub_core_id"
 BASE_EXTRA = ["pool_address", "symbol"]  # taken from tokens_base.parquet when tokens.parquet lacks them
 LAZY_STRING_FILE = {"pool_address": "pools.bin"}
+# Token columns not written: main_pool (the pool liquidity was read from) is used by the token check's server
+# (analysis/lookup_index.py reads it from data/derived), not by the browser; it was about half of strings.bin.
+DROP_TOKEN_COLS = {"main_pool"}
 SNAPSHOT_UTC = dt.datetime(2026, 12, 2, tzinfo=dt.timezone.utc)  # pool-record fetch date; ages are measured to it
 SNAPSHOT_NOTE = ("vol24_usd and reserve_usd come from pool records fetched 2026-12-02; "
                  "reserve_usd is the liquidity the pool reports, not verified.")
@@ -619,6 +622,8 @@ def main():
     bins = {}
     columns = []
     for name in tokens.column_names:
+        if name in DROP_TOKEN_COLS:
+            continue
         m = encode_column(name, tokens[name].combine_chunks(), n, bins, "tokens.parquet")
         if m:
             columns.append(m)

@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import LookupCard from "./LookupCard";
 import { isAddress, staticLookup } from "./static";
-import type { ExamplesFile, LookupError, LookupResult } from "./types";
+import type { ExampleToken, ExamplesFile, LookupError, LookupResult, RandomFile } from "./types";
 import { fact } from "@/lib/facts";
-import { PULL_DATE_TEXT } from "@/lib/rules";
+import { decodeEntities } from "@/lib/format";
+import { PULL_DATE_TEXT, TOP_LIST_POOL_MIN_WALLETS } from "@/lib/rules";
 import s from "./lookup.module.css";
 
 // Token lookup box: address input, three precomputed example chips, and the result card.
@@ -17,6 +18,9 @@ const ROUTE = "/api/lookup";
 // ({live: false}), so a static host answers it too, without a 404 in every visitor's console.
 const STATUS_ROUTE = "/api/lookup/status.json";
 const EXAMPLES = "/data/lookup_examples.json";
+// dataset tokens whose saved top lists hold TOP_LIST_POOL_MIN_WALLETS+ wallets of one pool (analysis/lookup_index.py)
+const RANDOM = "/data/lookup_random.json";
+const RANDOM_NOTE = `Random pick: a dataset token whose saved top lists hold ${TOP_LIST_POOL_MIN_WALLETS} or more wallets of one pool.`;
 const CLIENT_TIMEOUT_MS = 45_000;
 // Visitors of a static copy (no live route) read these; how to run the live route is in the README and /lookup/.
 const STATIC_STATUS = `This copy of the site answers the ${fact("dataset_tokens")} tokens in the dataset from the snapshot of ${PULL_DATE_TEXT}; it has no live read for other tokens.`;
@@ -57,6 +61,13 @@ async function callRoute(token: string | null, signal: AbortSignal): Promise<Rou
 
 const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 
+/** Chip text for an example: its name (or symbol) as the map ships it, else a plain stand-in. */
+function chipName(e: ExampleToken): string {
+  const n = e.name || e.symbol;
+  if (n) return decodeEntities(n);
+  return e.name_masked ? "Name hidden" : short(e.token);
+}
+
 /**
  * Paste any Solana token address and see what was observed: first-minute buyers and pool wallets, top lists, the name,
  * sellable liquidity and the last trading day. `compact` (for the landing) tightens spacing and leaves the URL alone.
@@ -69,6 +80,7 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
   const [live, setLive] = useState<Live>("checking");
   const [examples, setExamples] = useState<ExamplesFile | null>(null);
   const [examplesDone, setExamplesDone] = useState(false);
+  const [randomList, setRandomList] = useState<string[] | null>(null);
   const [view, setView] = useState<View>({ kind: "idle" });
   // seconds since the running lookup started (tagged with its start time, so a new lookup starts from 0)
   const [elapsed, setElapsed] = useState({ started: 0, s: 0 });
@@ -91,6 +103,10 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
       .then((d) => setExamples(d && Array.isArray(d.examples) ? d : null))
       .catch(() => undefined)
       .finally(() => setExamplesDone(true));
+    fetch(RANDOM, { signal: ctl.signal })
+      .then((r) => (r.ok ? (r.json() as Promise<RandomFile>) : null))
+      .then((d) => setRandomList(d && Array.isArray(d.tokens) && d.tokens.length ? d.tokens : null))
+      .catch(() => undefined);
     return () => ctl.abort();
   }, []);
 
@@ -103,7 +119,7 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
   }, [startedAt]);
 
   const run = useCallback(
-    async (raw: string) => {
+    async (raw: string, note?: string) => {
       const a = raw.trim();
       setFieldError(null);
       if (!a) {
@@ -120,7 +136,7 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
       const ex = examples?.examples.find((e) => e.token === a);
       if (ex) {
         abortRef.current?.abort();
-        setView({ kind: "result", result: { ...ex.result, origin: "example" } });
+        setView({ kind: "result", result: { ...ex.result, origin: "example" }, notice: note });
         return;
       }
       abortRef.current?.abort();
@@ -134,7 +150,7 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
         if (abortRef.current !== ctl) return;
         if (r.route && r.body) {
           setLiveBoth("available");
-          if (r.body.ok) setView({ kind: "result", result: { ...r.body, origin: "live" } });
+          if (r.body.ok) setView({ kind: "result", result: { ...r.body, origin: "live" }, notice: note });
           else
             setView({
               kind: "error",
@@ -146,7 +162,7 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
         setLiveBoth("missing");
         const st = await staticLookup(a);
         if (abortRef.current !== ctl) return;
-        if (st) setView({ kind: "result", result: st, notice: STATIC_NOTICE });
+        if (st) setView({ kind: "result", result: st, notice: note ? `${note} ${STATIC_NOTICE}` : STATIC_NOTICE });
         else
           setView({ kind: "error", message: STATIC_MISSING, mapHint: true });
       } catch {
@@ -232,16 +248,38 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
               type="button"
               className={s.exampleChip}
               aria-pressed={activeToken === e.token}
-              title={e.token}
+              title={`${chipName(e)} · ${e.token}`}
               onClick={() => {
                 setInput(e.token);
                 void run(e.token);
               }}
             >
-              {e.label}
-              <span className={s.exampleAddr}>{short(e.token)}</span>
+              <span className={s.exampleName}>{chipName(e)}</span>
+              <span className={s.exampleTag}>{e.tag ?? e.label}</span>
             </button>
           ))}
+        </div>
+      )}
+      {randomList && (
+        <div className={s.randomRow}>
+          <button
+            type="button"
+            className={s.randomBtn}
+            disabled={loading}
+            onClick={() => {
+              const others = randomList.filter((t) => t !== activeToken);
+              const t = others[Math.floor(Math.random() * others.length)];
+              if (!t) return;
+              setInput(t);
+              void run(t, RANDOM_NOTE);
+            }}
+          >
+            Try a random dataset token with pool wallets
+          </button>
+          <span className={s.randomNote}>
+            Picks a token whose saved top lists hold {TOP_LIST_POOL_MIN_WALLETS} or more wallets of one pool, so the result is
+            not one of the examples.
+          </span>
         </div>
       )}
 

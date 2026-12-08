@@ -1,3 +1,13 @@
+import {
+  ACTIVE_MIN_USD,
+  ACTIVE_WINDOW_LONG_DAYS,
+  ACTIVE_WINDOW_SHORT_DAYS,
+  PULL_DATE_TEXT,
+  SELLABLE_LOW_USD,
+  TOP_DEVS_COUNTED,
+  TOP_LINKING_WALLETS_CHECKED,
+} from "./rules";
+
 export function usd(v: number | null | undefined): string {
   if (v === null || v === undefined || Number.isNaN(v)) return "n/a";
   if (v === 0) return "$0";
@@ -49,29 +59,58 @@ export function utc(epochSec: number | null): string {
   return new Date(epochSec * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC";
 }
 
-// Display names for stat columns. Wording describes the number only.
-const LABELS: Record<string, string> = {
-  share_traded_24h: "share with 24h volume > 0 (2 Dec)",
-  share_zero_vol24: "share with zero 24h volume (2 Dec)",
-  vol24_missing: "24h volume missing",
-  vol24_usd_sum: "24h volume, sum (2 Dec)",
-  median_reserve_usd: "median reported reserve",
-  share_active_7d: "share with any trade in the 7 days before the pull (incl. under $1)",
-  share_active_30d: "share with any trade in the 30 days before the pull (incl. under $1)",
-  share_active_7d_1usd: "share with a $1+ day in the 7 days before the pull",
-  share_active_30d_1usd: "share with a $1+ day in the 30 days before the pull",
-  share_no_trades_1usd: "share with no $1+ day",
-  share_no_ohlcv: "share without daily candles",
-  median_life_minutes: "median life",
-  median_life_days: "median life in days (first to last $1+ day)",
-  share_no_trades: "share with no trades",
-  borrowed_name_count: "borrowed names",
-  median_age_days_at_snapshot: "median age at 2 Dec (days)",
-};
+/**
+ * Token names arrive with some HTML entities encoded ("Johnson &amp; Johnson"): decoded for display, up to two passes
+ * for text encoded twice. React escapes the result, so "<" and ">" stay text.
+ */
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const ENTITY = /&(#\d{1,7}|#x[0-9a-f]{1,6}|[a-z]{2,6});/gi;
+export function decodeEntities(s: string): string {
+  let out = s;
+  for (let pass = 0; pass < 2 && out.includes("&"); pass++) {
+    out = out.replace(ENTITY, (m, e: string) => {
+      if (e[0] === "#") {
+        const cp = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+        return cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : m;
+      }
+      return ENTITIES[e.toLowerCase()] ?? m;
+    });
+  }
+  return out;
+}
 
-export function humanize(key: string): string {
-  const k = key.replace(/_calc$/, "");
-  return LABELS[k] ?? k.replace(/_/g, " ");
+const PULL_SHORT = PULL_DATE_TEXT.replace(/ \d{4}$/, "");
+const SUBSCRIPT = "₀₁₂₃₄₅₆₇₈₉";
+
+/** USD for a stat (number-formatting skill): usdP, and under $0.001 a zero-subscript ($0.0₅15) with the full decimal. */
+export function usdStat(v: number): { text: string; full: string } {
+  const a = Math.abs(v);
+  if (a === 0 || a >= 0.001) return { text: usdP(v), full: usdP(v) };
+  const sign = v < 0 ? "-" : "";
+  let z = -Math.floor(Math.log10(a)) - 1; // zeros after the decimal point
+  let digits = Math.round(a * 10 ** (z + 2)); // two significant digits
+  if (digits >= 100) {
+    z -= 1;
+    digits = 10;
+  }
+  const d = String(digits).padStart(2, "0");
+  const sub = [...String(z)].map((c) => SUBSCRIPT[Number(c)]).join("");
+  return { text: `${sign}$0.0${sub}${d}`, full: `${sign}$0.${"0".repeat(z)}${d}` };
+}
+
+/** Share 0-1 as a percent with one decimal; a non-zero share under 0.1% as "<0.1%", never a false "0.0%". */
+export function shareStat(v: number): string {
+  if (v === 0) return "0%";
+  if (v === 1) return "100%";
+  if (v > 0 && v < 0.001) return "<0.1%";
+  if (v < 1 && v > 0.999) return ">99.9%"; // never a false "100.0%"
+  return `${(v * 100).toFixed(1)}%`;
+}
+
+/** Days with one decimal at most: "21 days", "28.7 days", "1 day". */
+export function daysStat(v: number): string {
+  const r = Math.round(v * 10) / 10;
+  return `${r.toLocaleString("en-US")} ${r === 1 ? "day" : "days"}`;
 }
 
 export function minutes(v: number | null | undefined): string {
@@ -81,17 +120,137 @@ export function minutes(v: number | null | undefined): string {
   return `${(v / 1440).toFixed(1)} days`;
 }
 
-/** Generic display for a stat value, guessing from the column name. */
+/** How a core / sub-core stat is shown. "hidden": internal (ids of older runs, flags, parameter echoes). */
+export type StatType = "share" | "count" | "days" | "minutes" | "usd" | "text" | "datetime" | "hidden";
+type StatSpec = { label: string; type: StatType };
+
+const D1 = `$${ACTIVE_MIN_USD}+`;
+// Every stat column the analysis writes today, by name (a _calc suffix is the same stat computed from the points).
+// Labels describe the number only.
+const STATS: Record<string, StatSpec> = {
+  linked_tokens: { label: "linked tokens", type: "count" },
+  vol24_usd_sum: { label: `24h volume, sum (${PULL_SHORT})`, type: "usd" },
+  vol24_missing: { label: "tokens without a 24h volume", type: "count" },
+  share_traded_24h: { label: `share with 24h volume above zero (${PULL_SHORT})`, type: "share" },
+  share_zero_vol24: { label: `share with zero 24h volume (${PULL_SHORT})`, type: "share" },
+  median_reserve_usd: { label: "median reported reserve", type: "usd" },
+  median_age_days: { label: `median age at ${PULL_SHORT}`, type: "days" },
+  median_age_days_at_snapshot: { label: `median age at ${PULL_SHORT}`, type: "days" },
+  first_created: { label: "first created", type: "datetime" },
+  last_created: { label: "last created", type: "datetime" },
+  created_earliest: { label: "first created", type: "datetime" },
+  created_latest: { label: "last created", type: "datetime" },
+  dex_mix: { label: "DEX mix", type: "text" },
+  top_dex: { label: "top DEX", type: "text" },
+  top_dex_name: { label: "top DEX", type: "text" },
+  top_dex_share: { label: "top DEX share", type: "share" },
+  top_dex_share_now: { label: "top DEX share", type: "share" },
+  n_dex: { label: "DEXes", type: "count" },
+  share_name_repeated: { label: "share whose name another token of the group also uses", type: "share" },
+  share_name_reused: { label: "share whose name another token of the group also uses", type: "share" },
+  token_info_tokens: { label: "tokens with a developer lookup", type: "count" },
+  token_info_coverage: { label: "share with a developer lookup", type: "share" },
+  distinct_dev_addresses: { label: "distinct developer addresses (looked-up tokens)", type: "count" },
+  share_with_dev_address: { label: "looked-up tokens with a developer address", type: "share" },
+  top3_dev_share: { label: `looked-up tokens made by the top ${TOP_DEVS_COUNTED} developers`, type: "share" },
+  top_dev_tokens: { label: "tokens made by the most frequent developer", type: "count" },
+  top20_wallet_inside_share: {
+    label: `top linking wallets (up to ${TOP_LINKING_WALLETS_CHECKED}): share of their tokens in this group`,
+    type: "share",
+  },
+  share_active_7d: { label: `share with any trade in the ${ACTIVE_WINDOW_SHORT_DAYS} days before the pull (incl. under $${ACTIVE_MIN_USD})`, type: "share" },
+  share_active_30d: { label: `share with any trade in the ${ACTIVE_WINDOW_LONG_DAYS} days before the pull (incl. under $${ACTIVE_MIN_USD})`, type: "share" },
+  share_active_7d_1usd: { label: `share with a ${D1} day in the ${ACTIVE_WINDOW_SHORT_DAYS} days before the pull`, type: "share" },
+  share_active_30d_1usd: { label: `share with a ${D1} day in the ${ACTIVE_WINDOW_LONG_DAYS} days before the pull`, type: "share" },
+  share_no_trades: { label: "share with no trades", type: "share" },
+  share_no_trades_1usd: { label: `share with no ${D1} day`, type: "share" },
+  share_no_ohlcv: { label: "share without daily candles", type: "share" },
+  median_life_days: { label: `median life (first to last ${D1} day)`, type: "days" },
+  median_life_minutes: { label: "median life", type: "minutes" },
+  median_active_days_1usd: { label: `median days with ${D1} of trading`, type: "days" },
+  median_vol_lifetime_usd: { label: "median lifetime volume", type: "usd" },
+  median_quote_liquidity_usd: { label: "median sellable liquidity (SOL, USDC or USDT side)", type: "usd" },
+  share_quote_liquidity_lt_100usd: { label: `share with sellable liquidity under $${SELLABLE_LOW_USD}`, type: "share" },
+  borrowed_name_count: { label: "borrowed names", type: "count" },
+  share_borrowed_name: { label: "share with a borrowed name", type: "share" },
+  launch_sample_tokens: { label: "tokens sampled for the launch-day span", type: "count" },
+  median_launch_span_minutes: { label: "median launch-day trading span", type: "minutes" },
+  share_recent_trades_under_1usd: { label: `sampled tokens' last-24h trades under $${ACTIVE_MIN_USD}`, type: "share" },
+  // internal: the core id of an earlier run, a lookup-complete flag, a flag the sub-core list already shows, the size
+  // of the top-wallet check (a parameter), the former core id (stated in a sentence above the table)
+  main_v1_core: { label: "", type: "hidden" },
+  dev_lookup_full: { label: "", type: "hidden" },
+  has_sub_cores: { label: "", type: "hidden" },
+  top20_wallets: { label: "", type: "hidden" },
+  former_core_id: { label: "", type: "hidden" },
+  centre_x: { label: "", type: "hidden" },
+  centre_y: { label: "", type: "hidden" },
+};
+
+/** Same stat under two names (an older and a newer analysis step): the second is left out when the values agree. */
+export const STAT_TWINS: Record<string, string> = {
+  share_name_reused: "share_name_repeated",
+  top_dex_name: "top_dex",
+  top_dex_share_now: "top_dex_share",
+};
+
+const base = (key: string) => key.replace(/_calc$/, "");
+
+/** The column's display spec, or null for a column this code does not know (shown under "Other fields"). */
+export function statSpec(key: string): StatSpec | null {
+  return STATS[base(key)] ?? null;
+}
+
+export function humanize(key: string): string {
+  const k = base(key);
+  return STATS[k]?.label || k.replace(/_/g, " ");
+}
+
+/** Type of a column: its spec, else guessed from the name (shares first, then days, minutes, USD). */
+function statType(key: string, v: number): StatType {
+  const spec = statSpec(key);
+  if (spec) return spec.type;
+  const k = key.toLowerCase();
+  if ((k.includes("share") || k.includes("coverage") || k.includes("frac")) && v >= 0 && v <= 1) return "share";
+  if (/(^|_)days?(_|$)/.test(k)) return "days";
+  if (k.includes("minutes")) return "minutes";
+  if (k.includes("usd")) return "usd";
+  if (/(^|_)(n|count|tokens|wallets)(_|$)/.test(k)) return "count";
+  return "text";
+}
+
+/** A stat value for display: text, plus the full value for a title / aria-label when the text is rounded. */
+export function statDisplay(key: string, v: unknown): { text: string; full?: string } {
+  if (v === null || v === undefined || (typeof v === "number" && !Number.isFinite(v))) return { text: "n/a" };
+  if (typeof v === "number") {
+    switch (statType(key, v)) {
+      case "share":
+        return { text: v >= 0 && v <= 1 ? shareStat(v) : String(v), full: String(v) };
+      case "days":
+        return { text: daysStat(v), full: String(v) };
+      case "minutes":
+        return { text: minutes(v), full: `${v} min` };
+      case "usd": {
+        const u = usdStat(v);
+        return { text: u.text, full: u.full === u.text ? String(v) : u.full };
+      }
+      case "count":
+        return { text: Number.isInteger(v) ? int(v) : String(+v.toFixed(1)) };
+      default:
+        return { text: Number.isInteger(v) ? int(v) : String(+v.toPrecision(4)), full: String(v) };
+    }
+  }
+  if (typeof v === "string" && statSpec(key)?.type === "datetime") {
+    const m = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/.exec(v);
+    return { text: m ? `${m[1]} ${m[2]} UTC` : v };
+  }
+  return { text: fmtStat(key, v) };
+}
+
+/** Generic display for a stat value (strings, booleans, lists); numbers go through statDisplay. */
 export function fmtStat(key: string, v: unknown): string {
   if (v === null || v === undefined) return "n/a";
-  if (typeof v === "number") {
-    const k = key.toLowerCase();
-    if (k.includes("minutes")) return minutes(v);
-    if (k.includes("usd")) return usd(v);
-    if (k.includes("share") || k.includes("coverage") || k.includes("frac")) return v <= 1 && v >= 0 ? pct(v) : String(v);
-    if (Number.isInteger(v)) return int(v);
-    return Math.abs(v) >= 100 ? int(v) : v.toPrecision(3);
-  }
+  if (typeof v === "number") return statDisplay(key, v).text;
   if (typeof v === "boolean") return v ? "yes" : "no";
   if (typeof v === "string") {
     if (/^\d{4}-\d{2}-\d{2}T/.test(v)) return v.slice(0, 16).replace("T", " ") + " UTC";

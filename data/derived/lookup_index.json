@@ -6,16 +6,24 @@
  "confirmed_cores": [
   3,
   5,
+  9,
   15,
+  16,
+  17,
+  22,
   39,
   56
  ],
- "pool_wallet_rows": 5328,
- "tokens_with_trader_pool_wallets": 8613,
- "tokens_with_holder_pool_wallets": 5317,
- "read_tokens_in_static": 260,
+ "pool_wallet_rows": 10718,
+ "tokens_with_trader_pool_wallets": 11984,
+ "tokens_with_holder_pool_wallets": 6054,
+ "read_tokens_in_static": 775,
  "static_files": 64,
- "static_bytes_total": 7540426,
- "static_bytes_max": 128165,
- "data_version": "1796765897-1796765897-1796765897-1796765897-1796766581"
+ "static_bytes_total": 8248665,
+ "static_bytes_max": 143245,
+ "data_version": "1796772013-1796772013-1796772013-1796772013-1796772757-1796772213",
+ "random_eligible": 5996,
+ "random_written": 1000,
+ "random_with_saved_first_minute": 45,
+ "random_bytes": 47126
 }

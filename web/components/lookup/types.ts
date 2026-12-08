@@ -168,9 +168,34 @@ export type Core1Typical = {
   picked_by: string;
 };
 
+export type ExampleToken = {
+  /** older files: the whole chip text */
+  label: string;
+  /** short plain tag: "pool launch", "borrowed name", "general crowd" */
+  tag?: string;
+  /** name and symbol as the map ships them (masked at build time); null when masked or missing */
+  name?: string | null;
+  symbol?: string | null;
+  name_masked?: boolean;
+  core_id?: number;
+  token: string;
+  picked_by: string;
+  result: LookupResult;
+};
+
 export type ExamplesFile = {
   schema: number;
   generated_at: string;
   core1_typical: Core1Typical | null;
-  examples: { label: string; token: string; picked_by: string; result: LookupResult }[];
+  examples: ExampleToken[];
+};
+
+/** web/public/data/lookup_random.json (analysis/lookup_index.py): dataset tokens with pool wallets in their top lists. */
+export type RandomFile = {
+  schema: number;
+  rule: string;
+  min_pool_wallets: number;
+  eligible: number;
+  seed: number;
+  tokens: string[];
 };

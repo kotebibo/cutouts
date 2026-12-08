@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Dataset, GroupRow } from "@/lib/data";
 import { ageDaysAtPull, type ViewCounts } from "@/lib/age";
-import { fmtStat, humanize, int, pct, usd, utc } from "@/lib/format";
+import { STAT_TWINS, humanize, int, pct, statDisplay, statSpec, usd, utc } from "@/lib/format";
+import { fact, factValue } from "@/lib/facts";
 import {
   CONFIDENCE_HELP,
   borrowedCount,
@@ -23,7 +24,15 @@ import { activityText, borrowedCoinId, borrowedText, liquidity } from "@/lib/tok
 import ConfidenceBadge from "./ConfidenceBadge";
 import LaunchSection from "./LaunchSection";
 import FamilySection from "./FamilySection";
-import { HUB_CUTOFF_HIGH, HUB_CUTOFF_LOW, PULL_DATE_TEXT, RECENT_DAYS, SHUFFLE_PERCENTILE, SHUFFLES } from "@/lib/rules";
+import {
+  HUB_CUTOFF_HIGH,
+  HUB_CUTOFF_LOW,
+  PULL_DATE_TEXT,
+  RECENT_DAYS,
+  SELLABLE_LOW_USD,
+  SHUFFLE_PERCENTILE,
+  SHUFFLES,
+} from "@/lib/rules";
 
 type Props = {
   ds: Dataset;
@@ -54,6 +63,57 @@ const GROUP_SKIP = new Set([
   "related", "related_cores", "share_active_7d_1usd", "borrowed_name_count", "borrowed_name_count_calc",
   "absorbed_core_ids", "former_core_id", "launch", "family",
 ]);
+
+/** One stat row: the label from lib/format (raw name for a column it does not know) and the value typed by column. */
+function StatRow({ k, v }: { k: string; v: unknown }) {
+  const d = statDisplay(k, v);
+  const sub = d.full !== undefined && /[₀-₉]/.test(d.text);
+  return (
+    <tr>
+      <th>{humanize(k)}</th>
+      <td className="sv" title={d.full}>
+        <span aria-label={sub ? d.full : undefined}>{d.text}</span>
+      </td>
+    </tr>
+  );
+}
+
+/** The same stat stored under a second name with the same value (left out). */
+const isTwin = (g: GroupRow, k: string, v: unknown) => {
+  const t = STAT_TWINS[k.replace(/_calc$/, "")];
+  return t !== undefined && t in g && g[t] === v;
+};
+
+/**
+ * Core 12's reported against sellable liquidity and its borrowed names, from lib/facts.json (the analysis report's
+ * numbers). Shown in the panel of the borrowed-names core.
+ */
+function BorrowedCoreLiquidity() {
+  return (
+    <div className="liq-story">
+      <div className="sub-title">Reported and sellable liquidity</div>
+      <div className="big-stats liq-stats">
+        <div>
+          <b>{fact("core12_reported_reserve")}</b>
+          <span>median reported reserve</span>
+        </div>
+        <div>
+          <b>{fact("core12_sellable")}</b>
+          <span>median on the SOL, USDC or USDT side</span>
+        </div>
+        <div>
+          <b>{fact("core12_sellable_under_100")}</b>
+          <span>of its tokens under ${SELLABLE_LOW_USD} on that side</span>
+        </div>
+      </div>
+      <p className="small liq-text">
+        The reported reserve counts both sides of a token&apos;s pools; a seller of the token is paid out of the SOL, USDC or
+        USDT side. {fact("borrowed_core_count")} of this core&apos;s tokens use the name or symbol of an established coin
+        listed on CoinGecko, at a different address. <a href="/methods/#liquidity">About reported and sellable liquidity</a>
+      </p>
+    </div>
+  );
+}
 
 /** Day-like column as YYYY-MM-DD (timestamps) or as given (strings); null when the column is absent. */
 function dayText(ds: Dataset, col: string, i: number): string | null {
@@ -372,9 +432,15 @@ function GroupSection({
   );
   const subsHaveConfidence = useMemo(() => ds.subcores.some((s) => s.confidence !== undefined), [ds]);
   const fileSet = new Set(fileCols);
-  const entries = Object.entries(g).filter(([k]) => !GROUP_SKIP.has(k) && !hiddenStat(k));
-  const fromFile = entries.filter(([k]) => fileSet.has(k));
-  const computed = entries.filter(([k]) => !fileSet.has(k));
+  const entries = Object.entries(g).filter(
+    ([k, v]) => !GROUP_SKIP.has(k) && !hiddenStat(k) && statSpec(k)?.type !== "hidden" && !isTwin(g, k, v),
+  );
+  // columns this code has a label and a type for; any other (added by a later analysis) goes in a fold
+  const known = entries.filter(([k]) => statSpec(k) !== null);
+  const other = entries.filter(([k]) => statSpec(k) === null);
+  const fromFile = known.filter(([k]) => fileSet.has(k));
+  const computed = known.filter(([k]) => !fileSet.has(k));
+  const borrowedCore = kind === "core" && g.id === factValue("borrowed_core");
   const desc = groupDesc(g);
   const merged = mergedInto(g);
   const parent = kind === "sub" && g.core_id ? g.core_id : null;
@@ -486,6 +552,7 @@ function GroupSection({
           </button>
         </p>
       )}
+      {borrowedCore && <BorrowedCoreLiquidity />}
       {kind === "core" && <LaunchSection ds={ds} g={g} onSelectCore={onSelectCore} />}
       {kind === "core" && onSelectFamily && (
         <FamilySection ds={ds} g={g} onSelectCore={onSelectCore} family={family} onSelectFamily={onSelectFamily} />
@@ -546,10 +613,7 @@ function GroupSection({
         <table className="kv">
           <tbody>
             {fromFile.map(([k, v]) => (
-              <tr key={k}>
-                <th>{humanize(k)}</th>
-                <td>{fmtStat(k, v)}</td>
-              </tr>
+              <StatRow key={k} k={k} v={v} />
             ))}
           </tbody>
         </table>
@@ -561,13 +625,22 @@ function GroupSection({
       <table className="kv">
         <tbody>
           {computed.map(([k, v]) => (
-            <tr key={k}>
-              <th>{humanize(k)}</th>
-              <td>{fmtStat(k, v)}</td>
-            </tr>
+            <StatRow key={k} k={k} v={v} />
           ))}
         </tbody>
       </table>
+      {other.length > 0 && (
+        <details className="other-fields">
+          <summary>Other fields ({other.length})</summary>
+          <table className="kv">
+            <tbody>
+              {other.map(([k, v]) => (
+                <StatRow key={k} k={k} v={v} />
+              ))}
+            </tbody>
+          </table>
+        </details>
+      )}
       {subs.length > 0 && onSelectSub && (
         <>
           <div className="sub-title">Sub-cores ({subs.length})</div>

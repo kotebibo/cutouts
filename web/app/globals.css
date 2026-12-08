@@ -581,6 +581,46 @@ button.link:hover {
   color: var(--dim);
   font-size: 11px;
 }
+.kv td.sv {
+  font-variant-numeric: tabular-nums;
+}
+/* borrowed-names core: reported against sellable liquidity (three numbers that can be long, so the row wraps) */
+.liq-story {
+  margin: 10px 0 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--panel-2);
+}
+.liq-story .sub-title {
+  margin-top: 0;
+}
+.liq-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  margin: 6px 0;
+}
+.liq-stats div:first-child {
+  grid-column: 1 / -1;
+}
+.liq-stats b {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.liq-text {
+  margin: 4px 0 0;
+  color: var(--text-2);
+}
+.other-fields {
+  margin: 6px 0;
+}
+.other-fields summary {
+  cursor: pointer;
+  color: var(--link);
+  font-size: 12px;
+}
 .sub-title {
   margin-top: 10px;
   font-size: 11px;
@@ -1233,6 +1273,46 @@ button.link.inline {
   margin: 0;
   color: var(--text);
   font-variant-numeric: tabular-nums;
+}
+/* methods: small comparison tables (the held-out check) */
+.doc-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 12px;
+}
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.doc-table caption {
+  text-align: left;
+  color: var(--dim);
+  font-size: 13px;
+  padding-bottom: 6px;
+}
+.doc-table th,
+.doc-table td {
+  padding: 6px 10px 6px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.doc-table thead th {
+  font-weight: 500;
+  color: var(--dim);
+  font-size: 13px;
+  text-align: right;
+}
+.doc-table tbody th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--text-2);
+}
+.doc-table td {
+  text-align: right;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .bot-rows {
   list-style: none;

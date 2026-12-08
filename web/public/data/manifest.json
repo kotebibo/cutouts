@@ -1,6 +1,6 @@
 {
- "version": "a793b85a16eb",
- "generated_utc": "2026-12-08T21:50:32+00:00",
+ "version": "c92e73e7e338",
+ "generated_utc": "2026-12-08T23:32:43+00:00",
  "rows": 50000,
  "snapshot_note": "vol24_usd and reserve_usd come from pool records fetched 2026-12-02; reserve_usd is the liquidity the pool reports, not verified.",
  "masking": {
@@ -32,7 +32,6 @@
   "life_days_1usd",
   "vol_24h_before_pull_approx_usd",
   "last_trade_day_any",
-  "main_pool",
   "quote_side_token",
   "quote_liquidity_usd",
   "liquidity_flag",
@@ -591,18 +590,6 @@
    "file": "points.bin",
    "offset": 3900000,
    "byte_length": 200000
-  },
-  {
-   "name": "main_pool",
-   "source": "tokens.parquet",
-   "kind": "str",
-   "file": "strings.bin",
-   "offsets_offset": 3155856,
-   "offsets_dtype": "uint32",
-   "offsets_unit": "utf16",
-   "bytes_offset": 3355864,
-   "bytes_length": 2197328,
-   "distinct": 49998
   },
   {
    "name": "quote_side_token",
@@ -1165,10 +1152,10 @@
    "source": "tokens_base.parquet",
    "kind": "str",
    "file": "strings.bin",
-   "offsets_offset": 5553192,
+   "offsets_offset": 3155856,
    "offsets_dtype": "uint32",
    "offsets_unit": "utf16",
-   "bytes_offset": 5753200,
+   "bytes_offset": 3355864,
    "bytes_length": 283061,
    "distinct": 22897
   }
@@ -1176,26 +1163,26 @@
  "outputs": {
   "cores.json": {
    "rows": 136,
-   "bytes": 418776
+   "bytes": 419122
   },
   "wallet_pools.csv": {
-   "rows": 5329,
-   "bytes": 324284
+   "rows": 10719,
+   "bytes": 645850
   },
   "wallet_pools_dictionary.md": {
    "rows": null,
-   "bytes": 1488
+   "bytes": 1504
   },
   "launch.json": {
    "rows": 2,
-   "bytes": 1055
+   "bytes": 1078
   },
   "subcores.json": {
    "rows": 354,
    "bytes": 616895
   },
   "strings.bin": {
-   "bytes": 6036261,
+   "bytes": 3638925,
    "rows": 50000
   },
   "points.bin": {
@@ -1351,8 +1338,8 @@
   },
   "launch_cores": {
    "file": "data/derived/launch_cores.parquet",
-   "modified_utc": "2026-12-08T21:38:17+00:00",
-   "bytes": 21592,
+   "modified_utc": "2026-12-08T23:20:13+00:00",
+   "bytes": 22079,
    "rows": 136,
    "columns": [
     "tokens_read",
@@ -1384,7 +1371,7 @@
   },
   "families": {
    "file": "data/derived/families.parquet",
-   "modified_utc": "2026-12-08T21:38:27+00:00",
+   "modified_utc": "2026-12-08T23:20:15+00:00",
    "bytes": 3413,
    "rows": 64,
    "columns": [
@@ -1396,33 +1383,35 @@
   },
   "wallet_pools.csv": {
    "file": "data/derived/wallet_pools.csv",
-   "modified_utc": "2026-12-08T21:38:17+00:00",
-   "bytes": 324284,
-   "rows": 5329,
+   "modified_utc": "2026-12-08T23:20:13+00:00",
+   "bytes": 645850,
+   "rows": 10719,
    "columns": []
   },
   "wallet_pools_dictionary.md": {
    "file": "data/derived/wallet_pools_dictionary.md",
-   "modified_utc": "2026-12-08T21:38:17+00:00",
-   "bytes": 1488,
+   "modified_utc": "2026-12-08T23:20:13+00:00",
+   "bytes": 1504,
    "rows": null,
    "columns": []
   },
   "launch_hist": {
    "file": "data/derived/launch_hist.json",
-   "modified_utc": "2026-12-08T21:38:17+00:00",
-   "bytes": 9541,
-   "rows": 37,
+   "modified_utc": "2026-12-08T23:20:13+00:00",
+   "bytes": 10746,
+   "rows": 41,
    "columns": [
     "1",
     "10",
     "11",
+    "12",
     "13",
     "14",
     "15",
     "16",
     "17",
     "18",
+    "19",
     "20",
     "21",
     "22",
@@ -1431,6 +1420,7 @@
     "3",
     "35",
     "39",
+    "4",
     "40",
     "42",
     "43",
@@ -1443,6 +1433,7 @@
     "58",
     "6",
     "69",
+    "7",
     "72",
     "74",
     "8",

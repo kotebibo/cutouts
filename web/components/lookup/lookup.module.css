@@ -121,9 +121,49 @@
 .exampleChip[aria-pressed="true"] {
   border-color: var(--accent);
 }
-.exampleAddr {
-  font: 11.5px ui-monospace, "Cascadia Mono", Consolas, monospace;
+.exampleName {
+  max-width: 18ch;
+  overflow: hidden;
+  text-overflow: ellipsis; /* a name, not a number: the full name is in the chip's title */
+  white-space: nowrap;
+  color: var(--text);
+}
+.exampleTag {
+  font-size: 12px;
+  color: var(--text-2);
+}
+.randomRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.randomBtn {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px dashed var(--accent);
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+.randomBtn:hover:not(:disabled) {
+  background: var(--panel-2);
+}
+.randomBtn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.randomBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.randomNote {
+  font-size: 12px;
   color: var(--dim);
+  max-width: 60ch;
 }
 .message {
   border: 1px solid var(--line);
@@ -290,6 +330,25 @@ a.chip:hover {
   color: var(--dim);
 }
 
+/* the summary: what was observed, in plain numbers, first thing under the header */
+.summary {
+  padding: 12px 16px 12px 13px;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--panel-2);
+}
+.card .summary p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+  max-width: 78ch;
+  text-wrap: pretty;
+}
+.card .summary strong {
+  font-weight: 650;
+}
+
 .line {
   padding: 14px 16px 10px;
   border-bottom: 1px solid var(--line);
@@ -335,6 +394,10 @@ a.chip:hover {
 }
 .pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* four first-minute tiles: one row on a wide card, two by two on a narrow one */
+.stats4 {
+  grid-template-columns: repeat(auto-fill, minmax(max(150px, calc((100% - 24px) / 4)), 1fr)); /* at most four */
 }
 .stat {
   margin: 0;
@@ -537,6 +600,9 @@ a.chip:hover {
 @media (max-width: 560px) {
   .stats {
     grid-template-columns: 1fr;
+  }
+  .stats.stats4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .inputRow {
     flex-direction: column;

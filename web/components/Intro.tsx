@@ -8,12 +8,12 @@ import { fact, factValue } from "@/lib/facts";
 import { int, usdP } from "@/lib/format";
 import { DISCLAIMER } from "@/lib/dataset";
 import { BADGE_LABEL, POOLS_CSV, POOLS_DICT, type LaunchDoc } from "@/lib/launch";
-import { BADGE_MEDIAN_BUY_MAX_USD, LAUNCH_WINDOW_S } from "@/lib/rules";
+import { BADGE_MEDIAN_BUY_MAX_USD, LAUNCH_WINDOW_S, SELLABLE_LOW_USD } from "@/lib/rules";
 
 const KEY = "tokenmap.intro";
 
 const LEDE_1 =
-  "This check shows whether a token's first-minute buyers and top wallets belong to wallet pools: wallets seen together across many token launches.";
+  "This check shows whether a token's first-minute buyers and top wallets belong to wallet pools: wallets seen together across launches of the same core.";
 const LEDE_2 = `The map is the evidence: each dot is one of ${fact("dataset_tokens")} Solana tokens, and tokens sit close together when the same wallets trade or hold them.`;
 
 type Load = { state: "loading" } | { state: "ready"; doc: LaunchDoc } | { state: "error"; message: string };
@@ -175,9 +175,12 @@ export default function Intro() {
                 doc && <li className="dim">No core has the {BADGE_LABEL.confirmed} badge in this build.</li>
               )}
               <li>
-                <a href={`#c=${borrowedId}`}>Core {borrowed}</a> <span className="start-tag">borrowed names</span>
+                <a href={`#c=${borrowedId}`}>Core {borrowed}</a> <span className="start-tag">borrowed names, reported vs sellable</span>
                 <span className="start-sub">
-                  {fact("borrowed_core_count")} of its tokens carry the name or symbol of a large CoinGecko coin, at a different address.
+                  Median reported reserve {fact("core12_reported_reserve")} against a median {fact("core12_sellable")} on the SOL, USDC
+                  or USDT side; {fact("core12_sellable_under_100")} of its tokens have under ${SELLABLE_LOW_USD} there.{" "}
+                  {fact("borrowed_core_count")} of its tokens use the name or symbol of an established coin, at a different
+                  address.
                 </span>
               </li>
               {ref && (

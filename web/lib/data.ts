@@ -1,5 +1,8 @@
 // Loads and decodes the static files written by scripts/build_data.py (see that file for the layout).
 import { RECENT_FROM_SEC } from "./age";
+import { decodeEntities } from "./format";
+
+const DECODED_COLUMNS = new Set(["name", "symbol"]);
 
 export type ColKind = "num" | "int" | "bool" | "time" | "dict" | "str";
 
@@ -243,6 +246,8 @@ export class Dataset {
       const text = new TextDecoder().decode(new Uint8Array(buf, c.bytes_offset!, c.bytes_length!));
       const arr = new Array<string>(this.n);
       for (let i = 0; i < this.n; i++) arr[i] = text.slice(offs[i], offs[i + 1]);
+      // some names and symbols arrive HTML-encoded ("Johnson &amp; Johnson"): decoded once here for panel, search and labels
+      if (DECODED_COLUMNS.has(c.name)) for (let i = 0; i < this.n; i++) if (arr[i].includes("&")) arr[i] = decodeEntities(arr[i]);
       this.strings.set(c.name, arr);
     }
     this.addressIndex = null;

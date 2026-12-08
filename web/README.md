@@ -5,7 +5,7 @@ pool listing still returned, with their tokens placed by shared wallets (force-d
 Pools with no recent trades drop out of the listing, so tokens that stopped trading long ago are under-represented and those aged 80 to
 90 days are over-represented. The site uses the same wording (`lib/dataset.ts`). Next.js (App Router, static export) and deck.gl
 (`OrthographicView`, `ScatterplotLayer`, `TextLayer` with `CollisionFilterExtension`).
-The map has no backend: everything it shows comes from the files in `public/data/`. The token check asks `/api/lookup` on the local server (`scripts/serve.mjs`) for a live read; on a static host it answers dataset tokens from `public/data/lookup_static/`.
+The map has no backend: everything it shows comes from the files in `public/data/`. The token check asks `/api/lookup` on the local server (`scripts/serve.mjs`) for a live read; on a static host it answers dataset tokens from `public/data/lookup_static/`. Its example chips come from `public/data/lookup_examples.json` (`analysis/lookup_examples.py`; names as the map ships them, already masked) and its "Try a random dataset token with pool wallets" button from `public/data/lookup_random.json` (`analysis/lookup_index.py`: a seeded sample of 1,000 dataset tokens whose saved top lists hold 5 or more wallets of one pool, addresses only).
 
 ## Build the data and run the site locally
 
@@ -39,7 +39,7 @@ from the files themselves and skips whatever is missing, so new analysis columns
 
 | Input (in `data/derived/`) | Used for |
 |---|---|
-| `tokens.parquet` (required) | Every column is exported. Needs `token_address`, `x`, `y`. The core column is `stable_core_id` (or `core_id`). `sub_core_id` turns on the sub-core colour mode. |
+| `tokens.parquet` (required) | Every column is exported except `main_pool` (the token check's server reads it from `data/derived`; it was about half of `strings.bin`). Needs `token_address`, `x`, `y`. The core column is `stable_core_id` (or `core_id`). `sub_core_id` turns on the sub-core colour mode. |
 | `tokens_base.parquet` (optional) | `pool_address` (for GeckoTerminal pool links) and `symbol`, joined on token address |
 | `cores.parquet` (optional) | One row per core, keyed by `core_id`. `label` and every stat column are shown in the core panel, except `share_older` / `share_older_1usd`, which are not written (see below). |
 | `subcores.parquet` (optional) | One row per sub-core, keyed by `sub_core_id`, same treatment (`parent_core_id` links it to its core) |
