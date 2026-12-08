@@ -3,7 +3,7 @@
 Status: todo, running, done, failed, skipped. One line of result each. Resume from the first task that is not done.
 Site name: Cutouts (given by the owner at 02:40; was Token Map).
 
-EXTRAS (02:20, from the owner): X1-X4 in order, only after every other task is done and verified; do not start one that cannot be finished.
+EXTRAS (02:20, from the owner): X1-X4 in order; do not start one that cannot be finished. 03:20: the owner said not to wait on blockers, so the extras run in parallel (an agent builds them in new files, then integrates after the judge-fix agent finishes).
 
 FRAMING (01:45, from the owner): the product is a check for bought crowds, with the map as its evidence. Vocabulary: wallet pool, pool wallets, sub-cent buys. Never say a crowd was bought about a specific token; say what was observed. "Holder and buy counts can be bought" allowed on landing and methods only. Task 4's card is replaced by B; Task 5's order by C.
 
@@ -18,8 +18,8 @@ FRAMING (01:45, from the owner): the product is a check for bought crowds, with 
 | 6 | Methods page, linked from every page | done | /methods with all sections, required sentence + clarifying line, bot rows, linked from header on every page |
 | 7 | Numbers audit script, npm run verify | done (final run at end) | analysis/n8_verify.py via npm run verify: facts, data rebuild, launch rows, page numbers; research/numbers-audit.md; only the moving RPC count fails until the chain read ends |
 | 8 | README and reproducibility, clean-copy test | done | README + .env.example; clean clone (readme-test/repo) followed step by step: found and fixed a missing psutil and a fixed D:\gecko root; verify then fails only on the RPC count until the final commit |
-| 9 | Quality loop (up to 5 rounds) | running | QA agent rounds (lint setup, headless flows, screenshots research/screens/round-N, research/qa-round-N.md) |
-| 10 | Judge review loop (up to 3 rounds) | todo | |
+| 9 | Quality loop (up to 5 rounds) | done | 3 rounds (stopped: round 3 nothing above minor); lint added; 88 of 88 headless checks; map shown 638 ms (was 2,291); research/qa-round-1..3.md, screens round-1..3 |
+| 10 | Judge review loop (up to 3 rounds) | running | round 1 review done (research/judge-round-1.md; scores 4/8/5/7/5); doc fixes done; site fixes by agent; held-out check added |
 | 11 | Drafts in docs/drafts/ | todo | |
 | 12 | Fee comparison check | done | cut: no batch of tokens launched 27 Nov-2 Dec exists (re-test windows are 28 Oct, 3 Oct, 11 Sep; sample ends at tokens created 25 Nov); site/drafts to be checked for mentions |
 | A | Framing: wallet pools of confirmed cores (linking wallets, seen buying at launch or not yet), CSV + dictionary | running | n2_launch_cores.py writes wallet_pools.csv/.parquet + dictionary; first pass 5,328 pool wallets in 5 cores, 2,672 seen at launch; recompute when task 1 ends |
@@ -29,10 +29,10 @@ FRAMING (01:45, from the owner): the product is a check for bought crowds, with 
 | E | Framing: one-day census (last; probe 50 pools first; 10,000 CoinGecko calls) | todo | |
 | F | Framing: rewrite drafts and judge review | todo | (tasks 10 and 11 follow the new framing) |
 | 13 | NIGHT-REPORT.md, then Tasks 9 and 10 once more if time remains | todo | |
-| X1 | Extra (only after all tasks done and verified): wallet history line on the card + wallet page | todo | |
-| X2 | Extra: evidence links for every number on the card (Solscan tx, GeckoTerminal pool, map) or "not enough data" with why | todo | |
-| X3 | Extra: replay of the launch timeline (60 s in about 8 s, running counts), on the 3 landing examples | todo | |
-| X4 | Extra: share card 1200x675 per lookup (name, three headline numbers, timeline, site name), social preview, copy image | todo | |
+| X1 | Extra (only after all tasks done and verified): wallet history line on the card + wallet page | running | extras agent, phase 1 (new files), integration after the judge fixes |
+| X2 | Extra: evidence links for every number on the card (Solscan tx, GeckoTerminal pool, map) or "not enough data" with why | running | extras agent, phase 1 (new files), integration after the judge fixes |
+| X3 | Extra: replay of the launch timeline (60 s in about 8 s, running counts), on the 3 landing examples | running | extras agent, phase 1 (new files), integration after the judge fixes |
+| X4 | Extra: share card 1200x675 per lookup (name, three headline numbers, timeline, site name), social preview, copy image | running | extras agent, phase 1 (new files), integration after the judge fixes |
 
 ## Skills plan (added at the owner's request, 01:05)
 | Task | Skills | Why |
@@ -44,8 +44,8 @@ FRAMING (01:45, from the owner): the product is a check for bought crowds, with 
 | 5 | dataviz (before the chart), frontend-design-guidelines, design-taste | done (replaced by C) | landing band: lookup slot, two sentences, line, chart (confirmed vs core 1), start-here links (3, 12, 1) |
 | 6 | frontend-design-guidelines | done | /methods with all sections, required sentence + clarifying line, bot rows, linked from header on every page |
 | 7 | number-formatting | done (final run at end) | analysis/n8_verify.py via npm run verify: facts, data rebuild, launch rows, page numbers; research/numbers-audit.md; only the moving RPC count fails until the chain read ends |
-| 9 | run, impeccable (audit), code-review (medium) | running | QA agent rounds (lint setup, headless flows, screenshots research/screens/round-N, research/qa-round-N.md) |
-| 10 | roast-my-product, product-review | sceptical judge pass |
+| 9 | run, impeccable (audit), code-review (medium) | done | 3 rounds (stopped: round 3 nothing above minor); lint added; 88 of 88 headless checks; map shown 638 ms (was 2,291); research/qa-round-1..3.md, screens round-1..3 |
+| 10 | roast-my-product, product-review | running | round 1 review done (research/judge-round-1.md; scores 4/8/5/7/5); doc fixes done; site fixes by agent; held-out check added |
 | 11 | submit-to-hackathon (structure only; nothing submitted) | submission text shape |
 Not used: anything that publishes or sends (DevRelay publishing, Artifact, deploy), per the no-send rule.
 
