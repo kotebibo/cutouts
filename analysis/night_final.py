@@ -32,6 +32,8 @@ def main():
     run("families", [PY, "-I", a / "n3_families.py"])
     if rpc:
         run("bot check", [PY, "-I", a / "n10_bots.py"])
+    if rpc:
+        run("held-out pool check", [PY, "-I", a / "n14_holdout.py"])
     run("findings report", [PY, "-I", a / "n4_report.py"])
     run("lookup index", [PY, "-I", a / "lookup_index.py"])
     run("lookup examples", [PY, "-I", a / "lookup_examples.py"])

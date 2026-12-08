@@ -132,6 +132,32 @@ def main():
           f"first-minute buys that all have the same exact amount: {n(b['amounts']['pool_buyers_with_2plus_buys_all_same_amount']['same_amount'])} "
           f"of {n(b['amounts']['pool_buyers_with_2plus_buys_all_same_amount']['wallets'])}.")
         w("")
+    hp = C.DER / "holdout.json"
+    if hp.exists():
+        h = json.loads(hp.read_text(encoding="utf-8"))
+        A, B = h["A"], h["B"]
+        w("## Held-out check of the wallet pools")
+        w("")
+        w(f"Tokens not read from the chain before. A: tokens whose saved top-trader and top-holder lists hold "
+          f"{h['rule']['group_A_min_pool_wallets_in_top_lists']} or more wallets of one pool (seeded random {n(A['tokens'])} "
+          f"of {n(h['candidates_A'])}). B: tokens whose lists hold no pool wallet, each the nearest in creation time to an A "
+          f"token. First minutes read live from the chain with the token check's reader (analysis/n14_holdout.py).")
+        w("")
+
+        def g(x, k, fmt):
+            v = x.get(k)
+            return "n/a" if v is None else fmt(v)
+        L += table(["", "A: 5+ pool wallets in top lists", "B: no pool wallet in top lists"], [
+            ["tokens read", n(A["read"]), n(B["read"])],
+            ["median first-minute buyers", g(A, "median_buyers", f), g(B, "median_buyers", f)],
+            ["median pool wallets among first-minute buyers", g(A, "median_pool_buyers", f), g(B, "median_pool_buyers", f)],
+            ["tokens with 5+ pool wallets among first-minute buyers", g(A, "share_tokens_5plus_pool_buyers", pc),
+             g(B, "share_tokens_5plus_pool_buyers", pc)],
+            ["median share of first-minute buyers that are pool wallets", g(A, "median_pool_share_of_buyers", pc),
+             g(B, "median_pool_share_of_buyers", pc)],
+            ["median share of first-minute buys under $1", g(A, "median_share_buys_under_1usd", pc),
+             g(B, "median_share_buys_under_1usd", pc)]])
+        w("")
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {OUT} ({len(L)} lines)")
 
