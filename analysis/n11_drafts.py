@@ -15,11 +15,11 @@ OUT = ROOT / "docs" / "drafts"
 SUBMISSION = """# Submission draft: Token Map
 
 **One sentence.** Token Map checks whether a Solana token's first-minute buyers and top wallets belong to wallet pools
-seen across many launches, and shows the map of {dataset_tokens} tokens that the pools come from.
+seen across several launches, and shows the map of {dataset_tokens} tokens that the pools come from.
 
 **Who it is for.** Anyone looking at a new Solana token's holder and buy counts and wanting to know what stands behind
-them: researchers, journalists, listing reviewers, and traders doing their own checks. Holder and buy counts can be
-bought; the check shows what was observed for one token, with the evidence one click away.
+them: researchers, journalists, listing reviewers, and traders doing their own checks. The check shows what was
+observed for one token, with the evidence one click away.
 
 **What you can do.**
 - Paste a token address. The check returns its first-minute buyers and how many bought under one cent, how many are
@@ -30,13 +30,13 @@ bought; the check shows what was observed for one token, with the evidence one c
 - Open the map: {cores} cores (groups of tokens tied together by the same wallets) over {dataset_tokens} tokens. Each
   core shows its launch badge ("launch pattern confirmed", "not confirmed", "not checked"), the numbers behind it, its
   wallet pool and its family.
-- Download the wallet pools ({pool_wallets_total} wallets) with a data dictionary.
+- Download the wallet pools ({pool_wallets_distinct} distinct wallets) with a data dictionary.
 - Read the methods page: how the map, the pools and the badge were made, and what did and did not hold up.
 
 **How CoinGecko is used.** The pool listing (megafilter) gave the sample of {dataset_tokens} Solana pools; top traders
 and top holders gave the wallet lists the map is built from; daily candles, pool composition (liquidity by side),
 token info, the coins list and markets gave outcomes, sellable liquidity, developer addresses and borrowed names; the
-trades endpoint serves the first minute of tokens under 24 hours old in the live check. CoinGecko's own fields also
+trades endpoint is the live check's fallback for the first minute of a token under 24 hours old. CoinGecko's own fields also
 turned up a finding: of {vol24_positive} tokens with a positive saved 24-hour volume, {vol24_stale} had no trading in
 the 1 Dec daily candle.
 
@@ -52,14 +52,16 @@ its read launches and its median first-minute buy is under $1 ({launch_confirmed
 only pools that traded recently, so long-dead tokens are missing; wallet lists are top lists at the pull, not every
 wallet; launches were read only for tokens with 2,000 or fewer transactions. An out-of-time test found that belonging
 to a group does not predict how a token ends: {oot_matched_share_round} of newer tokens matched an older group and
-matched tokens did not end worse. Past patterns, not a prediction or a recommendation.
+matched tokens did not end worse; among tokens with similar wallet counts they had more trading days ({oot_band_days})
+but lower volume ({oot_band_vol24} in the first 24 hours). That test covers any group, not only confirmed pools. Past
+patterns, not a prediction or a recommendation.
 """
 
 VIDEO = """# 3-minute video script
 
 | time | on screen | voice |
 |---|---|---|
-| 0:00-0:15 | Landing page: the check box with three example tokens | "Holder and buy counts can be bought. Token Map checks what stands behind them for any Solana token." |
+| 0:00-0:15 | Landing page: the check box with three example tokens | "A token shows a thousand buyers in its first minute. Token Map checks who they were, for any Solana token." |
 | 0:15-0:50 | Click the first example: the result card fills in; the launch timeline with pool wallets in colour; core 1's typical launch beside it | "First minute: who bought, how many under one cent, and how many are pool wallets: wallets seen across many launches of the same group. Here is a typical launch from the general crowd for comparison." |
 | 0:50-1:10 | Same card: top traders and holders line, name check, sellable liquidity next to the reported figure, last $1 day | "The same pool wallets in its top lists, whether its name belongs to a different listed coin, how much liquidity sits on the SOL side, and when it last traded for a dollar or more." |
 | 1:10-1:40 | Click the pool link: the map zooms to the core; the panel shows the badge and the numbers behind it, core 1's numbers beside them | "This is the evidence: {dataset_tokens} tokens, placed by shared wallets. This core's first-minute buyers return launch after launch with sub-cent buys, so it carries the badge." |

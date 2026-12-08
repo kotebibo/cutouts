@@ -11,8 +11,9 @@ listed coin, how much liquidity sits on the SOL, USDC or USDT side, and its last
 
 The map is the evidence behind the pools. Each dot is a token; tokens sit close together when the same wallets trade or
 hold them, so tokens tied together by the same wallets show up as islands ("cores"). For a sample of tokens, the first
-minute after launch was read directly from the Solana chain. Where a core's first-minute buyers keep returning across
-its launches with sub-cent buys, the core gets the badge "launch pattern confirmed", and its linking wallets form its
+minute after launch was read directly from the Solana chain. Where at least 25% of a core's first-minute buyers return
+on 2 or more of its read launches and its median first-minute buy is under $1, the core gets the badge "launch pattern
+confirmed", and its linking wallets form its
 wallet pool (downloadable as `web/public/data/wallet_pools.csv` with a data dictionary).
 
 Built for the CoinGecko "Long Tail" hackathon (Track 01). Data provided by [CoinGecko](https://www.coingecko.com).
@@ -73,7 +74,7 @@ are kept in `data/raw/` (not committed).
 | `/onchain/networks/solana/pools/{pool}/ohlcv/day` | daily candles of the listing pool and the migrated pool: trading days, first-24h and lifetime volume, the 25 Nov trades | analysis/f1_ohlcv.py |
 | `/onchain/networks/solana/pools/multi/{pools}?include_composition=true` | pool records with both reserve sides: liquidity on the SOL, USDC or USDT side | analysis/f2_liquidity.py |
 | `/onchain/networks/solana/pools/{pool}/ohlcv/minute` | launch-day minute candles: launch-day trading span | analysis/f4_launch.py |
-| `/onchain/networks/solana/pools/{pool}/trades` | checked for launch trades: covers only the last 24 hours, so launch wallets come from the chain instead | analysis/f4_launch.py |
+| `/onchain/networks/solana/pools/{pool}/trades` | the last 24 hours of trades: checked for launch trades in the fix round (too short for old launches, so the sample was read from the chain); in the live check, the fallback for the first minute of a token under 24 hours old when the chain read fails | analysis/f4_launch.py, analysis/lookup.py |
 | `/onchain/networks/solana/tokens/{address}/info` | token info: developer address (repeat developers, developer baseline) | analysis/r3_core_outcomes.py, r7_lookups.py |
 | `/coins/markets` (top 1,000 by market cap) and `/coins/list?include_platform=true` | names, symbols and Solana addresses of established coins: "borrowed names" | analysis/f3_borrowed.py |
 | `/coins/solana/market_chart/range` | hourly SOL/USD price: first-minute buys in USD | analysis/q1_fetch.py, analysis/lookup.py |
@@ -123,7 +124,8 @@ BUILDLOG.md.
   missing and 80-to-90-day-old ones are over-represented. No share of tokens that died can be computed from it.
 - Wallet lists are CoinGecko's top traders and holders at the pull (2 Dec), not every wallet, and not as of launch.
 - Launch transactions were read only for a sample, and only for tokens with 2,000 or fewer transactions in their
-  history; busier tokens are left out of the sample (the live lookup has no such limit).
+  history; busier tokens are left out of the sample. The live check reads at most 1,000 successful first-minute
+  transactions and says so when a launch holds more.
 - 2026-11-25 holds a burst of tiny trades on tens of thousands of old pools; trading-day counts ignore days under $1.
 - The saved 24-hour volume field was often stale: many tokens with positive saved 24h volume had no trading in the
   1 Dec daily candle.
