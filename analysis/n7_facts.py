@@ -31,11 +31,11 @@ def J(name):
 
 # ---------- formatting (one rule for the whole site; see the number-formatting notes in web/README.md)
 def fint(x):
-    return f"{int(round(x)):,}"
+    return "n/a" if x is None else f"{int(round(x)):,}"
 
 
 def fpct(x, d=1):
-    return f"{100 * x:.{d}f}%"
+    return "n/a" if x is None else f"{100 * x:.{d}f}%"
 
 
 def fusd(x):
@@ -220,6 +220,24 @@ FACTS = {
     "families_cores": (lambda: J("n3.json")["cores_in_families"], fint, "research/launchmap.md", r"^Families:"),
     "families_tokens": (lambda: J("n3.json")["tokens_in_families"], fint, "research/launchmap.md", r"^Families:"),
 }
+
+
+# census facts exist only once analysis/n12_census.py has run
+if (D / "census.json").exists():
+    _cz = J("census.json")
+    FACTS.update({
+        "census_probe_pools": (lambda: J("census.json")["probe"]["pools"], fint, "research/launchmap.md", r"^Probe:"),
+        "census_probe_recovered": (lambda: J("census.json")["probe"]["recovered"], fint, "research/launchmap.md", r"^Probe:"),
+        "census_probe_share": (lambda: J("census.json")["probe"]["share_recovered"], fpct, "research/launchmap.md", r"^Probe:"),
+    })
+    if not _cz.get("stopped"):
+        FACTS.update({
+            "census_recovered": (lambda: J("census.json")["census"]["recovered"], fint, "research/launchmap.md", r"^Census:"),
+            "census_flagged": (lambda: J("census.json")["census"]["with_20plus_sub_cent_first_minute_buys"], fint, "research/launchmap.md", r"^Census:"),
+            "census_flagged_share": (lambda: J("census.json")["census"]["share_of_recovered"], fpct, "research/launchmap.md", r"^Census:"),
+            "census_overlap": (lambda: J("census.json")["census"]["of_those_overlapping_a_pool_5plus"], fint, "research/launchmap.md", r"^Census:"),
+            "census_overlap_share": (lambda: J("census.json")["census"]["share_of_flagged"], fpct, "research/launchmap.md", r"^Census:"),
+        })
 
 
 def locate(path, text, pattern):

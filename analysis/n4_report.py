@@ -148,6 +148,30 @@ def main():
         rows.append([n(c), n(len(g)), usd(float(g["reserve_usd"].median())), usd(float(q.median())), pc(float((q < 100).mean()))])
     L += table(["core", "tokens", "median reported reserve", "median sellable (SOL/USDC/USDT side)", "share with sellable under $100"], rows)
     w("")
+    cp = C.DER / "census.json"
+    if cp.exists():
+        cz = json.loads(cp.read_text(encoding="utf-8"))
+        pr = cz["probe"]
+        w("## One-day census")
+        w("")
+        w("Random Solana pools created in the 20 hours before the run (CoinGecko megafilter, random 3-minute slices), first "
+          "minute from CoinGecko's trades endpoint (last 24 hours, at most 300 trades); recovered when the response holds "
+          "fewer than 300 trades or reaches back to within 60 seconds of pool creation. Script: analysis/n12_census.py; "
+          f"run {cz['run_tag']} UTC; CoinGecko calls (data/derived/api_calls_night.json): {n(cz['coingecko_calls_ledger'])}.")
+        w("")
+        w(f"Probe: first minute recovered for {n(pr['recovered'])} of {n(pr['pools'])} pools ({pc(pr['share_recovered'])}).")
+        w("")
+        if cz.get("stopped"):
+            w(f"Stopped: {cz['stopped']}.")
+            w("")
+        else:
+            cs = cz["census"]
+            w(f"Census: pools listed {n(cs['pools_listed'])}; read {n(cs['pools_read'])}; first minute recovered "
+              f"{n(cs['recovered'])}. Launches with 20 or more first-minute buys under one cent: "
+              f"{n(cs['with_20plus_sub_cent_first_minute_buys'])} ({pc(cs['share_of_recovered'])} of recovered). Of those, "
+              f"with 5 or more first-minute buyers from one known wallet pool: {n(cs['of_those_overlapping_a_pool_5plus'])} "
+              f"({pc(cs['share_of_flagged'])}).")
+            w("")
     hp = C.DER / "holdout.json"
     if hp.exists():
         h = json.loads(hp.read_text(encoding="utf-8"))
