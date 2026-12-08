@@ -106,6 +106,13 @@ def nov25():
     return a[a["last_trade_day"].astype(str).str[:10] == "2026-11-25"]
 
 
+def _core_liq(c):
+    if "liq" not in _c:
+        _c["liq"] = pd.read_parquet(D / "tokens.parquet", columns=["stable_core_id", "reserve_usd", "quote_liquidity_usd"])
+    t = _c["liq"]
+    return t[t["stable_core_id"] == c]
+
+
 def oot():
     if "o" not in _c:
         _c["o"] = pd.read_parquet(D / "oot" / "test_tokens.parquet")
@@ -194,6 +201,9 @@ FACTS = {
     "holdout_B_5plus": (lambda: J("holdout.json")["B"]["share_tokens_5plus_pool_buyers"], fpct, "research/launchmap.md", r"tokens with 5\+ pool wallets"),
     "holdout_A_pool_share": (lambda: J("holdout.json")["A"]["median_pool_share_of_buyers"], fpct, "research/launchmap.md", r"median share of first-minute buyers that are pool"),
     "holdout_B_pool_share": (lambda: J("holdout.json")["B"]["median_pool_share_of_buyers"], fpct, "research/launchmap.md", r"median share of first-minute buyers that are pool"),
+    "core12_reported_reserve": (lambda: float(_core_liq(12)["reserve_usd"].median()), fusd, "research/launchmap.md", r"^\| 12 \|"),
+    "core12_sellable": (lambda: float(_core_liq(12)["quote_liquidity_usd"].fillna(0).median()), fusd, "research/launchmap.md", r"^\| 12 \|"),
+    "core12_sellable_under_100": (lambda: float((_core_liq(12)["quote_liquidity_usd"].fillna(0) < 100).mean()), fpct, "research/launchmap.md", r"^\| 12 \|"),
     "launch_cores_read": (lambda: int((launch()["tokens_read"] > 0).sum()), fint, "research/launchmap.md", r"Cores with tokens read"),
     "launch_tokens_read": (lambda: int(launch()["tokens_read"].sum()), fint, "research/launchmap.md", r"Tokens read"),
     "launch_skipped": (lambda: int(launch()["skipped_over_2000"].fillna(0).sum()), fint, "research/launchmap.md", r"skipped"),

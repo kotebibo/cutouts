@@ -17,6 +17,7 @@ def usd(x):
     return "n/a" if x is None or x != x else F.fusd(x)
 
 OUT = C.ROOT / "research" / "launchmap.md"
+F_BORROWED_CORE = 12   # the borrowed-names core (facts.borrowed_core)
 
 
 def sol(x):
@@ -132,6 +133,21 @@ def main():
           f"first-minute buys that all have the same exact amount: {n(b['amounts']['pool_buyers_with_2plus_buys_all_same_amount']['same_amount'])} "
           f"of {n(b['amounts']['pool_buyers_with_2plus_buys_all_same_amount']['wallets'])}.")
         w("")
+    # reported vs sellable liquidity
+    tk = pd.read_parquet(C.DER / "tokens.parquet", columns=["stable_core_id", "reserve_usd", "quote_liquidity_usd"])
+    show = list(dict.fromkeys(n2["confirmed_cores"] + [F_BORROWED_CORE, 1]))
+    w("## Reported and sellable liquidity")
+    w("")
+    w("Reported: the pool's reserve in USD as CoinGecko reports it at the pull. Sellable: the SOL, USDC or USDT side of the "
+      "token's pools (pools/multi with include_composition, fix round part B); tokens without such a side count as $0.")
+    w("")
+    rows = []
+    for c in show:
+        g = tk[tk["stable_core_id"] == c]
+        q = g["quote_liquidity_usd"].fillna(0)
+        rows.append([n(c), n(len(g)), usd(float(g["reserve_usd"].median())), usd(float(q.median())), pc(float((q < 100).mean()))])
+    L += table(["core", "tokens", "median reported reserve", "median sellable (SOL/USDC/USDT side)", "share with sellable under $100"], rows)
+    w("")
     hp = C.DER / "holdout.json"
     if hp.exists():
         h = json.loads(hp.read_text(encoding="utf-8"))
