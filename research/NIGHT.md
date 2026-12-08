@@ -9,12 +9,12 @@ FRAMING (01:45, from the owner): the product is a check for bought crowds, with 
 |---|---|---|---|
 | 0 | Setup: checklist, git init, .gitignore, pre-commit key scan | done | git repo (main), .gitignore covers .env*, data/raw, venvs, research/**/raw; pre-commit hook runs analysis/keyscan.py (307 files, 0 secrets at baseline) |
 | 1 | Background chain read: 20 largest cores (not core 1) x 30 tokens, plus 60 more from core 1 | running | analysis/n1_fetch.py started 01:06 (pid 4720), adaptive 5/s (3-6), log data/derived/night1_fetch.log |
-| 2 | Launch findings on the site (per-core numbers, badge, core 1 comparison) | running | analysis done on proof-round data (n2_launch_cores.py; 0 mismatches vs proof1); 5 confirmed so far; UI by agent |
-| 3 | Families (251 name pairs + first-minute buyer overlap 10%+), colour by family | running | n3_families.py: pairs chain into one 60-core group, so families = Louvain on the pair graph: 5 families (first pass); UI by agent |
+| 2 | Launch findings on the site (per-core numbers, badge, core 1 comparison) | done (recompute at end) | core panel: badge + numbers + core 1 beside; data from launch_cores.parquet; site agent; committed a186933 |
+| 3 | Families (251 name pairs + first-minute buyer overlap 10%+), colour by family | done (recompute at end) | families = Louvain on pair graph (5 families first pass); colour by family + family on core panel |
 | 4 | Live launch lookup: 30-minute probe, then build or skip | running | probe analysis/n5_probe.py running |
-| 5 | Landing page (two sentences, chart, three start-here links, one line) | running | agent |
-| 6 | Methods page, linked from every page | running | agent; numbers from web/lib/facts.json (analysis/n7_facts.py) |
-| 7 | Numbers audit script, npm run verify | todo | |
+| 5 | Landing page (two sentences, chart, three start-here links, one line) | done (replaced by C) | landing band: lookup slot, two sentences, line, chart (confirmed vs core 1), start-here links (3, 12, 1) |
+| 6 | Methods page, linked from every page | done | /methods with all sections, required sentence + clarifying line, bot rows, linked from header on every page |
+| 7 | Numbers audit script, npm run verify | done (final run at end) | analysis/n8_verify.py via npm run verify: facts, data rebuild, launch rows, page numbers; research/numbers-audit.md; only the moving RPC count fails until the chain read ends |
 | 8 | README and reproducibility, clean-copy test | todo | |
 | 9 | Quality loop (up to 5 rounds) | todo | |
 | 10 | Judge review loop (up to 3 rounds) | todo | |
@@ -32,12 +32,12 @@ FRAMING (01:45, from the owner): the product is a check for bought crowds, with 
 | Task | Skills | Why |
 |---|---|---|
 | 1 | none | existing tested fetch code |
-| 2 | frontend-design-guidelines, number-formatting | panel content, badge, $ and % display |
-| 3 | dataviz | categorical palette for colour by family |
+| 2 | frontend-design-guidelines, number-formatting | done (recompute at end) | core panel: badge + numbers + core 1 beside; data from launch_cores.parquet; site agent; committed a186933 |
+| 3 | dataviz | done (recompute at end) | families = Louvain on pair graph (5 families first pass); colour by family + family on core panel |
 | 4 | security-review (only if the route is built) | server route holding the RPC key, rate limit |
-| 5 | dataviz (before the chart), frontend-design-guidelines, design-taste | chart, hierarchy, copy |
-| 6 | frontend-design-guidelines | readable plain page |
-| 7 | number-formatting | one format rule the audit can check |
+| 5 | dataviz (before the chart), frontend-design-guidelines, design-taste | done (replaced by C) | landing band: lookup slot, two sentences, line, chart (confirmed vs core 1), start-here links (3, 12, 1) |
+| 6 | frontend-design-guidelines | done | /methods with all sections, required sentence + clarifying line, bot rows, linked from header on every page |
+| 7 | number-formatting | done (final run at end) | analysis/n8_verify.py via npm run verify: facts, data rebuild, launch rows, page numbers; research/numbers-audit.md; only the moving RPC count fails until the chain read ends |
 | 9 | run, impeccable (audit), code-review (medium) | drive the app, a11y and responsive, bugs |
 | 10 | roast-my-product, product-review | sceptical judge pass |
 | 11 | submit-to-hackathon (structure only; nothing submitted) | submission text shape |

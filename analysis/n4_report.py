@@ -8,7 +8,13 @@ import pandas as pd
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
-from q5_report import n, pc, usd, f, table  # noqa: E402
+from q5_report import n, pc, f, table  # noqa: E402
+import n7_facts as F  # noqa: E402
+
+
+def usd(x):
+    """Same dollar format as the site (n7_facts.fusd)."""
+    return "n/a" if x is None or x != x else F.fusd(x)
 
 OUT = C.ROOT / "research" / "launchmap.md"
 

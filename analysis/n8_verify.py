@@ -64,7 +64,11 @@ def check_data(lines):
             lines += ["build_data.py failed:", "", "```", r.stderr[-2000:], "```", ""]
             return 1
         bad = 0
-        names = sorted({p.name for p in shipped.iterdir() if p.is_file()} | {p.name for p in tmp.iterdir() if p.is_file()})
+        built = sorted(p.name for p in tmp.iterdir() if p.is_file())
+        extra = sorted(p.name for p in shipped.iterdir() if p.is_file() and p.name not in built)
+        names = built
+        lines += [f"Files in web/public/data not made by build_data.py (made by their own scripts, e.g. the lookup's "
+                  f"analysis/lookup_examples.py): {', '.join(extra) or 'none'}.", ""]
         lines += ["| file | result |", "|---|---|"]
         for nm in names:
             a, b = shipped / nm, tmp / nm
