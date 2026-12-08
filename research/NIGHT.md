@@ -1,7 +1,7 @@
 # Night run checklist (started 2026-12-09 01:00 Tbilisi)
 
 Status: todo, running, done, failed, skipped. One line of result each. Resume from the first task that is not done.
-Site name: Token Map (no other name given).
+Site name: Cutouts (given by the owner at 02:40; was Token Map).
 
 EXTRAS (02:20, from the owner): X1-X4 in order, only after every other task is done and verified; do not start one that cannot be finished.
 
@@ -57,6 +57,7 @@ Not used: anything that publishes or sends (DevRelay publishing, Artifact, deplo
 - 01:15: the owner allowed a deploy if the Vercel CLI is in the mercato team. Checked: CLI 59.5.0 logged in, current team mercato (mercato2). Plan: static site only, after the quality loop; no key is copied to Vercel.
 
 ## Needs Kote
+- Public repository: the work is in a local git repository (D:\gecko, branch main, one commit per step, key scan on every commit); no remote was created and nothing pushed (night rule). Judges need a public repo: say the name and whether public, and it can be created with `gh repo create` and pushed.
 - Live token check, first-minute source: the brief says CoinGecko trades first for tokens under 24 hours, chain as fallback. The lookup reads the chain first and uses CoinGecko trades only as the fallback, because on a new token CoinGecko's trades showed 38 buys by 3 buyers where the chain showed 5 buys by 2 (one wallet's 59 same-transaction buy-and-sell round trips appear as trades). Say if you want it reversed.
 - Live token check online: the deployed site is static; dataset tokens and the 3 examples are answered from static files. Live answers for other tokens need SOLANA_RPC_URL and COINGECKO_API_KEY on a server; putting keys on Vercel is your call (not done).
 - Creator rule: the saved creator was wrong in 110 of 315 launch reads (same-second ties broken by signature text). Tonight's numbers use the corrected creator (fee payer of the mint's initializing transaction, analysis/n13_creator_fix.py). research/mapproof.md (proof round) was not rewritten; its creator-sell figures used the old rule.

@@ -1,6 +1,6 @@
-# Submission draft: Token Map
+# Submission draft: Cutouts
 
-**One sentence.** Token Map checks whether a Solana token's first-minute buyers and top wallets belong to wallet pools
+**One sentence.** Cutouts checks whether a Solana token's first-minute buyers and top wallets belong to wallet pools
 seen across several launches, and shows the map of 50,000 tokens that the pools come from.
 
 **Who it is for.** Anyone looking at a new Solana token's holder and buy counts and wanting to know what stands behind
@@ -28,7 +28,7 @@ the 1 Dec daily candle.
 
 **How Solana is used.** CoinGecko's trades cover only the last 24 hours, so launches were read from the chain: every
 transaction of 260 sampled tokens' mints and pools, the first 60 seconds of each, the creator's first
-sell, and where buyers got their first SOL (61,696 RPC calls). The live check reads any token's first minute in a
+sell, and where buyers got their first SOL (67,846 RPC calls). The live check reads any token's first minute in a
 few calls with an ascending-order RPC method.
 
 **Method and limits.** Tokens are linked when 3 or more of the same wallets appear in both tokens' top-trader or

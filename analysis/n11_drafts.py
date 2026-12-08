@@ -12,9 +12,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 FACTS = json.loads((ROOT / "web" / "lib" / "facts.json").read_text(encoding="utf-8"))
 OUT = ROOT / "docs" / "drafts"
 
-SUBMISSION = """# Submission draft: Token Map
+SUBMISSION = """# Submission draft: Cutouts
 
-**One sentence.** Token Map checks whether a Solana token's first-minute buyers and top wallets belong to wallet pools
+**One sentence.** Cutouts checks whether a Solana token's first-minute buyers and top wallets belong to wallet pools
 seen across several launches, and shows the map of {dataset_tokens} tokens that the pools come from.
 
 **Who it is for.** Anyone looking at a new Solana token's holder and buy counts and wanting to know what stands behind
@@ -61,7 +61,7 @@ VIDEO = """# 3-minute video script
 
 | time | on screen | voice |
 |---|---|---|
-| 0:00-0:15 | Landing page: the check box with three example tokens | "A token shows a thousand buyers in its first minute. Token Map checks who they were, for any Solana token." |
+| 0:00-0:15 | Landing page: the check box with three example tokens | "A token shows a thousand buyers in its first minute. Cutouts checks who they were, for any Solana token." |
 | 0:15-0:50 | Click the first example: the result card fills in; the launch timeline with pool wallets in colour; core 1's typical launch beside it | "First minute: who bought, how many under one cent, and how many are pool wallets: wallets seen across many launches of the same group. Here is a typical launch from the general crowd for comparison." |
 | 0:50-1:10 | Same card: top traders and holders line, name check, sellable liquidity next to the reported figure, last $1 day | "The same pool wallets in its top lists, whether its name belongs to a different listed coin, how much liquidity sits on the SOL side, and when it last traded for a dollar or more." |
 | 1:10-1:40 | Click the pool link: the map zooms to the core; the panel shows the badge and the numbers behind it, core 1's numbers beside them | "This is the evidence: {dataset_tokens} tokens, placed by shared wallets. This core's first-minute buyers return launch after launch with sub-cent buys, so it carries the badge." |
@@ -74,7 +74,7 @@ POSTS = """# Four short posts (drafts; nothing posted)
 
 ## 1. First look
 I mapped {dataset_tokens} Solana tokens by the wallets that trade and hold them. Tokens sharing wallets sit together,
-and the map breaks into {cores} islands. Some of them launch the same way every time. Token Map checks any token
+and the map breaks into {cores} islands. Some of them launch the same way every time. Cutouts checks any token
 against them. Data provided by CoinGecko.
 
 ## 2. The finding that turned out wrong
@@ -89,7 +89,7 @@ median first-minute buy {launch_confirmed_median_buy}, against {core1_median_buy
 form each island's wallet pool. The check tells you how many pool wallets a token's first minute holds.
 
 ## 4. Submission day
-Token Map is in for CoinGecko's Long Tail hackathon: a check for bought crowds, with the map of {dataset_tokens}
+Cutouts is in for CoinGecko's Long Tail hackathon: a check for bought crowds, with the map of {dataset_tokens}
 Solana tokens as its evidence. Paste a token, see what was observed. Past patterns, not a prediction or a
 recommendation.
 """

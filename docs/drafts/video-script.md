@@ -2,7 +2,7 @@
 
 | time | on screen | voice |
 |---|---|---|
-| 0:00-0:15 | Landing page: the check box with three example tokens | "A token shows a thousand buyers in its first minute. Token Map checks who they were, for any Solana token." |
+| 0:00-0:15 | Landing page: the check box with three example tokens | "A token shows a thousand buyers in its first minute. Cutouts checks who they were, for any Solana token." |
 | 0:15-0:50 | Click the first example: the result card fills in; the launch timeline with pool wallets in colour; core 1's typical launch beside it | "First minute: who bought, how many under one cent, and how many are pool wallets: wallets seen across many launches of the same group. Here is a typical launch from the general crowd for comparison." |
 | 0:50-1:10 | Same card: top traders and holders line, name check, sellable liquidity next to the reported figure, last $1 day | "The same pool wallets in its top lists, whether its name belongs to a different listed coin, how much liquidity sits on the SOL side, and when it last traded for a dollar or more." |
 | 1:10-1:40 | Click the pool link: the map zooms to the core; the panel shows the badge and the numbers behind it, core 1's numbers beside them | "This is the evidence: 50,000 tokens, placed by shared wallets. This core's first-minute buyers return launch after launch with sub-cent buys, so it carries the badge." |

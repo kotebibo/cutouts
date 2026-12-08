@@ -1,10 +1,10 @@
-# Token Map
+# Cutouts
 
 A map of 50,000 Solana pools created 7 to 90 days before 2 Dec 2026 that CoinGecko's pool listing still returned.
 Pools with no recent trades drop out of the listing, so long-dead tokens are under-represented and those aged 80 to
 90 days are over-represented.
 
-Token Map is a check for bought crowds, with the map as its evidence. Paste a
+Cutouts is a check for bought crowds, with the map as its evidence. Paste a
 token address and the check shows what was observed: how many of its first-minute buyers bought under one cent, how
 many of them and of its top traders and holders belong to a known wallet pool, whether its name belongs to a different
 listed coin, how much liquidity sits on the SOL, USDC or USDT side, and its last day with $1 or more of trading.
