@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import DeckGL from "@deck.gl/react";
 import { OrthographicView, type OrthographicViewState, type PickingInfo } from "@deck.gl/core";
 import { ScatterplotLayer, TextLayer } from "@deck.gl/layers";
@@ -65,10 +65,23 @@ export default function MapView(p: Props) {
   const [hover, setHover] = useState<{ i: number; x: number; y: number } | null>(null);
   const [zoomQ, setZoomQ] = useState(() => Math.round(Number(p.initialViewState.zoom ?? 0) * 2) / 2);
 
-  // keep the label zoom step in sync when the view is set from outside (URL, search, core list)
-  useEffect(() => {
+  // keep the label zoom step in sync when the view is set from outside (URL, search, core list): adjust state while
+  // rendering when the prop changes, instead of in an effect (https://react.dev/learn/you-might-not-need-an-effect)
+  const [viewSeen, setViewSeen] = useState(p.initialViewState);
+  if (viewSeen !== p.initialViewState) {
+    setViewSeen(p.initialViewState);
     setZoomQ(Math.round(Number(p.initialViewState.zoom ?? 0) * 2) / 2);
-  }, [p.initialViewState]);
+  }
+
+  // The label layers (text, label backgrounds, collision filter) link several WebGL programs: over a second on an
+  // integrated GPU. The points are drawn first and the labels join a frame later, so the map shows without waiting.
+  const [labelsOn, setLabelsOn] = useState(false);
+  const firstFrame = useRef(false);
+  const onAfterRender = useCallback(() => {
+    if (firstFrame.current) return;
+    firstFrame.current = true;
+    requestAnimationFrame(() => setTimeout(() => setLabelsOn(true), 0));
+  }, []);
 
   const filterVals = useMemo(() => {
     const f = new Float32Array(ds.n * 2);
@@ -171,7 +184,7 @@ export default function MapView(p: Props) {
         } as never),
       );
     }
-    if (showUnlinked && ds.unlinkedBounds) {
+    if (labelsOn && showUnlinked && ds.unlinkedBounds) {
       const [x0, , , y1] = ds.unlinkedBounds;
       out.push(
         new TextLayer({
@@ -187,7 +200,7 @@ export default function MapView(p: Props) {
         }),
       );
     }
-    if (p.mode === "sub" && subLabels.length && zoomQ >= p.fitZoom + 1) {
+    if (labelsOn && p.mode === "sub" && subLabels.length && zoomQ >= p.fitZoom + 1) {
       out.push(
         new TextLayer<GroupRow>({
           id: "sub-labels",
@@ -209,7 +222,7 @@ export default function MapView(p: Props) {
         } as never),
       );
     }
-    if (coreLabels.length) {
+    if (labelsOn && coreLabels.length) {
       out.push(
         new TextLayer<GroupRow>({
           id: "core-labels",
@@ -232,7 +245,7 @@ export default function MapView(p: Props) {
         } as never),
       );
     }
-    if (p.highlightGroup && Number.isFinite(p.highlightGroup.cx)) {
+    if (labelsOn && p.highlightGroup && Number.isFinite(p.highlightGroup.cx)) {
       out.push(
         new TextLayer<GroupRow>({
           id: "selected-label",
@@ -269,21 +282,20 @@ export default function MapView(p: Props) {
       );
     }
     return out;
-  }, [ds, pointsData, hlData, showUnlinked, ageKeep, view, coreLabels, subLabels, p.mode, p.fitZoom, p.highlightGroup, zoomQ, selectedToken]);
+  }, [ds, pointsData, hlData, showUnlinked, ageKeep, view, coreLabels, subLabels, p.mode, p.fitZoom, p.highlightGroup, zoomQ, selectedToken, labelsOn]);
 
   const onHover = useCallback((info: PickingInfo) => {
     setHover(info.layer?.id === "points" && info.index >= 0 ? { i: info.index, x: info.x, y: info.y } : null);
   }, []);
 
+  const { onPick, onViewChange } = p;
   const onClick = useCallback(
     (info: PickingInfo) => {
-      p.onPick(info.layer?.id === "points" && info.index >= 0 ? info.index : null, info.x);
+      onPick(info.layer?.id === "points" && info.index >= 0 ? info.index : null, info.x);
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [p.onPick],
+    [onPick],
   );
 
-  const { onViewChange } = p;
   const onViewStateChange = useCallback(
     ({ viewState }: { viewState: OrthographicViewState }) => {
       const z = typeof viewState.zoom === "number" ? viewState.zoom : 0;
@@ -305,6 +317,7 @@ export default function MapView(p: Props) {
         onHover={onHover}
         onClick={onClick}
         onViewStateChange={onViewStateChange as never}
+        onAfterRender={onAfterRender}
         getCursor={({ isDragging, isHovering }) => (isDragging ? "grabbing" : isHovering ? "pointer" : "grab")}
       />
       {hover && <Tooltip ds={ds} i={hover.i} x={hover.x > p.width - 290 ? hover.x - 290 : hover.x} y={hover.y} v={p.stringsVersion} />}

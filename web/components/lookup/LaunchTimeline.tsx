@@ -57,24 +57,27 @@ function summary(strip: Strip): string {
   return `${strip.title}: ${intText(n)} first-minute buys, ${intText(pool)} by pool wallets, placed by second 0 to 60, dot size by buy amount.`;
 }
 
+const Y_TOP = M.top + R_MAX;
+const Y_BAND = Math.max(4, H - M.bottom - R_MAX - Y_TOP);
+
+/** x position of second t on a plot `width` pixels wide. */
+const xAt = (t: number, width: number) => M.left + (t / DOMAIN_S) * Math.max(40, width - M.left - M.right);
+
 function StripChart({ strip, width }: { strip: Strip; width: number }) {
   const plotW = Math.max(40, width - M.left - M.right);
-  const x = (t: number) => M.left + (t / DOMAIN_S) * plotW;
-  const yTop = M.top + R_MAX;
-  const yBand = Math.max(4, H - M.bottom - R_MAX - yTop);
+  const x = (t: number) => xAt(t, width);
   const base = H - M.bottom;
   const dots = useMemo(
     () =>
       strip.timeline
         .map((b, i) => ({
           b,
-          cx: x(Math.min(60, Math.max(0, b[0])) + 0.1 + hash01(i, 1) * 0.8),
-          cy: yTop + hash01(i, 2) * yBand,
+          cx: xAt(Math.min(60, Math.max(0, b[0])) + 0.1 + hash01(i, 1) * 0.8, width),
+          cy: Y_TOP + hash01(i, 2) * Y_BAND,
           r: radius(b[1]),
         }))
         .sort((a, c) => c.r - a.r), // large first, so small dots stay on top
-    [strip.timeline, width], // x, yTop and yBand follow from width
-
+    [strip.timeline, width],
   );
   const sell = strip.creatorSellS;
   const sellX = sell !== null && sell !== undefined && sell <= 60 ? x(Math.max(0, sell) + 0.5) : null;

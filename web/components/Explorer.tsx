@@ -57,14 +57,16 @@ function modeAvailable(ds: Dataset, m: ColorMode) {
 }
 
 export default function Explorer() {
+  // the URL hash as it was on load (this component renders in the browser only, so it can read it during the first render)
+  const [url0] = useState<UrlState>(readUrl);
   const [ds, setDs] = useState<Dataset | null>(null);
   const [stage, setStage] = useState("starting");
   const [error, setError] = useState<string | null>(null);
   const [sv, setSv] = useState(0);
-  const [mode, setMode] = useState<ColorMode>("core");
-  const [showUnlinked, setShowUnlinked] = useState(false);
+  const [mode, setMode] = useState<ColorMode>(url0.mode ?? "core");
+  const [showUnlinked, setShowUnlinked] = useState(url0.unlinked ?? false);
   // default view: tokens 30 days old or less at the pull; "all" shows every age (URL: age=all)
-  const [age, setAge] = useState<AgeMode>("recent");
+  const [age, setAge] = useState<AgeMode>(url0.age ?? "recent");
   const [selToken, setSelToken] = useState<number | null>(null);
   const [selCore, setSelCore] = useState<number | null>(null);
   const [selSub, setSelSub] = useState<number | null>(null);
@@ -76,16 +78,12 @@ export default function Explorer() {
   const mapRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<{ target: number[]; zoom: number } | null>(null);
   const nonce = useRef(0);
-  const urlInit = useRef<UrlState>({});
+  const urlInit = useRef<UrlState>(url0);
   const urlTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // ---- load
   useEffect(() => {
-    const u = readUrl();
-    urlInit.current = u;
-    if (u.mode) setMode(u.mode);
-    if (u.unlinked) setShowUnlinked(true);
-    if (u.age) setAge(u.age);
+    const u = { ...url0 };
     let cancelled = false;
     (async () => {
       const d = await loadDataset(setStage);
@@ -147,7 +145,7 @@ export default function Explorer() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [url0]);
 
   // ---- size
   useEffect(() => {
@@ -225,27 +223,39 @@ export default function Explorer() {
     [ds, fitZoom, flyTo, size],
   );
 
+  // a group with no token in the 30-day view would show as an empty patch: switch to all ages, as links to it do
+  const showGroupAges = useCallback(
+    (ids: Int32Array | null, id: number) => {
+      if (ds && age === "recent" && recentInGroup(ds, ids, id) === 0) setAge("all");
+    },
+    [ds, age],
+  );
+
   const selectCore = useCallback(
-    (id: number | null) => {
+    (id: number | null, fly = true) => {
       if (id && ds) id = resolveCoreId(ds, id) ?? id;
       setSelSub(null);
       setSelFamily(null);
       setSelCore(id);
-      if (id && ds) flyToGroup(ds.coreById.get(id));
+      if (id && ds) {
+        showGroupAges(ds.core, id);
+        if (fly) flyToGroup(ds.coreById.get(id));
+      }
     },
-    [ds, flyToGroup],
+    [ds, flyToGroup, showGroupAges],
   );
 
   const selectSub = useCallback(
-    (id: number | null) => {
+    (id: number | null, fly = true) => {
       setSelSub(id);
       if (id && ds) {
         const g = ds.subById.get(id);
         if (g?.core_id) setSelCore(g.core_id);
-        flyToGroup(g);
+        showGroupAges(ds.sub, id);
+        if (fly) flyToGroup(g);
       }
     },
-    [ds, flyToGroup],
+    [ds, flyToGroup, showGroupAges],
   );
 
   const toggleFamily = useCallback((id: number) => setSelFamily((f) => (f === id ? null : id)), []);
@@ -271,15 +281,18 @@ export default function Explorer() {
           return;
         }
       }
+      // a pasted link with a view (x, y, z) keeps that view; a bare core or sub-core link flies to the group
+      const hasView = u.x !== undefined && u.y !== undefined && u.z !== undefined;
       if (u.sub && ds.subById.has(u.sub)) {
         setSelToken(null);
         if (!u.age && recentInGroup(ds, ds.sub, u.sub) === 0) setAge("all");
-        selectSub(u.sub);
+        selectSub(u.sub, !hasView);
       } else if (u.core) {
         setSelToken(null);
         if (!u.age && recentInGroup(ds, ds.core, resolveCoreId(ds, u.core) ?? u.core) === 0) setAge("all");
-        selectCore(u.core);
-      } else return;
+        selectCore(u.core, !hasView);
+      } else if (!hasView) return;
+      if (hasView) flyTo(u.x!, u.y!, u.z!);
       // short or narrow windows scroll the page: bring the map into view when part of it is off screen
       const el = mapRef.current;
       if (el) {
@@ -292,7 +305,7 @@ export default function Explorer() {
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
-  }, [ds, selectCore, selectSub, selectToken]);
+  }, [ds, selectCore, selectSub, selectToken, flyTo]);
 
   // map click: select; if the token sits under the side panel, pan it into the visible part (zoom unchanged)
   const onPick = useCallback(

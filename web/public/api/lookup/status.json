@@ -1,0 +1,5 @@
+{
+  "ok": true,
+  "live": false,
+  "note": "Static copy of the site: no live token read. scripts/serve.mjs answers this path itself with live: true."
+}

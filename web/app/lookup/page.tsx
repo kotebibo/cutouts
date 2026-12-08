@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import LookupBox from "@/components/lookup/LookupBox";
 import { DISCLAIMER } from "@/lib/dataset";
 import s from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Token lookup",
+  title: "Check a token",
   description:
     "Paste a Solana token address: first-minute buyers and how many are pool wallets of confirmed cores, top traders and holders, the name, sellable liquidity and the last trading day.",
 };
@@ -16,7 +15,7 @@ export default function LookupPage() {
     <div className="page page-doc">
       <SiteHeader current="lookup" />
       <main className={`doc ${s.main}`}>
-        <h1>Token lookup</h1>
+        <h1>Check a token</h1>
         <p className="doc-lede">
           Paste a Solana token address to see who bought in its first minute, how many of those wallets and of its top
           traders and holders are pool wallets of confirmed cores, whether it uses a listed coin&apos;s name, how much of
@@ -51,7 +50,7 @@ export default function LookupPage() {
             </li>
             <li>
               The card describes what was observed, not who controls a wallet. {DISCLAIMER} See the{" "}
-              <Link href="/methods">methods</Link> for how cores, pools and the launch pattern are made.
+              <a href="/methods/">methods</a> for how cores, pools and the launch pattern are made.
             </li>
           </ul>
         </section>

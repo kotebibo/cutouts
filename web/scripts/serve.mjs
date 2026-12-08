@@ -10,11 +10,21 @@
 //   The lookup runs `python -I analysis/lookup.py <address>` (Python found like scripts/build-data.mjs does). The RPC and
 //   CoinGecko keys are read only by that Python process from D:\gecko\.env.local; this server never reads them, never
 //   logs the child's stderr, and refuses to pass on child output that looks like it holds a URL or a key.
+//
+// GET /api/lookup/status.json -> 200 {ok: true, live: true}: lets the page tell the live route from a static host, where
+//   the exported file public/api/lookup/status.json answers {live: false}.
+//
+// Static files are sent brotli- or gzip-compressed when the browser accepts it (compressed copies are kept in memory
+// per file version), with a weak ETag; /_next/static/ files are cached for a year (their names change with content),
+// everything else is revalidated. Unknown paths get the site's 404 page.
 import { spawn, spawnSync } from "node:child_process";
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+import { brotliCompress, constants as zlibConst, gzip } from "node:zlib";
 
 const dir = resolve(process.argv[2] ?? "out");
 const port = Number(process.argv[3] ?? 3000);
@@ -351,9 +361,79 @@ async function handleLookup(req, res, url) {
   sendJson(req, res, out.status, out.obj.ok ? await maskResult(out.obj) : out.obj);
 }
 
+// ---------------------------------------------------------------- compression
+const brotliAsync = promisify(brotliCompress);
+const gzipAsync = promisify(gzip);
+const COMPRESSIBLE = new Set([".html", ".js", ".css", ".json", ".bin", ".svg", ".txt", ".csv", ".md"]);
+const PACK_LIMIT = 256 * 1024 * 1024; // compressed copies kept in memory, in bytes
+const packed = new Map(); // "<file>|<encoding>" -> { version, body: Promise<Buffer>, size }
+let packedBytes = 0;
+
+/** "br", "gzip" or null, from the request's Accept-Encoding (q=0 means refused). */
+function pickEncoding(req) {
+  const q = new Map();
+  for (const part of String(req.headers["accept-encoding"] ?? "").split(",")) {
+    const [name, ...params] = part.trim().toLowerCase().split(";");
+    if (!name) continue;
+    const qv = params.map((x) => x.trim()).find((x) => x.startsWith("q="));
+    q.set(name, qv ? Number(qv.slice(2)) : 1);
+  }
+  const ok = (name) => (q.get(name) ?? 0) > 0;
+  return ok("br") ? "br" : ok("gzip") ? "gzip" : null;
+}
+
+/** The file compressed with `enc`, made once per file version (size + modification time). */
+function compressedBody(file, st, enc) {
+  const k = `${file}|${enc}`;
+  const version = `${st.size}-${st.mtimeMs}`;
+  const hit = packed.get(k);
+  if (hit && hit.version === version) return hit.body;
+  if (hit) packedBytes -= hit.size;
+  const body = readFile(file).then((raw) =>
+    enc === "br"
+      ? brotliAsync(raw, {
+          params: {
+            // quality 5 for the multi-megabyte data files (about 0.1 s each), 9 for pages, scripts and JSON
+            [zlibConst.BROTLI_PARAM_QUALITY]: raw.length > 1_000_000 ? 5 : 9,
+            [zlibConst.BROTLI_PARAM_SIZE_HINT]: raw.length,
+          },
+        })
+      : gzipAsync(raw, { level: 6 }),
+  );
+  const entry = { version, body, size: 0 };
+  packed.set(k, entry);
+  body.then(
+    (b) => {
+      entry.size = b.length;
+      packedBytes += b.length;
+      if (packedBytes > PACK_LIMIT) {
+        packed.clear();
+        packedBytes = 0;
+      }
+    },
+    () => packed.delete(k),
+  );
+  return body;
+}
+
+function cacheControl(p) {
+  return p.startsWith("/_next/static/") ? "public, max-age=31536000, immutable" : "no-cache";
+}
+
 // ---------------------------------------------------------------- server
 // last resort: keep serving, and log the error's class only (messages are never logged)
 process.on("uncaughtException", (e) => console.error(`error: ${e?.name ?? "unknown"}`));
+
+function notFound(req, res) {
+  const page = join(dir, "404.html");
+  try {
+    const body = readFileSync(page);
+    res.writeHead(404, { "content-type": types[".html"], "content-length": body.length, "cache-control": "no-cache" });
+    res.end(req.method === "HEAD" ? undefined : body);
+  } catch {
+    res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("not found");
+  }
+}
 
 createServer((req, res) => {
   let url;
@@ -365,12 +445,17 @@ createServer((req, res) => {
     res.writeHead(400).end("bad request");
     return;
   }
+  if (p === "/api/lookup/status.json" || p === "/api/lookup/status") {
+    sendJson(req, res, 200, { ok: true, live: true });
+    return;
+  }
   if (p === "/api/lookup" || p === "/api/lookup/") {
     handleLookup(req, res, url).catch(() => {
       if (!res.headersSent) sendJson(req, res, 500, { ok: false, error: "internal_error", message: "The lookup failed with an internal error." });
     });
     return;
   }
+  const route = p;
   if (p.endsWith("/")) p += "index.html";
   let file = normalize(join(dir, p));
   if (!file.startsWith(dir + sep) && file !== dir) {
@@ -389,16 +474,47 @@ createServer((req, res) => {
       file = file + ".html";
       st = statSync(file);
     } catch {
-      res.writeHead(404).end("not found");
+      notFound(req, res);
       return;
     }
   }
   if (!st.isFile()) {
-    res.writeHead(404).end("not found");
+    notFound(req, res);
     return;
   }
-  res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream", "content-length": st.size });
-  createReadStream(file)
-    .on("error", () => res.destroy())
-    .pipe(res);
+  const ext = extname(file);
+  const enc = COMPRESSIBLE.has(ext) && st.size > 1024 ? pickEncoding(req) : null;
+  const etag = `W/"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`;
+  const headers = {
+    "content-type": types[ext] ?? "application/octet-stream",
+    "cache-control": cacheControl(route),
+    etag,
+    ...(COMPRESSIBLE.has(ext) ? { vary: "Accept-Encoding" } : {}),
+  };
+  const inm = String(req.headers["if-none-match"] ?? "");
+  if (inm && inm.split(",").some((t) => t.trim() === etag)) {
+    res.writeHead(304, headers).end();
+    return;
+  }
+  const plain = () => {
+    res.writeHead(200, { ...headers, "content-length": st.size });
+    if (req.method === "HEAD") {
+      res.end();
+      return;
+    }
+    createReadStream(file)
+      .on("error", () => res.destroy())
+      .pipe(res);
+  };
+  if (!enc) {
+    plain();
+    return;
+  }
+  compressedBody(file, st, enc).then(
+    (body) => {
+      res.writeHead(200, { ...headers, "content-encoding": enc, "content-length": body.length });
+      res.end(req.method === "HEAD" ? undefined : body);
+    },
+    () => plain(),
+  );
 }).listen(port, host, () => console.log(`serving ${dir} on http://${host === "127.0.0.1" ? "localhost" : host}:${port} (live lookup at /api/lookup)`));

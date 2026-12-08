@@ -5,7 +5,7 @@
   --line: #3a3a37;
   --text: #f0efec;
   --text-2: #c3c2b7;
-  --dim: #8f8e86;
+  --dim: #a09f96; /* 4.5:1 or more on every panel colour, including the selected core row (#3a3524) */
   --accent: #f5d76e;
   --link: #8fb8f0;
   color-scheme: dark;
@@ -179,6 +179,11 @@ button.link:hover {
 .search input:focus,
 .cl-filter:focus {
   border-color: #6a6a64;
+}
+.search input:focus-visible,
+.cl-filter:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 .results {
   position: absolute;
@@ -479,6 +484,14 @@ button.link:hover {
   padding: 12px 14px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
+/* focus moves here when a core, sub-core or token is opened from the page's controls */
+.details:focus {
+  outline: none;
+}
+.details:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
 .details section + section {
   border-top: 1px solid var(--line);
   margin-top: 12px;
@@ -707,10 +720,36 @@ button.link.inline {
   flex-shrink: 0;
   display: grid;
   grid-template-columns: minmax(280px, 1.05fr) minmax(380px, 1.5fr) minmax(220px, 0.85fr);
+  grid-template-areas:
+    "check chart start"
+    "body chart start";
+  align-items: start;
   gap: 12px 32px;
   padding: 14px 16px 12px;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
+}
+.intro > .lookup-slot {
+  grid-area: check;
+  margin: 0;
+  min-width: 0;
+}
+.intro-body {
+  grid-area: body;
+  min-width: 0;
+}
+.intro-chart {
+  grid-area: chart;
+}
+.intro-start {
+  grid-area: start;
+  min-width: 0;
+}
+/* a check result (or its loading and error states) needs room: the check takes two columns and the chart moves under it */
+.intro:has(.lookup-slot [aria-live]:not(:empty)) {
+  grid-template-areas:
+    "check check start"
+    "body chart start";
 }
 .intro-closed {
   display: flex;
@@ -991,9 +1030,18 @@ button.link.inline {
   letter-spacing: 0.04em;
 }
 .cl-name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+.cl-name-text {
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+}
+.cl-desc .lb-mark {
+  margin: 0 5px 0 0;
 }
 
 /* ---------- launch and family blocks in the core panel */
@@ -1122,7 +1170,9 @@ button.link.inline {
 .toc li {
   break-inside: avoid;
 }
-.doc h2 {
+/* prose rules for the doc pages: :where() keeps them at element weight, so components inside a doc page (the check
+   card on /lookup/) keep their own classes */
+:where(.doc) h2 {
   font-size: 17px;
   margin: 30px 0 8px;
   font-weight: 650;
@@ -1135,24 +1185,24 @@ button.link.inline {
 .doc h2 .anchor:hover {
   text-decoration: underline;
 }
-.doc p,
-.doc ul {
+:where(.doc) p,
+:where(.doc) ul {
   margin: 0 0 12px;
   color: var(--text-2);
 }
-.doc li {
+:where(.doc) li {
   margin-bottom: 6px;
 }
-.doc strong {
+:where(.doc) strong {
   color: var(--text);
   font-weight: 600;
 }
-.doc dfn {
+:where(.doc) dfn {
   font-style: normal;
   color: var(--text);
   font-weight: 600;
 }
-.doc code {
+:where(.doc) code {
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
   font-size: 13.5px;
   background: var(--panel-2);
@@ -1160,7 +1210,7 @@ button.link.inline {
   border-radius: 4px;
   color: var(--text);
 }
-.doc var {
+:where(.doc) var {
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
   font-style: normal;
 }
@@ -1232,18 +1282,16 @@ button.link.inline {
 @media (max-width: 1180px) {
   .intro {
     grid-template-columns: minmax(260px, 1fr) minmax(340px, 1.25fr);
+    grid-template-areas:
+      "check chart"
+      "body chart"
+      "start start";
   }
-  .intro-main {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .intro-chart {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .intro-start {
-    grid-column: 1 / -1;
-    grid-row: 2;
+  .intro:has(.lookup-slot [aria-live]:not(:empty)) {
+    grid-template-areas:
+      "check check"
+      "body chart"
+      "start start";
   }
   .start-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1289,14 +1337,14 @@ button.link.inline {
     width: 100%;
     padding-bottom: 4px;
   }
-  .intro {
-    grid-template-columns: 1fr;
-  }
-  .intro-main,
-  .intro-start,
-  .intro-chart {
-    grid-column: 1;
-    grid-row: auto;
+  .intro,
+  .intro:has(.lookup-slot [aria-live]:not(:empty)) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "check"
+      "body"
+      "chart"
+      "start";
   }
   .start-list {
     grid-template-columns: 1fr;
@@ -1307,5 +1355,37 @@ button.link.inline {
   }
   .toc ol {
     columns: 1;
+  }
+}
+
+/* touch screens: controls at least 40 px tall */
+@media (pointer: coarse) {
+  .cl-sort button,
+  .cl-conf,
+  .cl-filter,
+  .mini,
+  .row-actions button,
+  .intro-toggle,
+  .map-controls button,
+  .seg button,
+  .search input {
+    min-height: 40px;
+  }
+  .close {
+    width: 40px;
+    height: 40px;
+  }
+  .site-header .brand,
+  .site-attr {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .lchart-table summary {
+    padding: 10px 0;
+  }
+  .sidebar footer a {
+    display: inline-block;
+    padding: 10px 0;
   }
 }

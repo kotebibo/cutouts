@@ -331,17 +331,41 @@ export class Dataset {
 
 export type LoadProgress = (stage: string) => void;
 
-/** Loads manifest + numeric points + group tables. Strings are loaded separately with loadStrings. */
-export async function loadDataset(progress: LoadProgress): Promise<Dataset> {
-  progress("manifest");
+type GroupDoc = { rows: Record<string, unknown>[] };
+type Parts = { manifest: Manifest; points: ArrayBuffer; coresDoc: GroupDoc | null; subsDoc: GroupDoc | null };
+
+let early: Promise<Parts> | null = null;
+
+async function fetchParts(): Promise<Parts> {
   const manifest = await getJson<Manifest>("manifest.json");
-  progress("points");
   const v = manifest.version;
   const [points, coresDoc, subsDoc] = await Promise.all([
     getBuf("points.bin", v),
-    manifest.cores ? getJson<{ rows: Record<string, unknown>[] }>(manifest.cores.file, v) : Promise.resolve(null),
-    manifest.subcores ? getJson<{ rows: Record<string, unknown>[] }>(manifest.subcores.file, v) : Promise.resolve(null),
+    manifest.cores ? getJson<GroupDoc>(manifest.cores.file, v) : Promise.resolve(null),
+    manifest.subcores ? getJson<GroupDoc>(manifest.subcores.file, v) : Promise.resolve(null),
   ]);
+  return { manifest, points, coresDoc, subsDoc };
+}
+
+/**
+ * Starts fetching the manifest, points and group tables. The landing calls it as soon as its script runs, so the data
+ * downloads while the map code (deck.gl) does; loadDataset then picks up the same requests.
+ */
+export function prefetchDataset(): Promise<Parts> {
+  if (!early) {
+    early = fetchParts();
+    early.catch(() => {
+      early = null; // a failed prefetch is retried by the next load
+    });
+  }
+  return early;
+}
+
+/** Loads manifest + numeric points + group tables. Strings are loaded separately with loadStrings. */
+export async function loadDataset(progress: LoadProgress): Promise<Dataset> {
+  progress("points");
+  const { manifest, points, coresDoc, subsDoc } = await prefetchDataset();
+  early = null; // the buffers now belong to this Dataset; another load fetches again
   const cores = coresDoc ? toGroups(coresDoc, "core_id") : [];
   const subs = subsDoc ? toGroups(subsDoc, "sub_core_id") : [];
   return new Dataset(manifest, points, cores, subs);

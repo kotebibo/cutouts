@@ -237,9 +237,9 @@ function FirstMinuteLine({ r, typical }: { r: LookupResult; typical: Core1Typica
   );
 }
 
-function listPart(t: TopList | undefined, what: string): ReactNode {
-  if (!t || t.status !== "ok") return <span className={s.muted}>no {what} list</span>;
-  if (!t.listed) return <span className={s.muted}>no top {what} listed</span>;
+const listed = (t: TopList | undefined): t is TopList => t?.status === "ok" && !!t.listed;
+
+function listPart(t: TopList, what: string): ReactNode {
   return (
     <>
       <strong>
@@ -248,6 +248,35 @@ function listPart(t: TopList | undefined, what: string): ReactNode {
       of <Int v={t.listed} /> top {what}
     </>
   );
+}
+
+const missing = (t: TopList | undefined, what: string) =>
+  !t || t.status !== "ok" ? `no ${what} list is available` : `no top ${what} are listed`;
+
+/** "41 of 50 top traders and 1 of 28 top holders are pool wallets.", with a plain clause for a missing list. */
+function TopSentence({ traders, holders }: { traders?: TopList; holders?: TopList }) {
+  if (listed(traders) && listed(holders)) {
+    return (
+      <p>
+        {listPart(traders, "traders")} and {listPart(holders, "holders")} are pool wallets.
+      </p>
+    );
+  }
+  if (listed(traders)) {
+    return (
+      <p>
+        {listPart(traders, "traders")} are pool wallets; {missing(holders, "holders")}.
+      </p>
+    );
+  }
+  if (listed(holders)) {
+    return (
+      <p>
+        {listPart(holders, "holders")} are pool wallets; {missing(traders, "traders")}.
+      </p>
+    );
+  }
+  return <p className={s.muted}>No top traders or holders are listed for this token.</p>;
 }
 
 function TopListsLine({ r }: { r: LookupResult }) {
@@ -264,9 +293,7 @@ function TopListsLine({ r }: { r: LookupResult }) {
   const hp = tl.holders?.status === "ok" ? tl.holders.pool : null;
   return (
     <Line id="lk-top" title="Top traders and holders" source={src}>
-      <p>
-        {listPart(tl.traders, "traders")} and {listPart(tl.holders, "holders")} are pool wallets.
-      </p>
+      <TopSentence traders={tl.traders} holders={tl.holders} />
       {tp && (
         <p>
           <PoolSentence pool={tp} what="top traders" />
@@ -423,7 +450,7 @@ export default function LookupCard({ result: r, typical }: { result: LookupResul
                 {r.token_info.symbol && <span className={s.symbol}> {r.token_info.symbol}</span>}
               </>
             ) : (
-              "Token lookup result"
+              "Check result"
             )}
           </h2>
           {r.token_info.name_masked && (

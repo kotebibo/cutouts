@@ -116,7 +116,7 @@ export async function staticLookup(address: string): Promise<LookupResult | null
   } else {
     fm = {
       status: "not_read",
-      message: "This token's first minute was not read from the chain in the saved sample. A live read needs the local server.",
+      message: "This token's first minute was not read from the chain in the saved sample, and this copy of the site has no live read.",
     };
   }
   const n = rec.n;

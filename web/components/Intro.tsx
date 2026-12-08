@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import LaunchChart from "./LaunchChart";
 import LookupBox from "@/components/lookup/LookupBox";
 import LaunchBadge from "./LaunchBadge";
@@ -18,22 +18,31 @@ const LEDE_2 = `The map is the evidence: each dot is one of ${fact("dataset_toke
 
 type Load = { state: "loading" } | { state: "ready"; doc: LaunchDoc } | { state: "error"; message: string };
 
+// The remembered open/closed state lives in localStorage. Read as an external store: the static HTML renders the open
+// band, and the browser switches to the stored state right after hydration (no mismatch, no setState in an effect).
+const onStorage = (cb: () => void) => {
+  window.addEventListener("storage", cb);
+  return () => window.removeEventListener("storage", cb);
+};
+const storedState = () => {
+  try {
+    return window.localStorage.getItem(KEY);
+  } catch {
+    return null; // storage blocked: stay open
+  }
+};
+const noStoredState = () => null;
+
 /**
  * Landing content above the map, in this order: the token check (a slot the lookup box fills), what the check and the
  * map are, the first-minute buy chart, and three cores to start from. Everything but the check collapses.
  */
 export default function Intro() {
-  const [open, setOpen] = useState(true);
+  const stored = useSyncExternalStore(onStorage, storedState, noStoredState);
+  const [choice, setChoice] = useState<boolean | null>(null); // this visit's toggle, ahead of the stored state
+  const open = choice ?? stored !== "closed";
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    try {
-      if (window.localStorage.getItem(KEY) === "closed") setOpen(false);
-    } catch {
-      /* storage blocked: stay open */
-    }
-  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -48,7 +57,7 @@ export default function Intro() {
 
   const toggle = () => {
     const next = !open;
-    setOpen(next);
+    setChoice(next);
     try {
       window.localStorage.setItem(KEY, next ? "open" : "closed");
     } catch {
@@ -96,35 +105,34 @@ export default function Intro() {
 
   return (
     <section className="intro" aria-label="Token check and introduction">
-      <div className="intro-main">
-        {lookup}
-        <div id="intro-body">
-          <p className="intro-lede">
-            {LEDE_1} {LEDE_2}
-          </p>
-          <p className="intro-note">{DISCLAIMER}</p>
-          <p className="intro-more">
-            <a href="/methods/">How the map is made</a>
-            {dl?.csv && (
-              <span>
-                <a href={POOLS_CSV} download>
-                  Download wallet pools (CSV)
-                </a>
-                {dl.dictionary && (
-                  <>
-                    {" · "}
-                    <a href={POOLS_DICT} target="_blank" rel="noopener noreferrer">
-                      what the columns mean
-                    </a>
-                  </>
-                )}
-              </span>
-            )}
-            <button className="intro-toggle" onClick={toggle} aria-expanded={true}>
-              Hide intro
-            </button>
-          </p>
-        </div>
+      {/* the check, the text, the chart and the start links are grid areas of .intro: a check result widens the check */}
+      {lookup}
+      <div id="intro-body" className="intro-body">
+        <p className="intro-lede">
+          {LEDE_1} {LEDE_2}
+        </p>
+        <p className="intro-note">{DISCLAIMER}</p>
+        <p className="intro-more">
+          <a href="/methods/">How the map is made</a>
+          {dl?.csv && (
+            <span>
+              <a href={POOLS_CSV} download>
+                Download wallet pools (CSV)
+              </a>
+              {dl.dictionary && (
+                <>
+                  {" · "}
+                  <a href={POOLS_DICT} target="_blank" rel="noopener noreferrer">
+                    what the columns mean
+                  </a>
+                </>
+              )}
+            </span>
+          )}
+          <button className="intro-toggle" onClick={toggle} aria-expanded={true}>
+            Hide intro
+          </button>
+        </p>
       </div>
       <div className="intro-chart">
         <h2 className="intro-h">First-minute buy sizes</h2>

@@ -3,7 +3,7 @@
 import { fact } from "./facts";
 import { PULL_DATE_TEXT, SAMPLE_MAX_DAYS, SAMPLE_MIN_DAYS, SKEW_AGE_FROM_DAYS } from "./rules";
 
-export const SITE_NAME = "Token Map";
+export const SITE_NAME = "Cutouts";
 
 export const DATASET_DESC = `${fact("dataset_tokens")} Solana pools created ${SAMPLE_MIN_DAYS} to ${SAMPLE_MAX_DAYS} days before ${PULL_DATE_TEXT} that CoinGecko's pool listing still returned`;
 

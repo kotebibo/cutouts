@@ -1,11 +1,11 @@
-# Token Map (web)
+# Cutouts (web)
 
 A static explorer for the token map: 50,000 Solana pools created 7 to 90 days before 2 Dec 2026 that CoinGecko's
 pool listing still returned, with their tokens placed by shared wallets (force-directed layout from `analysis/`).
 Pools with no recent trades drop out of the listing, so tokens that stopped trading long ago are under-represented and those aged 80 to
 90 days are over-represented. The site uses the same wording (`lib/dataset.ts`). Next.js (App Router, static export) and deck.gl
 (`OrthographicView`, `ScatterplotLayer`, `TextLayer` with `CollisionFilterExtension`).
-It has no backend and makes no API calls from the browser. Everything it shows comes from the files in `public/data/`.
+The map has no backend: everything it shows comes from the files in `public/data/`. The token check asks `/api/lookup` on the local server (`scripts/serve.mjs`) for a live read; on a static host it answers dataset tokens from `public/data/lookup_static/`.
 
 ## Build the data and run the site locally
 
@@ -23,8 +23,10 @@ Static production build (it writes `out/`, which any static host can serve):
 
 ```sh
 npm run build
-npm run preview        # serves out/ on http://localhost:3000
+npm run preview        # serves out/ on http://localhost:3000 (compressed, with the live token check)
 ```
+
+Checks: `npm run typecheck`, `npm run lint` (ESLint 9 with eslint-config-next, `eslint.config.mjs`) and `npm run verify` (numbers audit).
 
 Re-running `npm run build-data` is all it takes to refresh the site after the analysis changes. The dev
 server picks up the new files on the next page load. For `out/`, run `npm run build` again, because it copies `public/`.
@@ -82,7 +84,7 @@ If a parquet file is being rewritten while the script reads it, the script waits
 
 ## Pages, numbers and wording
 
-- **`/` (map):** a header (Token Map, Map, Methods, CoinGecko attribution), then the landing band: the token check slot
+- **`/` (map):** a header (Cutouts, Map, Check a token, Methods, CoinGecko attribution), then the landing band: the token check slot
   (`#lookup-slot`, filled by the lookup box), two sentences on what the check and the map are, "Past patterns, not a
   prediction or a recommendation.", the wallet-pool download, the first-minute buy chart (`components/LaunchChart.tsx`,
   from `launch.json`) and three start-here links (`#c=<core>`). The band collapses ("Hide intro", remembered in

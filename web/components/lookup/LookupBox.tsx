@@ -4,6 +4,8 @@ import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 
 import LookupCard from "./LookupCard";
 import { isAddress, staticLookup } from "./static";
 import type { ExamplesFile, LookupError, LookupResult } from "./types";
+import { fact } from "@/lib/facts";
+import { PULL_DATE_TEXT } from "@/lib/rules";
 import s from "./lookup.module.css";
 
 // Token lookup box: address input, three precomputed example chips, and the result card.
@@ -11,10 +13,15 @@ import s from "./lookup.module.css";
 // static site on a plain host), dataset tokens are answered from web/public/data/lookup_static/ (./static.ts).
 
 const ROUTE = "/api/lookup";
+// The local server answers this path itself with {ok: true, live: true}. The export also ships public/api/lookup/status.json
+// ({live: false}), so a static host answers it too, without a 404 in every visitor's console.
+const STATUS_ROUTE = "/api/lookup/status.json";
 const EXAMPLES = "/data/lookup_examples.json";
 const CLIENT_TIMEOUT_MS = 45_000;
-const STATIC_NOTICE =
-  "Live lookup needs the local server (npm run preview). Showing the saved snapshot for this dataset token.";
+// Visitors of a static copy (no live route) read these; how to run the live route is in the README and /lookup/.
+const STATIC_STATUS = `This copy of the site answers the ${fact("dataset_tokens")} tokens in the dataset from the snapshot of ${PULL_DATE_TEXT}; it has no live read for other tokens.`;
+const STATIC_NOTICE = `Answered from the saved snapshot of ${PULL_DATE_TEXT}: this copy of the site has no live read.`;
+const STATIC_MISSING = "This token is not in the dataset, and this copy of the site has no live read for other tokens.";
 
 type Live = "checking" | "available" | "missing";
 type View =
@@ -28,7 +35,7 @@ type RouteReply = { route: boolean; status: number; body: LookupResult | LookupE
 async function callRoute(token: string | null, signal: AbortSignal): Promise<RouteReply> {
   let res: Response;
   try {
-    res = await fetch(token ? `${ROUTE}?token=${encodeURIComponent(token)}` : ROUTE, {
+    res = await fetch(token ? `${ROUTE}?token=${encodeURIComponent(token)}` : STATUS_ROUTE, {
       signal,
       cache: "no-store",
       headers: { accept: "application/json" },
@@ -63,7 +70,8 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
   const [examples, setExamples] = useState<ExamplesFile | null>(null);
   const [examplesDone, setExamplesDone] = useState(false);
   const [view, setView] = useState<View>({ kind: "idle" });
-  const [, setTick] = useState(0);
+  // seconds since the running lookup started (tagged with its start time, so a new lookup starts from 0)
+  const [elapsed, setElapsed] = useState({ started: 0, s: 0 });
   const abortRef = useRef<AbortController | null>(null);
   const liveRef = useRef<Live>("checking");
   const autoRan = useRef(false);
@@ -76,7 +84,7 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
   useEffect(() => {
     const ctl = new AbortController();
     callRoute(null, ctl.signal)
-      .then((r) => setLiveBoth(r.route ? "available" : "missing"))
+      .then((r) => setLiveBoth(r.route && (r.body as { live?: unknown } | null)?.live === true ? "available" : "missing"))
       .catch(() => undefined);
     fetch(EXAMPLES, { signal: ctl.signal })
       .then((r) => (r.ok ? (r.json() as Promise<ExamplesFile>) : null))
@@ -87,11 +95,12 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
   }, []);
 
   // elapsed-seconds counter while a live read runs
+  const startedAt = view.kind === "loading" ? view.started : null;
   useEffect(() => {
-    if (view.kind !== "loading") return;
-    const id = window.setInterval(() => setTick((t) => t + 1), 1000);
+    if (startedAt === null) return;
+    const id = window.setInterval(() => setElapsed({ started: startedAt, s: Math.floor((Date.now() - startedAt) / 1000) }), 1000);
     return () => window.clearInterval(id);
-  }, [view.kind]);
+  }, [startedAt]);
 
   const run = useCallback(
     async (raw: string) => {
@@ -139,12 +148,7 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
         if (abortRef.current !== ctl) return;
         if (st) setView({ kind: "result", result: st, notice: STATIC_NOTICE });
         else
-          setView({
-            kind: "error",
-            message:
-              "Live lookup needs the local server (npm run preview), and this token is not in the dataset's saved snapshot.",
-            mapHint: true,
-          });
+          setView({ kind: "error", message: STATIC_MISSING, mapHint: true });
       } catch {
         if (abortRef.current !== ctl) return; // replaced by a newer lookup
         setView({ kind: "error", message: "The lookup took too long and was stopped. Try again in a minute.", retryToken: a });
@@ -161,6 +165,8 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
     autoRan.current = true;
     const t = new URLSearchParams(window.location.search).get("token");
     if (t) {
+      // the query string exists only in the browser (the page is prerendered without it), so it is read after hydration
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setInput(t);
       void run(t);
     }
@@ -213,12 +219,7 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
           {live === "checking" && "Checking for the live lookup…"}
           {live === "available" &&
             "Live lookup is on: any token is read from the Solana chain and CoinGecko through the local server."}
-          {live === "missing" && (
-            <>
-              Live lookup needs the local server (<code>npm run preview</code>). Here, tokens in the dataset are answered
-              from the saved snapshot.
-            </>
-          )}
+          {live === "missing" && STATIC_STATUS}
         </p>
       </form>
 
@@ -231,7 +232,7 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
               type="button"
               className={s.exampleChip}
               aria-pressed={activeToken === e.token}
-              title={e.picked_by}
+              title={e.token}
               onClick={() => {
                 setInput(e.token);
                 void run(e.token);
@@ -249,7 +250,7 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
           <div className={s.skeleton}>
             <p>
               Reading the first minute from the Solana chain…{" "}
-              <span className={s.num}>{Math.floor((Date.now() - view.started) / 1000)} s</span>
+              <span className={s.num}>{elapsed.started === view.started ? elapsed.s : 0} s</span>
             </p>
             <p className={s.status}>A live read takes up to about 15 seconds.</p>
             <div className={s.skLine} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Dataset, GroupRow } from "@/lib/data";
 import { ageDaysAtPull, type ViewCounts } from "@/lib/age";
 import { fmtStat, humanize, int, pct, usd, utc } from "@/lib/format";
@@ -77,6 +77,28 @@ function LiquidityCell({ ds, i }: { ds: Dataset; i: number }) {
 
 export default function DetailsPanel(p: Props) {
   const { ds, token } = p;
+  const ref = useRef<HTMLElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const selection = `${p.token}|${p.core}|${p.sub}`;
+  // A selection made from the page's controls (core list, legend, search, start links, card links) moves focus into the
+  // panel, so keyboard users land on what they opened instead of tabbing past the whole core list; map clicks leave
+  // focus alone. Closing the panel returns focus to the control that opened it.
+  useEffect(() => {
+    const el = ref.current;
+    const active = document.activeElement;
+    if (!el || !(active instanceof HTMLElement) || el.contains(active) || !active.closest(".sidebar, .intro")) return;
+    if (active.closest(".search")) return; // a search pick keeps focus in the search box, ready for the next query
+    opener.current = active;
+    el.focus({ preventScroll: true });
+  }, [selection]);
+  useEffect(
+    () => () => {
+      const o = opener.current;
+      const a = document.activeElement;
+      if (o?.isConnected && (!a || a === document.body)) o.focus({ preventScroll: true });
+    },
+    [],
+  );
   const tokenCore = token !== null && ds.core ? ds.core[token] : 0;
   const tokenSub = token !== null && ds.sub ? ds.sub[token] : 0;
   const coreId = token !== null ? tokenCore : p.sub ? (ds.subById.get(p.sub)?.core_id ?? p.core) : p.core;
@@ -85,8 +107,8 @@ export default function DetailsPanel(p: Props) {
   const sub = subId ? ds.subById.get(subId) : undefined;
 
   return (
-    <aside className="details">
-      <button className="close" onClick={p.onClose} title="Close (Esc)">
+    <aside className="details" ref={ref} tabIndex={-1} aria-label="Selection details">
+      <button className="close" onClick={p.onClose} title="Close (Esc)" aria-label="Close the details (Esc)">
         ×
       </button>
       {token !== null && <TokenSection {...p} token={token} />}

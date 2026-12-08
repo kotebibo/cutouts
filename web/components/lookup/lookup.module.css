@@ -7,6 +7,7 @@
 
 /* ---------- box: input, examples, status */
 .box {
+  container-type: inline-size; /* the landing's check column can be narrow: the input row stacks below 380 px */
   display: grid;
   gap: 12px;
   font-size: 14px;
@@ -212,6 +213,7 @@
 .card p {
   margin: 0 0 8px;
   color: var(--text-2);
+  max-width: 80ch; /* the landing gives the card two columns: keep sentences at a readable length */
 }
 .card strong {
   color: var(--text);
@@ -253,6 +255,12 @@
   color: var(--text);
   word-break: break-all;
   min-width: 0;
+}
+.addr,
+.addrInline {
+  background: none; /* not the doc pages' code chip (the card also sits on /lookup/) */
+  padding: 0;
+  border-radius: 0;
 }
 .copy {
   min-height: 32px;
@@ -536,5 +544,11 @@ a.chip:hover {
   .compare th,
   .compare td {
     padding: 5px 4px;
+  }
+}
+
+@container (max-width: 380px) {
+  .inputRow {
+    flex-direction: column;
   }
 }

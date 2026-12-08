@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { Dataset } from "@/lib/data";
 import { DATASET_CAVEAT, DATASET_DESC } from "@/lib/dataset";
 import { shortAddr, usd, utc } from "@/lib/format";
+import { RECENT_DAYS } from "@/lib/rules";
 
 const ADDRESS_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const LIMIT = 40;
@@ -28,8 +29,9 @@ export default function SearchBox({ ds, ready, onPick, ageKeep, onShowAllAges }:
     const t = q.trim();
     const keep = ageKeep ? (i: number) => ageKeep[i] === 1 : undefined;
     if (ADDRESS_RE.test(t)) {
+      // an exact address is listed at any age: picking it switches the map to all ages, as a token link does
       const i = ds.findAddress(t);
-      if (i >= 0) return !keep || keep(i) ? { results: [i], hidden: 0 } : { results: [] as number[], hidden: 1 };
+      if (i >= 0) return { results: [i], hidden: 0 };
     }
     return { results: ds.search(t, LIMIT, keep), hidden: keep ? ds.search(t, LIMIT, (i) => !keep(i)).length : 0 };
   }, [ds, q, ready, ageKeep]);
@@ -51,6 +53,7 @@ export default function SearchBox({ ds, ready, onPick, ageKeep, onShowAllAges }:
     <div className="search">
       <input
         type="search"
+        aria-label="Search tokens on the map by name, symbol or address"
         placeholder={ready ? "Token name, symbol or address" : "Loading names…"}
         value={q}
         spellCheck={false}
@@ -94,6 +97,7 @@ export default function SearchBox({ ds, ready, onPick, ageKeep, onShowAllAges }:
               <span className="mono dim">{shortAddr(ds.address(i))}</span>
               <span className="dim small">
                 {ds.core && ds.core[i] ? `core ${ds.core[i]}` : ds.linked[i] ? "no core" : "unlinked"} · {usd(ds.num("vol24_usd", i))}
+                {ageKeep && !ageKeep[i] ? ` · older than ${RECENT_DAYS} days (opens with all ages)` : ""}
               </span>
             </li>
           ))}

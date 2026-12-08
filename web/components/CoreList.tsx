@@ -84,8 +84,8 @@ function CoreList({ ds, selected, onSelect, ageOn, view }: Props) {
     <div className="corelist">
       <div className="cl-head">
         <span className="section-title">Cores ({live.length})</span>
-        <input className="cl-filter" placeholder="filter" value={filter} onChange={(e) => setFilter(e.target.value)} />
-        <select className="cl-conf" value={conf} onChange={(e) => setConf(e.target.value as ConfFilter)} title={CONFIDENCE_HELP}>
+        <input className="cl-filter" placeholder="filter" aria-label="Filter cores by number or description" value={filter} onChange={(e) => setFilter(e.target.value)} />
+        <select className="cl-conf" aria-label="Filter cores by confidence" value={conf} onChange={(e) => setConf(e.target.value as ConfFilter)} title={CONFIDENCE_HELP}>
           <option value="all">any confidence</option>
           <option value="high">high</option>
           <option value="medium">medium</option>
@@ -101,6 +101,7 @@ function CoreList({ ds, selected, onSelect, ageOn, view }: Props) {
       <div className={`cl-rows${hasActive ? "" : " no-active"}`}>
         {rows.map((c) => {
           const d = groupDesc(c);
+          const confirmed = badgeOf(c) === "confirmed";
           const borrowed = borrowedCount(c);
           const active = shareActive7d(c);
           const sub = [
@@ -120,10 +121,15 @@ function CoreList({ ds, selected, onSelect, ageOn, view }: Props) {
               <span className="swatch" style={{ background: css(groupColor(ranks.get(c.id) ?? 999)) }} />
               <span className="cl-label">
                 <span className="cl-name">
-                  {groupName(c, "core")}
-                  {badgeOf(c) === "confirmed" && <LaunchBadge badge="confirmed" compact />}
+                  <span className="cl-name-text">{groupName(c, "core")}</span>
                 </span>
-                {sub && <span className="cl-desc">{sub}</span>}
+                {/* the launch marker leads the second line, so a narrow row never cuts the core's name */}
+                {(sub || confirmed) && (
+                  <span className="cl-desc">
+                    {confirmed && <LaunchBadge badge="confirmed" compact />}
+                    {sub}
+                  </span>
+                )}
               </span>
               <ConfidenceBadge g={c} />
               <span className="cl-num">{int(c.tokens)}</span>

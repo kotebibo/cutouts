@@ -50,7 +50,7 @@ import {
 export const metadata: Metadata = {
   title: "Methods",
   description:
-    "How the Token Map is built: what a dot is, how links, hubs, cores, the launch badge, wallet pools and families are made, and the limits of the sample.",
+    "How Cutouts is built: what a dot is, how links, hubs, cores, the launch badge, wallet pools and families are made, and the limits of the sample.",
 };
 
 /** Fact text, or a placeholder when the fact is not in this build (rows whose verdict is missing are left out). */
@@ -125,7 +125,7 @@ export default function Methods() {
       <main className="doc">
         <h1>Methods</h1>
         <p className="doc-lede">
-          Holder and buy counts can be bought. The Token Map checks whether a token&apos;s first-minute buyers and top wallets
+          Holder and buy counts can be bought. Cutouts checks whether a token&apos;s first-minute buyers and top wallets
           belong to wallet pools seen across many launches (both terms are defined below), with the map as the evidence. This
           page explains how, in plain words. Numbers measured from the data come from the analysis files; rules and dates are given as they were applied.
         </p>
