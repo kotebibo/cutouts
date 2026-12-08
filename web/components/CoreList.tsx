@@ -17,6 +17,9 @@ import {
 } from "@/lib/groups";
 import type { ViewCounts } from "@/lib/age";
 import ConfidenceBadge from "./ConfidenceBadge";
+import LaunchBadge from "./LaunchBadge";
+import { badgeOf } from "@/lib/launch";
+import { RECENT_DAYS } from "@/lib/rules";
 
 type SortKey = "tokens" | "active7d" | "confidence";
 type ConfFilter = "all" | Confidence | "na";
@@ -93,7 +96,7 @@ function CoreList({ ds, selected, onSelect, ageOn, view }: Props) {
       <div className="cl-sort">
         sort: {sortBtn("tokens", "size")} {hasActive && sortBtn("active7d", "active 7d")} {sortBtn("confidence", "confidence")}
       </div>
-      {ageOn && <div className="dim small">Stats cover all ages; &quot;in view&quot; = 30 days old or less.</div>}
+      {ageOn && <div className="dim small">Stats cover all ages; &quot;in view&quot; = {RECENT_DAYS} days old or less.</div>}
       {!hasConfidence && <div className="dim small">No confidence in the data yet (badges show n/a).</div>}
       <div className={`cl-rows${hasActive ? "" : " no-active"}`}>
         {rows.map((c) => {
@@ -116,7 +119,10 @@ function CoreList({ ds, selected, onSelect, ageOn, view }: Props) {
             >
               <span className="swatch" style={{ background: css(groupColor(ranks.get(c.id) ?? 999)) }} />
               <span className="cl-label">
-                {groupName(c, "core")}
+                <span className="cl-name">
+                  {groupName(c, "core")}
+                  {badgeOf(c) === "confirmed" && <LaunchBadge badge="confirmed" compact />}
+                </span>
                 {sub && <span className="cl-desc">{sub}</span>}
               </span>
               <ConfidenceBadge g={c} />

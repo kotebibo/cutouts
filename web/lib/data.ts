@@ -32,6 +32,10 @@ export type Manifest = {
   optional_columns_found: string[];
   cores: GroupInfo | null;
   subcores: GroupInfo | null;
+  /** landing chart data (launch.json), when build-data wrote it */
+  launch?: { file: string } | null;
+  /** downloadable files copied into public/data (wallet_pools.csv and its column guide) */
+  downloads?: { csv?: string; dictionary?: string };
   columns: ColMeta[];
   outputs: Record<string, { bytes: number; rows?: number }>;
   sources: Record<string, { file: string; modified_utc: string; bytes: number; rows: number; columns: string[] }>;

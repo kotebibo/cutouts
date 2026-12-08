@@ -6,11 +6,19 @@ import { OrthographicView, type OrthographicViewState, type PickingInfo } from "
 import { ScatterplotLayer, TextLayer } from "@deck.gl/layers";
 import { CollisionFilterExtension, DataFilterExtension } from "@deck.gl/extensions";
 import type { Dataset, GroupRow } from "@/lib/data";
-import type { ColorMode, Coloring } from "@/lib/colors";
+import { hex, SURFACE, type ColorMode, type Coloring } from "@/lib/colors";
 import type { ViewCounts } from "@/lib/age";
 import { shortAddr, usd } from "@/lib/format";
 import { confidenceOf, groupName, mergedInto } from "@/lib/groups";
 import { activityText, borrowedText } from "@/lib/tokens";
+import { familyOf } from "@/lib/launch";
+import { PULL_DATE_TEXT } from "@/lib/rules";
+
+/** Core label; in family mode it also names the core's family (the second identity cue next to the colour). */
+function coreLabel(d: GroupRow, mode: ColorMode) {
+  const f = mode === "family" ? familyOf(d) : null;
+  return f ? `${groupName(d, "core")} · family ${f.id}` : groupName(d, "core");
+}
 
 export type MapViewState = OrthographicViewState & { nonce?: number };
 
@@ -40,6 +48,8 @@ const COLLIDE = new CollisionFilterExtension();
 const TEXT1: [number, number, number, number] = [240, 239, 236, 255];
 const LABEL_BG: [number, number, number, number] = [26, 26, 25, 200];
 const POINT_RADIUS = 0.7; // layout units; scales with zoom, clamped in pixels below
+const DIM = 0.22; // share of its own colour a point outside the highlighted group keeps (the rest is background)
+const BG = hex(SURFACE);
 
 /** Labels shown: the `base` largest at the fit zoom, 4x more per zoom level in, then the collision filter thins overlaps. */
 function labelCount(zoom: number, fitZoom: number, total: number, base: number) {
@@ -69,18 +79,6 @@ export default function MapView(p: Props) {
     return f;
   }, [ds]);
 
-  const pointsData = useMemo(
-    () => ({
-      length: ds.n,
-      attributes: {
-        getPosition: { value: ds.positions, size: 2 },
-        getFillColor: { value: coloring.colors, size: 4, normalized: true },
-        getFilterValue: { value: filterVals, size: 2 },
-      },
-    }),
-    [ds, coloring, filterVals],
-  );
-
   const hlData = useMemo(() => {
     if (!highlight || !highlight.length) return null;
     const rows = highlight.filter((i) => (showUnlinked || ds.linked[i]) && (!ageKeep || ageKeep[i]));
@@ -95,6 +93,32 @@ export default function MapView(p: Props) {
     });
     return { length: rows.length, attributes: { getPosition: { value: pos, size: 2 }, getFillColor: { value: col, size: 4, normalized: true } } };
   }, [ds, highlight, coloring, showUnlinked, ageKeep]);
+
+  // While a group is highlighted the other points are pulled toward the background colour, and the highlighted points
+  // are redrawn on top at full strength. (Lowering opacity alone left dense areas such as core 1 looking solid, because
+  // overlapping translucent dots add up.)
+  const fillColors = useMemo(() => {
+    if (!hlData) return coloring.colors;
+    const c = new Uint8Array(coloring.colors);
+    for (let q = 0; q < c.length; q += 4) {
+      c[q] = Math.round(BG[0] + (c[q] - BG[0]) * DIM);
+      c[q + 1] = Math.round(BG[1] + (c[q + 1] - BG[1]) * DIM);
+      c[q + 2] = Math.round(BG[2] + (c[q + 2] - BG[2]) * DIM);
+    }
+    return c;
+  }, [coloring, hlData]);
+
+  const pointsData = useMemo(
+    () => ({
+      length: ds.n,
+      attributes: {
+        getPosition: { value: ds.positions, size: 2 },
+        getFillColor: { value: fillColors, size: 4, normalized: true },
+        getFilterValue: { value: filterVals, size: 2 },
+      },
+    }),
+    [ds, fillColors, filterVals],
+  );
 
   // labels only for groups with tokens in the current view, largest (in view) first
   const coreLabels = useMemo(() => {
@@ -114,7 +138,6 @@ export default function MapView(p: Props) {
     const px = 1 / Math.pow(2, zoomQ); // layout units per screen pixel at this zoom step
     const above = (d: GroupRow): [number, number] => [d.cx, d.cy + 13 * px];
     const below = (d: GroupRow): [number, number] => [d.cx, d.cy - 12 * px];
-    const dim = hlData ? 0.18 : 1;
     const out: unknown[] = [
       new ScatterplotLayer({
         id: "points",
@@ -124,7 +147,6 @@ export default function MapView(p: Props) {
         radiusMinPixels: 1.3,
         radiusMaxPixels: 7,
         stroked: false,
-        opacity: dim,
         pickable: true,
         autoHighlight: true,
         highlightColor: [255, 255, 255, 255],
@@ -193,10 +215,10 @@ export default function MapView(p: Props) {
           id: "core-labels",
           data: coreLabels.slice(0, labelCount(zoomQ, p.fitZoom, coreLabels.length, 24)),
           getPosition: above,
-          getText: (d: GroupRow) => groupName(d, "core"),
+          getText: (d: GroupRow) => coreLabel(d, p.mode),
           getSize: 12,
           getColor: TEXT1,
-          updateTriggers: { getPosition: zoomQ },
+          updateTriggers: { getPosition: zoomQ, getText: p.mode },
           background: true,
           getBackgroundColor: LABEL_BG,
           backgroundPadding: [4, 2],
@@ -293,7 +315,8 @@ export default function MapView(p: Props) {
 function Tooltip({ ds, i, x, y }: { ds: Dataset; i: number; x: number; y: number; v: number }) {
   const core = ds.core ? ds.core[i] : 0;
   const conf = core ? confidenceOf(ds.coreById.get(core)) : null;
-  const coreLabel = core ? `${groupName(undefined, "core", core)}${conf ? ` (${conf} confidence)` : ""}` : "no core";
+  const coreText = core ? `${groupName(undefined, "core", core)}${conf ? ` (${conf} confidence)` : ""}` : "no core";
+  const fam = core ? familyOf(ds.coreById.get(core)) : null;
   const sub = ds.sub ? ds.sub[i] : 0;
   const addr = ds.address(i);
   const activity = activityText(ds, i);
@@ -303,7 +326,8 @@ function Tooltip({ ds, i, x, y }: { ds: Dataset; i: number; x: number; y: number
       <div className="tt-name">{ds.name(i) || "…"}</div>
       <div className="mono dim">{addr ? shortAddr(addr) : "loading…"}</div>
       <div>
-        {coreLabel}
+        {coreText}
+        {fam ? ` · family ${fam.id}` : ""}
         {sub ? ` · ${groupName(undefined, "sub", sub)}` : ""}
         {!ds.linked[i] ? " · unlinked" : ""}
       </div>
@@ -312,7 +336,7 @@ function Tooltip({ ds, i, x, y }: { ds: Dataset; i: number; x: number; y: number
       </div>
       {activity && <div>activity: {activity}</div>}
       {borrowed && <div className="flag">⚑ {borrowed}</div>}
-      <div className="dim small">24h volume: pool snapshot 2 Dec 2026</div>
+      <div className="dim small">24h volume: pool snapshot {PULL_DATE_TEXT}</div>
     </div>
   );
 }

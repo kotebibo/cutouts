@@ -21,6 +21,9 @@ import {
 } from "@/lib/groups";
 import { activityText, borrowedCoinId, borrowedText, liquidity } from "@/lib/tokens";
 import ConfidenceBadge from "./ConfidenceBadge";
+import LaunchSection from "./LaunchSection";
+import FamilySection from "./FamilySection";
+import { HUB_CUTOFF_HIGH, HUB_CUTOFF_LOW, PULL_DATE_TEXT, RECENT_DAYS, SHUFFLE_PERCENTILE, SHUFFLES } from "@/lib/rules";
 
 type Props = {
   ds: Dataset;
@@ -35,18 +38,21 @@ type Props = {
   onSelectCore: (id: number | null) => void;
   onSelectSub: (id: number | null) => void;
   onSelectToken: (i: number) => void;
+  /** highlighted family (null = none) */
+  family: number | null;
+  onSelectFamily: (id: number | null) => void;
   onClose: () => void;
 };
 
-const RELATED_NOTE =
-  "Pairs whose shared-name count is above the 99th percentile of 200 shuffles of token-to-core assignments (same core sizes).";
+const RELATED_NOTE = `Pairs whose shared-name count is above the ${SHUFFLE_PERCENTILE}th percentile of ${SHUFFLES} shuffles of token-to-core assignments (same core sizes).`;
+const PULL_SHORT = PULL_DATE_TEXT.replace(/ \d{4}$/, "");
 
 // shown elsewhere in the section (title, confidence line, parent link) or internal
 const GROUP_SKIP = new Set([
   "id", "core_id", "sub_core_id", "parent_core_id", "label", "points", "cx", "cy", "x0", "y0", "x1", "y1", "centre_x", "centre_y",
   "tokens", "confidence", "confidence_share_c250", "confidence_share_c1000", "merged_into",
   "related", "related_cores", "share_active_7d_1usd", "borrowed_name_count", "borrowed_name_count_calc",
-  "absorbed_core_ids", "former_core_id",
+  "absorbed_core_ids", "former_core_id", "launch", "family",
 ]);
 
 /** Day-like column as YYYY-MM-DD (timestamps) or as given (strings); null when the column is absent. */
@@ -63,7 +69,7 @@ function LiquidityCell({ ds, i }: { ds: Dataset; i: number }) {
   const l = liquidity(ds, i);
   return (
     <>
-      {usd(l.value)} {l.reported && <span className="dim small">(reported, 2 Dec)</span>}
+      {usd(l.value)} {l.reported && <span className="dim small">(reported, {PULL_SHORT})</span>}
       {l.flag && <div className="flag small">⚑ {l.flag}</div>}
     </>
   );
@@ -117,6 +123,8 @@ export default function DetailsPanel(p: Props) {
           onSelectToken={p.onSelectToken}
           onSelectSub={p.onSelectSub}
           onSelectCore={p.onSelectCore}
+          family={p.family}
+          onSelectFamily={p.onSelectFamily}
         />
       )}
       {token !== null && !core && <p className="dim">This token is in no stable core.</p>}
@@ -210,7 +218,7 @@ function TokenSection({ ds, token: i, onSelectCore, onSelectSub }: Props & { tok
           <tr>
             <th>24h volume</th>
             <td>
-              {usd(ds.num("vol24_usd", i))} <span className="dim small">(snapshot 2 Dec)</span>
+              {usd(ds.num("vol24_usd", i))} <span className="dim small">(snapshot {PULL_SHORT})</span>
             </td>
           </tr>
           <tr>
@@ -308,6 +316,8 @@ function GroupSection({
   onSelectToken,
   onSelectSub,
   onSelectCore,
+  family = null,
+  onSelectFamily,
 }: {
   ds: Dataset;
   kind: "core" | "sub";
@@ -324,6 +334,8 @@ function GroupSection({
   onSelectToken: (i: number) => void;
   onSelectSub?: (id: number) => void;
   onSelectCore: (id: number | null) => void;
+  family?: number | null;
+  onSelectFamily?: (id: number | null) => void;
 }) {
   // top tokens follow the age filter, like the map
   const top = useMemo(() => {
@@ -412,7 +424,7 @@ function GroupSection({
             <span className="dim">Confidence</span> <ConfidenceBadge g={g} />{" "}
             {conf && (c250 !== null || c1000 !== null) ? (
               <span>
-                {pct(c250)} together at cutoff 250, {pct(c1000)} at 1,000
+                {pct(c250)} together at cutoff {HUB_CUTOFF_LOW}, {pct(c1000)} at {int(HUB_CUTOFF_HIGH)}
               </span>
             ) : !conf ? (
               <span className="dim">not in the data yet</span>
@@ -446,11 +458,15 @@ function GroupSection({
       </div>
       {ageKeep && (
         <p className="age-note dim small">
-          Stats cover all ages. In view: {int(inView)} of {int(g.points)} tokens (30 days old or less).{" "}
+          Stats cover all ages. In view: {int(inView)} of {int(g.points)} tokens ({RECENT_DAYS} days old or less).{" "}
           <button className="link" onClick={onShowAllAges}>
             Show all ages
           </button>
         </p>
+      )}
+      {kind === "core" && <LaunchSection ds={ds} g={g} onSelectCore={onSelectCore} />}
+      {kind === "core" && onSelectFamily && (
+        <FamilySection ds={ds} g={g} onSelectCore={onSelectCore} family={family} onSelectFamily={onSelectFamily} />
       )}
       {kind === "core" && (related.length > 0 || baseline) && (
         <>
@@ -562,7 +578,7 @@ function GroupSection({
         ))}
         {top.length === 0 &&
           (ageKeep && g.points > 0 ? (
-            <li className="dim">None of this group&apos;s tokens is 30 days old or less.</li>
+            <li className="dim">None of this group&apos;s tokens is {RECENT_DAYS} days old or less.</li>
           ) : (
             <li className="dim">No tokens of this group on the map.</li>
           ))}

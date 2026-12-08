@@ -1,8 +1,15 @@
-// How the dataset is described on the site (meta description, sidebar header, search empty state). The README uses
-// the same two sentences; keep them in step when the wording changes.
+// How the dataset is described on the site (meta description, sidebar, landing). The README uses the same two
+// sentences; keep them in step when the wording changes. Numbers come from facts.json and lib/rules.ts.
+import { fact } from "./facts";
+import { PULL_DATE_TEXT, SAMPLE_MAX_DAYS, SAMPLE_MIN_DAYS, SKEW_AGE_FROM_DAYS } from "./rules";
 
-export const DATASET_DESC =
-  "50,000 Solana pools created 7 to 90 days before 2 Dec 2026 that CoinGecko's pool listing still returned";
+export const SITE_NAME = "Token Map";
 
-export const DATASET_CAVEAT =
-  "Pools with no recent trades drop out of the listing, so long-dead tokens are under-represented and those aged 80 to 90 days are over-represented.";
+export const DATASET_DESC = `${fact("dataset_tokens")} Solana pools created ${SAMPLE_MIN_DAYS} to ${SAMPLE_MAX_DAYS} days before ${PULL_DATE_TEXT} that CoinGecko's pool listing still returned`;
+
+export const DATASET_CAVEAT = `Pools with no recent trades drop out of the listing, so tokens that stopped trading long ago are under-represented and those aged ${SKEW_AGE_FROM_DAYS} to ${SAMPLE_MAX_DAYS} days are over-represented.`;
+
+export const DISCLAIMER = "Past patterns, not a prediction or a recommendation.";
+
+export const COINGECKO_URL = "https://www.coingecko.com";
+export const ATTRIBUTION = "Data provided by CoinGecko";

@@ -1,12 +1,12 @@
 import type { Dataset, GroupRow } from "./data";
+import { HUB_CUTOFF_HIGH, HUB_CUTOFF_LOW, HUB_CUTOFF_TOKENS } from "./rules";
 
 export type GroupKind = "core" | "sub";
 
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 export type Confidence = "high" | "medium" | "low";
 
-export const CONFIDENCE_HELP =
-  "Confidence: how many of the core's tokens stay together when the hub cutoff changes from 500 to 250 or 1,000.";
+export const CONFIDENCE_HELP = `Confidence: how many of the core's tokens stay together when the hub cutoff changes from ${HUB_CUTOFF_TOKENS} to ${HUB_CUTOFF_LOW} or ${HUB_CUTOFF_HIGH.toLocaleString("en-US")}.`;
 
 /** Short name used on the map, in the list and as panel titles. Ids can have gaps; they are shown as they are. */
 export function groupName(g: Pick<GroupRow, "id"> | undefined, kind: GroupKind, id?: number): string {

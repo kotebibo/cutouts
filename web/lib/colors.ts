@@ -1,6 +1,7 @@
 import type { Dataset, GroupRow } from "./data";
 import { groupName, type GroupKind } from "./groups";
 import { ACTIVITY_COLOR, ACTIVITY_LABEL, ACTIVITY_LABEL_1USD, ACTIVITY_ORDER, activityBucket, activityColumn } from "./activity";
+import { familyColumn, familyList } from "./launch";
 
 // Same surface and categorical slots as analysis/s5_render.py, so the explorer matches the research PNGs.
 export const SURFACE = "#1a1a19";
@@ -9,7 +10,7 @@ export const NONE = "#5a5954";
 export const IN_CORE_NO_SUB = "#6e6d67";
 
 export type RGBA = [number, number, number, number];
-export type ColorMode = "core" | "sub" | "hub" | "activity";
+export type ColorMode = "core" | "family" | "sub" | "hub" | "activity";
 
 export function hex(h: string, a = 255): RGBA {
   const v = parseInt(h.slice(1), 16);
@@ -94,8 +95,45 @@ function groupColoring(ds: Dataset, kind: GroupKind, keep: Uint8Array | null): C
   return { colors: fill(ds.n, colorOf), legend, colorOf };
 }
 
+/**
+ * Colour by family: family k takes categorical slot k (family 1 holds the most tokens), in the fixed slot order, so a
+ * family keeps its colour whatever the filter. Families past the slots share one muted tone. A token in a core with no
+ * family is neutral grey; a token in no core the darker "none" grey.
+ */
+function familyColoring(ds: Dataset, keep: Uint8Array | null): Coloring {
+  const fam = familyColumn(ds)!;
+  const core = ds.core;
+  const noFamily = hex(IN_CORE_NO_SUB, 200);
+  const none = hex(NONE);
+  const other = groupColor(SLOTS.length + 3);
+  const slotColors = SLOTS.map((h) => hex(h));
+  const slot = (id: number) => (id <= SLOTS.length ? slotColors[id - 1] : other);
+  const colorOf = (i: number) => (fam[i] > 0 ? slot(fam[i]) : core && core[i] > 0 ? noFamily : none);
+  const counts = new Map<number, number>();
+  let noFam = 0;
+  let noCore = 0;
+  for (let i = 0; i < ds.n; i++) {
+    if (!counted(ds, keep, i)) continue;
+    if (fam[i] > 0) counts.set(fam[i], (counts.get(fam[i]) ?? 0) + 1);
+    else if (core && core[i] > 0) noFam++;
+    else noCore++;
+  }
+  const fams = familyList(ds);
+  const legend: LegendItem[] = fams
+    .filter((f) => f.id <= SLOTS.length)
+    .map((f) => ({ color: slot(f.id), label: `Family ${f.id} · ${f.cores} cores`, count: counts.get(f.id) ?? 0, id: f.id }));
+  const rest = fams.filter((f) => f.id > SLOTS.length);
+  if (rest.length) {
+    legend.push({ color: other, label: `other families (${rest.length}), muted tone`, count: rest.reduce((s, f) => s + (counts.get(f.id) ?? 0), 0) });
+  }
+  legend.push({ color: noFamily, label: "in a core, no family", count: noFam });
+  legend.push({ color: none, label: "no core", count: noCore });
+  return { colors: fill(ds.n, colorOf), legend, colorOf };
+}
+
 export function computeColoring(ds: Dataset, mode: ColorMode, keep: Uint8Array | null = null): Coloring {
   if (mode === "core" && ds.core) return groupColoring(ds, "core", keep);
+  if (mode === "family" && familyColumn(ds)) return familyColoring(ds, keep);
   if (mode === "sub" && ds.sub) return groupColoring(ds, "sub", keep);
   if (mode === "hub" && ds.hub) {
     const hub = ds.hub;

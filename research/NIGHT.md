@@ -23,7 +23,7 @@ FRAMING (01:45, from the owner): the product is a check for bought crowds, with 
 | A | Framing: wallet pools of confirmed cores (linking wallets, seen buying at launch or not yet), CSV + dictionary | running | n2_launch_cores.py writes wallet_pools.csv/.parquet + dictionary; first pass 5,328 pool wallets in 5 cores, 2,672 seen at launch; recompute when task 1 ends |
 | B | Framing: lookup card (first minute, pool wallets, top lists, name check, sellable liquidity, last $1 day; trades endpoint for tokens under 24 h; timeline strip vs a typical core 1 launch) | running | lookup agent redirected 01:45 |
 | C | Framing: landing order lookup box (3 examples) -> chart -> map | running | UI agent redirected 01:45 (placeholder slot); main session wires LookupBox in |
-| D | Framing: does the pattern match holder and buy bots? SOL buy sizes and fixed tiny values; pool wallet age at first buy; share of pool wallets that ever sold | todo | |
+| D | Framing: does the pattern match holder and buy bots? SOL buy sizes and fixed tiny values; pool wallet age at first buy; share of pool wallets that ever sold | running | first pass (5 confirmed cores, 1,000 RPC calls): none of the three traces matched (top-5 amounts 5.5% of buys; median age 40.9 days, middle half 37.6-43.9; 86.8% ever sold); rerun at the end; research/launchmap.md |
 | E | Framing: one-day census (last; probe 50 pools first; 10,000 CoinGecko calls) | todo | |
 | F | Framing: rewrite drafts and judge review | todo | (tasks 10 and 11 follow the new framing) |
 | 13 | NIGHT-REPORT.md, then Tasks 9 and 10 once more if time remains | todo | |

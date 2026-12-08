@@ -1,5 +1,6 @@
 // View state kept in the URL hash so a link reopens the same view:
 // #x=12.3&y=-4.5&z=2.10&t=<token address>&c=<core id>&s=<sub-core id>&m=<colour mode>&u=1 (unlinked shown)&age=all
+// A link with only c=<core id> (the landing's start-here links) opens that core; Explorer also applies hash changes.
 // (age=all: every age; without it the map shows tokens 30 days old or less at the pull)
 import type { AgeMode } from "./age";
 import type { ColorMode } from "./colors";
@@ -16,7 +17,7 @@ export type UrlState = {
   age?: AgeMode;
 };
 
-const MODES: ColorMode[] = ["core", "sub", "hub", "activity"];
+const MODES: ColorMode[] = ["core", "family", "sub", "hub", "activity"];
 
 export function readUrl(): UrlState {
   if (typeof window === "undefined") return {};

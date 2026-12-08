@@ -7,6 +7,29 @@ export function usd(v: number | null | undefined): string {
   return `$${new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(v)}`;
 }
 
+/**
+ * USD with the analysis's rule (analysis/n7_facts.py fusd), so per-core numbers read like the facts: $1,000 and up
+ * whole dollars with commas, $1 and up two decimals, under $1 two significant digits ($0.073, $0.0065).
+ */
+export function usdP(v: number | null | undefined): string {
+  if (v === null || v === undefined || !Number.isFinite(v)) return "n/a";
+  const a = Math.abs(v);
+  if (a === 0) return "$0";
+  const sign = v < 0 ? "-" : "";
+  if (a >= 1000) return `${sign}$${Math.round(a).toLocaleString("en-US")}`;
+  if (a >= 1) return `${sign}$${a.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const d = Math.max(2, -Math.floor(Math.log10(a)) + 1);
+  return `${sign}$${a.toFixed(d)}`;
+}
+
+/** Axis label for a power of ten in USD: $0.001, $0.01, $1, $100, $1K, $10K. */
+export function usdPow10(k: number): string {
+  if (k < 0) return `$${(10 ** k).toFixed(-k)}`;
+  if (k < 3) return `$${10 ** k}`;
+  if (k < 6) return `$${10 ** (k - 3)}K`;
+  return `$${10 ** (k - 6)}M`;
+}
+
 export function pct(v: number | null | undefined, digits = 1): string {
   if (v === null || v === undefined || Number.isNaN(v)) return "n/a";
   return `${(v * 100).toFixed(digits)}%`;

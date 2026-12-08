@@ -1,8 +1,8 @@
-# Token map explorer (web)
+# Token Map (web)
 
 A static explorer for the token map: 50,000 Solana pools created 7 to 90 days before 2 Dec 2026 that CoinGecko's
 pool listing still returned, with their tokens placed by shared wallets (force-directed layout from `analysis/`).
-Pools with no recent trades drop out of the listing, so long-dead tokens are under-represented and those aged 80 to
+Pools with no recent trades drop out of the listing, so tokens that stopped trading long ago are under-represented and those aged 80 to
 90 days are over-represented. The site uses the same wording (`lib/dataset.ts`). Next.js (App Router, static export) and deck.gl
 (`OrthographicView`, `ScatterplotLayer`, `TextLayer` with `CollisionFilterExtension`).
 It has no backend and makes no API calls from the browser. Everything it shows comes from the files in `public/data/`.
@@ -42,6 +42,10 @@ from the files themselves and skips whatever is missing, so new analysis columns
 | `cores.parquet` (optional) | One row per core, keyed by `core_id`. `label` and every stat column are shown in the core panel, except `share_older` / `share_older_1usd`, which are not written (see below). |
 | `subcores.parquet` (optional) | One row per sub-core, keyed by `sub_core_id`, same treatment (`parent_core_id` links it to its core) |
 | `related_cores.parquet` (optional) | `core_id`, `related_core_id`, `shared_names`, `shared_devs`, `shuffled_mean_names`, `shuffled_p99_names` (both directions): the core pairs whose shared-name count is above the 99th percentile of 200 shuffles. Attached to each core as a `related` list, most shared names first; a core with no pair gets an empty list. Without the file, the `related_cores` string column in `cores.parquet` (`65 (names 57, shuffled avg 39.4, devs 0); ...`) is parsed. Older files without the shuffle columns still load; the panel then says the pairs are not tested against chance. |
+| `launch_cores.parquet` (optional) | One row per core, keyed by `core_id`: launch findings read from the chain (`tokens_read`, `skipped_over_2000`, `median_first_minute_buyers`, `median_buy_usd`, `p25_buy_usd`, `p75_buy_usd`, `share_buys_under_1usd`, `share_sub_cent_buys`, `first_minute_buyers`, `buyers_recurring`, `share_buyers_recurring`, `linking_wallets` (older files: `wallet_pool`), `pool_wallets`, `pool_wallets_seen_at_launch`, `pool_launches_seen`, `launch_badge`, ...). Every column except `core_id` goes into the core's `launch` object in `cores.json` (null for a core without a row), so new columns flow through. |
+| `families.parquet` (optional) | `core_id`, `family_id`, `family_cores`, `family_tokens` for the cores in a family. Each core gets a `family` object (`id`, `cores`, `tokens`, `members` = the family's core ids, most tokens first) or null. |
+| `launch_hist.json` (optional) | First-minute buy histograms (`edges_log10_usd`, `counts`, `zero`, `n`) per core id plus `confirmed_pooled` and `confirmed_cores`. Written to `launch.json` (below) for the landing chart. |
+| `wallet_pools.csv`, `wallet_pools_dictionary.md` (optional) | Copied byte for byte into `public/data/` (the wallet-pool download and its column guide). |
 
 Token columns the explorer uses when they exist (and leaves out quietly when they don't): `activity_status`
 (activity colour mode, tooltip, panel), `first_trade_day`, `last_trade_day`, `active_days`, `vol_first_24h_usd`,
@@ -70,9 +74,25 @@ Output in `public/data/` (each file is replaced atomically, and the manifest is 
 | `points.bin` | Numeric and dictionary-coded columns as little-endian typed arrays (x/y float32, ids int8/16/32, time uint32 seconds, DEX uint8 codes) |
 | `strings.bin` | Packed strings (name, token_address, symbol): uint32 UTF-16 offsets, then the UTF-8 bytes |
 | `pools.bin` | Packed `pool_address` (loaded after the map is up) |
+| `launch.json` | The landing chart and start-here cores, picked at build time: `groups.confirmed` (the confirmed cores' first-minute buys pooled), `groups.reference` (the largest core), `start_confirmed_core` (the confirmed core with the most tokens), `reference_core` (the largest core), and `downloads` when the wallet-pool files were copied. No core id is typed by hand; the borrowed-names core comes from `lib/facts.json` (`borrowed_core`). |
+| `wallet_pools.csv`, `wallet_pools_dictionary.md` | Copies of the derived files (only when they exist) |
 | `cores.json` / `subcores.json` | One row per group: label, token count, centre (median of the linked points unless the file gives one), a 2-98 percentile box for fly-to, stats computed from the points (suffix `_calc`), and every column from the parquet file |
 
 If a parquet file is being rewritten while the script reads it, the script waits and retries (8 tries, 4 s apart).
+
+## Pages, numbers and wording
+
+- **`/` (map):** a header (Token Map, Map, Methods, CoinGecko attribution), then the landing band: the token check slot
+  (`#lookup-slot`, filled by the lookup box), two sentences on what the check and the map are, "Past patterns, not a
+  prediction or a recommendation.", the wallet-pool download, the first-minute buy chart (`components/LaunchChart.tsx`,
+  from `launch.json`) and three start-here links (`#c=<core>`). The band collapses ("Hide intro", remembered in
+  localStorage); on short windows the page scrolls so the map keeps at least 520 px.
+- **`/methods/`:** a static page in plain words; every term is defined on first use.
+- **Numbers in page text** come from `lib/facts.json` (generated by `analysis/n7_facts.py`; read through `lib/facts.ts`)
+  or from the rule constants in `lib/rules.ts` (thresholds, method parameters, dates). Per-core numbers come from the
+  built data files. `analysis/n8_verify.py` (`npm run verify`) checks the built pages against both.
+- Pages export as `<page>/index.html` (`trailingSlash: true`), and cross-page links are plain anchors, so any static
+  host serves them without the client fetching segment files.
 
 ## Using the explorer
 
@@ -81,7 +101,17 @@ If a parquet file is being rewritten while the script reads it, the script waits
   applies to the map points, search results (with a "show all ages" line when older tokens match) and the legend
   and unlinked counts. Core and sub-core statistics come from the analysis over all ages; the list and panel say so
   and show how many of the group's tokens are in view. `creation_time` already reaches the browser in `points.bin`.
-- **Colour modes:** core, sub-core, hub group and activity (last trade within 7 days / 30 days / older / no
+- **Launch findings:** each core's panel shows its launch badge ("launch pattern confirmed", "not confirmed", "not
+  checked"), the two numbers behind it against the rule (`lib/rules.ts`) and the largest core's numbers, the wallet
+  pool (confirmed cores: pool wallets, how many were seen buying at launch, launches seen, the CSV) or the linking
+  wallets (other cores), and the other launch numbers. Confirmed cores carry a small "launch" marker in the core list.
+  A link to a core with no token in the 30-day view switches to all ages so the core is shown.
+- **Families:** each core's panel names its family with the other cores as links and a highlight button. "Family"
+  colours the map by family (family k takes categorical slot k, the same eight slots as the core mode; cores without a
+  family grey); clicking a family in the legend highlights it, and map labels name each core's family. With five or
+  more families the slots cannot all be told apart in a scatter (dataviz validator, all pairs), so the labels and the
+  highlight carry the identity as well as the colour.
+- **Colour modes:** core, family, sub-core, hub group and activity (last trade within 7 days / 30 days / older / no
   trades / no data, from `activity_status`). Each mode appears only when its column exists. The 8 largest groups get
   distinct colours; the rest get muted tones. Clicking a legend entry highlights that core.
 - **Unlinked tokens** are hidden by default. A checkbox shows them in their strip under the map.
@@ -95,10 +125,11 @@ If a parquet file is being rewritten while the script reads it, the script waits
   pair; only pairs above the 99th percentile of 200 shuffles are listed ("none above the shuffle baseline" otherwise).
 - **Search** by name, symbol, address prefix, or a full pasted address. Results with identical names show their
   creation date.
-- **The URL hash keeps the view:** `#x=..&y=..&z=..&t=<token address>&c=<core>&s=<sub-core>&m=<core|sub|hub|activity>&u=1&age=all`.
+- **The URL hash keeps the view:** `#x=..&y=..&z=..&t=<token address>&c=<core>&s=<sub-core>&m=<core|family|sub|hub|activity>&u=1&age=all`.
   Every part restores on load. A link with only a core, sub-core or token flies there and opens the panel. The
   target is centred in the map area left of the panel. Without `age=all` the 30-day view is used; a link to a token
-  older than that switches to all ages so the token is shown. `Esc` clears the selection.
+  older than that switches to all ages so the token is shown. Changing only the hash (the start-here links) applies it
+  without a reload. `Esc` clears the selection.
 
 24h volume and the reported reserve come from the pool records fetched on 2 Dec 2026.
 

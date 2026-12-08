@@ -49,3 +49,11 @@ export function ageDaysAtPull(ds: Dataset, i: number): number | null {
   const c = ds.num("creation_time", i);
   return c === null ? null : (PULL_SEC - c) / 86400;
 }
+
+/** Tokens of one group (ids = ds.core or ds.sub) inside the 30-day view; null when the data has no creation_time. */
+export function recentInGroup(ds: Dataset, ids: Int32Array | null, id: number): number | null {
+  if (!ds.recent || !ids) return null;
+  let n = 0;
+  for (let i = 0; i < ds.n; i++) if (ids[i] === id && ds.recent[i]) n++;
+  return n;
+}

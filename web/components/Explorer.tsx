@@ -11,8 +11,21 @@ import { computeColoring, css, type ColorMode, type LegendItem } from "@/lib/col
 import { int } from "@/lib/format";
 import { readUrl, writeUrl, type UrlState } from "@/lib/url";
 import { mergedInto, resolveCoreId } from "@/lib/groups";
-import { viewCounts, type AgeMode } from "@/lib/age";
+import { recentInGroup, viewCounts, type AgeMode } from "@/lib/age";
 import { DATASET_CAVEAT, DATASET_DESC } from "@/lib/dataset";
+import { familyColumn } from "@/lib/launch";
+import {
+  COLOUR_SLOTS,
+  CORE_MIN_RUNS,
+  CORE_MIN_TOKENS,
+  FAMILY_BUYER_OVERLAP_MIN_PCT,
+  LOUVAIN_RUNS,
+  PULL_DATE_TEXT,
+  RECENT_DAYS,
+  RECENT_FROM_TEXT,
+  SAMPLE_MAX_DAYS,
+  SAMPLE_MIN_DAYS,
+} from "@/lib/rules";
 
 const INTERP = new LinearInterpolator({ transitionProps: ["target", "zoom"] });
 
@@ -28,15 +41,18 @@ function fitZoomFor(b: Bounds, w: number, h: number, pad = 1.08) {
 }
 
 const MODE_HELP: Record<ColorMode, string> = {
-  core: "Stable cores: groups of 5+ tokens that stay together across 10 clustering runs (1 = largest). The 8 largest get distinct colours, the rest muted tones.",
-  sub: "Sub-cores: finer groups inside each core. The 8 largest get distinct colours, the rest muted tones.",
+  core: `Stable cores: groups of ${CORE_MIN_TOKENS}+ tokens that stay together in at least ${CORE_MIN_RUNS} of ${LOUVAIN_RUNS} clustering runs. The ${COLOUR_SLOTS} largest get distinct colours, the rest muted tones.`,
+  family: `Families: cores tied by shared token names (above a shuffle baseline) or by shared first-minute buyers (${FAMILY_BUYER_OVERLAP_MIN_PCT}%+ overlap). Family numbers rank them by tokens. Grey: a core with no family. Click a family to highlight it; map labels name each core's family.`,
+  sub: `Sub-cores: finer groups inside each core. The ${COLOUR_SLOTS} largest get distinct colours, the rest muted tones.`,
   hub: "Hub group: hubs are wallets spread across many tokens, grouped by the tokens they share; a token takes the group with the most hubs among its traders or holders.",
   activity: "Activity: the time of each token's last trade, from its trade history up to the data pull. Statuses are shown as the data gives them; no data = not available.",
 };
 
-const MODE_NAME: Record<ColorMode, string> = { core: "Core", sub: "Sub-core", hub: "Hub group", activity: "Activity" };
+const MODE_NAME: Record<ColorMode, string> = { core: "Core", family: "Family", sub: "Sub-core", hub: "Hub group", activity: "Activity" };
+const MODE_ORDER: ColorMode[] = ["core", "family", "sub", "hub", "activity"];
 
 function modeAvailable(ds: Dataset, m: ColorMode) {
+  if (m === "family") return familyColumn(ds) !== null;
   return m === "core" ? !!ds.core : m === "sub" ? !!ds.sub : m === "hub" ? !!ds.hub : ds.has("activity_status_1usd") || ds.has("activity_status");
 }
 
@@ -52,6 +68,8 @@ export default function Explorer() {
   const [selToken, setSelToken] = useState<number | null>(null);
   const [selCore, setSelCore] = useState<number | null>(null);
   const [selSub, setSelSub] = useState<number | null>(null);
+  // a family highlighted from the family legend or a core's family section (not kept in the URL)
+  const [selFamily, setSelFamily] = useState<number | null>(null);
   const [initialView, setInitialView] = useState<MapViewState | null>(null);
   const [fitZoom, setFitZoom] = useState(0);
   const [size, setSize] = useState({ w: 1000, h: 800 });
@@ -85,6 +103,11 @@ export default function Explorer() {
       }
       if (u.core) u.core = resolveCoreId(d, u.core) ?? undefined; // old links to a merged / absorbed core
       if (u.core && d.coreById.has(u.core)) setSelCore(u.core);
+      // a link to a group with no token in the 30-day view switches to all ages so its tokens are shown (as for tokens)
+      if (!u.age && !u.token) {
+        const n = u.sub ? recentInGroup(d, d.sub, u.sub) : u.core ? recentInGroup(d, d.core, u.core) : null;
+        if (n === 0) setAge("all");
+      }
       const b = u.unlinked ? d.fullBounds : d.bounds;
       const hasView = u.x !== undefined && u.y !== undefined && u.z !== undefined;
       const target: [number, number, number] = hasView ? [u.x!, u.y!, 0] : [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 0];
@@ -145,9 +168,11 @@ export default function Explorer() {
   const highlight = useMemo(() => {
     if (!ds) return null;
     if (selSub && ds.sub) return ds.rowsWhere(ds.sub, selSub);
+    const fam = selFamily ? familyColumn(ds) : null;
+    if (fam && selFamily) return ds.rowsWhere(fam, selFamily);
     if (selCore && ds.core) return ds.rowsWhere(ds.core, selCore);
     return null;
-  }, [ds, selCore, selSub]);
+  }, [ds, selCore, selSub, selFamily]);
   const highlightGroup: GroupRow | null = ds ? ((selSub ? ds.subById.get(selSub) : selCore ? ds.coreById.get(selCore) : null) ?? null) : null;
 
   // ---- camera
@@ -204,6 +229,7 @@ export default function Explorer() {
     (id: number | null) => {
       if (id && ds) id = resolveCoreId(ds, id) ?? id;
       setSelSub(null);
+      setSelFamily(null);
       setSelCore(id);
       if (id && ds) flyToGroup(ds.coreById.get(id));
     },
@@ -222,11 +248,51 @@ export default function Explorer() {
     [ds, flyToGroup],
   );
 
+  const toggleFamily = useCallback((id: number) => setSelFamily((f) => (f === id ? null : id)), []);
+
   const closeAll = useCallback(() => {
     setSelToken(null);
     setSelCore(null);
     setSelSub(null);
+    setSelFamily(null);
   }, []);
+
+  // links that change only the hash (the landing's start-here links, "#c=<core>") open their target without a reload
+  useEffect(() => {
+    if (!ds) return;
+    const onHash = () => {
+      const u = readUrl();
+      if (u.mode && modeAvailable(ds, u.mode)) setMode(u.mode);
+      if (u.age) setAge(u.age);
+      if (u.token) {
+        const i = ds.findAddress(u.token);
+        if (i >= 0) {
+          selectToken(i);
+          return;
+        }
+      }
+      if (u.sub && ds.subById.has(u.sub)) {
+        setSelToken(null);
+        if (!u.age && recentInGroup(ds, ds.sub, u.sub) === 0) setAge("all");
+        selectSub(u.sub);
+      } else if (u.core) {
+        setSelToken(null);
+        if (!u.age && recentInGroup(ds, ds.core, resolveCoreId(ds, u.core) ?? u.core) === 0) setAge("all");
+        selectCore(u.core);
+      } else return;
+      // short or narrow windows scroll the page: bring the map into view when part of it is off screen
+      const el = mapRef.current;
+      if (el) {
+        const r = el.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight + 2) {
+          const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: r.height > window.innerHeight ? "start" : "end" });
+        }
+      }
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, [ds, selectCore, selectSub, selectToken]);
 
   // map click: select; if the token sits under the side panel, pan it into the visible part (zoom unchanged)
   const onPick = useCallback(
@@ -287,7 +353,6 @@ export default function Explorer() {
     <div className="app">
       <aside className="sidebar">
         <header>
-          <h1>Token map explorer</h1>
           <p className="about">
             {DATASET_DESC}. <span className="dim">{DATASET_CAVEAT}</span>
           </p>
@@ -305,10 +370,10 @@ export default function Explorer() {
             <SearchBox ds={ds} ready={sv > 0} onPick={selectToken} ageKeep={ageKeep} onShowAllAges={showAllAges} />
             {ds.recent && (
               <div className="section">
-                <div className="section-title">Age at the pull (2 Dec 2026)</div>
+                <div className="section-title">Age at the pull ({PULL_DATE_TEXT})</div>
                 <div className="seg" role="group" aria-label="Token age">
                   <button className={age === "recent" ? "on" : ""} aria-pressed={age === "recent"} onClick={() => setAge("recent")}>
-                    30 days or less
+                    {RECENT_DAYS} days or less
                   </button>
                   <button className={age === "all" ? "on" : ""} aria-pressed={age === "all"} onClick={() => setAge("all")}>
                     All ages
@@ -316,24 +381,26 @@ export default function Explorer() {
                 </div>
                 <p className="help">
                   {age === "recent"
-                    ? `${int(ds.recentCount)} of ${int(ds.n)} tokens, created on or after 2 Nov 2026 00:00 UTC. Map, search and legend counts follow this; core and sub-core stats cover all ages.`
-                    : `Showing all ${int(ds.n)} tokens, created 7 to 90 days before the pull.`}
+                    ? `${int(ds.recentCount)} of ${int(ds.n)} tokens, created on or after ${RECENT_FROM_TEXT} (UTC). Map, search and legend counts follow this; core and sub-core stats cover all ages.`
+                    : `Showing all ${int(ds.n)} tokens, created ${SAMPLE_MIN_DAYS} to ${SAMPLE_MAX_DAYS} days before the pull.`}
                 </p>
               </div>
             )}
             <div className="section">
               <div className="section-title">Colour by</div>
-              <div className="seg">
-                {(["core", "sub", "hub", "activity"] as ColorMode[])
-                  .filter((m) => modeAvailable(ds, m))
-                  .map((m) => (
-                    <button key={m} className={effMode === m ? "on" : ""} onClick={() => setMode(m)}>
-                      {MODE_NAME[m]}
-                    </button>
-                  ))}
+              <div className="seg seg-modes" role="group" aria-label="Colour by">
+                {MODE_ORDER.filter((m) => modeAvailable(ds, m)).map((m) => (
+                  <button key={m} className={effMode === m ? "on" : ""} aria-pressed={effMode === m} onClick={() => setMode(m)}>
+                    {MODE_NAME[m]}
+                  </button>
+                ))}
               </div>
               <p className="help">{MODE_HELP[effMode]}</p>
-              <Legend items={coloring.legend} onPick={effMode === "core" ? selectCore : effMode === "sub" ? selectSub : undefined} />
+              <Legend
+                items={coloring.legend}
+                onPick={effMode === "core" ? selectCore : effMode === "sub" ? selectSub : effMode === "family" ? toggleFamily : undefined}
+                active={effMode === "family" ? selFamily : null}
+              />
               <label className="toggle">
                 <input type="checkbox" checked={showUnlinked} onChange={(e) => setShowUnlinked(e.target.checked)} />
                 Show unlinked tokens ({int(view.unlinkedInAge)}) in the strip below the map
@@ -341,7 +408,7 @@ export default function Explorer() {
             </div>
             <CoreList ds={ds} selected={selCore} onSelect={selectCore} ageOn={ageKeep !== null} view={view} />
             <footer className="dim small">
-              24h volume and reported reserve: pool records fetched 2 Dec 2026. Data built {ds.manifest.generated_utc.slice(0, 16).replace("T", " ")} UTC ·{" "}
+              24h volume and reported reserve: pool records fetched {PULL_DATE_TEXT}. Data built {ds.manifest.generated_utc.slice(0, 16).replace("T", " ")} UTC ·{" "}
               <a href="data/manifest.json" target="_blank">
                 manifest
               </a>
@@ -392,6 +459,8 @@ export default function Explorer() {
             onSelectCore={selectCore}
             onSelectSub={selectSub}
             onSelectToken={selectToken}
+            family={selFamily}
+            onSelectFamily={setSelFamily}
             onClose={closeAll}
           />
         )}
@@ -400,14 +469,14 @@ export default function Explorer() {
   );
 }
 
-function Legend({ items, onPick }: { items: LegendItem[]; onPick?: (id: number) => void }) {
+function Legend({ items, onPick, active = null }: { items: LegendItem[]; onPick?: (id: number) => void; active?: number | null }) {
   return (
     <ul className="legend">
       {items.map((it, k) => (
-        <li key={k}>
+        <li key={k} className={active !== null && it.id === active ? "on" : undefined}>
           <span className="swatch" style={{ background: css(it.color) }} />
           {onPick && it.id !== undefined ? (
-            <button className="link" onClick={() => onPick(it.id!)}>
+            <button className="link" onClick={() => onPick(it.id!)} aria-pressed={active !== null ? it.id === active : undefined}>
               {it.label}
             </button>
           ) : (

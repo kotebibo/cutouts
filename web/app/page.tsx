@@ -1,13 +1,15 @@
-"use client";
-
-import dynamic from "next/dynamic";
-
-// deck.gl needs the browser (WebGL), so the explorer renders client-side only.
-const Explorer = dynamic(() => import("@/components/Explorer"), {
-  ssr: false,
-  loading: () => <div className="loading">Loading…</div>,
-});
+import SiteHeader from "@/components/SiteHeader";
+import Intro from "@/components/Intro";
+import ExplorerLoader from "@/components/ExplorerLoader";
+import { SITE_NAME } from "@/lib/dataset";
 
 export default function Page() {
-  return <Explorer />;
+  return (
+    <div className="page page-map">
+      <SiteHeader current="map" />
+      <h1 className="sr-only">{SITE_NAME}: Solana tokens placed by shared wallets</h1>
+      <Intro />
+      <ExplorerLoader />
+    </div>
+  );
 }

@@ -1,0 +1,181 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import LaunchChart from "./LaunchChart";
+import LaunchBadge from "./LaunchBadge";
+import { fact, factValue } from "@/lib/facts";
+import { int, usdP } from "@/lib/format";
+import { DISCLAIMER } from "@/lib/dataset";
+import { BADGE_LABEL, POOLS_CSV, POOLS_DICT, type LaunchDoc } from "@/lib/launch";
+import { BADGE_MEDIAN_BUY_MAX_USD, LAUNCH_WINDOW_S } from "@/lib/rules";
+
+const KEY = "tokenmap.intro";
+
+const LEDE_1 =
+  "This check shows whether a token's first-minute buyers and top wallets belong to wallet pools: wallets seen together across many token launches.";
+const LEDE_2 = `The map is the evidence: each dot is one of ${fact("dataset_tokens")} Solana tokens, and tokens sit close together when the same wallets trade or hold them.`;
+
+type Load = { state: "loading" } | { state: "ready"; doc: LaunchDoc } | { state: "error"; message: string };
+
+/**
+ * Landing content above the map, in this order: the token check (a slot the lookup box fills), what the check and the
+ * map are, the first-minute buy chart, and three cores to start from. Everything but the check collapses.
+ */
+export default function Intro() {
+  const [open, setOpen] = useState(true);
+  const [load, setLoad] = useState<Load>({ state: "loading" });
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(KEY) === "closed") setOpen(false);
+    } catch {
+      /* storage blocked: stay open */
+    }
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("data/launch.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status === 404 ? "not built yet" : `HTTP ${r.status}`))))
+      .then((doc: LaunchDoc) => !cancelled && setLoad({ state: "ready", doc }))
+      .catch((e: Error) => !cancelled && setLoad({ state: "error", message: e.message }));
+    return () => {
+      cancelled = true;
+    };
+  }, [attempt]);
+
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    try {
+      window.localStorage.setItem(KEY, next ? "open" : "closed");
+    } catch {
+      /* not remembered */
+    }
+  };
+
+  const lookup = (
+    <section id="lookup-slot" className="lookup-slot" aria-labelledby="lookup-h">
+      {/* LOOKUP SLOT: replaced by <LookupBox/> from components/lookup/ */}
+      <h2 id="lookup-h" className="lookup-h">
+        Check a token
+      </h2>
+      <a href="/lookup/" className="lookup-link">
+        Open the token check
+      </a>
+    </section>
+  );
+
+  if (!open) {
+    return (
+      <section className="intro intro-closed" aria-label="Token check and introduction">
+        {lookup}
+        <button className="intro-toggle" onClick={toggle} aria-expanded={false}>
+          Show intro
+        </button>
+      </section>
+    );
+  }
+
+  const doc = load.state === "ready" ? load.doc : null;
+  const pick = doc?.start_confirmed_core ?? null;
+  const ref = doc?.reference_core ?? null;
+  const borrowed = fact("borrowed_core");
+  const borrowedId = factValue("borrowed_core");
+  const dl = doc?.downloads;
+
+  return (
+    <section className="intro" aria-label="Token check and introduction">
+      <div className="intro-main">
+        {lookup}
+        <div id="intro-body">
+          <p className="intro-lede">
+            {LEDE_1} {LEDE_2}
+          </p>
+          <p className="intro-note">{DISCLAIMER}</p>
+          <p className="intro-more">
+            <a href="/methods/">How the map is made</a>
+            {dl?.csv && (
+              <span>
+                <a href={POOLS_CSV} download>
+                  Download wallet pools (CSV)
+                </a>
+                {dl.dictionary && (
+                  <>
+                    {" · "}
+                    <a href={POOLS_DICT} target="_blank" rel="noopener noreferrer">
+                      what the columns mean
+                    </a>
+                  </>
+                )}
+              </span>
+            )}
+            <button className="intro-toggle" onClick={toggle} aria-expanded={true}>
+              Hide intro
+            </button>
+          </p>
+        </div>
+      </div>
+      <div className="intro-chart">
+        <h2 className="intro-h">First-minute buy sizes</h2>
+        <p className="intro-sub">
+          Buys in the first {LAUNCH_WINDOW_S} seconds of tokens read from the chain, as a share of each group&apos;s buys (log scale).
+          The line marks ${BADGE_MEDIAN_BUY_MAX_USD}, the badge&apos;s cut-off for a core&apos;s median buy.
+        </p>
+        {load.state === "loading" && <div className="chart-skel" aria-label="Loading the chart" />}
+        {load.state === "error" && (
+          <p className="dim small">
+            Chart data could not be loaded ({load.message}).{" "}
+            <button className="link inline" onClick={() => (setLoad({ state: "loading" }), setAttempt((a) => a + 1))}>
+              Try again
+            </button>
+          </p>
+        )}
+        {doc && <LaunchChart doc={doc} />}
+      </div>
+      <div className="intro-start">
+        <h2 className="intro-h">Start here on the map</h2>
+        <ol className="start-list">
+          {load.state === "loading" ? (
+            <>
+              <li className="skel" aria-hidden="true" />
+              <li className="skel" aria-hidden="true" />
+              <li className="skel" aria-hidden="true" />
+            </>
+          ) : (
+            <>
+              {pick ? (
+                <li>
+                  <a href={`#c=${pick.id}`}>Core {pick.id}</a> <LaunchBadge badge="confirmed" />
+                  <span className="start-sub">
+                    {typeof pick.pool_wallets === "number"
+                      ? `${int(pick.pool_wallets)} pool wallets${typeof pick.pool_wallets_seen_at_launch === "number" ? `, ${int(pick.pool_wallets_seen_at_launch)} of them seen buying at launch` : ""}; median first-minute buy ${usdP(pick.median_buy_usd)}.`
+                      : `Wallets that repeatedly buy at launch; median first-minute buy ${usdP(pick.median_buy_usd)}.`}
+                  </span>
+                </li>
+              ) : (
+                doc && <li className="dim">No core has the {BADGE_LABEL.confirmed} badge in this build.</li>
+              )}
+              <li>
+                <a href={`#c=${borrowedId}`}>Core {borrowed}</a> <span className="start-tag">borrowed names</span>
+                <span className="start-sub">
+                  {fact("borrowed_core_count")} of its tokens carry the name or symbol of a large CoinGecko coin, at a different address.
+                </span>
+              </li>
+              {ref && (
+                <li>
+                  <a href={`#c=${ref.id}`}>Core {ref.id}</a> <span className="start-tag">the general crowd, for contrast</span>
+                  <span className="start-sub">
+                    {int(ref.tokens)} tokens; median first-minute buy {usdP(ref.median_buy_usd)}
+                    {ref.launch_badge && ref.launch_badge !== "confirmed" ? `; ${ref.launch_badge}` : ""}.
+                  </span>
+                </li>
+              )}
+            </>
+          )}
+        </ol>
+      </div>
+    </section>
+  );
+}

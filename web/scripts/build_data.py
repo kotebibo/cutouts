@@ -10,6 +10,15 @@ Reads (only what exists):
     subcores.parquet     optional; one row per sub-core, same
     related_cores.parquet optional; core_id, related_core_id, shared_names, shared_devs (+ shuffled_mean_names,
                          shuffled_p99_names) -> "related" list per core, [] for a core with no pair in the file
+    launch_cores.parquet optional; one row per core (launch findings read from the chain) -> "launch" object per core
+                         (every column except core_id; null for a core without a row)
+    families.parquet     optional; core_id, family_id, family_cores, family_tokens -> "family" object per core
+                         ({id, cores, tokens, members}; null for a core in no family)
+    launch_hist.json     optional; first-minute buy histograms -> launch.json (the landing chart: the confirmed cores
+                         pooled and the largest core, plus the "start here" cores picked from the data)
+    wallet_pools.csv, wallet_pools_dictionary.md
+                         optional; copied byte for byte into web/public/data/ (the wallet-pool download and its
+                         column guide); launch.json lists them under "downloads"
 
 Names: token names and symbols that contain slurs or explicit terms are replaced before anything is written
 ("<symbol> (name hidden)"; the symbol becomes "(hidden)" when it matches too). The check runs in
@@ -21,7 +30,10 @@ Writes into web/public/data/ (each file replaced atomically, manifest last):
     strings.bin    packed string columns (name, token_address, symbol, ...)
     pools.bin      packed pool_address column (only needed for links)
     cores.json     one row per core: label, tokens, centre, box, computed stats + every cores.parquet column
+                   (+ "launch" and "family" objects when those files exist)
     subcores.json  same per sub-core (only when tokens.parquet has sub_core_id)
+    launch.json    landing chart and start-here cores (only when launch_hist.json exists)
+    wallet_pools.csv, wallet_pools_dictionary.md   copies of the derived files (only when they exist)
     manifest.json  column layout, row counts, source files with modification times
 
 Packed string layout: uint32 offsets[N+1] in UTF-16 code units, then the UTF-8 bytes of all strings
@@ -32,6 +44,7 @@ timestamps (uint32 epoch seconds) -> 0, floats -> NaN.
 """
 import argparse
 import datetime as dt
+import hashlib
 import json
 import math
 import os
@@ -311,6 +324,143 @@ def attach_related(rows, table):
     return n
 
 
+def compact_num(v):
+    """jsonable, and whole-number floats (counts stored as double) written as ints."""
+    v = jsonable(v)
+    if isinstance(v, float) and v.is_integer() and abs(v) < 2**53:
+        return int(v)
+    return v
+
+
+def attach_launch(rows, table):
+    """launch_cores.parquet -> row["launch"] = {column: value} (every column except the core id); None for a core
+    without a row. Returns (cores with a row, column names)."""
+    idc = next((c for c in ("core_id", "stable_core_id") if c in table.column_names), None)
+    if not idc:
+        log("launch_cores.parquet: no core_id column; ignored")
+        return 0, []
+    cols = [c for c in table.column_names if c != idc]
+    by = {int(rec[idc]): rec for rec in table.to_pylist() if rec.get(idc) is not None}
+    n = 0
+    for row in rows:
+        rec = by.get(row["core_id"])
+        row["launch"] = {c: compact_num(rec.get(c)) for c in cols} if rec else None
+        n += rec is not None
+    return n, cols
+
+
+def attach_families(rows, table):
+    """families.parquet -> row["family"] = {id, cores, tokens, members}; members = the family's core ids, most tokens
+    first. None for a core in no family. Returns the number of families."""
+    need = {"core_id", "family_id"}
+    if not need <= set(table.column_names):
+        log("families.parquet: needs core_id and family_id; ignored")
+        return 0
+    recs = [x for x in table.to_pylist() if x.get("core_id") is not None and x.get("family_id") is not None]
+    tokens = {row["core_id"]: row.get("tokens") or 0 for row in rows}
+    members = {}
+    for x in recs:
+        members.setdefault(int(x["family_id"]), []).append(int(x["core_id"]))
+    for fid, m in members.items():
+        m.sort(key=lambda c: (-tokens.get(c, 0), c))
+    by = {int(x["core_id"]): x for x in recs}
+    for row in rows:
+        x = by.get(row["core_id"])
+        if not x:
+            row["family"] = None
+            continue
+        fid = int(x["family_id"])
+        row["family"] = {
+            "id": fid,
+            "cores": compact_num(x.get("family_cores")) if x.get("family_cores") is not None else len(members[fid]),
+            "tokens": compact_num(x.get("family_tokens")),
+            "members": members[fid],
+        }
+    return len(members)
+
+
+def biggest(rows):
+    """The row with the most tokens (ties: lowest id), or None."""
+    return min(rows, key=lambda row: (-(row.get("tokens") or 0), row["core_id"])) if rows else None
+
+
+def start_entry(row):
+    if not row:
+        return None
+    la = row.get("launch") or {}
+    out = {"id": row["core_id"], "tokens": row.get("tokens"), "launch_badge": la.get("launch_badge"),
+           "median_buy_usd": la.get("median_buy_usd"), "share_buyers_recurring": la.get("share_buyers_recurring")}
+    for k in ("pool_wallets", "pool_wallets_seen_at_launch", "pool_launches_seen"):
+        if k in la:
+            out[k] = la.get(k)
+    return out
+
+
+DOWNLOADS = {"csv": "wallet_pools.csv", "dictionary": "wallet_pools_dictionary.md"}
+
+
+def copy_downloads(der, out, sources, outputs):
+    """Copy the wallet-pool download and its column guide into the site data (byte for byte). Returns {kind: name}."""
+    got = {}
+    for kind, name in DOWNLOADS.items():
+        src, dst = der / name, out / name
+        if not src.exists():
+            if dst.exists():
+                dst.unlink()
+            continue
+        for i in range(8):  # the analysis may be rewriting it
+            try:
+                st0 = src.stat()
+                data = src.read_bytes()
+                if (st0.st_mtime_ns, st0.st_size) == (src.stat().st_mtime_ns, len(data)):
+                    break
+            except OSError as e:
+                log(f"retry {i + 1}/8 reading {name}: {e}")
+            time.sleep(4)
+        else:
+            raise SystemExit(f"could not read {src}")
+        write_atomic(dst, data)
+        st = src.stat()
+        sources[name] = {"file": str(src.relative_to(ROOT)).replace("\\", "/") if src.is_relative_to(ROOT) else str(src),
+                         "modified_utc": dt.datetime.fromtimestamp(st.st_mtime, dt.timezone.utc).isoformat(timespec="seconds"),
+                         "bytes": st.st_size, "rows": data.count(b"\n") if name.endswith(".csv") else None, "columns": []}
+        outputs[name] = {"rows": sources[name]["rows"]}
+        got[kind] = name
+    return got
+
+
+def launch_doc(hist, rows, downloads=None):
+    """launch.json: first-minute buy histograms for the landing chart (the confirmed cores pooled, and the largest
+    core for contrast) and the start-here cores, chosen from the data: the confirmed core with the most tokens and the
+    largest core. Nothing here names a core id by hand."""
+    live = [row for row in rows if row.get("merged_into") is None]
+    ref = biggest(live)
+    confirmed = [row for row in live if (row.get("launch") or {}).get("launch_badge") == "confirmed"]
+    pick = biggest(confirmed)
+    hist_conf = sorted(int(c) for c in hist.get("confirmed_cores") or [])
+    if hist_conf and hist_conf != sorted(row["core_id"] for row in confirmed):
+        log(f"launch_hist.json: confirmed_cores {hist_conf} differ from the badges in launch_cores.parquet")
+
+    def h(key):
+        x = hist.get(key)
+        if not isinstance(x, dict) or not x.get("counts"):
+            return None
+        return {"edges_log10_usd": [float(e) for e in x["edges_log10_usd"]], "counts": [int(c) for c in x["counts"]],
+                "zero": int(x.get("zero") or 0), "n": int(x.get("n") or 0)}
+
+    groups = {}
+    conf = h("confirmed_pooled")
+    if conf:
+        groups["confirmed"] = {**conf, "cores": hist_conf}
+    refh = h(str(ref["core_id"])) if ref else None
+    if refh:
+        groups["reference"] = {**refh, "core_id": ref["core_id"]}
+    doc = {"groups": groups, "reference_core": start_entry(ref), "start_confirmed_core": start_entry(pick)}
+    if downloads:
+        doc["downloads"] = downloads
+    return doc
+
+
 def r(v, d=4):
     return None if v is None or (isinstance(v, float) and not math.isfinite(v)) else round(float(v), d)
 
@@ -515,11 +665,52 @@ def main():
             rel_tab, rst = read_table(rpath)
             sources["related_cores"] = source_info(rpath, rst, rel_tab)
             log(f"related_cores.parquet: {rel_tab.num_rows} rows, attached to {attach_related(rows, rel_tab)} cores")
-        doc = {"id_column": core_col, "columns_from_file": file_cols, "rows": rows}
+        launch_cols = []
+        lpath = der / "launch_cores.parquet"
+        if lpath.exists():
+            l_tab, lst = read_table(lpath)
+            sources["launch_cores"] = source_info(lpath, lst, l_tab)
+            n_l, launch_cols = attach_launch(rows, l_tab)
+            log(f"launch_cores.parquet: {l_tab.num_rows} rows, attached to {n_l} cores")
+        fpath = der / "families.parquet"
+        if fpath.exists():
+            f_tab, fst = read_table(fpath)
+            sources["families"] = source_info(fpath, fst, f_tab)
+            log(f"families.parquet: {f_tab.num_rows} rows, {attach_families(rows, f_tab)} families")
+        doc = {"id_column": core_col, "columns_from_file": file_cols, "launch_columns": launch_cols, "rows": rows}
         write_atomic(out / "cores.json", json.dumps(doc, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
         outputs["cores.json"] = {"rows": len(rows)}
-        cores_info = {"file": "cores.json", "id_column": core_col, "rows": len(rows), "columns_from_file": file_cols}
+        cores_info = {"file": "cores.json", "id_column": core_col, "rows": len(rows), "columns_from_file": file_cols,
+                      "launch_columns": launch_cols, "families": fpath.exists()}
         log(f"cores: {len(rows)} rows ({'with' if cores_tab is not None else 'no'} cores.parquet)")
+
+        downloads = copy_downloads(der, out, sources, outputs)
+        if downloads:
+            log(f"downloads copied: {sorted(downloads.values())}")
+        hpath = der / "launch_hist.json"
+        if hpath.exists():
+            for i in range(8):  # retry while the analysis rewrites it
+                try:
+                    hist = json.loads(hpath.read_text(encoding="utf-8"))
+                    break
+                except (OSError, ValueError) as e:
+                    log(f"retry {i + 1}/8 reading {hpath.name}: {e}")
+                    time.sleep(4)
+            else:
+                raise SystemExit(f"could not read {hpath}")
+            hst = hpath.stat()
+            sources["launch_hist"] = {
+                "file": str(hpath.relative_to(ROOT)).replace("\\", "/") if hpath.is_relative_to(ROOT) else str(hpath),
+                "modified_utc": dt.datetime.fromtimestamp(hst.st_mtime, dt.timezone.utc).isoformat(timespec="seconds"),
+                "bytes": hst.st_size, "rows": len(hist), "columns": sorted(hist)}
+            ldoc = launch_doc(hist, rows, downloads)
+            write_atomic(out / "launch.json", json.dumps(ldoc, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
+            outputs["launch.json"] = {"rows": len(ldoc["groups"])}
+            pick, ref = ldoc["start_confirmed_core"], ldoc["reference_core"]
+            log(f"launch.json: groups {sorted(ldoc['groups'])}; start-here confirmed core "
+                f"{pick['id'] if pick else 'none'}, largest core {ref['id'] if ref else 'none'}")
+        elif (out / "launch.json").exists():
+            (out / "launch.json").unlink()
     else:
         log("no core column found; cores.json not written")
 
@@ -557,7 +748,13 @@ def main():
     known = {"token_address", "name", "x", "y", "linked", "stable_core_id", "stable_group_size", "best_run_community_id",
              "best_run_community_size", "hub_group", "creation_time", "dex", "vol24_usd", "reserve_usd", "name_masked"}
     optional_found = [c["name"] for c in columns if c["name"] not in known]
-    version = f"{int(time.time())}"
+    # cache-buster for the browser's data requests: a hash of the written files, so a rebuild from the same inputs gives
+    # the same manifest (the numbers audit compares a fresh rebuild with the shipped files)
+    h = hashlib.sha1()
+    for fname in sorted(outputs):
+        h.update(fname.encode("utf-8"))
+        h.update((out / fname).read_bytes())
+    version = h.hexdigest()[:12]
     manifest = {
         "version": version,
         "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -569,6 +766,8 @@ def main():
         "optional_columns_found": optional_found,
         "cores": cores_info,
         "subcores": subs_info,
+        "launch": {"file": "launch.json"} if "launch.json" in outputs else None,
+        "downloads": {k: v for k, v in DOWNLOADS.items() if v in outputs},
         "columns": columns,
         "outputs": outputs,
         "sources": sources,
