@@ -1,0 +1,1 @@
+{"cap":20000,"calls":72,"retries":0,"rate_limited":0,"by_method":{"getAccountInfo":16,"getTransactionsForAddress":50,"getSignaturesForAddress":1,"getTransaction":5},"statuses":{"200":72},"updated_at":"2026-12-08T22:06:49.397328+00:00"}

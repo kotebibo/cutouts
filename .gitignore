@@ -29,3 +29,4 @@ research/**/raw/
 data/derived/lookup_cache/
 data/derived/lookup.lock
 data/derived/lookup_rate.json
+data/derived/lookup_cg_cache/

@@ -1,0 +1,286 @@
+"use client";
+
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
+import LookupCard from "./LookupCard";
+import { isAddress, staticLookup } from "./static";
+import type { ExamplesFile, LookupError, LookupResult } from "./types";
+import s from "./lookup.module.css";
+
+// Token lookup box: address input, three precomputed example chips, and the result card.
+// Live answers come from GET /api/lookup (web/scripts/serve.mjs, local server only). When that route is missing (the
+// static site on a plain host), dataset tokens are answered from web/public/data/lookup_static/ (./static.ts).
+
+const ROUTE = "/api/lookup";
+const EXAMPLES = "/data/lookup_examples.json";
+const CLIENT_TIMEOUT_MS = 45_000;
+const STATIC_NOTICE =
+  "Live lookup needs the local server (npm run preview). Showing the saved snapshot for this dataset token.";
+
+type Live = "checking" | "available" | "missing";
+type View =
+  | { kind: "idle" }
+  | { kind: "loading"; token: string; started: number }
+  | { kind: "result"; result: LookupResult; notice?: string }
+  | { kind: "error"; message: string; retryToken?: string; mapHint?: boolean };
+
+type RouteReply = { route: boolean; status: number; body: LookupResult | LookupError | null };
+
+async function callRoute(token: string | null, signal: AbortSignal): Promise<RouteReply> {
+  let res: Response;
+  try {
+    res = await fetch(token ? `${ROUTE}?token=${encodeURIComponent(token)}` : ROUTE, {
+      signal,
+      cache: "no-store",
+      headers: { accept: "application/json" },
+    });
+  } catch (e) {
+    if (signal.aborted) throw e;
+    return { route: false, status: 0, body: null };
+  }
+  const ct = res.headers.get("content-type") ?? "";
+  if (res.status === 404 || !ct.includes("application/json")) return { route: false, status: res.status, body: null };
+  try {
+    const body = (await res.json()) as LookupResult | LookupError;
+    if (!body || typeof body !== "object" || !("ok" in body)) return { route: false, status: res.status, body: null };
+    return { route: true, status: res.status, body };
+  } catch {
+    return { route: false, status: res.status, body: null };
+  }
+}
+
+const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
+
+/**
+ * Paste any Solana token address and see what was observed: first-minute buyers and pool wallets, top lists, the name,
+ * sellable liquidity and the last trading day. `compact` (for the landing) tightens spacing and leaves the URL alone.
+ */
+export default function LookupBox({ compact = false }: { compact?: boolean }) {
+  const inputId = useId();
+  const errId = useId();
+  const [input, setInput] = useState("");
+  const [fieldError, setFieldError] = useState<string | null>(null);
+  const [live, setLive] = useState<Live>("checking");
+  const [examples, setExamples] = useState<ExamplesFile | null>(null);
+  const [examplesDone, setExamplesDone] = useState(false);
+  const [view, setView] = useState<View>({ kind: "idle" });
+  const [, setTick] = useState(0);
+  const abortRef = useRef<AbortController | null>(null);
+  const liveRef = useRef<Live>("checking");
+  const autoRan = useRef(false);
+
+  const setLiveBoth = (v: Live) => {
+    liveRef.current = v;
+    setLive(v);
+  };
+
+  useEffect(() => {
+    const ctl = new AbortController();
+    callRoute(null, ctl.signal)
+      .then((r) => setLiveBoth(r.route ? "available" : "missing"))
+      .catch(() => undefined);
+    fetch(EXAMPLES, { signal: ctl.signal })
+      .then((r) => (r.ok ? (r.json() as Promise<ExamplesFile>) : null))
+      .then((d) => setExamples(d && Array.isArray(d.examples) ? d : null))
+      .catch(() => undefined)
+      .finally(() => setExamplesDone(true));
+    return () => ctl.abort();
+  }, []);
+
+  // elapsed-seconds counter while a live read runs
+  useEffect(() => {
+    if (view.kind !== "loading") return;
+    const id = window.setInterval(() => setTick((t) => t + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [view.kind]);
+
+  const run = useCallback(
+    async (raw: string) => {
+      const a = raw.trim();
+      setFieldError(null);
+      if (!a) {
+        setFieldError("Paste a Solana token address.");
+        return;
+      }
+      if (!isAddress(a)) {
+        setFieldError("This is not a Solana address: base58, 32 to 44 characters.");
+        return;
+      }
+      if (!compact && typeof window !== "undefined") {
+        window.history.replaceState(null, "", `${window.location.pathname}?token=${encodeURIComponent(a)}`);
+      }
+      const ex = examples?.examples.find((e) => e.token === a);
+      if (ex) {
+        abortRef.current?.abort();
+        setView({ kind: "result", result: { ...ex.result, origin: "example" } });
+        return;
+      }
+      abortRef.current?.abort();
+      const ctl = new AbortController();
+      abortRef.current = ctl;
+      const timer = window.setTimeout(() => ctl.abort(), CLIENT_TIMEOUT_MS);
+      setView({ kind: "loading", token: a, started: Date.now() });
+      try {
+        const r: RouteReply =
+          liveRef.current === "missing" ? { route: false, status: 0, body: null } : await callRoute(a, ctl.signal);
+        if (abortRef.current !== ctl) return;
+        if (r.route && r.body) {
+          setLiveBoth("available");
+          if (r.body.ok) setView({ kind: "result", result: { ...r.body, origin: "live" } });
+          else
+            setView({
+              kind: "error",
+              message: r.body.message || "The lookup failed.",
+              retryToken: r.status === 429 || r.status >= 500 ? a : undefined,
+            });
+          return;
+        }
+        setLiveBoth("missing");
+        const st = await staticLookup(a);
+        if (abortRef.current !== ctl) return;
+        if (st) setView({ kind: "result", result: st, notice: STATIC_NOTICE });
+        else
+          setView({
+            kind: "error",
+            message:
+              "Live lookup needs the local server (npm run preview), and this token is not in the dataset's saved snapshot.",
+            mapHint: true,
+          });
+      } catch {
+        if (abortRef.current !== ctl) return; // replaced by a newer lookup
+        setView({ kind: "error", message: "The lookup took too long and was stopped. Try again in a minute.", retryToken: a });
+      } finally {
+        window.clearTimeout(timer);
+      }
+    },
+    [examples, compact],
+  );
+
+  // /lookup?token=<address> opens that lookup (full page only; the landing's hash belongs to the map)
+  useEffect(() => {
+    if (compact || autoRan.current || !examplesDone) return;
+    autoRan.current = true;
+    const t = new URLSearchParams(window.location.search).get("token");
+    if (t) {
+      setInput(t);
+      void run(t);
+    }
+  }, [compact, examplesDone, run]);
+
+  useEffect(() => () => abortRef.current?.abort(), []);
+
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    void run(input);
+  };
+
+  const loading = view.kind === "loading";
+  const activeToken = view.kind === "result" ? view.result.token : null;
+  const typical = examples?.core1_typical ?? null;
+
+  return (
+    <div className={`${s.box} ${compact ? s.compact : ""}`}>
+      <form className={s.form} onSubmit={onSubmit} noValidate>
+        <label htmlFor={inputId} className={s.label}>
+          Token address
+        </label>
+        <div className={s.inputRow}>
+          <input
+            id={inputId}
+            className={s.input}
+            type="text"
+            name="token"
+            inputMode="text"
+            autoComplete="off"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            placeholder="Paste a Solana token (mint) address"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            aria-invalid={fieldError ? true : undefined}
+            aria-describedby={fieldError ? errId : undefined}
+          />
+          <button type="submit" className={s.submit} disabled={loading}>
+            {loading ? "Reading…" : "Look up"}
+          </button>
+        </div>
+        {fieldError && (
+          <p id={errId} className={s.fieldError} role="alert">
+            {fieldError}
+          </p>
+        )}
+        <p className={s.status}>
+          {live === "checking" && "Checking for the live lookup…"}
+          {live === "available" &&
+            "Live lookup is on: any token is read from the Solana chain and CoinGecko through the local server."}
+          {live === "missing" && (
+            <>
+              Live lookup needs the local server (<code>npm run preview</code>). Here, tokens in the dataset are answered
+              from the saved snapshot.
+            </>
+          )}
+        </p>
+      </form>
+
+      {examples && examples.examples.length > 0 && (
+        <div className={s.examples} role="group" aria-label="Example tokens">
+          <span className={s.exampleLabel}>Examples:</span>
+          {examples.examples.map((e) => (
+            <button
+              key={e.token}
+              type="button"
+              className={s.exampleChip}
+              aria-pressed={activeToken === e.token}
+              title={e.picked_by}
+              onClick={() => {
+                setInput(e.token);
+                void run(e.token);
+              }}
+            >
+              {e.label}
+              <span className={s.exampleAddr}>{short(e.token)}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div aria-live="polite" aria-busy={loading}>
+        {view.kind === "loading" && (
+          <div className={s.skeleton}>
+            <p>
+              Reading the first minute from the Solana chain…{" "}
+              <span className={s.num}>{Math.floor((Date.now() - view.started) / 1000)} s</span>
+            </p>
+            <p className={s.status}>A live read takes up to about 15 seconds.</p>
+            <div className={s.skLine} />
+            <div className={s.skLine} />
+            <div className={s.skBlock} />
+          </div>
+        )}
+        {view.kind === "error" && (
+          <div className={`${s.message} ${s.messageError}`} role="alert">
+            <p>{view.message}</p>
+            {view.mapHint && (
+              <p>
+                Tokens in the dataset can also be found with the search on the <a href="/">map</a>.
+              </p>
+            )}
+            {view.retryToken && (
+              <div>
+                <button type="button" className={s.retry} onClick={() => void run(view.retryToken ?? "")}>
+                  Try again
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+        {view.kind === "result" && (
+          <div className={s.form}>
+            {view.notice && <p className={s.notice}>{view.notice}</p>}
+            <LookupCard result={view.result} typical={typical} />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

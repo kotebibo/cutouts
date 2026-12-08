@@ -1,0 +1,540 @@
+/* Token lookup: box, card and timeline. Colours come from the site tokens in app/globals.css (dark theme). */
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- box: input, examples, status */
+.box {
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.form {
+  display: grid;
+  gap: 6px;
+}
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.inputRow {
+  display: flex;
+  gap: 8px;
+}
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+.input::placeholder {
+  color: var(--dim);
+}
+.input[aria-invalid="true"] {
+  border-color: #e66767;
+}
+.submit,
+.retry,
+.exampleChip,
+.copy {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+.submit {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1a19; /* dark ink on the yellow accent (12:1) */
+  font-weight: 600;
+  flex: 0 0 auto;
+}
+.submit:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.retry:hover,
+.exampleChip:hover,
+.copy:hover {
+  background: var(--line);
+}
+.input:focus-visible,
+.submit:focus-visible,
+.retry:focus-visible,
+.exampleChip:focus-visible,
+.copy:focus-visible,
+.card a:focus-visible,
+.box a:focus-visible,
+.tableToggle summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.fieldError {
+  margin: 0;
+  color: #f0a0a0; /* light red for text on the dark surface (7:1) */
+  font-size: 13px;
+}
+.status {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+.status code {
+  font-size: 12px;
+  color: var(--text-2);
+}
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.exampleLabel {
+  font-size: 12.5px;
+  color: var(--dim);
+  margin-right: 2px;
+}
+.exampleChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.exampleChip[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.exampleAddr {
+  font: 11.5px ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: var(--dim);
+}
+.message {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--dim);
+  border-radius: 6px;
+  background: var(--panel);
+  padding: 10px 12px;
+  display: grid;
+  gap: 8px;
+}
+.message p {
+  margin: 0;
+  color: var(--text-2);
+}
+.messageError {
+  border-left-color: #e66767;
+}
+.notice {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--panel);
+  padding: 8px 12px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+.compact {
+  gap: 10px;
+}
+
+/* ---------- loading skeleton */
+.skeleton {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+}
+.skeleton p {
+  margin: 0;
+  color: var(--text-2);
+}
+.skLine {
+  height: 12px;
+  border-radius: 4px;
+  background: var(--panel-2);
+}
+.skLine:nth-child(3) {
+  width: 70%;
+}
+.skLine:nth-child(4) {
+  width: 85%;
+}
+.skBlock {
+  height: 104px;
+  border-radius: 6px;
+  background: var(--panel-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skLine,
+  .skBlock {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ---------- card */
+.card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-2);
+  overflow: hidden;
+}
+.card p {
+  margin: 0 0 8px;
+  color: var(--text-2);
+}
+.card strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.card a {
+  color: var(--link);
+}
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px 16px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.headMain {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.cardTitle {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--text);
+}
+.symbol {
+  color: var(--text-2);
+  font-weight: 500;
+}
+.addrRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.addr {
+  font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: var(--text);
+  word-break: break-all;
+  min-width: 0;
+}
+.copy {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 12px;
+  flex: 0 0 auto;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+a.chip:hover {
+  border-color: var(--link);
+}
+.chipDim {
+  color: var(--dim);
+}
+
+.line {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.lineHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 8px;
+}
+.lineHead h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+.source {
+  font-size: 12px;
+  color: var(--dim);
+}
+.muted,
+.card p.muted {
+  color: var(--dim);
+  font-size: 13px;
+}
+.note,
+.card p.note {
+  font-size: 13px;
+  color: var(--text-2);
+  border-left: 2px solid var(--line);
+  padding-left: 8px;
+}
+.stats,
+.pair {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.stat {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--panel-2);
+}
+.stat dt {
+  font-size: 12px;
+  color: var(--text-2);
+}
+.stat dd {
+  margin: 0;
+}
+.big,
+.card p.big {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.of {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-2);
+}
+.statSub {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4px 0 12px;
+  font-size: 13px;
+}
+.compare th,
+.compare td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.compare thead th {
+  font-weight: 500;
+  color: var(--dim);
+  font-size: 12px;
+}
+.compare tbody th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--text-2);
+}
+.compare td {
+  color: var(--text);
+}
+.dimInline {
+  color: var(--dim);
+  font-size: 12px;
+}
+.addrInline {
+  font: 12px ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: var(--text);
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.cardFoot {
+  padding: 10px 16px 12px;
+  font-size: 12.5px;
+}
+.card .cardFoot p {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+.notes {
+  margin: 0 0 6px;
+  padding-left: 18px;
+  color: var(--text-2);
+}
+.card .cardFoot p.meta {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- timeline */
+.timeline {
+  margin: 4px 0 10px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.strips {
+  display: grid;
+  gap: 10px;
+}
+.strip {
+  min-width: 0;
+}
+.stripTitle {
+  font-size: 12.5px;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.stripSvg {
+  display: block;
+  max-width: 100%;
+  background: var(--surface);
+  border-radius: 6px;
+}
+.stripNote {
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+.grid {
+  stroke: #2c2c2a;
+  stroke-width: 1;
+}
+.axis {
+  stroke: #383835;
+  stroke-width: 1;
+}
+.tick {
+  fill: var(--dim);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.sellLine {
+  stroke: var(--text);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.sellText {
+  fill: var(--text);
+  font-size: 11px;
+}
+.tableToggle {
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+.tableToggle summary {
+  cursor: pointer;
+  color: var(--link);
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+.binTable {
+  border-collapse: collapse;
+  margin: 6px 0 10px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.binTable caption {
+  text-align: left;
+  color: var(--text-2);
+  padding-bottom: 4px;
+}
+.binTable th,
+.binTable td {
+  padding: 3px 10px 3px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.binTable thead th {
+  color: var(--dim);
+  font-weight: 500;
+}
+.binTable tbody th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+@media (pointer: coarse) {
+  .copy,
+  .tableToggle summary {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .inputRow {
+    flex-direction: column;
+  }
+  .compare th,
+  .compare td {
+    padding: 5px 4px;
+  }
+}

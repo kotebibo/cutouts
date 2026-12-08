@@ -1,0 +1,21 @@
+{
+ "tokens": 50000,
+ "names_flagged": 4297,
+ "names_flagged_f3": 4297,
+ "names_same_address": 25,
+ "confirmed_cores": [
+  3,
+  5,
+  15,
+  39,
+  56
+ ],
+ "pool_wallet_rows": 5328,
+ "tokens_with_trader_pool_wallets": 8613,
+ "tokens_with_holder_pool_wallets": 5317,
+ "read_tokens_in_static": 260,
+ "static_files": 64,
+ "static_bytes_total": 7540426,
+ "static_bytes_max": 128165,
+ "data_version": "1796765897-1796765897-1796765897-1796765897-1796766581"
+}

@@ -1,0 +1,160 @@
+// Snapshot answers for dataset tokens when the live route is missing (static host). Reads one of 64 small files,
+// web/public/data/lookup_static/NN.json (NN = FNV-1a 32-bit of the address mod 64, same as analysis/lookup.shard_of),
+// written by analysis/lookup_index.py, and rebuilds a LookupResult from its compact record.
+import type { FirstMinute, LookupResult, PoolRef, TimelineBuy } from "./types";
+
+const SHARDS = 64;
+const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+
+export function isAddress(s: string): boolean {
+  return B58.test(s);
+}
+
+export function shardOf(address: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < address.length; i++) {
+    h ^= address.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h % SHARDS;
+}
+
+type PoolMeta = { pool_wallets: number | null; launches_seen: number | null };
+type Meta = {
+  schema: number;
+  snapshot_date: string;
+  core1: LookupResult["core1"];
+  pools: Record<string, PoolMeta>;
+  confirmed_cores: number[];
+};
+type StaticFm = {
+  t0_epoch: number;
+  buyers: number;
+  buys: number;
+  sub_cent_buyers: number | null;
+  sub_cent_buys: number | null;
+  median_buy_usd: number | null;
+  share_buys_under_1usd: number | null;
+  pool_wallets: number;
+  creator_sell_s: number | null;
+  timeline: TimelineBuy[];
+  pool?: [number, number];
+};
+type StaticRec = {
+  c?: number;
+  s?: number;
+  q?: number;
+  r?: number;
+  qt?: "SOL" | "USDC" | "USDT";
+  lf?: string;
+  d?: string;
+  n?: ["borrowed" | "same_address", "name" | "symbol" | "both" | null, string | null, string | null, string | null];
+  t: [number, number, number, number];
+  h: [number, number, number, number];
+  f?: StaticFm;
+};
+type Shard = { meta: Meta; tokens: Record<string, StaticRec> };
+
+const shardCache = new Map<number, Promise<Shard | null>>();
+
+function loadShard(n: number): Promise<Shard | null> {
+  let p = shardCache.get(n);
+  if (!p) {
+    p = fetch(`/data/lookup_static/${String(n).padStart(2, "0")}.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<Shard>) : null))
+      .catch(() => null);
+    shardCache.set(n, p);
+  }
+  return p;
+}
+
+function poolRef(meta: Meta, core: number, wallets: number, ownCore: number | null): PoolRef | null {
+  if (!core) return null;
+  const m = meta.pools[String(core)];
+  return {
+    core_id: core,
+    wallets,
+    pool_size: m?.pool_wallets ?? null,
+    launches_seen: m?.launches_seen ?? null,
+    own_core: ownCore === core,
+  };
+}
+
+/** Snapshot result for a dataset token, or null when the token is not in the dataset (or the files are missing). */
+export async function staticLookup(address: string): Promise<LookupResult | null> {
+  if (!isAddress(address)) return null;
+  const shard = await loadShard(shardOf(address));
+  const rec = shard?.tokens[address];
+  if (!shard || !rec) return null;
+  const meta = shard.meta;
+  const own = rec.c ?? null;
+  const top = (x: StaticRec["t"]) =>
+    x[0]
+      ? { status: "ok" as const, listed: x[0], pool_wallets: x[1], pool: poolRef(meta, x[2], x[3], own) }
+      : { status: "unavailable" as const, listed: 0, pool_wallets: 0, pool: null, message: "No saved list for this token." };
+  let fm: FirstMinute;
+  if (rec.f) {
+    const f = rec.f;
+    fm = {
+      status: "ok",
+      source: "saved_chain_read",
+      t0: new Date(f.t0_epoch * 1000).toISOString().replace(/\.\d{3}Z$/, "Z"),
+      t0_epoch: f.t0_epoch,
+      transactions: null,
+      buyers: f.buyers,
+      buys: f.buys,
+      sub_cent_buyers: f.sub_cent_buyers,
+      sub_cent_buys: f.sub_cent_buys,
+      median_buy_usd: f.median_buy_usd,
+      share_buys_under_1usd: f.share_buys_under_1usd,
+      pool_wallets: f.pool_wallets,
+      pool: f.pool ? poolRef(meta, f.pool[0], f.pool[1], own) : null,
+      pools: [],
+      creator_sell_s: f.creator_sell_s,
+      timeline: f.timeline,
+    };
+  } else {
+    fm = {
+      status: "not_read",
+      message: "This token's first minute was not read from the chain in the saved sample. A live read needs the local server.",
+    };
+  }
+  const n = rec.n;
+  return {
+    ok: true,
+    schema: meta.schema,
+    token: address,
+    origin: "static",
+    dataset: {
+      in_dataset: true,
+      core_id: own,
+      sub_core_id: rec.s ?? null,
+      core_confirmed: own !== null && meta.confirmed_cores.includes(own),
+      snapshot_date: meta.snapshot_date,
+    },
+    token_info: { name: null, symbol: null, created: null },
+    core1: meta.core1,
+    notes: [],
+    first_minute: fm,
+    top_lists: { status: "ok", source: "snapshot", as_of: "2026-12-03", traders: top(rec.t), holders: top(rec.h) },
+    name_check: n
+      ? {
+          status: "ok",
+          source: "snapshot",
+          result: n[0],
+          field: n[1],
+          coin: { name: n[2], symbol: n[3], solana_address: n[4] },
+        }
+      : { status: "ok", source: "snapshot", result: "no_match", field: null, coin: null },
+    liquidity: {
+      status: "ok",
+      source: "snapshot",
+      as_of: "2026-12-05",
+      quote_usd: rec.q ?? null,
+      quote_token: rec.qt ?? null,
+      reported_usd: rec.r ?? null,
+      flag: rec.lf ?? null,
+    },
+    last_day: { status: rec.d ? "ok" : "no_day", source: "snapshot", as_of: "2026-12-01", day: rec.d ?? null },
+  };
+}
