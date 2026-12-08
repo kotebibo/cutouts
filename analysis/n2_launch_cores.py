@@ -1,21 +1,27 @@
-"""Night task 2: launch findings per core, from the tokens read on chain (no API or RPC calls).
+"""Night task 2 (and framing change part A): launch findings per core, wallet pools, per-buy tables (no API or RPC calls).
 
 Sample per core: the tokens picked in night task 1 (data/derived/night1_sample.json) when that core has been read
 tonight, otherwise the tokens picked in the proof round (data/derived/proof1_sample.json, groups old/mid/core1).
 First-minute buys: launch_parse.first_minute (same rules as research/mapproof.md, task 1).
 
-Per core:
+Per core (launch_cores.parquet):
   tokens_read                  tokens read from the chain (2,000 or fewer transactions in mint + pools)
   skipped_over_2000            candidates skipped for more than 2,000 transactions
   median_first_minute_buyers   median over the core's read tokens of distinct first-minute buyers (creator excluded)
-  median_buy_usd               median first-minute buy, all buys of the core's read tokens
-  share_buys_under_1usd        share of those buys under $1
+  median_buy_usd, median_buy_sol, p25/p75_buy_usd
+  share_buys_under_1usd        share of first-minute buys under $1
+  share_sub_cent_buys          share of first-minute buys under $0.01
   share_buyers_recurring       first-minute buyers seen on 2+ read tokens of the same core / distinct first-minute buyers
-  wallet_pool                  distinct kept (not flagged), non-hub wallets in the saved trader/holder lists of all the
-                               core's tokens (the wallets the map uses to link the core)
+  linking_wallets              kept (not flagged), non-hub wallets on 2+ of the core's tokens in the saved trader/holder
+                               lists (all tokens of the core)
   launch_badge                 "confirmed" when share_buyers_recurring >= 0.25 and median_buy_usd < 1;
                                "not confirmed" otherwise; "not checked" when no token was read
-Writes data/derived/launch_cores.parquet, launch_buyers.parquet (core_id, wallet, tokens), launch_hist.json, n2.json.
+  pool_wallets                 confirmed cores only: the wallet pool = the core's linking wallets
+  pool_wallets_seen_at_launch  pool wallets seen buying in the first minute of any token read from the chain
+  pool_launches_seen           tokens read from the chain (any core) with 5+ of the pool's wallets among first-minute buyers
+Other outputs: launch_buyers.parquet (core_id, wallet, tokens), launch_buys.parquet (one row per first-minute buy:
+token, core_id, wallet, t_offset_s, sol, usd), launch_tokens.parquet (token, core_id, t0, creator, creator_sell_delay_s,
+first_minute_buyers, buys), wallet_pools.parquet / wallet_pools.csv / wallet_pools_dictionary.md, launch_hist.json, n2.json.
 With --check, recomputes the proof-round groups and compares them with data/derived/proof1.json.
 """
 import collections
@@ -31,7 +37,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 import launch_parse as L  # noqa: E402
 
-RECUR, MEDIAN_CUT = 0.25, 1.0
+RECUR, MEDIAN_CUT, SUB_CENT, POOL_LAUNCH_MIN = 0.25, 1.0, 0.01, 5
 EDGES = [-6 + 0.5 * i for i in range(23)]   # log10 USD bin edges, $0.000001 to $100,000
 
 
@@ -55,6 +61,7 @@ def samples():
 
 
 def q(x, p):
+    x = np.asarray([v for v in x if v is not None and v == v], dtype=float)
     return float(np.quantile(x, p)) if len(x) else None
 
 
@@ -70,20 +77,28 @@ def hist(vals):
     return {"edges_log10_usd": EDGES, "counts": h, "zero": zero, "n": len(vals)}
 
 
-def core_stats(c, picks, price):
-    buyers_per_tok, all_buys, counter, sells, recs = [], [], collections.Counter(), [], 0
-    small = poolonly = 0
+def read_tokens(c, picks, price):
+    """Per read token of core c: first-minute result plus its record. Returns list of (token, rec, fm or None)."""
+    out = []
     for a in picks:
         rec = L.token_record(a)
         if not rec or rec.get("status") != "ok":
             continue
-        recs += 1
-        if not rec.get("t0"):
+        fm = L.first_minute(a, rec, price) if rec.get("t0") else None
+        out.append((a, rec, fm))
+    return out
+
+
+def core_stats(toks):
+    buyers_per_tok, usd, sol, counter, sells = [], [], [], collections.Counter(), []
+    small = poolonly = 0
+    for a, rec, fm in toks:
+        if fm is None:
             buyers_per_tok.append(0)
             continue
-        fm = L.first_minute(a, rec, price)
         buyers_per_tok.append(len(fm["buyers"]))
-        all_buys += fm["buys"]
+        usd += [r["usd"] for r in fm["rows"]]
+        sol += [r["sol"] for r in fm["rows"]]
         small += fm["small"]
         poolonly += fm["poolonly"]
         for w in fm["buyers"]:
@@ -91,18 +106,20 @@ def core_stats(c, picks, price):
         s = rec.get("creator_sell")
         if s:
             sells.append(s["delay_s"])
-    usd = np.array([b[1] for b in all_buys])
+    u = np.array(usd)
     distinct = len(counter)
     recurring = sum(1 for n in counter.values() if n >= 2)
     return {
-        "tokens_read": recs, "first_minute_buyers": distinct,
+        "tokens_read": len(toks), "first_minute_buyers": distinct,
         "median_first_minute_buyers": float(np.median(buyers_per_tok)) if buyers_per_tok else None,
-        "buys": int(len(usd)), "median_buy_usd": q(usd, .5), "p25_buy_usd": q(usd, .25), "p75_buy_usd": q(usd, .75),
-        "share_buys_under_1usd": float((usd < 1).mean()) if len(usd) else None,
+        "buys": int(len(u)), "median_buy_usd": q(u, .5), "p25_buy_usd": q(u, .25), "p75_buy_usd": q(u, .75),
+        "median_buy_sol": q(sol, .5),
+        "share_buys_under_1usd": float((u < 1).mean()) if len(u) else None,
+        "share_sub_cent_buys": float((u < SUB_CENT).mean()) if len(u) else None,
         "buyers_recurring": recurring, "share_buyers_recurring": recurring / distinct if distinct else None,
-        "creator_sell_found": len(sells), "creator_sell_median_s": q(np.array(sells), .5),
+        "creator_sell_found": len(sells), "creator_sell_median_s": q(sells, .5),
         "small_buys_side_from_pool": small, "pool_outflow_no_buyer_txs": poolonly,
-    }, counter, usd
+    }, counter, u
 
 
 def badge(s):
@@ -112,18 +129,22 @@ def badge(s):
     return "confirmed" if ok else "not confirmed"
 
 
-def wallet_pools(core_ids):
+def linking_wallets(core_ids):
+    """core -> DataFrame(wallet address, tokens listed) of kept non-hub wallets on 2+ of the core's tokens."""
     tok = pd.read_parquet(C.DER / "tokens.parquet", columns=["stable_core_id"])
     inc = np.load(C.DER / "incidence.npz")
     t_, w_ = inc["tok"], inc["wal"]
-    wdf = pd.read_parquet(C.DER / "wallets.parquet", columns=["flagged"])
+    wdf = pd.read_parquet(C.DER / "wallets.parquet", columns=["address", "flagged"])
     hub = np.load(C.DER / "hubs_v2.npy")
     keep = (~wdf["flagged"].to_numpy()) & ~hub
     sel = keep[w_]
     core_arr = tok["stable_core_id"].fillna(0).astype(int).to_numpy()
-    df = pd.DataFrame({"c": core_arr[t_[sel]], "w": w_[sel]})
+    df = pd.DataFrame({"c": core_arr[t_[sel]], "w": w_[sel], "t": t_[sel]}).drop_duplicates()
     df = df[df["c"].isin(core_ids)]
-    return df.groupby("c")["w"].nunique().to_dict()
+    n = df.groupby(["c", "w"]).size().rename("tokens_listed").reset_index()
+    n = n[n["tokens_listed"] >= 2]
+    n["wallet"] = wdf["address"].to_numpy()[n["w"].to_numpy()]
+    return {int(c): g[["wallet", "tokens_listed"]] for c, g in n.groupby("c")}
 
 
 def check():
@@ -133,7 +154,7 @@ def check():
     sample = jload(C.DER / "proof1_sample.json")
     bad = 0
     for g in p1["groups"]:
-        s, counter, usd = core_stats(g["core"], sample[g["key"]]["picked"], price)
+        s, _, _ = core_stats(read_tokens(g["core"], sample[g["key"]]["picked"], price))
         pairs = [("median_first60_buyers_per_token", s["median_first_minute_buyers"]), ("buys", s["buys"]),
                  ("median_buy_usd", s["median_buy_usd"]), ("share_buys_under_1usd", s["share_buys_under_1usd"]),
                  ("first60_buyers", s["first_minute_buyers"]), ("first60_on_2plus_sampled_same_core", s["buyers_recurring"])]
@@ -152,42 +173,108 @@ def main():
         price = L.Price()
         smp = samples()
         cores = pd.read_parquet(C.DER / "cores.parquet", columns=["core_id", "tokens"])
-        pools = wallet_pools(cores["core_id"].tolist())
-        rows, buyer_rows, hists = [], [], {}
-        for c in cores["core_id"].astype(int):
+        ids = cores["core_id"].astype(int).tolist()
+        links = linking_wallets(ids)
+        rows, buyer_rows, buy_rows, tok_rows, hists = [], [], [], [], {}
+        token_buyers = {}   # token -> set of first-minute buyers (all read tokens)
+        for c in ids:
             sp = smp.get(c)
             if sp:
-                s, counter, usd = core_stats(c, sp["picked"], price)
+                toks = read_tokens(c, sp["picked"], price)
+                s, counter, usd = core_stats(toks)
                 s.update({"skipped_over_2000": sp["skipped"], "candidates_tried": sp["tried"], "sample_source": sp["source"]})
                 buyer_rows += [(c, w, n) for w, n in counter.items()]
                 hists[str(c)] = hist(usd)
+                for a, rec, fm in toks:
+                    sell = rec.get("creator_sell")
+                    tok_rows.append({"token": a, "core_id": c, "t0": rec.get("t0"), "creator": rec.get("creator"),
+                                     "creator_sell_delay_s": sell["delay_s"] if sell else None,
+                                     "first_minute_buyers": len(fm["buyers"]) if fm else 0, "buys": len(fm["rows"]) if fm else 0})
+                    if fm:
+                        token_buyers[a] = fm["buyers"]
+                        buy_rows += [{"token": a, "core_id": c, **{k: r[k] for k in ("wallet", "t_offset_s", "sol", "usd")}}
+                                     for r in fm["rows"]]
             else:
                 s = {"tokens_read": 0}
             s["core_id"] = c
-            s["wallet_pool"] = int(pools.get(c, 0))
+            s["linking_wallets"] = int(len(links.get(c, [])))
             s["launch_badge"] = badge(s)
             rows.append(s)
         df = pd.DataFrame(rows)
+        # wallet pools of confirmed cores
+        launches_any = collections.Counter(w for b in token_buyers.values() for w in b)
+        tok_core = {t["token"]: t["core_id"] for t in tok_rows}
+        launches_core = collections.Counter((tok_core[a], w) for a, b in token_buyers.items() for w in b)
+        pool_rows = []
+        conf = df.loc[df["launch_badge"] == "confirmed", "core_id"].astype(int).tolist()
+        for c in conf:
+            lw = links.get(c)
+            if lw is None or not len(lw):
+                continue
+            pool = set(lw["wallet"])
+            seen = sum(1 for w in pool if launches_any[w] > 0)
+            pl = sum(1 for b in token_buyers.values() if len(b & pool) >= POOL_LAUNCH_MIN)
+            i = df.index[df["core_id"] == c][0]
+            df.loc[i, "pool_wallets"] = len(pool)
+            df.loc[i, "pool_wallets_seen_at_launch"] = seen
+            df.loc[i, "pool_launches_seen"] = pl
+            for w, nl in zip(lw["wallet"], lw["tokens_listed"]):
+                pool_rows.append({"core_id": c, "wallet": w, "core_tokens_listed": int(nl),
+                                  "launches_seen_this_core": int(launches_core[(c, w)]), "launches_seen_any": int(launches_any[w]),
+                                  "seen_buying_at_launch": launches_any[w] > 0})
+        for col in ("pool_wallets", "pool_wallets_seen_at_launch", "pool_launches_seen"):
+            if col not in df:
+                df[col] = np.nan
         df.to_parquet(C.DER / "launch_cores.parquet", index=False)
         pd.DataFrame(buyer_rows, columns=["core_id", "wallet", "tokens"]).to_parquet(C.DER / "launch_buyers.parquet", index=False)
-        conf = df.loc[df["launch_badge"] == "confirmed", "core_id"].astype(int).tolist()
-        # pooled buy sizes of confirmed cores, for the landing-page chart
-        pooled = []
-        for c in conf:
-            for a in smp[c]["picked"]:
-                rec = L.token_record(a)
-                if rec and rec.get("status") == "ok" and rec.get("t0"):
-                    pooled += [b[1] for b in L.first_minute(a, rec, price)["buys"]]
+        pd.DataFrame(buy_rows, columns=["token", "core_id", "wallet", "t_offset_s", "sol", "usd"]).to_parquet(C.DER / "launch_buys.parquet", index=False)
+        pd.DataFrame(tok_rows).to_parquet(C.DER / "launch_tokens.parquet", index=False)
+        wp = pd.DataFrame(pool_rows, columns=["core_id", "wallet", "core_tokens_listed", "launches_seen_this_core",
+                                              "launches_seen_any", "seen_buying_at_launch"])
+        wp.to_parquet(C.DER / "wallet_pools.parquet", index=False)
+        wp.assign(seen_buying_at_launch=wp["seen_buying_at_launch"].map({True: "yes", False: "not yet"})).to_csv(
+            C.DER / "wallet_pools.csv", index=False)
+        (C.DER / "wallet_pools_dictionary.md").write_text(DICTIONARY.format(
+            rows=f"{len(wp):,}", cores=", ".join(str(c) for c in conf) or "none",
+            tokens_read=f"{int(df['tokens_read'].sum()):,}"), encoding="utf-8")
+        pooled = [r["usd"] for r in buy_rows if r["core_id"] in conf]
         hists["confirmed_pooled"] = hist(pooled)
         hists["confirmed_cores"] = conf
         (C.DER / "launch_hist.json").write_text(json.dumps(hists), encoding="utf-8")
         summ = {"cores_read": int((df["tokens_read"] > 0).sum()), "tokens_read": int(df["tokens_read"].sum()),
                 "skipped_over_2000": int(df.get("skipped_over_2000", pd.Series(dtype=float)).fillna(0).sum()),
                 "badges": df["launch_badge"].value_counts().to_dict(), "confirmed_cores": conf,
-                "confirmed_pooled_buys": len(pooled), "confirmed_pooled_median_buy_usd": q(np.array(pooled), .5),
-                "rule": {"share_buyers_recurring_min": RECUR, "median_buy_usd_below": MEDIAN_CUT}}
+                "confirmed_pooled_buys": len(pooled), "confirmed_pooled_median_buy_usd": q(pooled, .5),
+                "pool_wallets_total": int(len(wp)), "pool_wallets_distinct": int(wp["wallet"].nunique()) if len(wp) else 0,
+                "pool_wallets_seen_at_launch": int(wp.drop_duplicates("wallet")["seen_buying_at_launch"].sum()) if len(wp) else 0,
+                "rule": {"share_buyers_recurring_min": RECUR, "median_buy_usd_below": MEDIAN_CUT, "sub_cent_usd": SUB_CENT,
+                         "pool_launch_min_wallets": POOL_LAUNCH_MIN}}
         C.save_json("n2.json", summ)
         print(json.dumps(summ, indent=1))
+
+
+DICTIONARY = """# Wallet pools: data dictionary
+
+File: wallet_pools.csv ({rows} rows). One row per wallet per core, for the cores whose launch badge is "launch pattern
+confirmed" (cores {cores}). Made by analysis/n2_launch_cores.py from data/derived (no API calls).
+
+A core's wallet pool is its linking wallets: wallets that appear in the saved top-trader or top-holder lists
+(CoinGecko, pulled 2 Dec 2026) of 2 or more of the core's tokens, after removing hubs (wallets on so many tokens that
+they would link everything) and addresses CoinGecko labels (exchanges, pools). A wallet can be in more than one pool.
+
+| column | meaning |
+|---|---|
+| core_id | the core (group of tokens on the map) whose pool this wallet is in |
+| wallet | Solana wallet address |
+| core_tokens_listed | how many of the core's tokens list this wallet as a top trader or holder |
+| launches_seen_this_core | how many of the core's tokens read from the chain had this wallet among their first-minute buyers |
+| launches_seen_any | the same, over every token read from the chain ({tokens_read} tokens, any core) |
+| seen_buying_at_launch | "yes" if launches_seen_any is 1 or more; "not yet" otherwise (only a sample of launches was read) |
+
+First-minute buyer: a wallet that bought the token in the first 60 seconds after its first transaction, the token's
+creator excepted. Only tokens with 2,000 or fewer transactions were read. This file describes what was observed; it
+does not say who controls a wallet.
+"""
 
 
 if __name__ == "__main__":

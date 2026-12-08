@@ -47,10 +47,10 @@ def main():
     w("")
     rd = lc[lc["tokens_read"] > 0].sort_values(["tokens", "core_id"], ascending=[False, True])
     L += table(["core", "tokens", "read from chain", "skipped (over 2,000 txs)", "median first-minute buyers", "median first-minute buy",
-                "share of buys under $1", "first-minute buyers", "seen on 2+ read tokens", "share", "wallet pool", "badge"],
+                "share of buys under $1", "sub-cent buys", "first-minute buyers", "seen on 2+ read tokens", "share", "linking wallets", "pool wallets", "pool wallets seen at launch", "launches the pool was seen on", "badge"],
                [[n(r.core_id), n(r.tokens), n(r.tokens_read), n(r.skipped_over_2000), f(r.median_first_minute_buyers),
-                 usd(r.median_buy_usd), pc(r.share_buys_under_1usd), n(r.first_minute_buyers), n(r.buyers_recurring),
-                 pc(r.share_buyers_recurring), n(r.wallet_pool), r.launch_badge] for r in rd.itertuples()])
+                 usd(r.median_buy_usd), pc(r.share_buys_under_1usd), pc(r.share_sub_cent_buys), n(r.first_minute_buyers), n(r.buyers_recurring),
+                 pc(r.share_buyers_recurring), n(r.linking_wallets), n(r.pool_wallets) if r.pool_wallets == r.pool_wallets else "", n(r.pool_wallets_seen_at_launch) if r.pool_wallets == r.pool_wallets else "", n(r.pool_launches_seen) if r.pool_wallets == r.pool_wallets else "", r.launch_badge] for r in rd.itertuples()])
     w("")
     w(f"Cores not checked (no token read): {n((lc['tokens_read'] == 0).sum())}.")
     w("")

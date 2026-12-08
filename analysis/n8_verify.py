@@ -105,7 +105,7 @@ def check_launch(lines):
         want = [F.fint(r.tokens_read), F.fusd(r.median_buy_usd) if r.median_buy_usd == r.median_buy_usd else None,
                 F.fpct(r.share_buys_under_1usd) if r.share_buys_under_1usd == r.share_buys_under_1usd else None,
                 F.fpct(r.share_buyers_recurring) if r.share_buyers_recurring == r.share_buyers_recurring else None,
-                F.fint(r.wallet_pool), r.launch_badge]
+                F.fint(r.linking_wallets), r.launch_badge]
         want = [w for w in want if w]
         ln = rows.get(int(r.core_id))
         ok = bool(ln) and all(w in ln[1] for w in want)

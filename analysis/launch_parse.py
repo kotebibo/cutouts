@@ -54,11 +54,13 @@ def first_minute(a, rec, price):
     """Returns {"buyers": set, "buys": [(wallet, usd, signer_usd or nan)], "creator_buy_usd", "small", "poolonly", "multi"}."""
     creator = rec.get("creator")
     buyers, buys, creator_buy, n_small, n_poolonly, n_multi = set(), [], 0.0, 0, 0, 0
+    rows = []   # one per buy: wallet, t_offset_s, sol (None when the quote side is a stablecoin), usd, sig
     for s in rec.get("first60") or []:
         t = tx(s)
         trs = P.trades(t, a)
         pf = P.pool_flows(t, a)
-        px = price((t or {}).get("blockTime") or rec["t0"])
+        bt = (t or {}).get("blockTime") or rec["t0"]
+        px = price(bt)
         b = [x for x in trs if x["side"] == "buy"]
         if pf and pf["pool_side"] == "buy":
             small = [x for x in trs if x["side"] is None and x["d_token"] > 0]
@@ -72,12 +74,15 @@ def first_minute(a, rec, price):
             signer_usd = (x["stable"] if x["stable"] > 0 else x["sol"] * px) if x["side"] == "buy" else float("nan")
             if len(b) == 1 and pf and (pf["quote_sol"] > 0 or pf["quote_stable"] > 0):
                 usd = pf["quote_stable"] if pf["quote_stable"] > 0 else pf["quote_sol"] * px
+                sol = None if pf["quote_stable"] > 0 else pf["quote_sol"]
             else:
                 usd = signer_usd if x["side"] == "buy" else 0.0
+                sol = (None if x["stable"] > 0 else x["sol"]) if x["side"] == "buy" else 0.0
             if x["wallet"] == creator:
                 creator_buy += usd
                 continue
             buyers.add(x["wallet"])
             buys.append((x["wallet"], usd, signer_usd))
+            rows.append({"wallet": x["wallet"], "t_offset_s": bt - rec["t0"], "sol": sol, "usd": usd, "sig": s})
     return {"buyers": buyers, "buys": buys, "creator_buy_usd": creator_buy, "small": n_small, "poolonly": n_poolonly,
-            "multi": n_multi}
+            "multi": n_multi, "rows": rows}
