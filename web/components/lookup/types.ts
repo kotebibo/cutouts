@@ -1,6 +1,7 @@
 // Shape of a token lookup result. Made by analysis/lookup.py (live, through GET /api/lookup in web/scripts/serve.mjs),
 // by analysis/lookup_examples.py (web/public/data/lookup_examples.json) and, for dataset tokens on a static host,
-// rebuilt from web/public/data/lookup_static/NN.json by ./static.ts. Keep in step with analysis/lookup.py (SCHEMA 2).
+// rebuilt from web/public/data/lookup_static/NN.json by ./static.ts. Keep in step with analysis/lookup.py (SCHEMA 3; its evidence fields
+// first_sig, creator_sell_sig, median_buy_sigs and buyer_list are typed in ./evidence.ts, FirstMinuteEvidence).
 
 /** A confirmed core's wallet pool and how many of the looked-up wallets are in it. */
 export type PoolRef = {

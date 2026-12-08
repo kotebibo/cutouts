@@ -1,0 +1,74 @@
+tokens 777, creator changed 250, rpc ledger 2928
+[n2_launch_cores] start
+{
+ "cores_read": 39,
+ "tokens_read": 775,
+ "skipped_over_2000": 1343,
+ "badges": {
+  "not checked": 97,
+  "not confirmed": 30,
+  "confirmed": 9
+ },
+ "confirmed_cores": [
+  3,
+  5,
+  9,
+  15,
+  16,
+  17,
+  22,
+  39,
+  56
+ ],
+ "confirmed_pooled_buys": 31477,
+ "confirmed_pooled_median_buy_usd": 0.06399738763621474,
+ "pool_wallets_total": 10718,
+ "pool_wallets_distinct": 10450,
+ "pool_wallets_seen_at_launch": 7386,
+ "rule": {
+  "share_buyers_recurring_min": 0.25,
+  "median_buy_usd_below": 1.0,
+  "sub_cent_usd": 0.01,
+  "pool_launch_min_wallets": 5
+ }
+}
+[n2_launch_cores] done in 344.8 s, peak 482.8 MB
+[n3_families] start
+{
+ "rule": {
+  "name_pairs": "above 99th percentile of 200 shuffles",
+  "buyer_overlap_min": 0.1,
+  "buyer_shared_min": 3,
+  "overlap_base": "smaller pool"
+ },
+ "cores": 136,
+ "cores_with_buyer_pool": 37,
+ "name_pairs": 251,
+ "buyer_pairs": 56,
+ "buyer_pairs_also_name_pairs": 4,
+ "buyer_pairs_10pct_but_under_3_shared": 1,
+ "pairs_total": 303,
+ "connected_groups": 2,
+ "largest_connected_group": {
+  "cores": 60,
+  "tokens": 34585
+ },
+ "louvain": {
+  "engine": "python-igraph 1.0.0 community_multilevel",
+  "seeds": "0-9",
+  "best_seed": 0,
+  "modularity": 0.455,
+  "ari_best_vs_other_runs_mean": 0.947,
+  "ari_min": 0.9318
+ },
+ "families": 5,
+ "cores_in_families": 64,
+ "tokens_in_families": 35022,
+ "cores_without_family": 72
+}
+family 1: 7 cores, 22,152 tokens: [1, 57, 65, 67, 68, 75, 82]
+family 2: 21 cores, 5,421 tokens: [9, 11, 15, 16, 17, 23, 24, 25, 26, 28, 30, 32, 33, 34, 36, 38, 41, 44, 45, 46]
+family 3: 19 cores, 3,845 tokens: [13, 14, 20, 21, 22, 27, 35, 39, 40, 42, 43, 48, 49, 50, 51, 56, 58, 72, 74]
+family 4: 13 cores, 3,167 tokens: [6, 7, 18, 29, 31, 55, 60, 62, 64, 66, 73, 76, 81]
+family 5: 4 cores, 437 tokens: [37, 54, 63, 69]
+[n3_families] done in 0.1 s, peak 133.6 MB

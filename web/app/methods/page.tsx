@@ -33,6 +33,8 @@ import {
   LOUVAIN_RUNS,
   NOV25_DATE_TEXT,
   POOL_LAUNCH_MIN_WALLETS,
+  CENSUS_HOURS,
+  CENSUS_MIN_SUB_CENT_BUYS,
   POOL_MIN_TOKENS,
   PULL_DATE_TEXT,
   RECENT_DAYS,
@@ -106,6 +108,7 @@ const SECTIONS: [string, string][] = [
   ["badge", "How the launch badge is decided"],
   ["pools", "Wallet pools, launches seen and sub-cent buys"],
   ["holdout", "Held-out check"],
+  ["census", "One-day census of new pools"],
   ["families", "How families are made"],
   ["bots", "Does the pattern match holder and buy bots?"],
   ["outcomes", "What the groups do not predict"],
@@ -412,6 +415,26 @@ export default function Methods() {
             does not say who controls them.
           </p>
         </section>
+
+        {factText("census_probe_share") && (
+          <section>
+            <H id="census" />
+            <p>
+              To see whether the pattern shows up in new launches, random Solana pools created in the {CENSUS_HOURS} hours before the run
+              were drawn from CoinGecko&apos;s pool listing, and their first minute was taken from CoinGecko&apos;s trades
+              endpoint (the last {VOL_WINDOW_HOURS} hours of trades). A probe of {ft("census_probe_pools")} pools came first: the first minute
+              was recovered for {ft("census_probe_recovered")} ({ft("census_probe_share")}), enough to go on.
+            </p>
+            {factText("census_recovered") && (
+              <p>
+                Of {ft("census_recovered")} launches whose first minute was recovered, {ft("census_flagged")} (
+                {ft("census_flagged_share")}) had {CENSUS_MIN_SUB_CENT_BUYS} or more first-minute buys under one cent, and {ft("census_overlap")} of
+                those had {POOL_LAUNCH_MIN_WALLETS} or more first-minute buyers from one known wallet pool. The pools found in older launches did not
+                show up in these new ones.
+              </p>
+            )}
+          </section>
+        )}
 
         <section>
           <H id="families" />

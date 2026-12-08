@@ -1,17 +1,19 @@
 {
- "cap": 150000,
- "calls": 52017,
+ "cap": 440000,
+ "calls": 73129,
  "by_method": {
-  "getSignaturesForAddress": 10009,
-  "getTransaction": 42008
+  "getSignaturesForAddress": 17258,
+  "getTransaction": 54906,
+  "getTransactionsForAddress": 965
  },
  "statuses": {
-  "200": 51953,
-  "429": 41,
+  "200": 73058,
+  "429": 47,
   "exc:SSLError": 16,
-  "exc:ConnectionError": 4
+  "exc:ConnectionError": 5
  },
- "retries": 56,
- "rate_limited": 41,
- "updated_at": "2026-12-08T20:37:57.086839+00:00"
+ "retries": 63,
+ "rate_limited": 47,
+ "rate_per_s_now": 4.84,
+ "updated_at": "2026-12-08T23:02:16.434057+00:00"
 }

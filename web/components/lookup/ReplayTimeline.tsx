@@ -5,7 +5,7 @@
 // prefers-reduced-motion there is no animation: the chart shows the final state and a step control moves the clock.
 // Buyers so far come from each buyer's first second (the card's evidence for this token; the saved evidence file for the
 // typical core 1 launch); without them the count falls back to buys so far.
-import { useEffect, useMemo, useState, type ComponentType } from "react";
+import { useEffect, useMemo, useState } from "react";
 import LaunchTimeline, { type Strip } from "./LaunchTimeline";
 import { useEvidence } from "./EvidenceLink";
 import { tokenShardEntry } from "./evidence";
@@ -14,8 +14,8 @@ import { intText } from "./fmt";
 import { SUB_CENT_USD } from "@/lib/rules";
 import x from "./extras.module.css";
 
-// LaunchTimeline draws only the dots at or before `upTo` (launch seconds) when it is set, plus a playhead.
-const Timeline = LaunchTimeline as unknown as ComponentType<{ strips: Strip[]; upTo?: number | null }>;
+const SUB = `$${SUB_CENT_USD}`;
+
 
 /** First seconds of the typical launch's buyers, from its saved evidence (null when it does not match the strip). */
 function useTypicalFirsts(token: string | null | undefined, n: number): number[] | null {
@@ -135,11 +135,11 @@ export default function ReplayTimeline({ strips, typicalToken }: { strips: Strip
                 <strong className={x.num}>{intText(c.buys)}</strong> {c.buys === 1 ? "buy" : "buys"}
               </>
             )}
-            , <strong className={x.num}>{intText(c.sub)}</strong> {c.sub === 1 ? "buy" : "buys"} under $0.01
+            , <strong className={x.num}>{intText(c.sub)}</strong> {c.sub === 1 ? "buy" : "buys"} under {SUB}
           </span>
         ))}
       </p>
-      <Timeline strips={strips} upTo={upTo} />
+      <LaunchTimeline strips={strips} upTo={upTo} />
     </div>
   );
 }

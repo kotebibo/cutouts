@@ -96,9 +96,12 @@ def check_data(lines):
 def check_launch(lines):
     rep = (ROOT / "research" / "launchmap.md").read_text(encoding="utf-8").splitlines()
     rows = {}
+    section = False
     for i, l in enumerate(rep, 1):
+        if l.startswith("## "):
+            section = l.startswith("## Launch findings")   # only the per-core launch table, not later tables
         m = re.match(r"^\| ([\d,]+) \|", l)
-        if m and "%" in l:
+        if section and m and "%" in l:
             rows[int(m.group(1).replace(",", ""))] = (i, l)
     import pandas as pd
     lc = pd.read_parquet(C.DER / "launch_cores.parquet")

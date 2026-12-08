@@ -1,0 +1,2020 @@
+{
+ "rule": {
+  "group_A_min_pool_wallets_in_top_lists": 5,
+  "n": 100
+ },
+ "candidates_A": 5777,
+ "A": {
+  "tokens": 100,
+  "read": 100,
+  "with_buyers": 99,
+  "median_buyers": 124.0,
+  "median_pool_buyers": 103.0,
+  "share_tokens_5plus_pool_buyers": 0.97,
+  "median_pool_share_of_buyers": 0.8468468468468469,
+  "median_share_buys_under_1usd": 0.9306930693069307,
+  "median_share_sub_cent": 0.04954954954954955,
+  "not_read": {}
+ },
+ "A_rows": [
+  {
+   "token": "FqzyhWRc74Rf8Uze3NyYm1XdZH9jhiY7gceKW6CLMne1",
+   "best_pool_in_lists": 5,
+   "buyers": 119,
+   "buys": 121,
+   "pool_buyers": 99,
+   "pool_share": 0.8319327731092437,
+   "under_1": 0.9586776859504132,
+   "sub_cent": 0.09090909090909091
+  },
+  {
+   "token": "HNSVAueU7CzweC9e8hUYfxNGieZ71SsP24dfaaSdoREV",
+   "best_pool_in_lists": 22,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "DhQFJfYujfJcWqScz2H4Ffm66gYuvVy3LrE5CT43hh6v",
+   "best_pool_in_lists": 22,
+   "buyers": 137,
+   "buys": 217,
+   "pool_buyers": 1,
+   "pool_share": 0.0072992700729927005,
+   "under_1": 0.2764976958525346,
+   "sub_cent": 0.1889400921658986
+  },
+  {
+   "token": "K2PUJGAcVrKk3H9mUNxwEgBadVeBvSks1CtzyymCDFd",
+   "best_pool_in_lists": 56,
+   "buyers": 77,
+   "buys": 89,
+   "pool_buyers": 61,
+   "pool_share": 0.7922077922077922,
+   "under_1": 0.2808988764044944,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "2Snef4Uo7cBK5RgRYfArAco7ziHz4uwrH9bHAa6Z5RKW",
+   "best_pool_in_lists": 5,
+   "buyers": 150,
+   "buys": 219,
+   "pool_buyers": 131,
+   "pool_share": 0.8733333333333333,
+   "under_1": 0.958904109589041,
+   "sub_cent": 0.045662100456621
+  },
+  {
+   "token": "7EmKMZofdw38hSm3aLuYEMpgL14aCwsxBphkHn9dHDve",
+   "best_pool_in_lists": 5,
+   "buyers": 124,
+   "buys": 127,
+   "pool_buyers": 107,
+   "pool_share": 0.8629032258064516,
+   "under_1": 0.9291338582677166,
+   "sub_cent": 0.06299212598425197
+  },
+  {
+   "token": "3KGLuRREmCcXB6LwdCXJMinjaK92pgECui1ecqWZ2wWT",
+   "best_pool_in_lists": 3,
+   "buyers": 112,
+   "buys": 112,
+   "pool_buyers": 100,
+   "pool_share": 0.8928571428571429,
+   "under_1": 0.9375,
+   "sub_cent": 0.026785714285714284
+  },
+  {
+   "token": "25VSezwP1sWmgAbpHgo2KNJipETuHCNughorEpXUtwck",
+   "best_pool_in_lists": 3,
+   "buyers": 85,
+   "buys": 86,
+   "pool_buyers": 64,
+   "pool_share": 0.7529411764705882,
+   "under_1": 0.9302325581395349,
+   "sub_cent": 0.08139534883720931
+  },
+  {
+   "token": "8vDFHjP2ytwuHD58v5D8fxWiqXQwniRu27aTigBiVUzn",
+   "best_pool_in_lists": 5,
+   "buyers": 122,
+   "buys": 123,
+   "pool_buyers": 104,
+   "pool_share": 0.8524590163934426,
+   "under_1": 0.943089430894309,
+   "sub_cent": 0.056910569105691054
+  },
+  {
+   "token": "733St6WWYhHxJ8eHRQhPqrDjUGMoJnreKgzXWPAiEEdN",
+   "best_pool_in_lists": 5,
+   "buyers": 161,
+   "buys": 227,
+   "pool_buyers": 140,
+   "pool_share": 0.8695652173913043,
+   "under_1": 0.9559471365638766,
+   "sub_cent": 0.039647577092511016
+  },
+  {
+   "token": "83TngVta8BxSZWwXRYPKLRJGDkrk2VCqvjZ7mcZ5snzm",
+   "best_pool_in_lists": 22,
+   "buyers": 67,
+   "buys": 84,
+   "pool_buyers": 59,
+   "pool_share": 0.8805970149253731,
+   "under_1": 0.9761904761904762,
+   "sub_cent": 0.17857142857142858
+  },
+  {
+   "token": "5QA38GdNFHR7nJnQh4mZ52XENK8HdDubF3PrE3XG9Eix",
+   "best_pool_in_lists": 15,
+   "buyers": 246,
+   "buys": 279,
+   "pool_buyers": 111,
+   "pool_share": 0.45121951219512196,
+   "under_1": 0.6200716845878136,
+   "sub_cent": 0.014336917562724014
+  },
+  {
+   "token": "FjcjkBvLfeoPZA6eVFEuxofZYmF5QK12xJ4g58KNC2UX",
+   "best_pool_in_lists": 3,
+   "buyers": 111,
+   "buys": 111,
+   "pool_buyers": 94,
+   "pool_share": 0.8468468468468469,
+   "under_1": 0.9099099099099099,
+   "sub_cent": 0.06306306306306306
+  },
+  {
+   "token": "DDhTPWeAuCMxyXHGe1bQkHorcj1bPX5PdWuRqh9YxPax",
+   "best_pool_in_lists": 3,
+   "buyers": 282,
+   "buys": 297,
+   "pool_buyers": 266,
+   "pool_share": 0.9432624113475178,
+   "under_1": 0.9764309764309764,
+   "sub_cent": 0.020202020202020204
+  },
+  {
+   "token": "GvkLAp3vSxR3RF7uV8qiKsFqWFaqfFe9kjEFqqrxsd2n",
+   "best_pool_in_lists": 56,
+   "buyers": 61,
+   "buys": 63,
+   "pool_buyers": 41,
+   "pool_share": 0.6721311475409836,
+   "under_1": 0.5238095238095238,
+   "sub_cent": 0.12698412698412698
+  },
+  {
+   "token": "AUqdkp5SzsXAmvtYp2f9dHD9ive3RogsbRfrKWzk6qkU",
+   "best_pool_in_lists": 5,
+   "buyers": 120,
+   "buys": 180,
+   "pool_buyers": 103,
+   "pool_share": 0.8583333333333333,
+   "under_1": 0.9388888888888889,
+   "sub_cent": 0.05555555555555555
+  },
+  {
+   "token": "8UYFfm3Ue1JgUKRLBBpfwtTJDb8vrKqXJQaokoYdHjNd",
+   "best_pool_in_lists": 15,
+   "buyers": 117,
+   "buys": 128,
+   "pool_buyers": 63,
+   "pool_share": 0.5384615384615384,
+   "under_1": 0.5234375,
+   "sub_cent": 0.0234375
+  },
+  {
+   "token": "DQg3ZCprTxNeB4biTAHmsSWjgHrDGqfjZ75LWYMzKieZ",
+   "best_pool_in_lists": 3,
+   "buyers": 122,
+   "buys": 123,
+   "pool_buyers": 105,
+   "pool_share": 0.860655737704918,
+   "under_1": 0.959349593495935,
+   "sub_cent": 0.06504065040650407
+  },
+  {
+   "token": "2phjEfwXyPmRGwRrcLuzvVLREUKffk1MqQ4dg1GMTTo5",
+   "best_pool_in_lists": 5,
+   "buyers": 158,
+   "buys": 227,
+   "pool_buyers": 140,
+   "pool_share": 0.8860759493670886,
+   "under_1": 0.9515418502202643,
+   "sub_cent": 0.03524229074889868
+  },
+  {
+   "token": "2bG6QydpQobMJNQJiBpD7GUfzDNqCZMqJchym8mJijE5",
+   "best_pool_in_lists": 17,
+   "buyers": 77,
+   "buys": 98,
+   "pool_buyers": 62,
+   "pool_share": 0.8051948051948052,
+   "under_1": 0.3877551020408163,
+   "sub_cent": 0.30612244897959184
+  },
+  {
+   "token": "A31XoEtnXsjqdXtT5Zq3xemFkXB23qaxgjA32D2ewnnH",
+   "best_pool_in_lists": 17,
+   "buyers": 394,
+   "buys": 425,
+   "pool_buyers": 308,
+   "pool_share": 0.7817258883248731,
+   "under_1": 0.788235294117647,
+   "sub_cent": 0.7552941176470588
+  },
+  {
+   "token": "6dJtwYskdgoy5XWbQ54ex83atCR3L9P8tapUdQC4d2bu",
+   "best_pool_in_lists": 15,
+   "buyers": 167,
+   "buys": 181,
+   "pool_buyers": 85,
+   "pool_share": 0.5089820359281437,
+   "under_1": 0.5966850828729282,
+   "sub_cent": 0.016574585635359115
+  },
+  {
+   "token": "8kjgzzW4RhJkKHcBDJR9vvE1uQCrEUbmwpFngHZDeGSr",
+   "best_pool_in_lists": 5,
+   "buyers": 90,
+   "buys": 145,
+   "pool_buyers": 74,
+   "pool_share": 0.8222222222222222,
+   "under_1": 0.9379310344827586,
+   "sub_cent": 0.04827586206896552
+  },
+  {
+   "token": "GLZovYBJWGSznjr1YNvRHHugLwGu3TPe3XXYmhzqGN9h",
+   "best_pool_in_lists": 15,
+   "buyers": 134,
+   "buys": 147,
+   "pool_buyers": 69,
+   "pool_share": 0.5149253731343284,
+   "under_1": 0.5918367346938775,
+   "sub_cent": 0.02040816326530612
+  },
+  {
+   "token": "ChtkWQTbJKyepE4xxvuTTteuUmhJZguRVs5WJP5miwua",
+   "best_pool_in_lists": 22,
+   "buyers": 70,
+   "buys": 86,
+   "pool_buyers": 59,
+   "pool_share": 0.8428571428571429,
+   "under_1": 0.9534883720930233,
+   "sub_cent": 0.20930232558139536
+  },
+  {
+   "token": "BBCaAYydjdxsa6crjoMcw726388nMYLijRmRnHqWpump",
+   "best_pool_in_lists": 22,
+   "buyers": 74,
+   "buys": 88,
+   "pool_buyers": 64,
+   "pool_share": 0.8648648648648649,
+   "under_1": 0.9886363636363636,
+   "sub_cent": 0.20454545454545456
+  },
+  {
+   "token": "BqmQWJ9GhmGR1CHA5EVfbiXqHuTY4PqFaKkj2RC2y1N3",
+   "best_pool_in_lists": 16,
+   "buyers": 101,
+   "buys": 106,
+   "pool_buyers": 84,
+   "pool_share": 0.8316831683168316,
+   "under_1": 0.5283018867924528,
+   "sub_cent": 0.5094339622641509
+  },
+  {
+   "token": "8LtfNiuo2Y7zqfaVuEoxzP15JP5iofxky5BqTkrFVFG7",
+   "best_pool_in_lists": 9,
+   "buyers": 91,
+   "buys": 93,
+   "pool_buyers": 41,
+   "pool_share": 0.45054945054945056,
+   "under_1": 0.5806451612903226,
+   "sub_cent": 0.043010752688172046
+  },
+  {
+   "token": "FRdzbkXRw2Th6d3TWGn2MJa4LMZbftVgmj8ikFmAeDyt",
+   "best_pool_in_lists": 5,
+   "buyers": 130,
+   "buys": 131,
+   "pool_buyers": 111,
+   "pool_share": 0.8538461538461538,
+   "under_1": 0.9312977099236641,
+   "sub_cent": 0.05343511450381679
+  },
+  {
+   "token": "2UE3FCFzSgXqAZ4KSh9zPkB7KjpzdZYpmG12Z22SgV9Y",
+   "best_pool_in_lists": 15,
+   "buyers": 237,
+   "buys": 265,
+   "pool_buyers": 118,
+   "pool_share": 0.4978902953586498,
+   "under_1": 0.6188679245283019,
+   "sub_cent": 0.018867924528301886
+  },
+  {
+   "token": "En1h1XDQDB6SKBoeg6WM3aw2VDGo1ehbagTEZKysoiY6",
+   "best_pool_in_lists": 39,
+   "buyers": 107,
+   "buys": 157,
+   "pool_buyers": 98,
+   "pool_share": 0.9158878504672897,
+   "under_1": 0.8789808917197452,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "4FaGfD14C421i29NTGuRv18yZ4acDU5Lpg3y6e1VLYqa",
+   "best_pool_in_lists": 22,
+   "buyers": 73,
+   "buys": 92,
+   "pool_buyers": 63,
+   "pool_share": 0.863013698630137,
+   "under_1": 0.9782608695652174,
+   "sub_cent": 0.17391304347826086
+  },
+  {
+   "token": "BqXmj6hfWGJTStQzun2dRTEK6tV4qST4QRqH1qFSf3Yg",
+   "best_pool_in_lists": 15,
+   "buyers": 78,
+   "buys": 79,
+   "pool_buyers": 28,
+   "pool_share": 0.358974358974359,
+   "under_1": 0.8481012658227848,
+   "sub_cent": 0.0379746835443038
+  },
+  {
+   "token": "3wzhFVNUCs9k57HXhR7AAhzuXJBcs4tc2SNo4EFPXbVN",
+   "best_pool_in_lists": 5,
+   "buyers": 124,
+   "buys": 126,
+   "pool_buyers": 104,
+   "pool_share": 0.8387096774193549,
+   "under_1": 0.9285714285714286,
+   "sub_cent": 0.05555555555555555
+  },
+  {
+   "token": "Av2dV2AWjDcLXBqyQHttfYBJaSLh2UTX5icWCXegUstH",
+   "best_pool_in_lists": 16,
+   "buyers": 200,
+   "buys": 236,
+   "pool_buyers": 174,
+   "pool_share": 0.87,
+   "under_1": 0.6016949152542372,
+   "sub_cent": 0.01694915254237288
+  },
+  {
+   "token": "GfYhUT8nC2HNfrq44wXr9YxoHKspvmJb8DCstpj8TZ3u",
+   "best_pool_in_lists": 22,
+   "buyers": 80,
+   "buys": 94,
+   "pool_buyers": 70,
+   "pool_share": 0.875,
+   "under_1": 0.9893617021276596,
+   "sub_cent": 0.20212765957446807
+  },
+  {
+   "token": "79AMnU5BwZ7SUmPq9RpTDuUQLHU1vTQyK4WqJmgvz4sj",
+   "best_pool_in_lists": 5,
+   "buyers": 156,
+   "buys": 217,
+   "pool_buyers": 137,
+   "pool_share": 0.8782051282051282,
+   "under_1": 0.9631336405529954,
+   "sub_cent": 0.03225806451612903
+  },
+  {
+   "token": "8mFmkQqZQWXsB5Qnj7279jDyNWbVDcctMZ6NYNcvTnfo",
+   "best_pool_in_lists": 3,
+   "buyers": 112,
+   "buys": 112,
+   "pool_buyers": 98,
+   "pool_share": 0.875,
+   "under_1": 0.9642857142857143,
+   "sub_cent": 0.0625
+  },
+  {
+   "token": "AiPz2ZqDoUZVWT8T2V7oBJS3dYeJ4pyBzok4tm138oke",
+   "best_pool_in_lists": 5,
+   "buyers": 138,
+   "buys": 192,
+   "pool_buyers": 124,
+   "pool_share": 0.8985507246376812,
+   "under_1": 0.953125,
+   "sub_cent": 0.036458333333333336
+  },
+  {
+   "token": "5qevpERZuRQ2gBwSMVFigfhfeV8tq9HkeceJXMKje8B",
+   "best_pool_in_lists": 3,
+   "buyers": 99,
+   "buys": 101,
+   "pool_buyers": 77,
+   "pool_share": 0.7777777777777778,
+   "under_1": 0.9306930693069307,
+   "sub_cent": 0.09900990099009901
+  },
+  {
+   "token": "54CsDmMktYRxy2EFDBgXmWiVpLfUvCmmurLmk4LvjDBh",
+   "best_pool_in_lists": 3,
+   "buyers": 97,
+   "buys": 97,
+   "pool_buyers": 79,
+   "pool_share": 0.8144329896907216,
+   "under_1": 0.9484536082474226,
+   "sub_cent": 0.061855670103092786
+  },
+  {
+   "token": "5H239ekkrLnxcB8x6VJ6K2HXnmBmS8UiG6RU6CRmj2KA",
+   "best_pool_in_lists": 5,
+   "buyers": 168,
+   "buys": 183,
+   "pool_buyers": 145,
+   "pool_share": 0.8630952380952381,
+   "under_1": 0.7213114754098361,
+   "sub_cent": 0.04918032786885246
+  },
+  {
+   "token": "yvcy8z2nVGRqcEjtX52EmJqfqscutQA9g6BxerRbAMU",
+   "best_pool_in_lists": 5,
+   "buyers": 156,
+   "buys": 221,
+   "pool_buyers": 140,
+   "pool_share": 0.8974358974358975,
+   "under_1": 0.9547511312217195,
+   "sub_cent": 0.01809954751131222
+  },
+  {
+   "token": "7jkC1Jvyg4DPYpdwhiBz65pg5Y9VZxTcyS8ZsDW7NnQX",
+   "best_pool_in_lists": 17,
+   "buyers": 101,
+   "buys": 125,
+   "pool_buyers": 80,
+   "pool_share": 0.7920792079207921,
+   "under_1": 0.352,
+   "sub_cent": 0.312
+  },
+  {
+   "token": "uaseanQyvcK68VdhwR1EcLXs2nufWxz8ZWoeqoSqFSs",
+   "best_pool_in_lists": 9,
+   "buyers": 151,
+   "buys": 181,
+   "pool_buyers": 79,
+   "pool_share": 0.5231788079470199,
+   "under_1": 0.5138121546961326,
+   "sub_cent": 0.016574585635359115
+  },
+  {
+   "token": "A3nLop2bX2dArWQbSZmFyMSvbX1tAxqXhA4tcUQmBCJJ",
+   "best_pool_in_lists": 5,
+   "buyers": 118,
+   "buys": 160,
+   "pool_buyers": 107,
+   "pool_share": 0.9067796610169492,
+   "under_1": 0.975,
+   "sub_cent": 0.025
+  },
+  {
+   "token": "98CyLCYM8ZEFpmARWSFCo97vCFwK3VbHWwbD8ZMNfDHm",
+   "best_pool_in_lists": 9,
+   "buyers": 203,
+   "buys": 225,
+   "pool_buyers": 96,
+   "pool_share": 0.4729064039408867,
+   "under_1": 0.6044444444444445,
+   "sub_cent": 0.013333333333333334
+  },
+  {
+   "token": "2Vu4MsDPokyo1aECouKF35wLbiWKH6ggVRoSKudwFQyM",
+   "best_pool_in_lists": 9,
+   "buyers": 155,
+   "buys": 169,
+   "pool_buyers": 78,
+   "pool_share": 0.5032258064516129,
+   "under_1": 0.5680473372781065,
+   "sub_cent": 0.023668639053254437
+  },
+  {
+   "token": "3RbXMnvDPNAzsNsVj8oexqDdjVeCCcPa5s2iyvSApump",
+   "best_pool_in_lists": 22,
+   "buyers": 18,
+   "buys": 18,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.3333333333333333,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "BHXu3hr7erm3nRreKhaoEJ4KuK2unNBbmUeaoESyopxq",
+   "best_pool_in_lists": 3,
+   "buyers": 124,
+   "buys": 124,
+   "pool_buyers": 109,
+   "pool_share": 0.8790322580645161,
+   "under_1": 0.9435483870967742,
+   "sub_cent": 0.03225806451612903
+  },
+  {
+   "token": "4M2KUSU8ztSRsZkcQqhRjzLbcvauwAZK1u6TKi5mzALi",
+   "best_pool_in_lists": 39,
+   "buyers": 118,
+   "buys": 134,
+   "pool_buyers": 107,
+   "pool_share": 0.9067796610169492,
+   "under_1": 0.27611940298507465,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "Fj7jn7SHYwyWMX55tpdWvtcVU5iQYi6k5dBgtFoK9fTC",
+   "best_pool_in_lists": 39,
+   "buyers": 113,
+   "buys": 142,
+   "pool_buyers": 103,
+   "pool_share": 0.911504424778761,
+   "under_1": 0.1267605633802817,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "6VnrZe2knuRZRXkBcso1deRwFDzLt3c6R6Zfp4XNDqWT",
+   "best_pool_in_lists": 5,
+   "buyers": 161,
+   "buys": 232,
+   "pool_buyers": 140,
+   "pool_share": 0.8695652173913043,
+   "under_1": 0.9655172413793104,
+   "sub_cent": 0.04310344827586207
+  },
+  {
+   "token": "69PRxfVMnZ4YjVCaTxPiRFLCA4caTnRZd4PcvfSjFybt",
+   "best_pool_in_lists": 3,
+   "buyers": 32,
+   "buys": 32,
+   "pool_buyers": 20,
+   "pool_share": 0.625,
+   "under_1": 0.96875,
+   "sub_cent": 0.1875
+  },
+  {
+   "token": "DKKu3m8nNMx46Qvy3X7XFGu7mz3FAoGsiHKjoJV2RLSH",
+   "best_pool_in_lists": 9,
+   "buyers": 118,
+   "buys": 130,
+   "pool_buyers": 66,
+   "pool_share": 0.559322033898305,
+   "under_1": 0.5384615384615384,
+   "sub_cent": 0.038461538461538464
+  },
+  {
+   "token": "B5vkHquo389SMawoDjzBZ2GqCkB9Db9t7y59DkzRGvmo",
+   "best_pool_in_lists": 56,
+   "buyers": 84,
+   "buys": 102,
+   "pool_buyers": 67,
+   "pool_share": 0.7976190476190477,
+   "under_1": 0.29411764705882354,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "Ca4qrewyxzqE2jXzDzcCX8TAvwWpGZAvdWsth5VWhyfk",
+   "best_pool_in_lists": 39,
+   "buyers": 130,
+   "buys": 206,
+   "pool_buyers": 118,
+   "pool_share": 0.9076923076923077,
+   "under_1": 0.2961165048543689,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "HfZZVvoi6eoDE97EosZ3ooyjRPMbsQqxB4hH49vx4Fxi",
+   "best_pool_in_lists": 3,
+   "buyers": 94,
+   "buys": 94,
+   "pool_buyers": 72,
+   "pool_share": 0.7659574468085106,
+   "under_1": 0.9148936170212766,
+   "sub_cent": 0.05319148936170213
+  },
+  {
+   "token": "3h2KBmshyAL6h3Cea9GPRxZ1gWL8P57C7K4NxoYamArk",
+   "best_pool_in_lists": 3,
+   "buyers": 125,
+   "buys": 126,
+   "pool_buyers": 107,
+   "pool_share": 0.856,
+   "under_1": 0.9206349206349206,
+   "sub_cent": 0.06349206349206349
+  },
+  {
+   "token": "5Rqs3ADbgJyDXABQBVuL5rar5zG1GDfK5tWE9zVd9xyz",
+   "best_pool_in_lists": 5,
+   "buyers": 133,
+   "buys": 134,
+   "pool_buyers": 114,
+   "pool_share": 0.8571428571428571,
+   "under_1": 0.9477611940298507,
+   "sub_cent": 0.05970149253731343
+  },
+  {
+   "token": "WfhQu4FQ1Q6WjbXtqtfznAE11mJcWJhygp51bn17ffb",
+   "best_pool_in_lists": 3,
+   "buyers": 158,
+   "buys": 159,
+   "pool_buyers": 140,
+   "pool_share": 0.8860759493670886,
+   "under_1": 0.9433962264150944,
+   "sub_cent": 0.03773584905660377
+  },
+  {
+   "token": "C9hmRoef57CF567UE6ufHa6bA87GE6ExtbNvNgdowhyi",
+   "best_pool_in_lists": 3,
+   "buyers": 151,
+   "buys": 153,
+   "pool_buyers": 131,
+   "pool_share": 0.8675496688741722,
+   "under_1": 0.954248366013072,
+   "sub_cent": 0.058823529411764705
+  },
+  {
+   "token": "Gn9BG2imj3bMTM87aNJctcpzNea1HEyzrvwxfqBguAcb",
+   "best_pool_in_lists": 39,
+   "buyers": 87,
+   "buys": 100,
+   "pool_buyers": 62,
+   "pool_share": 0.7126436781609196,
+   "under_1": 0.31,
+   "sub_cent": 0.1
+  },
+  {
+   "token": "AEybP952k6NUL8bS1rrBT3NhyRYCZ3dKY1ztdwt36WUe",
+   "best_pool_in_lists": 16,
+   "buyers": 85,
+   "buys": 115,
+   "pool_buyers": 75,
+   "pool_share": 0.8823529411764706,
+   "under_1": 0.05217391304347826,
+   "sub_cent": 0.034782608695652174
+  },
+  {
+   "token": "9kM2Dc7C4TRY6mPAbzXWpgg3q3BndSVzHSos5kcBMRnX",
+   "best_pool_in_lists": 17,
+   "buyers": 351,
+   "buys": 385,
+   "pool_buyers": 283,
+   "pool_share": 0.8062678062678063,
+   "under_1": 0.7610389610389611,
+   "sub_cent": 0.7350649350649351
+  },
+  {
+   "token": "4ZZPLv9zJm2biDnQ8aGfq97M7hwTHh8izd7jrCZyfUGP",
+   "best_pool_in_lists": 17,
+   "buyers": 389,
+   "buys": 415,
+   "pool_buyers": 311,
+   "pool_share": 0.7994858611825193,
+   "under_1": 0.7903614457831325,
+   "sub_cent": 0.7662650602409639
+  },
+  {
+   "token": "Do1yWKkafFB33LYT62jC8tRnqux2raeth87vX1UhY1i1",
+   "best_pool_in_lists": 22,
+   "buyers": 72,
+   "buys": 90,
+   "pool_buyers": 59,
+   "pool_share": 0.8194444444444444,
+   "under_1": 0.9777777777777777,
+   "sub_cent": 0.16666666666666666
+  },
+  {
+   "token": "2ZFDAXrbfckb7GKTr1TY1hJrC4fwJ8X7qw7kk4ZN4u5K",
+   "best_pool_in_lists": 5,
+   "buyers": 129,
+   "buys": 131,
+   "pool_buyers": 107,
+   "pool_share": 0.8294573643410853,
+   "under_1": 0.9389312977099237,
+   "sub_cent": 0.0916030534351145
+  },
+  {
+   "token": "7Aa9R4aw35pP85KfmtuXNhUhUkyHczdTTdWb5cZgRnZ",
+   "best_pool_in_lists": 5,
+   "buyers": 143,
+   "buys": 217,
+   "pool_buyers": 126,
+   "pool_share": 0.8811188811188811,
+   "under_1": 0.9631336405529954,
+   "sub_cent": 0.055299539170506916
+  },
+  {
+   "token": "8H7dJTGkmhgkrMXxqQV3tSgJvMX1faLvhSNmr94NpSV2",
+   "best_pool_in_lists": 5,
+   "buyers": 158,
+   "buys": 221,
+   "pool_buyers": 139,
+   "pool_share": 0.879746835443038,
+   "under_1": 0.9547511312217195,
+   "sub_cent": 0.027149321266968326
+  },
+  {
+   "token": "HqM83bgNctb5R67zE2idq648cXKXhWA1sKMrs1yJpL2p",
+   "best_pool_in_lists": 9,
+   "buyers": 155,
+   "buys": 188,
+   "pool_buyers": 90,
+   "pool_share": 0.5806451612903226,
+   "under_1": 0.5053191489361702,
+   "sub_cent": 0.026595744680851064
+  },
+  {
+   "token": "2SGtakTXx793NJVsd5HcF5NicmzSrhefw9mjGRs2DJEU",
+   "best_pool_in_lists": 5,
+   "buyers": 114,
+   "buys": 149,
+   "pool_buyers": 96,
+   "pool_share": 0.8421052631578947,
+   "under_1": 0.959731543624161,
+   "sub_cent": 0.053691275167785234
+  },
+  {
+   "token": "5sMbedoZ1fBECV6iVr8MWmJmRjFvLTonqGzeE85XF1Wn",
+   "best_pool_in_lists": 5,
+   "buyers": 124,
+   "buys": 125,
+   "pool_buyers": 108,
+   "pool_share": 0.8709677419354839,
+   "under_1": 0.96,
+   "sub_cent": 0.064
+  },
+  {
+   "token": "CtcQMFERwMG6YWoJU3Xa3Rnys6peidgSW6jU2K8qzxxL",
+   "best_pool_in_lists": 5,
+   "buyers": 155,
+   "buys": 222,
+   "pool_buyers": 133,
+   "pool_share": 0.8580645161290322,
+   "under_1": 0.9594594594594594,
+   "sub_cent": 0.04954954954954955
+  },
+  {
+   "token": "GaqtFSpJhFe4F2CL6F5EgiHyxqj9JGEJbeMrUBjgM266",
+   "best_pool_in_lists": 15,
+   "buyers": 169,
+   "buys": 173,
+   "pool_buyers": 60,
+   "pool_share": 0.35502958579881655,
+   "under_1": 0.861271676300578,
+   "sub_cent": 0.017341040462427744
+  },
+  {
+   "token": "4fwxJXutBPBck6mgm5UzeUxokJ2dARfj3ggYeSQjH9VG",
+   "best_pool_in_lists": 3,
+   "buyers": 80,
+   "buys": 80,
+   "pool_buyers": 64,
+   "pool_share": 0.8,
+   "under_1": 0.925,
+   "sub_cent": 0.0625
+  },
+  {
+   "token": "2Z57YEN3pxrK4WazLcDMvZFbxkbUFrLFnXhsuXmiZWNN",
+   "best_pool_in_lists": 3,
+   "buyers": 102,
+   "buys": 102,
+   "pool_buyers": 85,
+   "pool_share": 0.8333333333333334,
+   "under_1": 0.9411764705882353,
+   "sub_cent": 0.058823529411764705
+  },
+  {
+   "token": "8qxMxNexVaKxtiyPLBdhN6a1Fj2ZK97QNj17SLRPuqNC",
+   "best_pool_in_lists": 3,
+   "buyers": 102,
+   "buys": 102,
+   "pool_buyers": 86,
+   "pool_share": 0.8431372549019608,
+   "under_1": 0.9509803921568627,
+   "sub_cent": 0.06862745098039216
+  },
+  {
+   "token": "7aF3nxUDMujRv8WAk4BArkkB18j2JBKJMi97jm6QFcLu",
+   "best_pool_in_lists": 5,
+   "buyers": 117,
+   "buys": 118,
+   "pool_buyers": 103,
+   "pool_share": 0.8803418803418803,
+   "under_1": 0.940677966101695,
+   "sub_cent": 0.059322033898305086
+  },
+  {
+   "token": "CDviX1DYrLgCU41XUPzRB7UvytkgGmvz7GRuQQ1iQSio",
+   "best_pool_in_lists": 5,
+   "buyers": 132,
+   "buys": 133,
+   "pool_buyers": 113,
+   "pool_share": 0.8560606060606061,
+   "under_1": 0.9398496240601504,
+   "sub_cent": 0.05263157894736842
+  },
+  {
+   "token": "3x8f93qKpYUADB3djoDzrJUzj99NUYXHq1WD4PfoHFWk",
+   "best_pool_in_lists": 3,
+   "buyers": 272,
+   "buys": 291,
+   "pool_buyers": 248,
+   "pool_share": 0.9117647058823529,
+   "under_1": 0.979381443298969,
+   "sub_cent": 0.03436426116838488
+  },
+  {
+   "token": "E6rRYwXsFpCfRNQCJDac2gKh93LZiYEckAWzW1M9Wcew",
+   "best_pool_in_lists": 16,
+   "buyers": 197,
+   "buys": 218,
+   "pool_buyers": 171,
+   "pool_share": 0.868020304568528,
+   "under_1": 0.7477064220183486,
+   "sub_cent": 0.7201834862385321
+  },
+  {
+   "token": "bmg5RUrCMK2WQ1QJPQJsozhC6qPUQGwqpnpW937oHnz",
+   "best_pool_in_lists": 39,
+   "buyers": 116,
+   "buys": 135,
+   "pool_buyers": 106,
+   "pool_share": 0.9137931034482759,
+   "under_1": 0.15555555555555556,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "HZC11AMfKXd8AeWNuzUR8LChm3ptUU2MZmSjS2yArx1D",
+   "best_pool_in_lists": 9,
+   "buyers": 122,
+   "buys": 152,
+   "pool_buyers": 65,
+   "pool_share": 0.5327868852459017,
+   "under_1": 0.4934210526315789,
+   "sub_cent": 0.02631578947368421
+  },
+  {
+   "token": "7qNT7RLPxMEZJuSvDRgUoD9kpq1EtXDmfvKv3janbVjq",
+   "best_pool_in_lists": 15,
+   "buyers": 164,
+   "buys": 199,
+   "pool_buyers": 75,
+   "pool_share": 0.4573170731707317,
+   "under_1": 0.592964824120603,
+   "sub_cent": 0.01507537688442211
+  },
+  {
+   "token": "4Kf34xxvZy5jpxnEVwnb3nDaTHSzdUUutzk2HfLS8KeK",
+   "best_pool_in_lists": 5,
+   "buyers": 124,
+   "buys": 125,
+   "pool_buyers": 104,
+   "pool_share": 0.8387096774193549,
+   "under_1": 0.936,
+   "sub_cent": 0.064
+  },
+  {
+   "token": "2tqUCgmxPchL8BcUURcZPjAVYCtDEntKNrfGvDaVk6Nn",
+   "best_pool_in_lists": 15,
+   "buyers": 188,
+   "buys": 216,
+   "pool_buyers": 104,
+   "pool_share": 0.5531914893617021,
+   "under_1": 0.5787037037037037,
+   "sub_cent": 0.018518518518518517
+  },
+  {
+   "token": "DNom5nM7fbg9iP6fSsxETiNz9YtZyH7voXNZwBf8gTqS",
+   "best_pool_in_lists": 3,
+   "buyers": 180,
+   "buys": 188,
+   "pool_buyers": 167,
+   "pool_share": 0.9277777777777778,
+   "under_1": 0.973404255319149,
+   "sub_cent": 0.03723404255319149
+  },
+  {
+   "token": "9Q431u2y57BnMv2innKt5yh67ZjGTPKz65L6WkuA3vjQ",
+   "best_pool_in_lists": 56,
+   "buyers": 50,
+   "buys": 54,
+   "pool_buyers": 34,
+   "pool_share": 0.68,
+   "under_1": 0.48148148148148145,
+   "sub_cent": 0.16666666666666666
+  },
+  {
+   "token": "2rG1U7egZnYnFM9hsjzg6vuoXPEbTnx2KQSHUnZUebAU",
+   "best_pool_in_lists": 5,
+   "buyers": 132,
+   "buys": 133,
+   "pool_buyers": 111,
+   "pool_share": 0.8409090909090909,
+   "under_1": 0.9323308270676691,
+   "sub_cent": 0.06015037593984962
+  },
+  {
+   "token": "4yvXeUfVwy58f1yJzBERSGPjQ2WStfvgfwiJiBMmExPt",
+   "best_pool_in_lists": 3,
+   "buyers": 274,
+   "buys": 291,
+   "pool_buyers": 259,
+   "pool_share": 0.9452554744525548,
+   "under_1": 0.979381443298969,
+   "sub_cent": 0.020618556701030927
+  },
+  {
+   "token": "BrqVEnDV4qFejiR99tUPmn3HRJWbKz6rB3GF5r1JpJ8v",
+   "best_pool_in_lists": 3,
+   "buyers": 99,
+   "buys": 100,
+   "pool_buyers": 86,
+   "pool_share": 0.8686868686868687,
+   "under_1": 0.92,
+   "sub_cent": 0.05
+  },
+  {
+   "token": "4B3bVYrbNWTznpUXEWjQDMgZe1E3qmJdTEGyT8Gt6XAp",
+   "best_pool_in_lists": 3,
+   "buyers": 129,
+   "buys": 130,
+   "pool_buyers": 112,
+   "pool_share": 0.8682170542635659,
+   "under_1": 0.9461538461538461,
+   "sub_cent": 0.05384615384615385
+  },
+  {
+   "token": "A3FsUS4zcnSjEs1crN8o66hpJNairVLTjc5hfJAvVeEs",
+   "best_pool_in_lists": 3,
+   "buyers": 105,
+   "buys": 105,
+   "pool_buyers": 86,
+   "pool_share": 0.819047619047619,
+   "under_1": 0.9333333333333333,
+   "sub_cent": 0.06666666666666667
+  },
+  {
+   "token": "9FVUaCtjZAbtUZEsj6q2yjTkZKUv8HwdjB4CYus7rnU8",
+   "best_pool_in_lists": 3,
+   "buyers": 303,
+   "buys": 327,
+   "pool_buyers": 289,
+   "pool_share": 0.9537953795379538,
+   "under_1": 0.9785932721712538,
+   "sub_cent": 0.024464831804281346
+  },
+  {
+   "token": "4RGJKEXhNGK61ukVQkVt3yfSVCcqeR76UhNGiiEFWFHK",
+   "best_pool_in_lists": 5,
+   "buyers": 152,
+   "buys": 217,
+   "pool_buyers": 135,
+   "pool_share": 0.8881578947368421,
+   "under_1": 0.9585253456221198,
+   "sub_cent": 0.041474654377880185
+  },
+  {
+   "token": "8J12pzzhWW3qfsiXqCdKtDqfJ8TGQxCDKrkjYfqL83su",
+   "best_pool_in_lists": 5,
+   "buyers": 131,
+   "buys": 132,
+   "pool_buyers": 112,
+   "pool_share": 0.8549618320610687,
+   "under_1": 0.9242424242424242,
+   "sub_cent": 0.045454545454545456
+  },
+  {
+   "token": "BWyGXmXD5v9pngVj7j7pMeo9GiBkjy6tvXKRy4aUb8fc",
+   "best_pool_in_lists": 15,
+   "buyers": 60,
+   "buys": 85,
+   "pool_buyers": 49,
+   "pool_share": 0.8166666666666667,
+   "under_1": 0.18823529411764706,
+   "sub_cent": 0.047058823529411764
+  },
+  {
+   "token": "CY4WsuN5rXigRwVNPWtvXg7WVmZ8QnhwCga3GcAa2seZ",
+   "best_pool_in_lists": 16,
+   "buyers": 215,
+   "buys": 240,
+   "pool_buyers": 178,
+   "pool_share": 0.827906976744186,
+   "under_1": 0.675,
+   "sub_cent": 0.6041666666666666
+  },
+  {
+   "token": "7zx4nsfsJyPb8uGAX8yyyis5JaNPRBoQzVZnEnMVkBka",
+   "best_pool_in_lists": 5,
+   "buyers": 119,
+   "buys": 119,
+   "pool_buyers": 107,
+   "pool_share": 0.8991596638655462,
+   "under_1": 0.9495798319327731,
+   "sub_cent": 0.03361344537815126
+  }
+ ],
+ "B": {
+  "tokens": 100,
+  "read": 97,
+  "with_buyers": 82,
+  "median_buyers": 7.0,
+  "median_pool_buyers": 0.0,
+  "share_tokens_5plus_pool_buyers": 0.0,
+  "median_pool_share_of_buyers": 0.0,
+  "median_share_buys_under_1usd": 0.10185185185185185,
+  "median_share_sub_cent": 0.0,
+  "not_read": {
+   "too_large": 3
+  }
+ },
+ "B_rows": [
+  {
+   "token": "BcHwMtHDA5EyHfR1NroNLuWtRVp8hVPjhrk3He8SnT9x",
+   "best_pool_in_lists": null,
+   "buyers": 5,
+   "buys": 5,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "BQQ2v2jewh52LxB73nCNjq5jWB5ipmiPmkuXhPHPbLix",
+   "best_pool_in_lists": null,
+   "buyers": 10,
+   "buys": 13,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.23076923076923078,
+   "sub_cent": 0.23076923076923078
+  },
+  {
+   "token": "EVBVUnm1zS52HjKkuKQpD3voCox84Bw6VRiqrc6mpump",
+   "best_pool_in_lists": null,
+   "buyers": 7,
+   "buys": 9,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.1111111111111111,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "6THaNgMxukdJhBb6RDd2peYMgsAh9YhVAMhHgiaQpump",
+   "best_pool_in_lists": null,
+   "buyers": 7,
+   "buys": 9,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.2222222222222222,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "6U5NgXCuBhWq2SBSU1znGPgtGVzzRjRf31CroK4bpump",
+   "best_pool_in_lists": null,
+   "buyers": 9,
+   "buys": 11,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.09090909090909091,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "Fab6QZNxSksudck1PeC58AGwqCqr9ft7My4Gcb85pump",
+   "best_pool_in_lists": null,
+   "buyers": 2,
+   "buys": 2,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "2z4gzk9oYPEPm3naryXtVnd2XXKT8ToEp3igVrR3pump",
+   "best_pool_in_lists": null,
+   "buyers": 20,
+   "buys": 21,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.047619047619047616,
+   "sub_cent": 0.047619047619047616
+  },
+  {
+   "token": "766cQ162QvrHgxBvZPv9MggAPTjRY9A4G8JYCq9npump",
+   "best_pool_in_lists": null,
+   "buyers": 6,
+   "buys": 8,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "DZn7Z8mCNBbe36ZvQtQaVtdfPLVMU7A1H6btNcqkpump",
+   "best_pool_in_lists": null,
+   "buyers": 9,
+   "buys": 9,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.3333333333333333,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "GSNXjevvJjXNjZFf7JXHNVDf7zKUfw34beHYy9xtpump",
+   "best_pool_in_lists": null,
+   "buyers": 1,
+   "buys": 1,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 1.0,
+   "sub_cent": 1.0
+  },
+  {
+   "token": "3qfziBhLD8Ndh5xEwuCdZiS3pGZ5y51N4XTZhLqfpump",
+   "best_pool_in_lists": null,
+   "buyers": 38,
+   "buys": 65,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.36923076923076925,
+   "sub_cent": 0.06153846153846154
+  },
+  {
+   "token": "4S3QQ9YmgzXpGNNcAN4qsBccqm2M4C8wheUqusPKpump",
+   "status": "too_large"
+  },
+  {
+   "token": "7F5Va1P3YhZpTvr4rbXxEYLGLrYFkPbxWksM7GtZpump",
+   "best_pool_in_lists": null,
+   "buyers": 2,
+   "buys": 2,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "8D6NVwHrRXvMfWAQWJP8ViwUHesA5CjwNdnPR3yypump",
+   "best_pool_in_lists": null,
+   "buyers": 6,
+   "buys": 7,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "7DPBYHxk8dTY3eYyyWFWr56udFKfyJkvX7ZvTCUvpump",
+   "best_pool_in_lists": null,
+   "buyers": 2,
+   "buys": 2,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "7A3oavALZWUEVSdzWL1h1cMfv1Ue4FeAM1hTiKiJNRa2",
+   "best_pool_in_lists": null,
+   "buyers": 14,
+   "buys": 47,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.8936170212765957,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "4R2KzH5De38s8qzKvHE5ywRPFU6t76zXerkhS7TZx5Uu",
+   "best_pool_in_lists": null,
+   "buyers": 15,
+   "buys": 40,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.875,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "7wcCzoDByc2J5mjAmt5xbXKFas8Cym48vF8n4euL2J5E",
+   "best_pool_in_lists": null,
+   "buyers": 110,
+   "buys": 142,
+   "pool_buyers": 1,
+   "pool_share": 0.00909090909090909,
+   "under_1": 0.6901408450704225,
+   "sub_cent": 0.028169014084507043
+  },
+  {
+   "token": "28ATKKWxKNKdHTrU84pV7dMcJXUe4ZBsy6WfNmrYpump",
+   "best_pool_in_lists": null,
+   "buyers": 25,
+   "buys": 29,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.034482758620689655,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "BZkLb7SSrLVBrQPg7xE9bPNDfiEK6sXpBrZbKo4Cpump",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "Md8yH1Juwvp71z3EiC3xfdy7RFeuRzxB5Lcoxgrpump",
+   "best_pool_in_lists": null,
+   "buyers": 1,
+   "buys": 1,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "AbDi6SrkVLAz14ymKZy3w85KgWjwvCFfvJkxx2KYpump",
+   "best_pool_in_lists": null,
+   "buyers": 4,
+   "buys": 4,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.25,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "8tmUZpBa8t1auQr7fn2YmjFwDBUyBjBJn7zy8Et7pump",
+   "best_pool_in_lists": null,
+   "buyers": 1,
+   "buys": 1,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "ChMDyEjSiodWKaTU2QYzvQmDBDYZjk86yHUwMfYvpump",
+   "best_pool_in_lists": null,
+   "buyers": 7,
+   "buys": 7,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.14285714285714285,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "xwm8BvXRatyqRBUWc5MRZLsW4rqZcqCpAeF7L6cpump",
+   "best_pool_in_lists": null,
+   "buyers": 127,
+   "buys": 130,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.03076923076923077,
+   "sub_cent": 0.007692307692307693
+  },
+  {
+   "token": "EbcN5YKku1WfbG2HneDG3JKY6H2PzEaiZ3Zq8ZFP7wPa",
+   "best_pool_in_lists": null,
+   "buyers": 6,
+   "buys": 6,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "FwJtyTvqsBPJJkfPaVYQxCuYZcAFVRxmFas3FaYmpump",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "66qPYo9cBcE5BuPAdZLFZZLhMzMmcxFpzJZUgzNPpump",
+   "best_pool_in_lists": null,
+   "buyers": 9,
+   "buys": 16,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.25,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "A8buA9NC1T7F8iBAb4KfD5fne6waZQGKoXsoKEdHpump",
+   "best_pool_in_lists": null,
+   "buyers": 134,
+   "buys": 156,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.08333333333333333,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "2uEK16cXyW4hUmdV25Qnj8KpAod4ACRmkjG1xa27pump",
+   "best_pool_in_lists": null,
+   "buyers": 3,
+   "buys": 5,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "4VxDmPrRRxpL37uENEmmPSf5mb5XpYss159NdkCVpump",
+   "best_pool_in_lists": null,
+   "buyers": 13,
+   "buys": 13,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "3jHkqNVfmfRS7AxUuaddaJUHiwFvrW5Jvc5z288Cpump",
+   "best_pool_in_lists": null,
+   "buyers": 20,
+   "buys": 23,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "CDD2QPRjSRV2bfEieJri7fXN2nCgzHpAxDPXTKN2pump",
+   "best_pool_in_lists": null,
+   "buyers": 3,
+   "buys": 8,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.75,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "4HsDj15r9s8Q3iZojKA5MKUu8Kfnr9M3TY3TMiugpump",
+   "best_pool_in_lists": null,
+   "buyers": 4,
+   "buys": 4,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.25,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "23pgqkscqW3j7KQydAGR6JoWfNp5BjZwFBBGdqyKpump",
+   "best_pool_in_lists": null,
+   "buyers": 8,
+   "buys": 10,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.4,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "36PY9D9KpTqvMz5F54oQ1KZpdBcjfFnvjDMDSvgQSZRP",
+   "best_pool_in_lists": null,
+   "buyers": 44,
+   "buys": 54,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.09259259259259259,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "55HrBvBQriKUqdnz9LZdVDWG7WWpV8RkLZaD8TAUpump",
+   "best_pool_in_lists": null,
+   "buyers": 12,
+   "buys": 13,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.15384615384615385,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "8qA6KovCSxfDhT5aq9cgmyZ9afj15dwP9yDconAeHbz4",
+   "best_pool_in_lists": null,
+   "buyers": 28,
+   "buys": 28,
+   "pool_buyers": 1,
+   "pool_share": 0.03571428571428571,
+   "under_1": 0.39285714285714285,
+   "sub_cent": 0.17857142857142858
+  },
+  {
+   "token": "77aAjvpyCS7btTsVXcRwyXpAgQBKwc2RoXfZiw9mpump",
+   "best_pool_in_lists": null,
+   "buyers": 13,
+   "buys": 13,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "3CPcRiK78i9nQRGWAUZMCNahxmhDV29pWY4mu6BXwms1",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "9ewYfYWDiLzxtKUop5sLTQxPPDgFT1zWA5T991pppump",
+   "best_pool_in_lists": null,
+   "buyers": 16,
+   "buys": 23,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.17391304347826086,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "5ZqVGFi3AnSfBW6HYzTSviWnMwM1BcSL6QEfmfomLWzA",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "7Xhu4436YR9t79VYM58iBZ1ymag48mjTQP62fD1LdCxS",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "HnztzaR51kpjGUSLo92gFXSWvSm7yLPFxSj6UB7epump",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "74NRtPu8VjNQo1EW4keEACgMYP9dFuXuVUkxbTnW8gJ",
+   "best_pool_in_lists": null,
+   "buyers": 15,
+   "buys": 15,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 1.0,
+   "sub_cent": 0.26666666666666666
+  },
+  {
+   "token": "9ij3ysiNLqhGwwBGB3RFqr7FCUfER8fkBp2oCfECMX91",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "EqKLaQ3jaQJZMpFdhXdkQGWESRE36XU94kGz2PCspump",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "HnQcKXc4pAWdb5EjcAH1kEdEaKYCSdqJnUvcDMAhjVMZ",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "9MSAEy6tbqDuiykNCqq8fNXs4x2ffqDizkvD2HuFyGSS",
+   "status": "too_large"
+  },
+  {
+   "token": "D8orJAavvop1gwrnuwVLjUwNRjBfbsFzSMRY6A6yuQLe",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "BmLSyDNAH2P9TuuLE2irBdRSe1JtHY2JuccNb3wppump",
+   "best_pool_in_lists": null,
+   "buyers": 50,
+   "buys": 52,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.019230769230769232,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "9wRhnwc9P6RxdZw8g47cx5oBenk1C3PHyrPtbSefpump",
+   "best_pool_in_lists": null,
+   "buyers": 187,
+   "buys": 236,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.11440677966101695,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "o59At8kPEqA6xJLyiTXJosvMBB9DMg5rCyCYu3fpump",
+   "best_pool_in_lists": null,
+   "buyers": 84,
+   "buys": 84,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.023809523809523808,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "GvuPg7ujPh7uXjYQet8gqEBDhBTEePGSGTiCWN3Lpump",
+   "best_pool_in_lists": null,
+   "buyers": 7,
+   "buys": 8,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.25,
+   "sub_cent": 0.125
+  },
+  {
+   "token": "2o78Pj5M4KGZrbQNHPdD5CtjxdGVbHwnwo6jR4p5pump",
+   "best_pool_in_lists": null,
+   "buyers": 1,
+   "buys": 1,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "FyrnsWkMapUQRyunveoYrsB7dKQiVxJTe8nfbwAjpump",
+   "best_pool_in_lists": null,
+   "buyers": 16,
+   "buys": 25,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.12,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "Gu3xD6Kfuj6p3Rm4gAc8N9Ki8CPqwXSHzBe8ak9cpump",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "GXi8edM3LWgxJRqMDeq7uRWeFFS2jUhVurhvxafBpump",
+   "best_pool_in_lists": null,
+   "buyers": 14,
+   "buys": 18,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.5555555555555556,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "AamuyC9Re31vZVGJ1RDQiP3jy1mFg9Hqu8SvUfd8pump",
+   "best_pool_in_lists": null,
+   "buyers": 9,
+   "buys": 15,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.13333333333333333,
+   "sub_cent": 0.06666666666666667
+  },
+  {
+   "token": "Cf7QBxfCXTxJrA4fbDzGmXkNhxAwRpMunwHEsunfpump",
+   "best_pool_in_lists": null,
+   "buyers": 26,
+   "buys": 31,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.22580645161290322,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "CaADiWvAMnc2E8L77wpof25mpqW6DkGJDZvxd7KPpump",
+   "best_pool_in_lists": null,
+   "buyers": 12,
+   "buys": 16,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.125,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "3GFiVFbkTELbL14iiDkZr5muDkFRKW5hY6r9PHCBpump",
+   "best_pool_in_lists": null,
+   "buyers": 1,
+   "buys": 1,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "GiaZPdgtM4SfurHDkFiN5a4JXK6TkeeuhkmqQH8Jpump",
+   "best_pool_in_lists": null,
+   "buyers": 1,
+   "buys": 1,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "8wWXVeXGN58KhQ7ThWWBBBZh6y37nJAhHPpaNcRqpump",
+   "best_pool_in_lists": null,
+   "buyers": 2,
+   "buys": 2,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "J9p1iq1FQxYpiiKQsA9AyYeqE6dSTArz3ETWnHZVpump",
+   "best_pool_in_lists": null,
+   "buyers": 3,
+   "buys": 3,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "47kr2EZhTWS79pVRwVhDsBdzRg8y46xN9KXEHMvCpump",
+   "best_pool_in_lists": null,
+   "buyers": 59,
+   "buys": 61,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.7377049180327869,
+   "sub_cent": 0.01639344262295082
+  },
+  {
+   "token": "A8rANTVdeGzxFpgY2Sg6egqtneeQrp9MwZWEEXxNpump",
+   "best_pool_in_lists": null,
+   "buyers": 1,
+   "buys": 1,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "3kJ5eUUafHMq792fvmyBXoKjdSeFPU5rNeSTpTjwpump",
+   "best_pool_in_lists": null,
+   "buyers": 5,
+   "buys": 7,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.14285714285714285,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "HjpvENsyXy2D4YnasdhcTBwvmHEECddNmUD8rQQDpump",
+   "best_pool_in_lists": null,
+   "buyers": 12,
+   "buys": 13,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.5384615384615384,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "G2MWnHVYdqnNThWEvnMSpeVA3VXRT9K7ubh77xK3pump",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "EXn8T3RmEXGGEiSEzSxYyrioRryDK48VihUhf71hpump",
+   "status": "too_large"
+  },
+  {
+   "token": "2B8ZPU5n7tfeTAvvehxvz8DsLV8fGiHer9vAaUJxpump",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "5pXbcBWQQYrxVP2VwwZqobdjnzZ5Wc4L8JAH9TUupump",
+   "best_pool_in_lists": null,
+   "buyers": 8,
+   "buys": 8,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.625,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "2Ces98tCRzb2hsw6VtJyW4GTdkXwmFX1Vybz6D6qpump",
+   "best_pool_in_lists": null,
+   "buyers": 4,
+   "buys": 5,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.2,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "9JHEEebPzpSzvSH9fs5qbacq662EJ78GSTnYShbpump",
+   "best_pool_in_lists": null,
+   "buyers": 2,
+   "buys": 2,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "GQXyEu6DgYeY1g626Zm48dMJKZW7onEz95ydXEFPpump",
+   "best_pool_in_lists": null,
+   "buyers": 2,
+   "buys": 2,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "9mL6socttcN1kDiig5oEqPthob2Y1u7BYfJSuUTKpump",
+   "best_pool_in_lists": null,
+   "buyers": 8,
+   "buys": 11,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.09090909090909091,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "Cb15uTeqRFaLgBuBMEExw2AS39bvybjav65JLngYpump",
+   "best_pool_in_lists": null,
+   "buyers": 25,
+   "buys": 25,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.12,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "C8Ni2BTDSoSVDgop69rVp2athCFDkR2MDEWY5ksipump",
+   "best_pool_in_lists": null,
+   "buyers": 7,
+   "buys": 7,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.2857142857142857,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "4tV7dqAqJDHw5wmEA8b9Yy3mV9XoUHAejQGQqB1Bpump",
+   "best_pool_in_lists": null,
+   "buyers": 1,
+   "buys": 1,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "2dJ4svfMnShzCiNSLt5yohAGizgDxjvjDPHMNzVJpump",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "FcjAA14S5icvLT4qDTKMFKXJpvJVEA3DvKdwUmJhigPR",
+   "best_pool_in_lists": null,
+   "buyers": 173,
+   "buys": 233,
+   "pool_buyers": 1,
+   "pool_share": 0.005780346820809248,
+   "under_1": 0.04721030042918455,
+   "sub_cent": 0.004291845493562232
+  },
+  {
+   "token": "AAFJ3tKm6TxrgaFcQiMNbPw7agvqbFZuE9WnP9v3QoQq",
+   "best_pool_in_lists": null,
+   "buyers": 23,
+   "buys": 26,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.23076923076923078,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "4boVAdMozgW8WMKSLsNHpz5eUYRiANsoxg9qLQFppump",
+   "best_pool_in_lists": null,
+   "buyers": 10,
+   "buys": 15,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.13333333333333333,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "4Ei37xYP6aAQ7LU9riECR1J76f8RRKjiTNvBq3cLpump",
+   "best_pool_in_lists": null,
+   "buyers": 7,
+   "buys": 8,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.125,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "3X16s9e38pJk8aHeRqnRPQuWm6EXC1k1kUbXzJe3pump",
+   "best_pool_in_lists": null,
+   "buyers": 21,
+   "buys": 21,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "BHDkZJFFq165B1cdRn54gSWdPqwgBLmT5tmdBuq4pump",
+   "best_pool_in_lists": null,
+   "buyers": 31,
+   "buys": 38,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.15789473684210525,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "Gsat8kkufRaVsEwobCgRaaRDxo337MyTWLco74oEpump",
+   "best_pool_in_lists": null,
+   "buyers": 64,
+   "buys": 169,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.029585798816568046,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "7ygWrMbimGCzbytPj32f5ieMwgRAgADMoZwxb8Ctpump",
+   "best_pool_in_lists": null,
+   "buyers": 26,
+   "buys": 26,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.07692307692307693,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "AkPbMzgwDXicKKMLK218s8hSgNNdcTvRJXqfVrdTpump",
+   "best_pool_in_lists": null,
+   "buyers": 1,
+   "buys": 1,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "FKMajpxcyjd9ytzbzMR4cKKdBY96SvX3TsobTn1upump",
+   "best_pool_in_lists": null,
+   "buyers": 1,
+   "buys": 2,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "79oC8mPopL2LAt7dZxvboPou3Y5JoBvKAATftEPRpump",
+   "best_pool_in_lists": null,
+   "buyers": 5,
+   "buys": 5,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.2,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "HMyQ3CysQ5CdLWgX6ECqkyRdSXgY1MLFWebFy7X1pump",
+   "best_pool_in_lists": null,
+   "buyers": 0,
+   "buys": 0,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "FYpBpZqiqdNUibdcWVGh14x5Emionz3BwREbEKXPpump",
+   "best_pool_in_lists": null,
+   "buyers": 15,
+   "buys": 23,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.21739130434782608,
+   "sub_cent": 0.17391304347826086
+  },
+  {
+   "token": "fGukc5oSz1t8EDEgBajZ3NFGpdnjM6Voyk1YQkcpump",
+   "best_pool_in_lists": null,
+   "buyers": 30,
+   "buys": 33,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.030303030303030304,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "G35535BtVNPuK7vJN3VPuhy56qtw9wYtAQrMssMcpump",
+   "best_pool_in_lists": null,
+   "buyers": 1,
+   "buys": 1,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "GFbASNL1nb4H37Rd81bhdoU3pao3WiuTr9c9fvqRpump",
+   "best_pool_in_lists": null,
+   "buyers": 3,
+   "buys": 3,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.0,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "Ai63nnkmJ3MNZuZV96whPVuWdHRDLachuLpGGoVa4h5B",
+   "best_pool_in_lists": null,
+   "buyers": 66,
+   "buys": 88,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.056818181818181816,
+   "sub_cent": 0.011363636363636364
+  },
+  {
+   "token": "2wkQWAh1As56PV4N3fRC9qurjTAsC9u3cFAadw3Lpump",
+   "best_pool_in_lists": null,
+   "buyers": 3,
+   "buys": 3,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.6666666666666666,
+   "sub_cent": 0.0
+  },
+  {
+   "token": "7y3K6x7Eds5BdaGKmZshvNEmAGxaqLRfsGaaa13dpump",
+   "best_pool_in_lists": null,
+   "buyers": 45,
+   "buys": 55,
+   "pool_buyers": 0,
+   "pool_share": 0.0,
+   "under_1": 0.16363636363636364,
+   "sub_cent": 0.0
+  }
+ ],
+ "rpc_ledger_lookup": 1180
+}

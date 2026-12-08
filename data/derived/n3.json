@@ -6,12 +6,12 @@
   "overlap_base": "smaller pool"
  },
  "cores": 136,
- "cores_with_buyer_pool": 34,
+ "cores_with_buyer_pool": 37,
  "name_pairs": 251,
- "buyer_pairs": 44,
- "buyer_pairs_also_name_pairs": 5,
- "buyer_pairs_10pct_but_under_3_shared": 0,
- "pairs_total": 290,
+ "buyer_pairs": 56,
+ "buyer_pairs_also_name_pairs": 4,
+ "buyer_pairs_10pct_but_under_3_shared": 1,
+ "pairs_total": 303,
  "connected_groups": 2,
  "largest_connected_group": {
   "cores": 60,
@@ -21,9 +21,9 @@
   "engine": "python-igraph 1.0.0 community_multilevel",
   "seeds": "0-9",
   "best_seed": 0,
-  "modularity": 0.4346,
-  "ari_best_vs_other_runs_mean": 0.9526,
-  "ari_min": 0.9289
+  "modularity": 0.455,
+  "ari_best_vs_other_runs_mean": 0.947,
+  "ari_min": 0.9318
  },
  "families": 5,
  "cores_in_families": 64,
@@ -75,28 +75,8 @@
   {
    "family_id": 3,
    "cores": [
-    6,
-    7,
-    14,
-    18,
-    29,
-    31,
-    55,
-    60,
-    62,
-    64,
-    66,
-    73,
-    76,
-    81
-   ],
-   "n_cores": 14,
-   "tokens": 3654
-  },
-  {
-   "family_id": 4,
-   "cores": [
     13,
+    14,
     20,
     21,
     22,
@@ -115,8 +95,28 @@
     72,
     74
    ],
-   "n_cores": 18,
-   "tokens": 3358
+   "n_cores": 19,
+   "tokens": 3845
+  },
+  {
+   "family_id": 4,
+   "cores": [
+    6,
+    7,
+    18,
+    29,
+    31,
+    55,
+    60,
+    62,
+    64,
+    66,
+    73,
+    76,
+    81
+   ],
+   "n_cores": 13,
+   "tokens": 3167
   },
   {
    "family_id": 5,

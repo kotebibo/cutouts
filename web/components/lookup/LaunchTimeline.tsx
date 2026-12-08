@@ -63,7 +63,7 @@ const Y_BAND = Math.max(4, H - M.bottom - R_MAX - Y_TOP);
 /** x position of second t on a plot `width` pixels wide. */
 const xAt = (t: number, width: number) => M.left + (t / DOMAIN_S) * Math.max(40, width - M.left - M.right);
 
-function StripChart({ strip, width }: { strip: Strip; width: number }) {
+function StripChart({ strip, width, upTo = null }: { strip: Strip; width: number; upTo?: number | null }) {
   const plotW = Math.max(40, width - M.left - M.right);
   const x = (t: number) => xAt(t, width);
   const base = H - M.bottom;
@@ -100,6 +100,7 @@ function StripChart({ strip, width }: { strip: Strip; width: number }) {
         </text>
       )}
       {dots.map((d, i) => {
+        if (upTo !== null && d.b[0] > upTo) return null; // replay (ReplayTimeline): not bought yet
         const pool = d.b[2] !== 0;
         const hollow = d.b[1] === null;
         return (
@@ -117,7 +118,10 @@ function StripChart({ strip, width }: { strip: Strip; width: number }) {
           </g>
         );
       })}
-      {sellX !== null && (
+      {upTo !== null && upTo < 60 && (
+        <line x1={x(Math.floor(upTo) + 1)} x2={x(Math.floor(upTo) + 1)} y1={M.top - 4} y2={base} className={s.playhead} />
+      )}
+      {sellX !== null && (upTo === null || (sell ?? 0) <= upTo) && (
         <g>
           <line x1={sellX} x2={sellX} y1={M.top - 6} y2={base} className={s.sellLine} />
           <text
@@ -158,7 +162,8 @@ function bins(tl: TimelineBuy[]) {
 }
 
 /** First-minute buys as dot strips on one 0-60 s axis: this token, and the typical core 1 launch for comparison. */
-export default function LaunchTimeline({ strips }: { strips: Strip[] }) {
+/** `upTo` (launch seconds, set by ./ReplayTimeline.tsx while replaying): draw only the buys at or before that second. */
+export default function LaunchTimeline({ strips, upTo = null }: { strips: Strip[]; upTo?: number | null }) {
   const wrap = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(560);
   useEffect(() => {
@@ -202,7 +207,7 @@ export default function LaunchTimeline({ strips }: { strips: Strip[] }) {
         {strips.map((st) => (
           <div key={st.key} className={s.strip}>
             <div className={s.stripTitle}>{st.title}</div>
-            <StripChart strip={st} width={w} />
+            <StripChart strip={st} width={w} upTo={upTo} />
             <div className={s.stripNote}>{sellNote(st.creatorSellS)}</div>
           </div>
         ))}

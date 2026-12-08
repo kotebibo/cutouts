@@ -1,24 +1,28 @@
 {
- "cores_read": 35,
- "tokens_read": 260,
- "skipped_over_2000": 393,
+ "cores_read": 39,
+ "tokens_read": 775,
+ "skipped_over_2000": 1343,
  "badges": {
-  "not checked": 101,
+  "not checked": 97,
   "not confirmed": 30,
-  "confirmed": 5
+  "confirmed": 9
  },
  "confirmed_cores": [
   3,
   5,
+  9,
   15,
+  16,
+  17,
+  22,
   39,
   56
  ],
- "confirmed_pooled_buys": 8439,
- "confirmed_pooled_median_buy_usd": 0.06253597460641967,
- "pool_wallets_total": 5328,
- "pool_wallets_distinct": 5139,
- "pool_wallets_seen_at_launch": 2672,
+ "confirmed_pooled_buys": 31477,
+ "confirmed_pooled_median_buy_usd": 0.06399738763621474,
+ "pool_wallets_total": 10718,
+ "pool_wallets_distinct": 10450,
+ "pool_wallets_seen_at_launch": 7386,
  "rule": {
   "share_buyers_recurring_min": 0.25,
   "median_buy_usd_below": 1.0,

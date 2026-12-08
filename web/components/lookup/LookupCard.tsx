@@ -4,7 +4,11 @@ import { useState, type ReactNode } from "react";
 import { ATTRIBUTION, COINGECKO_URL } from "@/lib/dataset";
 import { decodeEntities, utc } from "@/lib/format";
 import { BADGE_MEDIAN_BUY_MAX_USD, LAUNCH_WINDOW_S, SUB_CENT_USD } from "@/lib/rules";
-import LaunchTimeline, { type Strip } from "./LaunchTimeline";
+import { type Strip } from "./LaunchTimeline";
+import ReplayTimeline from "./ReplayTimeline";
+import WalletHistory from "./WalletHistory";
+import ShareCard from "./ShareCard";
+import { EvAccount, EvBuyers, EvCore, EvPool, EvTx, EvidenceProvider, useEvidence } from "./EvidenceLink";
 import type { Core1Typical, FirstMinute, LookupResult, NameCheck, PoolRef, TopList } from "./types";
 import { Int, Money, Share, dayText, intText, secText } from "./fmt";
 import s from "./lookup.module.css";
@@ -66,17 +70,34 @@ function OwnCoreNote({ pool }: { pool: PoolRef | null | undefined }) {
 function PoolSentence({ pool, what }: { pool: PoolRef; what: string }) {
   return (
     <>
-      <Int v={pool.wallets} /> of the {what} {pool.wallets === 1 ? "is" : "are"} in{" "}
+      {what === "first-minute buyers" ? (
+        <EvBuyers filter="pool">
+          <Int v={pool.wallets} />
+        </EvBuyers>
+      ) : (
+        <EvPool>
+          <Int v={pool.wallets} />
+        </EvPool>
+      )}{" "}
+      of the {what} {pool.wallets === 1 ? "is" : "are"} in{" "}
       <CoreLink core={pool.core_id}>core {pool.core_id}&apos;s wallet pool</CoreLink>
       {pool.pool_size ? (
         <>
           {" "}
-          (<Int v={pool.pool_size} /> wallets)
+          (
+          <EvCore core={pool.core_id}>
+            <Int v={pool.pool_size} />
+          </EvCore>{" "}
+          wallets)
         </>
       ) : null}
       {pool.launches_seen ? (
         <>
-          ; wallets of that pool were seen buying in the first minute of <Int v={pool.launches_seen} /> read launches
+          ; wallets of that pool were seen buying in the first minute of{" "}
+          <EvCore core={pool.core_id}>
+            <Int v={pool.launches_seen} />
+          </EvCore>{" "}
+          read launches
         </>
       ) : null}
       .
@@ -89,9 +110,15 @@ function listPart(t: TopList, what: string): ReactNode {
   return (
     <>
       <strong>
-        <Int v={t.pool_wallets} />
+        <EvPool>
+          <Int v={t.pool_wallets} />
+        </EvPool>
       </strong>{" "}
-      of <Int v={t.listed} /> top {what}
+      of{" "}
+      <EvPool>
+        <Int v={t.listed} />
+      </EvPool>{" "}
+      top {what}
     </>
   );
 }
@@ -169,14 +196,25 @@ function liquidityClause(r: LookupResult): ReactNode {
     if (lq.flag !== "no SOL/USDC/USDT side") return null;
     return (
       <>
-        its main pool has no SOL, USDC or USDT side (<Money v={lq.reported_usd} /> reported)
+        its main pool has no SOL, USDC or USDT side (
+        <EvPool pool={lq.pool}>
+          <Money v={lq.reported_usd} />
+        </EvPool>{" "}
+        reported)
       </>
     );
   }
   return (
     <>
-      its main pool has <Money v={lq.quote_usd} /> on the {lq.quote_token ?? "SOL, USDC or USDT"} side, against{" "}
-      <Money v={lq.reported_usd} /> reported
+      its main pool has{" "}
+      <EvPool pool={lq.pool}>
+        <Money v={lq.quote_usd} />
+      </EvPool>{" "}
+      on the {lq.quote_token ?? "SOL, USDC or USDT"} side, against{" "}
+      <EvPool pool={lq.pool}>
+        <Money v={lq.reported_usd} />
+      </EvPool>{" "}
+      reported
     </>
   );
 }
@@ -203,7 +241,14 @@ function Summary({ r }: { r: LookupResult }) {
           {p ? (
             <>
               <strong>
-                <Int v={p.wallets} /> of its <Int v={n} /> first-minute buyers
+                <EvBuyers filter="pool">
+                  <Int v={p.wallets} />
+                </EvBuyers>{" "}
+                of its{" "}
+                <EvBuyers>
+                  <Int v={n} />
+                </EvBuyers>{" "}
+                first-minute buyers
               </strong>{" "}
               {p.wallets === 1 ? "is a wallet" : "are wallets"} of{" "}
               {p.own_core ? (
@@ -217,31 +262,50 @@ function Summary({ r }: { r: LookupResult }) {
               )}
               {p.launches_seen ? (
                 <>
-                  , a pool seen on <Int v={p.launches_seen} /> read {plural(p.launches_seen, "launch", "launches")}
+                  , a pool seen on{" "}
+                  <EvCore core={p.core_id}>
+                    <Int v={p.launches_seen} />
+                  </EvCore>{" "}
+                  read {plural(p.launches_seen, "launch", "launches")}
                 </>
               ) : null}
               {total > p.wallets ? (
                 <>
                   {" "}
-                  (and <Int v={total - p.wallets} /> in other pools)
+                  (and{" "}
+                  <EvBuyers filter="pool">
+                    <Int v={total - p.wallets} />
+                  </EvBuyers>{" "}
+                  in other pools)
                 </>
               ) : null}
             </>
           ) : (
             <>
-              None of its <Int v={n} /> first-minute {plural(n, "buyer", "buyers")} is a pool wallet of a confirmed core
+              None of its{" "}
+              <EvBuyers>
+                <Int v={n} />
+              </EvBuyers>{" "}
+              first-minute {plural(n, "buyer", "buyers")} is a pool wallet of a confirmed core
             </>
           )}
           {share !== null && share !== undefined ? (
             <>
               ;{" "}
               <strong>
-                <Share v={share} /> of its first-minute buys were under ${UNDER_USD}
+                <EvBuyers>
+                  <Share v={share} />
+                </EvBuyers>{" "}
+                of its first-minute buys were under ${UNDER_USD}
               </strong>
               {c1share !== null && c1share !== undefined && (
                 <>
                   {" "}
-                  (core 1 launches: <Share v={c1share} />)
+                  (core 1 launches:{" "}
+                  <EvCore core={1}>
+                    <Share v={c1share} />
+                  </EvCore>
+                  )
                 </>
               )}
             </>
@@ -279,7 +343,11 @@ function Summary({ r }: { r: LookupResult }) {
               )}
               {tp.launches_seen ? (
                 <>
-                  , seen on <Int v={tp.launches_seen} /> read {plural(tp.launches_seen, "launch", "launches")}
+                  , seen on{" "}
+                  <EvCore core={tp.core_id}>
+                    <Int v={tp.launches_seen} />
+                  </EvCore>{" "}
+                  read {plural(tp.launches_seen, "launch", "launches")}
                 </>
               ) : null}
               .
@@ -339,31 +407,62 @@ function TimelineLead({ r, typical }: { r: LookupResult; typical: Core1Typical |
   }
   return (
     <Line id="lk-tl" title="First minute, second by second" source={fmSource(fm)}>
-      <LaunchTimeline strips={strips} />
+      <ReplayTimeline strips={strips} typicalToken={strips.length > 1 && typical ? typical.token : null} />
     </Line>
   );
 }
 
 /** First transaction, transactions in the window, the creator and its first sell. */
-function CreatorLine({ fm }: { fm: FirstMinute }) {
+function CreatorLine({ fm, token }: { fm: FirstMinute; token: string }) {
+  const ev = useEvidence()?.ev;
+  const sold = fm.creator_sell_s !== null && fm.creator_sell_s !== undefined;
   return (
     <p className={s.muted}>
-      First transaction {fm.t0_epoch ? utc(fm.t0_epoch) : "--"}
+      First transaction{" "}
+      <EvTx sig={ev?.firstSig}>{fm.t0_epoch ? utc(fm.t0_epoch) : "--"}</EvTx>
       {fm.transactions !== null && fm.transactions !== undefined && (
         <>
-          ; <Int v={fm.transactions} /> successful transactions in the first {LAUNCH_WINDOW_S} seconds
+          ;{" "}
+          <EvAccount address={token}>
+            <Int v={fm.transactions} />
+          </EvAccount>{" "}
+          successful transactions in the first {LAUNCH_WINDOW_S} seconds
         </>
       )}
       . Creator (fee payer of the first successful transaction):{" "}
       {fm.creator ? (
-        <code className={s.addrInline} title={fm.creator}>
-          {fm.creator.slice(0, 4)}…{fm.creator.slice(-4)}
-        </code>
+        <EvAccount address={fm.creator}>
+          <code className={s.addrInline} title={fm.creator}>
+            {fm.creator.slice(0, 4)}…{fm.creator.slice(-4)}
+          </code>
+        </EvAccount>
       ) : (
         "not known"
       )}
-      ; first sell {fm.creator_sell_s === null || fm.creator_sell_s === undefined ? "not found in the first minute" : `at ${secText(fm.creator_sell_s)}`}.
+      ; first sell{" "}
+      {sold ? (
+        <>
+          at{" "}
+          <EvTx sig={ev?.creatorSellSig} why={ev ? "no saved transaction for the sell" : undefined}>
+            {secText(fm.creator_sell_s)}
+          </EvTx>
+        </>
+      ) : (
+        "not found in the first minute"
+      )}
+      .
     </p>
+  );
+}
+
+/** This token's median first-minute buy, linked to the buy (or the two middle buys) it comes from. */
+function MedianBuy({ v }: { v: number | null | undefined }) {
+  const ctx = useEvidence();
+  if (v === null || v === undefined) return <Money v={v} />;
+  return (
+    <EvTx sigs={ctx?.ev?.medianSigs} why={ctx?.loading ? undefined : "no saved signatures for this read"}>
+      <Money v={v} />
+    </EvTx>
   );
 }
 
@@ -396,10 +495,17 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
         </dl>
         <p className={s.muted}>
           No wallet other than the creator bought in the first {LAUNCH_WINDOW_S} seconds, so pool wallets and buy sizes do
-          not apply. Core 1 launches for comparison: a median of <Int v={c1?.median_first_minute_buyers} /> first-minute
-          buyers, <Share v={c1?.share_buys_under_1usd} /> of buys under ${UNDER_USD}.
+          not apply. Core 1 launches for comparison: a median of{" "}
+          <EvCore core={1}>
+            <Int v={c1?.median_first_minute_buyers} />
+          </EvCore>{" "}
+          first-minute buyers,{" "}
+          <EvCore core={1}>
+            <Share v={c1?.share_buys_under_1usd} />
+          </EvCore>{" "}
+          of buys under ${UNDER_USD}.
         </p>
-        <CreatorLine fm={fm} />
+        <CreatorLine fm={fm} token={r.token} />
       </Line>
     );
   }
@@ -409,16 +515,24 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
         <div className={s.stat}>
           <dt>First-minute buyers</dt>
           <dd className={s.big}>
-            <Int v={buyers} />
+            <EvBuyers>
+              <Int v={buyers} />
+            </EvBuyers>
           </dd>
           <dd className={s.statSub}>
-            <Int v={buys} /> buys, creator left out
+            <EvBuyers>
+              <Int v={buys} />
+            </EvBuyers>{" "}
+            buys, creator left out
           </dd>
         </div>
         <div className={s.stat}>
           <dt>Pool wallets</dt>
           <dd className={s.big}>
-            <Int v={fm.pool_wallets} /> <span className={s.of}>of {intText(buyers)}</span>
+            <EvBuyers filter="pool">
+              <Int v={fm.pool_wallets} />
+            </EvBuyers>{" "}
+            <span className={s.of}>of {intText(buyers)}</span>
           </dd>
           <dd className={s.statSub}>
             {fm.pool ? (
@@ -433,20 +547,38 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
         <div className={s.stat}>
           <dt>Buys under ${UNDER_USD}</dt>
           <dd className={s.big}>
-            <Share v={fm.share_buys_under_1usd} />
+            <EvBuyers>
+              <Share v={fm.share_buys_under_1usd} />
+            </EvBuyers>
           </dd>
           <dd className={s.statSub}>
-            core 1 launches: <Share v={c1?.share_buys_under_1usd} />
+            core 1 launches:{" "}
+            <EvCore core={1}>
+              <Share v={c1?.share_buys_under_1usd} />
+            </EvCore>
           </dd>
         </div>
         <div className={s.stat}>
           <dt>Bought under ${SUB_CENT_USD}</dt>
           <dd className={s.big}>
-            <Int v={fm.sub_cent_buyers} /> <span className={s.of}>of {intText(buyers)}</span>
+            <EvBuyers filter="subcent">
+              <Int v={fm.sub_cent_buyers} />
+            </EvBuyers>{" "}
+            <span className={s.of}>of {intText(buyers)}</span>
           </dd>
           <dd className={s.statSub}>
-            <Int v={fm.sub_cent_buys} /> sub-cent {plural(fm.sub_cent_buys, "buy", "buys")} (<Share v={subShare} />; core 1:{" "}
-            <Share v={c1?.share_sub_cent_buys} />)
+            <EvBuyers filter="subcent">
+              <Int v={fm.sub_cent_buys} />
+            </EvBuyers>{" "}
+            sub-cent {plural(fm.sub_cent_buys, "buy", "buys")} (
+            <EvBuyers filter="subcent">
+              <Share v={subShare} />
+            </EvBuyers>
+            ; core 1:{" "}
+            <EvCore core={1}>
+              <Share v={c1?.share_sub_cent_buys} />
+            </EvCore>
+            )
           </dd>
         </div>
       </dl>
@@ -460,7 +592,11 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
               {others.map((p, i) => (
                 <span key={p.core_id}>
                   {i > 0 && ", "}
-                  <CoreLink core={p.core_id} /> (<Int v={p.wallets} />)
+                  <CoreLink core={p.core_id} /> (
+                  <EvBuyers filter="pool">
+                    <Int v={p.wallets} />
+                  </EvBuyers>
+                  )
                 </span>
               ))}
               .
@@ -476,50 +612,67 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
             <tr>
               <th scope="col" />
               <th scope="col">This token</th>
-              <th scope="col">Core 1 ({intText(c1.tokens_read)} launches read)</th>
+              <th scope="col">
+                Core 1 (<EvCore core={1}>{intText(c1.tokens_read)}</EvCore> launches read)
+              </th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">Median first-minute buy</th>
               <td>
-                <Money v={fm.median_buy_usd} />
+                <MedianBuy v={fm.median_buy_usd} />
               </td>
               <td>
-                <Money v={c1.median_buy_usd} />
+                <EvCore core={1}>
+                  <Money v={c1.median_buy_usd} />
+                </EvCore>
               </td>
             </tr>
             <tr>
               <th scope="row">Buys under ${UNDER_USD}</th>
               <td>
-                <Share v={fm.share_buys_under_1usd} />
+                <EvBuyers>
+                  <Share v={fm.share_buys_under_1usd} />
+                </EvBuyers>
               </td>
               <td>
-                <Share v={c1.share_buys_under_1usd} />
+                <EvCore core={1}>
+                  <Share v={c1.share_buys_under_1usd} />
+                </EvCore>
               </td>
             </tr>
             <tr>
               <th scope="row">Sub-cent buys (under ${SUB_CENT_USD})</th>
               <td>
-                <Share v={subShare} />
+                <EvBuyers filter="subcent">
+                  <Share v={subShare} />
+                </EvBuyers>
               </td>
               <td>
-                <Share v={c1.share_sub_cent_buys} />
+                <EvCore core={1}>
+                  <Share v={c1.share_sub_cent_buys} />
+                </EvCore>
               </td>
             </tr>
             <tr>
               <th scope="row">First-minute buyers</th>
               <td>
-                <Int v={buyers} />
+                <EvBuyers>
+                  <Int v={buyers} />
+                </EvBuyers>
               </td>
               <td>
-                <Int v={c1.median_first_minute_buyers} /> <span className={s.dimInline}>median per launch</span>
+                <EvCore core={1}>
+                  <Int v={c1.median_first_minute_buyers} />
+                </EvCore>{" "}
+                <span className={s.dimInline}>median per launch</span>
               </td>
             </tr>
           </tbody>
         </table>
       )}
-      <CreatorLine fm={fm} />
+      <CreatorLine fm={fm} token={r.token} />
       {fm.note && <p className={s.muted}>{fm.note}</p>}
     </Line>
   );
@@ -612,19 +765,27 @@ function LiquidityLine({ r }: { r: LookupResult }) {
         <div className={s.stat}>
           <dt>{side}</dt>
           <dd className={s.big}>
-            <Money v={q} />
+            <EvPool pool={lq.pool}>
+              <Money v={q} />
+            </EvPool>
           </dd>
         </div>
         <div className={s.stat}>
           <dt>Reported liquidity</dt>
           <dd className={s.big}>
-            <Money v={rep} />
+            <EvPool pool={lq.pool}>
+              <Money v={rep} />
+            </EvPool>
           </dd>
         </div>
       </dl>
       {share !== null && (
         <p>
-          The {side} is <Share v={share} /> of the reported figure; the {side} is what a seller of this token can be
+          The {side} is{" "}
+          <EvPool pool={lq.pool}>
+            <Share v={share} />
+          </EvPool>{" "}
+          of the reported figure; the {side} is what a seller of this token can be
           paid out of.
         </p>
       )}
@@ -652,7 +813,9 @@ function LastDayLine({ r }: { r: LookupResult }) {
         <p>No day with $1 or more of trading.</p>
       ) : (
         <p className={s.big}>
-          <span className={s.num}>{dayText(ld.day)}</span>
+          <EvPool>
+            <span className={s.num}>{dayText(ld.day)}</span>
+          </EvPool>
         </p>
       )}
     </Line>
@@ -710,69 +873,73 @@ export default function LookupCard({ result: r, typical }: { result: LookupResul
   const ds = r.dataset;
   const chain = r.first_minute.source === "chain" || r.first_minute.source === "saved_chain_read";
   return (
-    <article className={s.card} aria-labelledby="lk-title">
-      <header className={s.cardHead}>
-        <div className={s.headMain}>
-          <h2 id="lk-title" className={s.cardTitle}>
-            <Title r={r} />
-          </h2>
-          {r.token_info.name_masked && (
-            <p className={s.muted}>Name and symbol hidden: they contain a slur or explicit term. The address is unchanged.</p>
-          )}
-          <div className={s.addrRow}>
-            <code className={s.addr}>{r.token}</code>
-            <CopyButton text={r.token} />
+    <EvidenceProvider result={r}>
+      <article className={s.card} aria-labelledby="lk-title">
+        <header className={s.cardHead}>
+          <div className={s.headMain}>
+            <h2 id="lk-title" className={s.cardTitle}>
+              <Title r={r} />
+            </h2>
+            {r.token_info.name_masked && (
+              <p className={s.muted}>Name and symbol hidden: they contain a slur or explicit term. The address is unchanged.</p>
+            )}
+            <div className={s.addrRow}>
+              <code className={s.addr}>{r.token}</code>
+              <CopyButton text={r.token} />
+            </div>
           </div>
-        </div>
-        <div className={s.chips}>
-          {ds.in_dataset ? (
-            ds.core_id ? (
-              <a className={s.chip} href={coreHref(ds.core_id)}>
-                In the dataset: core {ds.core_id}
-                {ds.core_confirmed ? ", launch pattern confirmed" : ""}
-              </a>
+          <div className={s.chips}>
+            {ds.in_dataset ? (
+              ds.core_id ? (
+                <a className={s.chip} href={coreHref(ds.core_id)}>
+                  In the dataset: core {ds.core_id}
+                  {ds.core_confirmed ? ", launch pattern confirmed" : ""}
+                </a>
+              ) : (
+                <span className={s.chip}>In the dataset, in no core</span>
+              )
             ) : (
-              <span className={s.chip}>In the dataset, in no core</span>
-            )
-          ) : (
-            <span className={s.chip}>Not in the dataset</span>
+              <span className={s.chip}>Not in the dataset</span>
+            )}
+            {r.origin && <span className={`${s.chip} ${s.chipDim}`}>{ORIGIN[r.origin] ?? r.origin}</span>}
+          </div>
+        </header>
+        <Summary r={r} />
+        <TimelineLead r={r} typical={typical} />
+        <FirstMinuteLine r={r} />
+        {r.first_minute.status === "ok" && (r.first_minute.buyers ?? 0) > 0 && <WalletHistory />}
+        <TopListsLine r={r} />
+        <NameLine r={r} />
+        <LiquidityLine r={r} />
+        <LastDayLine r={r} />
+        <ShareCard result={r} />
+        <footer className={s.cardFoot}>
+          {r.notes.length > 0 && (
+            <ul className={s.notes}>
+              {r.notes.map((n, i) => (
+                <li key={i}>{n}</li>
+              ))}
+            </ul>
           )}
-          {r.origin && <span className={`${s.chip} ${s.chipDim}`}>{ORIGIN[r.origin] ?? r.origin}</span>}
-        </div>
-      </header>
-      <Summary r={r} />
-      <TimelineLead r={r} typical={typical} />
-      <FirstMinuteLine r={r} />
-      <TopListsLine r={r} />
-      <NameLine r={r} />
-      <LiquidityLine r={r} />
-      <LastDayLine r={r} />
-      <footer className={s.cardFoot}>
-        {r.notes.length > 0 && (
-          <ul className={s.notes}>
-            {r.notes.map((n, i) => (
-              <li key={i}>{n}</li>
-            ))}
-          </ul>
-        )}
-        <p>
-          {chain && <>First minute read from the Solana chain. </>}
-          <a href={COINGECKO_URL} target="_blank" rel="noopener noreferrer">
-            {ATTRIBUTION}
-          </a>{" "}
-          (SOL price, top lists, liquidity, daily candles, coin list). Describes what was observed, not who controls a
-          wallet.
-        </p>
-        {r.origin === "live" && (
-          <p className={s.meta}>
-            {r.cached
-              ? "Served from the saved result"
-              : `${intText(r.rpc_calls ?? 0)} chain calls, ${intText(r.cg_calls ?? 0)} CoinGecko calls`}
-            {typeof r.seconds === "number" ? ` · ${r.seconds.toFixed(1)} s` : ""}
-            {r.generated_at ? ` · made ${r.generated_at.replace("T", " ").replace("Z", " UTC")}` : ""}
+          <p>
+            {chain && <>First minute read from the Solana chain. </>}
+            <a href={COINGECKO_URL} target="_blank" rel="noopener noreferrer">
+              {ATTRIBUTION}
+            </a>{" "}
+            (SOL price, top lists, liquidity, daily candles, coin list). Describes what was observed, not who controls a
+            wallet.
           </p>
-        )}
-      </footer>
-    </article>
+          {r.origin === "live" && (
+            <p className={s.meta}>
+              {r.cached
+                ? "Served from the saved result"
+                : `${intText(r.rpc_calls ?? 0)} chain calls, ${intText(r.cg_calls ?? 0)} CoinGecko calls`}
+              {typeof r.seconds === "number" ? ` · ${r.seconds.toFixed(1)} s` : ""}
+              {r.generated_at ? ` · made ${r.generated_at.replace("T", " ").replace("Z", " UTC")}` : ""}
+            </p>
+          )}
+        </footer>
+      </article>
+    </EvidenceProvider>
   );
 }

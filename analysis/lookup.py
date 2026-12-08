@@ -35,6 +35,13 @@ data/derived/rpc_calls_lookup.json (cap 20,000; each process adds its own calls)
 Result cache: data/derived/lookup_cache/<address>.json = {"response", "raw_first_minute", "data_version", "cache_until"}.
 The first minute never changes once it is over, so its raw buys are kept without expiry; the response is served while
 cache_until is null (snapshot-only results) or in the future (6 hours for CoinGecko lines) and data_version matches.
+Evidence (SCHEMA 3, added fields only): first_minute.first_sig (earliest transaction of the read), creator_sell_sig (the
+creator's first sell), median_buy_sigs (the buy or two buys at the median first-minute buy) and, for live reads
+(source chain / coingecko_trades), buyer_list: one row per first-minute buyer with its first buy's signature, second and
+size, its buys, sub-cent buys, k (dataset tokens whose saved top lists hold it), in_lists (it is on this token's own
+lists), its CoinGecko label and its wallet pools. Saved reads take signatures from data/derived/launch_buy_sigs.parquet and
+launch_token_sigs.parquet (analysis/wallet_index.py); their buyer rows ship in web/public/data/token_static/ instead, so
+lookup_examples.json stays small. Raw first minutes cached before SCHEMA 3 hold no signatures and are read again.
 """
 import concurrent.futures as cf
 import contextlib
@@ -51,7 +58,7 @@ import time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 
-SCHEMA = 2
+SCHEMA = 3
 WINDOW_S = 60
 MAX_TXS = 1000
 SUB_CENT = 0.01
@@ -70,7 +77,9 @@ LOCK_FILE = C.DER / "lookup.lock"
 RATE_STATE = C.DER / "lookup_rate.json"
 TOKENS_TABLE = C.DER / "lookup_tokens.parquet"
 VERSION_FILES = ("wallet_pools.parquet", "launch_cores.parquet", "launch_buys.parquet", "launch_tokens.parquet",
-                 "lookup_tokens.parquet")
+                 "lookup_tokens.parquet", "launch_buy_sigs.parquet")
+BUY_SIGS = C.DER / "launch_buy_sigs.parquet"
+TOKEN_SIGS = C.DER / "launch_token_sigs.parquet"
 B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 WSOL = "So11111111111111111111111111111111111111112"
 QUOTES = {WSOL: "SOL", "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": "USDC",
@@ -448,6 +457,75 @@ class Pools:
         return prefer if prefer in cs else min(cs)
 
 
+def address_label(flagged, labels):
+    """CoinGecko's label of a flagged address ("holders.label=LP" -> "LP"), None when not flagged."""
+    if not flagged:
+        return None
+    if isinstance(labels, str) and "=" in labels:
+        return labels.split("=", 1)[1].split(";")[0].strip() or "labelled"
+    return "labelled"
+
+
+def wallet_info(wallets, token=None, confirmed=None):
+    """Per wallet: k (dataset tokens whose saved top-trader / top-holder lists hold it; wallets.parquet), its CoinGecko label,
+    in_lists (it is on this token's own saved lists; incidence.npz) and its wallet pools (wallet_pools.parquet rows of
+    confirmed cores). Wallets missing from wallets.parquet get k 0."""
+    import numpy as np
+    import pyarrow.parquet as pq
+    ws = sorted({w for w in wallets if isinstance(w, str)})
+    out = {w: {"k": 0, "label": None, "in_lists": False, "pools": []} for w in ws}
+    if not ws:
+        return out
+    p = C.DER / "wallets.parquet"
+    if p.exists():
+        t = pq.read_table(p, columns=["wallet_idx", "address", "k", "flagged", "labels"],
+                          filters=[("address", "in", ws)]).to_pydict()
+        idx = {}
+        for i, a, k, f, lab in zip(t["wallet_idx"], t["address"], t["k"], t["flagged"], t["labels"]):
+            out[a]["k"] = int(k)
+            out[a]["label"] = address_label(f, lab)
+            idx[int(i)] = a
+        tb = C.DER / "tokens_base.parquet"
+        if token and idx and tb.exists() and (C.DER / "incidence.npz").exists():
+            ti = pq.read_table(tb, columns=["token_idx"], filters=[("address", "==", token)])
+            if ti.num_rows:
+                inc = np.load(C.DER / "incidence.npz")
+                for wi in inc["wal"][inc["tok"] == int(ti["token_idx"][0].as_py())]:
+                    a = idx.get(int(wi))
+                    if a:
+                        out[a]["in_lists"] = True
+    p = C.DER / "wallet_pools.parquet"
+    if p.exists():
+        t = pq.read_table(p, columns=["core_id", "wallet", "launches_seen_any", "seen_buying_at_launch"],
+                          filters=[("wallet", "in", ws)]).to_pydict()
+        for c, w, ls, sb in sorted(zip(t["core_id"], t["wallet"], t["launches_seen_any"], t["seen_buying_at_launch"])):
+            if confirmed is None or int(c) in confirmed:
+                out[w]["pools"].append({"core_id": int(c), "launches_seen_any": int(ls), "seen_buying_at_launch": bool(sb)})
+    return out
+
+
+def buyer_list(buys, token, pools):
+    """One row per first-minute buyer: its first buy (second, USD, signature), buys, sub-cent buys and wallet_info, sorted
+    by other dataset tokens (k minus this token's own lists) descending, then first second, then address."""
+    info = wallet_info([b["wallet"] for b in buys], token, pools.confirmed)
+    order = sorted(range(len(buys)), key=lambda j: int(buys[j]["t"]))
+    first, nb, nsub = {}, {}, {}
+    for j in order:
+        w = buys[j]["wallet"]
+        nb[w] = nb.get(w, 0) + 1
+        if finite(buys[j]["usd"]) and buys[j]["usd"] < SUB_CENT:
+            nsub[w] = nsub.get(w, 0) + 1
+        first.setdefault(w, j)
+    rows = []
+    for w, j in first.items():
+        i = info.get(w) or {"k": 0, "label": None, "in_lists": False, "pools": []}
+        rows.append({"wallet": w, "k": i["k"], "in_lists": i["in_lists"], "first_s": int(buys[j]["t"]),
+                     "first_usd": sig4(buys[j]["usd"]), "first_sig": buys[j].get("sig"), "buys": nb[w],
+                     "sub_cent_buys": nsub.get(w, 0), "label": i["label"], "pools": i["pools"]})
+    rows.sort(key=lambda r: (-(r["k"] - int(r["in_lists"])), r["first_s"], r["wallet"]))
+    return rows
+
+
 def snapshot_row(address):
     """The token's row in lookup_tokens.parquet (made by lookup_index.py), or None when the token is not in the dataset."""
     if not TOKENS_TABLE.exists():
@@ -472,6 +550,17 @@ def saved_launch(address):
     b = pq.read_table(p2, filters=[("token", "==", address)]).to_pydict()
     buys = [{"wallet": w, "t": int(o), "usd": fnum(u), "sol": fnum(s)}
             for w, o, u, s in zip(b["wallet"], b["t_offset_s"], b["usd"], b["sol"])]
+    # signatures (analysis/wallet_index.py): same rows in the same order as launch_buys.parquet, or none at all
+    if BUY_SIGS.exists():
+        sg = pq.read_table(BUY_SIGS, columns=["wallet", "t_offset_s", "sig"], filters=[("token", "==", address)]).to_pydict()
+        if sg["wallet"] == b["wallet"] and [int(x) for x in sg["t_offset_s"]] == [int(x) for x in b["t_offset_s"]]:
+            for x, s in zip(buys, sg["sig"]):
+                if isinstance(s, str):
+                    x["sig"] = s
+    if TOKEN_SIGS.exists():
+        ts = pq.read_table(TOKEN_SIGS, filters=[("token", "==", address)]).to_pydict()
+        if ts["token"]:
+            row["first_sig"], row["creator_sell_sig"] = ts["first_sig"][0], ts["creator_sell_sig"][0]
     return row, buys
 
 
@@ -531,8 +620,10 @@ def name_check(address, name, symbol):
 
 
 # ---------------------------------------------------------------- line 1: first minute
-def summarize(buys, creator, t0, source, pools, own_core=None, extra=None):
-    """Line 1 from a list of buys {wallet, t (s after t0), usd, sol} (creator already left out)."""
+def summarize(buys, creator, t0, source, pools, own_core=None, extra=None, token=None):
+    """Line 1 from a list of buys {wallet, t (s after t0), usd, sol, sig?} (creator already left out). Evidence fields:
+    median_buy_sigs when every buy has a signature; buyer_list for live reads (not saved reads, whose buyer rows ship in
+    web/public/data/token_static/)."""
     buyers = {b["wallet"] for b in buys}
     usd = [b["usd"] for b in buys if finite(b["usd"])]
     have_usd = len(usd) == len(buys)
@@ -555,13 +646,23 @@ def summarize(buys, creator, t0, source, pools, own_core=None, extra=None):
     out.update(extra or {})
     if buys and not have_usd:
         out["note"] = "SOL price unavailable for this launch time, so USD sizes are not shown."
+    if med is not None and all(isinstance(b.get("sig"), str) for b in buys):
+        by = sorted(range(len(buys)), key=lambda j: buys[j]["usd"])
+        n = len(by)
+        out["median_buy_sigs"] = [buys[by[n // 2]]["sig"]] if n % 2 else [buys[by[n // 2 - 1]]["sig"], buys[by[n // 2]]["sig"]]
+    if buys and source != "saved_chain_read":
+        out["buyer_list"] = buyer_list(buys, token, pools)
     return out
 
 
 def raw_from_saved(row, buys):
     sell = row.get("creator_sell_delay_s")
+    extra = {"creator_sell_s": fnum(sell), "transactions": None}
+    for k in ("first_sig", "creator_sell_sig"):
+        if isinstance(row.get(k), str):
+            extra[k] = row[k]
     return {"source": "saved_chain_read", "t0": int(row["t0"]), "creator": row.get("creator"), "buys": buys,
-            "extra": {"creator_sell_s": fnum(sell), "transactions": None}}
+            "extra": extra, "schema": SCHEMA}
 
 
 def chain_first_minute(mint, deadline, cg):
@@ -629,7 +730,7 @@ def _chain_read(cl, R, L, P, mint, deadline, cg):
         if len(ok) > MAX_TXS:
             return {"status": "too_large", "t0": t0}
         if not ok:
-            return {"source": "chain", "t0": t0, "creator": None, "buys": [],
+            return {"source": "chain", "t0": t0, "creator": None, "buys": [], "schema": SCHEMA,
                     "extra": {"transactions": 0, "creator_sell_s": None, **extra_calls}}
         rank = {x["signature"]: i for i, x in enumerate(ok)}
         by_slot = {}
@@ -684,7 +785,7 @@ def _chain_read(cl, R, L, P, mint, deadline, cg):
     order = sorted(txs, key=lambda s: (rank.get(s, 10 ** 9), txs[s].get("slot") or 0, s))
     creator = P.fee_payer(txs[order[0]]) if order else None
     price = LookupPrice(cg)
-    buys, creator_buy, sell = [], 0.0, None
+    buys, creator_buy, sell, sell_sig = [], 0.0, None, None
     real_tx = L.tx
     try:
         L.tx = txs.get          # launch_parse.first_minute reads transactions through L.tx(signature)
@@ -694,18 +795,18 @@ def _chain_read(cl, R, L, P, mint, deadline, cg):
             fm = L.first_minute(mint, {"creator": creator, "first60": [s], "t0": t0}, price)
             creator_buy += fm["creator_buy_usd"] if finite(fm["creator_buy_usd"]) else 0.0
             for w, usd, _signer in fm["buys"]:
-                buys.append({"wallet": w, "t": int(bt - t0), "usd": fnum(usd), "sol": None})
+                buys.append({"wallet": w, "t": int(bt - t0), "usd": fnum(usd), "sol": None, "sig": s})
             if sell is None and creator:
                 for tr in P.trades(t, mint):
                     if tr["wallet"] == creator and tr["side"] == "sell":
-                        sell = bt - t0
+                        sell, sell_sig = bt - t0, s
                         break
     finally:
         L.tx = real_tx
-    return {"source": "chain", "t0": t0, "creator": creator, "buys": buys,
+    return {"source": "chain", "t0": t0, "creator": creator, "buys": buys, "schema": SCHEMA,
             "extra": {"transactions": len(txs), "listed_first_minute": len(ok), "ranges": len(ranges),
                       "creator_sell_s": sell, "creator_buy_usd": creator_buy, "price_source": sorted(price.used),
-                      **extra_calls}}
+                      "first_sig": order[0] if order else None, "creator_sell_sig": sell_sig, **extra_calls}}
 
 
 def chain_creator(mint):
@@ -757,18 +858,20 @@ def cg_first_minute(cg, launch_pool, pool_t0, mint):
         return None
     creator, c_t, n_rpc = chain_creator(mint)
     t0 = min(x for x in (pool_t0, rows[0][0], c_t) if x)
-    buys, sell = [], None
+    buys, sell, sell_sig = [], None, None
     for t, a in rows:
         w = a.get("tx_from_address")
+        tx_hash = a.get("tx_hash") if isinstance(a.get("tx_hash"), str) else None
         if creator and w == creator:
             if sell is None and a.get("kind") == "sell":
-                sell = t - t0
+                sell, sell_sig = t - t0, tx_hash
             continue
         if a.get("kind") == "buy" and t <= t0 + WINDOW_S and w:
             sol = fnum(a.get("from_token_amount")) if a.get("from_token_address") == WSOL else None
-            buys.append({"wallet": w, "t": int(t - t0), "usd": fnum(a.get("volume_in_usd")), "sol": sol})
+            buys.append({"wallet": w, "t": int(t - t0), "usd": fnum(a.get("volume_in_usd")), "sol": sol, "sig": tx_hash})
     return {"source": "coingecko_trades", "t0": int(t0), "creator": creator, "buys": buys, "rpc_calls": n_rpc,
-            "extra": {"transactions": None, "creator_sell_s": sell,
+            "schema": SCHEMA,
+            "extra": {"transactions": None, "creator_sell_s": sell, "creator_sell_sig": sell_sig,
                       "note": "The chain read failed, so these buys come from CoinGecko's trade list of the launch pool. "
                               "That list shows one side of a transaction that buys and sells at once, so it can count "
                               "more buyers than the chain read would." + ("" if creator else
@@ -865,7 +968,7 @@ def cg_last_day(cg, pools_used):
         return {"status": "unavailable", "message": MSG["cg_failed"]}
     day = last_day_from_candles(lists)
     return {"status": "ok" if day else "no_day", "source": "coingecko", "as_of": iso(now_s()), "day": day,
-            "pools": len(pools_used)}
+            "pools": len(pools_used), "pool_addresses": list(pools_used)}
 
 
 def cg_top_lists(cg, address, pools):
@@ -917,14 +1020,14 @@ def snapshot_lines(row, pools):
 
 
 # ---------------------------------------------------------------- the lookup
-def first_minute_block(raw, pools, own_core):
+def first_minute_block(raw, pools, own_core, token=None):
     if raw.get("status"):
         code = raw["status"]
         b = {"status": code, "message": MSG.get(code, MSG["rpc_error"])}
         if raw.get("t0"):
             b["t0"] = iso(raw["t0"])
         return b
-    return summarize(raw["buys"], raw.get("creator"), raw["t0"], raw["source"], pools, own_core, raw.get("extra"))
+    return summarize(raw["buys"], raw.get("creator"), raw["t0"], raw["source"], pools, own_core, raw.get("extra"), token)
 
 
 CACHEABLE_FM = {"too_large", "not_a_mint"}
@@ -997,8 +1100,9 @@ def lookup(address, use_cache=True, force_chain=False):
                     nc["message"] = "CoinGecko gives no name for this token."
         # line 1
         raw = None
-        if old_raw and not force_chain and (old_raw.get("source") in ("chain", "saved_chain_read") or
-                                            old_raw.get("status") in CACHEABLE_FM):
+        # a raw first minute saved before SCHEMA 3 has no signatures: read it again (saved reads cost no calls)
+        if old_raw and not force_chain and ((old_raw.get("source") in ("chain", "saved_chain_read") and
+                                             old_raw.get("schema") == SCHEMA) or old_raw.get("status") in CACHEABLE_FM):
             raw = old_raw
         if raw is None and not force_chain:
             sv = saved_launch(address)
@@ -1014,7 +1118,7 @@ def lookup(address, use_cache=True, force_chain=False):
                 if alt is not None:
                     rpc_calls += alt.pop("rpc_calls", 0) or 0
                     raw = alt
-        res["first_minute"] = first_minute_block(raw, pools, own_core)
+        res["first_minute"] = first_minute_block(raw, pools, own_core, address)
         for k, f in fut.items():
             if f is None:
                 continue

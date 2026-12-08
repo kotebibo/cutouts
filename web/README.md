@@ -135,6 +135,60 @@ If a parquet file is being rewritten while the script reads it, the script waits
 
 24h volume and the reported reserve come from the pool records fetched on 2 Dec 2026.
 
+## Token check extras: wallet history, evidence links, replay, share image
+
+All four work on a static host. Their data comes from `analysis/wallet_index.py` (no API or RPC calls), run after
+`analysis/n2_launch_cores.py` and `analysis/lookup_index.py`:
+
+```sh
+analysis/.venv/Scripts/python -I analysis/wallet_index.py   # add --keep-sigs to reuse the recovered signatures
+```
+
+It writes:
+
+- `data/derived/launch_buy_sigs.parquet` and `launch_token_sigs.parquet`: the transaction signature of every first-minute
+  buy, row for row with `launch_buys.parquet`, plus each read token's first transaction and the creator's first sell.
+  `launch_buys.parquet` keeps no signatures, so they are recovered from the raw chain reads in `data/raw/rpc` (the same
+  `launch_parse.first_minute` call that made it) and checked against it row by row. Without `data/raw` the saved files are
+  kept. `analysis/lookup.py` (SCHEMA 3) reads them for saved reads and adds `first_sig`, `creator_sell_sig`,
+  `median_buy_sigs` and, for live reads, `buyer_list` to `first_minute`.
+- `public/data/token_static/NN.json` (256 files, NN = FNV-1a of the token address mod 256, in hex): each dataset token's
+  main pool (GeckoTerminal links), and for tokens read from the chain their first-minute buyers: wallet, `k`, whether the
+  wallet is on this token's own lists, wallet pools, first buy (second, USD, signature), buys and sub-cent buys.
+- `public/data/wallet_static/NN.json` + `NN.bin` + `meta.json` (same hash on the wallet address): the wallet page. Not all
+  wallets fit the size target, so it ships the wallets on 2 or more dataset tokens' saved lists, every pool wallet and every
+  first-minute buyer of a read token. Wallets with nothing but `k` sit in `NN.bin` (sorted 32-byte keys, then a uint16 `k`
+  each); the others in `NN.json`. For any other address the page says it is on fewer than 2 dataset tokens, or not in the
+  saved lists.
+
+On the card:
+
+- **First-minute buyers and their other tokens** (`components/lookup/WalletHistory.tsx`): each buyer with how many other
+  dataset tokens list it, its wallet pool, its first buy linked to the transaction on Solscan, and links to the wallet on
+  Solscan and on `/wallet/?address=<address>`. Sorted by other tokens, most first.
+- **Evidence links** (`EvidenceLink.tsx`): every number links to what backs it: a count of buyers to that list (filtered
+  to pool wallets or sub-cent buyers where it counts those), the median buy to its transaction(s), the first transaction and
+  the creator's first sell to theirs, top lists, liquidity and the last trading day to the pool on GeckoTerminal, pool sizes,
+  launches seen and core 1's figures to the core on the map. A number the data cannot back shows "not enough data" and why.
+- **Replay** (`ReplayTimeline.tsx`, `useReplay.ts`): Play runs the first 60 seconds in about 8 seconds, with running counts
+  of buyers and buys under $0.01. With `prefers-reduced-motion` the chart stays in its final state and a step control moves
+  through it.
+- **Share image** (`ShareCard.tsx`, `shareImage.ts`): a 1200 x 675 PNG with the masked name, the three headline numbers,
+  the timeline strip and the site name. "Copy image" uses the Clipboard API, and where the browser cannot, it downloads the
+  PNG.
+
+Social previews: the default image (`public/og/default.png`) and one per landing example (`public/og/<token>.png`, used by
+`/share/<token>/`) are made after the build by drawing the same image in headless Chrome:
+
+```sh
+npm run build
+npm run og        # writes public/og/*.png and copies them into out/og/
+```
+
+og:image needs an absolute URL, so build with `SITE_URL=https://your.host npm run build` for a real host. Without it,
+Next.js writes `http://localhost:3000/...`. A static host cannot make a preview for each looked-up token on demand: a
+shared `/lookup/?token=...` link shows the default image, and only the three examples have their own.
+
 ## Attribution
 
 The map shows "Data provided by CoinGecko", linked to https://www.coingecko.com. This is one of the text options

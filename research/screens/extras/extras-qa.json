@@ -1,0 +1,66 @@
+{
+ "base": "http://localhost:3047",
+ "results": [
+  {
+   "name": "live: card renders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live: X1 buyer list shown",
+   "ok": true,
+   "detail": "rows 20"
+  },
+  {
+   "name": "live: X1 sorted by other tokens, most first",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live: X1 Solscan account + wallet page links",
+   "ok": true,
+   "detail": "22 / 20"
+  },
+  {
+   "name": "live: X2 evidence links present",
+   "ok": true,
+   "detail": "ev 45, tx 23, gt 10, core 28"
+  },
+  {
+   "name": "live: X2 pool-wallet number opens the filtered list",
+   "ok": true,
+   "detail": "{\"pressed\":[\"Pool wallets 109\"],\"rows\":20,\"allPool\":true,\"focused\":true}"
+  },
+  {
+   "name": "live: X4 share panel present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live: X4 image is 1200 x 675",
+   "ok": true,
+   "detail": "[1200,675]"
+  },
+  {
+   "name": "live: X4 copy image copies or downloads",
+   "ok": true,
+   "detail": "This browser cannot copy images, so the PNG was downloaded instead. | downloads: cutouts-575ebgQD.png"
+  },
+  {
+   "name": "live: no banned words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live: \"Data provided by CoinGecko\" present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "consoleErrors": []
+}

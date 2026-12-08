@@ -1,0 +1,19 @@
+{
+ "run_tag": "2026120823",
+ "probe": {
+  "pools": 50,
+  "recovered": 44,
+  "share_recovered": 0.88
+ },
+ "census": {
+  "pools_listed": 3000,
+  "pools_read": 3000,
+  "recovered": 2682,
+  "with_20plus_sub_cent_first_minute_buys": 19,
+  "share_of_recovered": 0.0071,
+  "of_those_overlapping_a_pool_5plus": 0,
+  "share_of_flagged": 0.0,
+  "pools_seen": {}
+ },
+ "coingecko_calls_ledger": 3151
+}

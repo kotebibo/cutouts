@@ -618,3 +618,9 @@ a.chip:hover {
     flex-direction: column;
   }
 }
+
+/* replay playhead (ReplayTimeline.tsx): the accent, dashed apart from the creator's-sell line */
+.playhead {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}

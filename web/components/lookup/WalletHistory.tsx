@@ -10,9 +10,11 @@ import { mapCore, solscanAccount, solscanTx, walletPage, type BuyerRow } from ".
 import { useEvidence, type BuyerFilter } from "./EvidenceLink";
 import { Int, Money, intText } from "./fmt";
 import { SLOTS } from "@/lib/colors";
+import { SUB_CENT_USD } from "@/lib/rules";
 import x from "./extras.module.css";
 
 const FIRST_ROWS = 20;
+const SUB = `$${SUB_CENT_USD}`;
 const C_POOL = SLOTS[1]; // the timeline's pool-wallet colour (LaunchTimeline.tsx)
 
 const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
@@ -20,29 +22,31 @@ const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 const FILTERS: { f: BuyerFilter; label: string; keep: (b: BuyerRow) => boolean }[] = [
   { f: "all", label: "All", keep: () => true },
   { f: "pool", label: "Pool wallets", keep: (b) => b.pools.length > 0 },
-  { f: "subcent", label: "Bought under $0.01", keep: (b) => b.subCentBuys > 0 },
+  { f: "subcent", label: `Bought under ${SUB}`, keep: (b) => b.subCentBuys > 0 },
 ];
 
 function PoolCell({ b }: { b: BuyerRow }) {
   if (!b.pools.length) return <span className={x.dim}>none</span>;
+  // launches_seen_any is per wallet (any read launch), so it is said once after the pools
+  const seen = Math.max(0, ...b.pools.map((p) => p.launchesSeenAny ?? 0));
   return (
-    <>
+    <span>
+      <svg width="8" height="8" aria-hidden="true" className={x.poolDot}>
+        <circle cx="4" cy="4" r="4" fill={C_POOL} />
+      </svg>
       {b.pools.map((p, i) => (
-        <span key={p.core} className={x.poolCell}>
+        <span key={p.core}>
           {i > 0 && ", "}
-          <svg width="8" height="8" aria-hidden="true" className={x.poolDot}>
-            <circle cx="4" cy="4" r="4" fill={C_POOL} />
-          </svg>
           <a href={mapCore(p.core)}>core {p.core}</a>
-          {p.launchesSeenAny ? (
-            <span className={x.dim}>
-              {" "}
-              (seen at <Int v={p.launchesSeenAny} /> read {p.launchesSeenAny === 1 ? "launch" : "launches"})
-            </span>
-          ) : null}
         </span>
       ))}
-    </>
+      {seen > 0 && (
+        <span className={x.dim}>
+          {" "}
+          (seen at <Int v={seen} /> read {seen === 1 ? "launch" : "launches"})
+        </span>
+      )}
+    </span>
   );
 }
 
@@ -164,7 +168,7 @@ export default function WalletHistory() {
                   <td className={x.right}>
                     <OtherCell b={b} />
                   </td>
-                  <td>
+                  <td className={x.poolTd}>
                     <PoolCell b={b} />
                   </td>
                   <td className={x.right}>
@@ -183,9 +187,9 @@ export default function WalletHistory() {
                   <td className={x.right}>
                     <Int v={b.buys} />
                     {b.subCentBuys > 0 && (
-                      <span className={x.dim} title="Buys under $0.01">
+                      <span className={x.dim} title={`Buys under ${SUB}`}>
                         {" "}
-                        (<Int v={b.subCentBuys} /> under $0.01)
+                        (<Int v={b.subCentBuys} /> under {SUB})
                       </span>
                     )}
                   </td>

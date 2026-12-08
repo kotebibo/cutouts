@@ -100,3 +100,7 @@ export const BOT_TINY_SOL = 0.001;
 export const BOT_FRESH_DAYS = 1;
 /** Never selling: under this percent of pool wallets ever sold. */
 export const BOT_SOLD_MAX_PCT = 25;
+
+// one-day census of new pools (analysis/n12_census.py)
+export const CENSUS_HOURS = 20;
+export const CENSUS_MIN_SUB_CENT_BUYS = 20;

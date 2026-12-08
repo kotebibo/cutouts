@@ -51,7 +51,7 @@ const derived = join(root, "data", "derived");
 const lookupScript = join(root, "analysis", "lookup.py");
 const cacheDir = join(derived, "lookup_cache");
 // must match analysis/lookup.py VERSION_FILES / data_version()
-const VERSION_FILES = ["wallet_pools.parquet", "launch_cores.parquet", "launch_buys.parquet", "launch_tokens.parquet", "lookup_tokens.parquet"];
+const VERSION_FILES = ["wallet_pools.parquet", "launch_cores.parquet", "launch_buys.parquet", "launch_tokens.parquet", "lookup_tokens.parquet", "launch_buy_sigs.parquet"];
 const ADDRESS = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const LIMIT_PER_IP = 5;
 const WINDOW_MS = 10 * 60 * 1000;

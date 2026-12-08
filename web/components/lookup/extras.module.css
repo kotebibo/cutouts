@@ -146,8 +146,11 @@
   border-color: var(--accent);
 }
 .tableWrap {
+  /* scrolls inside the card on narrow screens; width 0 + min-width 100% keeps the table's width out of the grid above */
   overflow-x: auto;
-  max-width: 100%;
+  width: 0;
+  min-width: 100%;
+  position: relative; /* the screen-reader-only spans inside are positioned against this, so they scroll with it */
 }
 .table {
   width: 100%;
@@ -161,6 +164,7 @@
   text-align: left;
   vertical-align: baseline;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .table thead th {
   font-weight: 500;
@@ -189,8 +193,10 @@
   font-size: 11px;
   color: var(--text-2);
 }
-.poolCell {
-  white-space: nowrap;
+.table td.poolTd {
+  white-space: normal; /* a wallet can sit in several pools: the list wraps */
+  min-width: 13em;
+  max-width: 24em;
 }
 .poolDot {
   margin-right: 4px;

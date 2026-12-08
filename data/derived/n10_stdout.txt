@@ -1,0 +1,189 @@
+[n10_bots] start
+{
+ "rules": {
+  "top5_amount_share_min": 0.5,
+  "median_age_days_max": 1.0,
+  "ever_sold_share_max": 0.25
+ },
+ "confirmed_cores": [
+  3,
+  5,
+  9,
+  15,
+  16,
+  17,
+  22,
+  39,
+  56
+ ],
+ "ages": {
+  "pool_wallets_seen_at_launch": {
+   "wallets": 500,
+   "with_first_tx": 500,
+   "median_days": 37.88528356481481,
+   "p25_days": 23.18501736111111,
+   "p75_days": 53.6119212962963,
+   "share_under_1h": 0.006,
+   "share_under_1d": 0.012,
+   "share_under_7d": 0.046,
+   "share_first_tx_is_launch_minute": 0.0
+  },
+  "core1_buyers_not_in_a_pool": {
+   "wallets": 500,
+   "with_first_tx": 500,
+   "median_days": 34.111168981481484,
+   "p25_days": 10.497531828703703,
+   "p75_days": 156.56206886574074,
+   "share_under_1h": 0.018,
+   "share_under_1d": 0.048,
+   "share_under_7d": 0.206,
+   "share_first_tx_is_launch_minute": 0.002
+  }
+ },
+ "rpc_calls_bots_ledger": 1834,
+ "sold": {
+  "pool_wallets": {
+   "wallets": 10450,
+   "with_trader_record": 10038,
+   "ever_sold": 4926,
+   "share_ever_sold": 0.4907
+  },
+  "core1_first_minute_buyers": {
+   "wallets": 1787,
+   "with_trader_record": 1663,
+   "ever_sold": 1626,
+   "share_ever_sold": 0.9778
+  }
+ },
+ "matched": {
+  "fixed_tiny_amounts": false,
+  "fresh_wallets": false,
+  "never_selling": false
+ }
+}
+{
+ "confirmed_pooled": {
+  "buys_with_sol": 31477,
+  "distinct_amounts": 27369,
+  "top10": [
+   {
+    "sol": 0.00495,
+    "buys": 488,
+    "share": 0.0155
+   },
+   {
+    "sol": 5e-05,
+    "buys": 368,
+    "share": 0.0117
+   },
+   {
+    "sol": 0.001,
+    "buys": 319,
+    "share": 0.0101
+   },
+   {
+    "sol": 0.005,
+    "buys": 313,
+    "share": 0.0099
+   },
+   {
+    "sol": 3e-05,
+    "buys": 235,
+    "share": 0.0075
+   },
+   {
+    "sol": 2e-05,
+    "buys": 233,
+    "share": 0.0074
+   },
+   {
+    "sol": 1e-05,
+    "buys": 187,
+    "share": 0.0059
+   },
+   {
+    "sol": 1.5e-05,
+    "buys": 168,
+    "share": 0.0053
+   },
+   {
+    "sol": 6e-05,
+    "buys": 168,
+    "share": 0.0053
+   },
+   {
+    "sol": 0.0003,
+    "buys": 166,
+    "share": 0.0053
+   }
+  ],
+  "top5_share": 0.0547,
+  "median_sol": 0.0006247429999746146,
+  "share_under_0_001_sol": 0.5841
+ },
+ "core1": {
+  "buys_with_sol": 2412,
+  "distinct_amounts": 1910,
+  "top10": [
+   {
+    "sol": 0.098765431,
+    "buys": 23,
+    "share": 0.0095
+   },
+   {
+    "sol": 0.98765432,
+    "buys": 19,
+    "share": 0.0079
+   },
+   {
+    "sol": 0.001,
+    "buys": 17,
+    "share": 0.007
+   },
+   {
+    "sol": 0.56461,
+    "buys": 16,
+    "share": 0.0066
+   },
+   {
+    "sol": 0.493827159,
+    "buys": 13,
+    "share": 0.0054
+   },
+   {
+    "sol": 0.09925,
+    "buys": 13,
+    "share": 0.0054
+   },
+   {
+    "sol": 0.099530864,
+    "buys": 12,
+    "share": 0.005
+   },
+   {
+    "sol": 0.098535556,
+    "buys": 12,
+    "share": 0.005
+   },
+   {
+    "sol": 0.995308642,
+    "buys": 12,
+    "share": 0.005
+   },
+   {
+    "sol": 0.102,
+    "buys": 12,
+    "share": 0.005
+   }
+  ],
+  "top5_share": 0.0365,
+  "median_sol": 0.35007314,
+  "share_under_0_001_sol": 0.0352
+ },
+ "pool_buyers_with_2plus_buys_all_same_amount": {
+  "wallets": 6286,
+  "same_amount": 173,
+  "share": 0.0275
+ }
+}
+[n10_bots] done in 367.2 s, peak 165.2 MB

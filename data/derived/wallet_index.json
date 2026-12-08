@@ -1,0 +1,31 @@
+{
+ "signatures": {
+  "tokens_matched": 775,
+  "buys_matched": 65817,
+  "creator_sells": 273,
+  "creator_sell_sigs_found": 273
+ },
+ "sigs_aligned_with_launch_buys": true,
+ "read_tokens": 775,
+ "read_tokens_with_buys": 712,
+ "read_tokens_with_all_sigs": 712,
+ "read_tokens_with_median_sig": 712,
+ "read_tokens_with_first_sig": 775,
+ "read_tokens_with_creator_sell_sig": 273,
+ "buyer_rows": 54365,
+ "wallets_written": 225787,
+ "wallets_rich": 27490,
+ "wallets_k_ge_min": 217165,
+ "wallets_total": 787564,
+ "strings_masked": 1040,
+ "tokens_masked": 1555,
+ "token_static_bytes": 13981098,
+ "token_static_max": 171509,
+ "wallet_static_bytes": 9613894,
+ "wallet_static_max": 29656,
+ "wallet_meta_bytes": 58031,
+ "total_bytes": 23594992,
+ "shards": 256,
+ "min_k": 2,
+ "data_version": "1796772013-1796772013-1796772013-1796772013-1796772757-1796774042"
+}

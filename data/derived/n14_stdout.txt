@@ -1,0 +1,36 @@
+[n14_holdout] start
+{
+ "rule": {
+  "group_A_min_pool_wallets_in_top_lists": 5,
+  "n": 100
+ },
+ "candidates_A": 5777,
+ "A": {
+  "tokens": 100,
+  "read": 100,
+  "with_buyers": 99,
+  "median_buyers": 124.0,
+  "median_pool_buyers": 103.0,
+  "share_tokens_5plus_pool_buyers": 0.97,
+  "median_pool_share_of_buyers": 0.8468468468468469,
+  "median_share_buys_under_1usd": 0.9306930693069307,
+  "median_share_sub_cent": 0.04954954954954955,
+  "not_read": {}
+ },
+ "B": {
+  "tokens": 100,
+  "read": 97,
+  "with_buyers": 82,
+  "median_buyers": 7.0,
+  "median_pool_buyers": 0.0,
+  "share_tokens_5plus_pool_buyers": 0.0,
+  "median_pool_share_of_buyers": 0.0,
+  "median_share_buys_under_1usd": 0.10185185185185185,
+  "median_share_sub_cent": 0.0,
+  "not_read": {
+   "too_large": 3
+  }
+ },
+ "rpc_ledger_lookup": 1180
+}
+[n14_holdout] done in 307.7 s, peak 581.1 MB

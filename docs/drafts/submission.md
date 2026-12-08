@@ -16,7 +16,7 @@ observed for one token, with the evidence one click away.
 - Open the map: 136 cores (groups of tokens tied together by the same wallets) over 50,000 tokens. Each
   core shows its launch badge ("launch pattern confirmed", "not confirmed", "not checked"), the numbers behind it, its
   wallet pool and its family.
-- Download the wallet pools (5,139 distinct wallets) with a data dictionary.
+- Download the wallet pools (10,450 distinct wallets) with a data dictionary.
 - Read the methods page: how the map, the pools and the badge were made, and what did and did not hold up.
 
 **How CoinGecko is used.** The pool listing (megafilter) gave the sample of 50,000 Solana pools; top traders
@@ -27,14 +27,17 @@ turned up a finding: of 27,586 tokens with a positive saved 24-hour volume, 19,1
 the 1 Dec daily candle.
 
 **How Solana is used.** CoinGecko's trades cover only the last 24 hours, so launches were read from the chain: every
-transaction of 260 sampled tokens' mints and pools, the first 60 seconds of each, the creator's first
-sell, and where buyers got their first SOL (67,846 RPC calls). The live check reads any token's first minute in a
+transaction of 775 sampled tokens' mints and pools, the first 60 seconds of each, the creator's first
+sell, and where buyers got their first SOL (73,129 RPC calls). The live check reads any token's first minute in a
 few calls with an ascending-order RPC method.
 
 **Method and limits.** Tokens are linked when 3 or more of the same wallets appear in both tokens' top-trader or
 top-holder lists, after removing 361 hub wallets; cores are groups that stay together in 8 of 10 community-detection
 runs. A core's launch badge reads "launch pattern confirmed" when at least 25% of its first-minute buyers return across
-its read launches and its median first-minute buy is under $1 (5 cores). Limits: the listing returns
+its read launches and its median first-minute buy is under $1 (9 cores). A held-out check on tokens
+never read before: tokens whose top lists hold 5 or more pool wallets had a median of {holdout_A_pool_buyers} pool
+wallets among {holdout_A_buyers} first-minute buyers; tokens created at the same time with no pool wallet in their lists
+had {holdout_B_pool_buyers}. A one-day census of new pools: 0.7% of launches whose first minute could be read had 20 or more first-minute buys under one cent, and 0.0% of those had 5 or more first-minute buyers from one known wallet pool. Limits: the listing returns
 only pools that traded recently, so long-dead tokens are missing; wallet lists are top lists at the pull, not every
 wallet; launches were read only for tokens with 2,000 or fewer transactions. An out-of-time test found that belonging
 to a group does not predict how a token ends: 84% of newer tokens matched an older group and
