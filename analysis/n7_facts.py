@@ -1,0 +1,214 @@
+"""Number registry for the site: every number the site states in text comes from web/lib/facts.json.
+
+Each fact is recomputed from data/derived (parquet tables where possible, otherwise the summary JSON a step saved in
+data/derived), formatted once, and located in the report it comes from (file:line where that exact text appears).
+  python -I analysis/n7_facts.py           rebuild web/lib/facts.json
+  python -I analysis/n7_facts.py --check   recompute every fact and compare with web/lib/facts.json and its report line;
+                                           exit 1 on any mismatch (used by `npm run verify`)
+No API or RPC calls.
+"""
+import json
+import math
+import pathlib
+import re
+import sys
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import common as C  # noqa: E402
+
+ROOT = C.ROOT
+OUT = ROOT / "web" / "lib" / "facts.json"
+D = C.DER
+CUTOFF_30D = pd.Timestamp("2026-11-02", tz="UTC")
+
+
+def J(name):
+    return json.loads((D / name).read_text(encoding="utf-8"))
+
+
+# ---------- formatting (one rule for the whole site; see the number-formatting notes in web/README.md)
+def fint(x):
+    return f"{int(round(x)):,}"
+
+
+def fpct(x, d=1):
+    return f"{100 * x:.{d}f}%"
+
+
+def fusd(x):
+    if abs(x) >= 1000:
+        return f"${x:,.0f}"
+    if abs(x) >= 1:
+        return f"${x:,.2f}"
+    d = max(2, -math.floor(math.log10(abs(x))) + 1)
+    return f"${x:.{d}f}"
+
+
+def fsigned_usd(x):
+    return ("-" if x < 0 else "+") + fusd(abs(x))
+
+
+def fdec(x, d=2):
+    return f"{x:.{d}f}"
+
+
+# ---------- recompute helpers (cached)
+_c = {}
+
+
+def tokens():
+    if "t" not in _c:
+        _c["t"] = pd.read_parquet(D / "tokens.parquet", columns=["token_address", "linked", "stable_core_id", "creation_time",
+                                                                 "vol24_usd", "borrowed_name"])
+    return _c["t"]
+
+
+def cores():
+    if "c" not in _c:
+        _c["c"] = pd.read_parquet(D / "cores.parquet", columns=["core_id", "tokens", "merged_into", "borrowed_name_count"])
+    return _c["c"]
+
+
+def activity():
+    if "a" not in _c:
+        _c["a"] = pd.read_parquet(D / "activity.parquet", columns=["token_address", "last_trade_day", "last_trade_day_volume_usd"])
+    return _c["a"]
+
+
+def in30():
+    return pd.to_datetime(tokens()["creation_time"], utc=True) >= CUTOFF_30D
+
+
+def nov25():
+    a = activity()
+    return a[a["last_trade_day"].astype(str).str[:10] == "2026-11-25"]
+
+
+def oot():
+    if "o" not in _c:
+        _c["o"] = pd.read_parquet(D / "oot" / "test_tokens.parquet")
+    return _c["o"]
+
+
+def launch():
+    if "l" not in _c:
+        _c["l"] = pd.read_parquet(D / "launch_cores.parquet")
+    return _c["l"]
+
+
+def lrow(c):
+    l = launch()
+    return l[l["core_id"] == c].iloc[0]
+
+
+def band_overall(measure):
+    return J("oot/proof3.json")["wallet_count_bands"]["overall_band_and_age_adjusted"][measure]["diff"]
+
+
+# key: (recompute, formatter, source report, regex the source line must also match[, formatter of the report form])
+FACTS = {
+    "dataset_tokens": (lambda: len(tokens()), fint, "research/mapproof.md", r"Solana pools created 7 to 90 days"),
+    "tokens_30d": (lambda: int(in30().sum()), fint, "research/mapproof.md", r"tokens in view"),
+    "cores": (lambda: int(cores()["merged_into"].isna().sum()), fint, "research/mapproof.md", r"cores with 0 tokens in view"),
+    "cores_zero_30d": (lambda: int((~cores().loc[cores()["merged_into"].isna(), "core_id"].isin(
+        tokens()[in30()]["stable_core_id"].dropna().astype(int))).sum()), fint, "research/mapproof.md", r"cores with 0 tokens in view"),
+    "linked_tokens": (lambda: int(tokens()["linked"].sum()), fint, "research/mapproof.md", r"linked tokens"),
+    "hubs": (lambda: int(np.load(D / "hubs_v2.npy").sum()), fint, "research/maprefine.md", r"Hubs \(v2\)"),
+    "links": (lambda: int(len(np.load(D / "links_v2.npz")["i"])), fint, "research/maprefine.md", r"^\| 500 \|"),
+    "ari_500_250": (lambda: [p for p in J("sens.json")["pairs"] if (p["a"], p["b"]) == (500, 250)][0]["ari_on_those"],
+                    lambda x: fdec(x, 4), "research/maprefine.md", r"500 vs 250"),
+    "ari_500_1000": (lambda: [p for p in J("sens.json")["pairs"] if (p["a"], p["b"]) == (500, 1000)][0]["ari_on_those"],
+                     lambda x: fdec(x, 4), "research/maprefine.md", r"500 vs 1000"),
+    "nov25_tokens": (lambda: len(nov25()), fint, "research/mapfix.md", r"last trading day"),
+    "nov25_median_usd": (lambda: float(nov25()["last_trade_day_volume_usd"].median()), lambda x: f"${x:.2f}", "research/mapfix.md", r"last trading day"),
+    "vol24_positive": (lambda: int((tokens()["vol24_usd"] > 0).sum()), fint, "research/mapfix.md", r"vol24|24h"),
+    "vol24_stale": (lambda: J("f1b.json")["vol24_vs_dec1_candle"]["vol24_gt0_and_dec1_eq0"], fint, "research/mapfix.md", r"no volume on 2026-12-01"),
+    "borrowed_tokens": (lambda: int(tokens()["borrowed_name"].fillna(False).astype(bool).sum()), fint, "research/mapfix.md", r"Flagged"),
+    "borrowed_core": (lambda: int(cores().sort_values(["borrowed_name_count", "core_id"], ascending=[False, True])
+                                  .query("core_id != 1")["core_id"].iloc[0]), fint, "research/mapfix.md", r"Per core \(cores with 20\+"),
+    "borrowed_core_count": (lambda: int(cores().set_index("core_id").loc[12, "borrowed_name_count"]), fint, "research/mapfix.md", r"Per core"),
+    "related_pairs": (lambda: J("proof2.json")["pairs_above_p99"], fint, "research/mapproof.md", r"above their own shuffled 99th"),
+    "related_pairs_chance": (lambda: J("proof2.json")["shuffled_pairs_above_p99_mean"], lambda x: f"{x:.1f}", "research/mapproof.md", r"above their own shuffled 99th"),
+    "oot_test_tokens": (lambda: int(len(oot())), fint, "research/mapproof.md", r"^\| Test tokens"),
+    "oot_matched": (lambda: int((oot()["matched"] == "matched").sum()), fint, "research/mapproof.md", r"Matched"),
+    "oot_matched_share": (lambda: float((oot()["matched"] == "matched").mean()), fpct, "research/mapproof.md", r"Matched"),
+    "oot_matched_share_round": (lambda: float((oot()["matched"] == "matched").mean()), lambda x: fpct(x, 0), "research/mapproof.md", r"Matched", fpct),
+    "oot_band_days": (lambda: band_overall("days_1usd"), lambda x: ("+" if x >= 0 else "") + f"{x:.2f}", "research/mapproof.md", r"all bands"),
+    "oot_band_vol24": (lambda: band_overall("vol_first_24h"), fsigned_usd, "research/mapproof.md", r"all bands"),
+    "oot_band_lifetime": (lambda: band_overall("vol_lifetime"), fsigned_usd, "research/mapproof.md", r"all bands"),
+    "nov25_chain_wallets": (lambda: J("proof1.json")["totals"]["nov25_distinct_wallets_total"], fint, "research/mapproof.md", r"Distinct wallets with 2026-11-25"),
+    "nov25_chain_trades": (lambda: J("proof1.json")["totals"]["nov25_trades_total"], fint, "research/mapproof.md", r"Distinct wallets with 2026-11-25"),
+    "age_80_90_tokens": (lambda: int(((pd.Timestamp("2026-12-02 00:19:41", tz="UTC") - pd.to_datetime(tokens()["creation_time"], utc=True))
+                                      .dt.total_seconds() / 86400).between(80, 90, inclusive="left").sum()), fint,
+                         "research/review-2026-12-05-fix-round.md", r"80 to 90 days old"),
+    "launch_cores_read": (lambda: int((launch()["tokens_read"] > 0).sum()), fint, "research/launchmap.md", r"Cores with tokens read"),
+    "launch_tokens_read": (lambda: int(launch()["tokens_read"].sum()), fint, "research/launchmap.md", r"Tokens read"),
+    "launch_skipped": (lambda: int(launch()["skipped_over_2000"].fillna(0).sum()), fint, "research/launchmap.md", r"skipped"),
+    "launch_confirmed": (lambda: int((launch()["launch_badge"] == "confirmed").sum()), fint, "research/launchmap.md", r"Confirmed:"),
+    "launch_not_confirmed": (lambda: int((launch()["launch_badge"] == "not confirmed").sum()), fint, "research/launchmap.md", r"not confirmed:"),
+    "launch_not_checked": (lambda: int((launch()["launch_badge"] == "not checked").sum()), fint, "research/launchmap.md", r"not checked:"),
+    "launch_confirmed_median_buy": (lambda: J("n2.json")["confirmed_pooled_median_buy_usd"], fusd, "research/launchmap.md", r"pooled"),
+    "core1_median_buy": (lambda: float(lrow(1)["median_buy_usd"]), fusd, "research/launchmap.md", r"^\| 1 \|"),
+    "core1_share_under_1usd": (lambda: float(lrow(1)["share_buys_under_1usd"]), fpct, "research/launchmap.md", r"^\| 1 \|"),
+    "core1_share_recurring": (lambda: float(lrow(1)["share_buyers_recurring"]), fpct, "research/launchmap.md", r"^\| 1 \|"),
+    "core1_tokens_read": (lambda: int(lrow(1)["tokens_read"]), fint, "research/launchmap.md", r"^\| 1 \|"),
+    "rpc_calls": (lambda: J("rpc_calls.json")["calls"], fint, "research/launchmap.md", r"Solana RPC ledger"),
+    "families": (lambda: J("n3.json")["families"], fint, "research/launchmap.md", r"^Families:"),
+    "families_cores": (lambda: J("n3.json")["cores_in_families"], fint, "research/launchmap.md", r"^Families:"),
+    "families_tokens": (lambda: J("n3.json")["tokens_in_families"], fint, "research/launchmap.md", r"^Families:"),
+}
+
+
+def locate(path, text, pattern):
+    lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
+    for i, line in enumerate(lines, 1):
+        if text in line and (not pattern or re.search(pattern, line)):
+            return f"{path}:{i}"
+    return None
+
+
+def build():
+    out = {}
+    for k, spec in FACTS.items():
+        fn, fmt, src, pat = spec[:4]
+        src_fmt = spec[4] if len(spec) > 4 else fmt   # a rounded display can be located by its report form
+        v = fn()
+        v = v.item() if hasattr(v, "item") else v
+        t = fmt(v)
+        out[k] = {"value": v, "text": t, "source": locate(src, src_fmt(v), pat) or f"{src}:NOT FOUND"}
+    return out
+
+
+def main():
+    new = build()
+    if "--check" in sys.argv:
+        old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+        bad = 0
+        for k, v in new.items():
+            o = old.get(k)
+            problems = []
+            if o is None:
+                problems.append("missing from facts.json")
+            elif o["text"] != v["text"]:
+                problems.append(f"facts.json says {o['text']}, data gives {v['text']}")
+            if v["source"].endswith("NOT FOUND"):
+                problems.append(f"text {v['text']} not found in {v['source'].split(':')[0]}")
+            if problems:
+                bad += 1
+                print(f"FAIL {k}: " + "; ".join(problems))
+        for k in set(old) - set(new):
+            bad += 1
+            print(f"FAIL {k}: in facts.json but no longer computed")
+        print(f"facts check: {len(new)} facts, {bad} failing")
+        return 1 if bad else 0
+    OUT.write_text(json.dumps(new, indent=1) + "\n", encoding="utf-8")
+    nf = [k for k, v in new.items() if v["source"].endswith("NOT FOUND")]
+    print(f"wrote {OUT}: {len(new)} facts; source not found for {len(nf)}: {nf}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

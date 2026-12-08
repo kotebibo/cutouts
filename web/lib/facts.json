@@ -1,0 +1,217 @@
+{
+ "dataset_tokens": {
+  "value": 50000,
+  "text": "50,000",
+  "source": "research/mapproof.md:1075"
+ },
+ "tokens_30d": {
+  "value": 22166,
+  "text": "22,166",
+  "source": "research/mapproof.md:1079"
+ },
+ "cores": {
+  "value": 136,
+  "text": "136",
+  "source": "research/mapproof.md:1082"
+ },
+ "cores_zero_30d": {
+  "value": 40,
+  "text": "40",
+  "source": "research/mapproof.md:1082"
+ },
+ "linked_tokens": {
+  "value": 43647,
+  "text": "43,647",
+  "source": "research/mapproof.md:1080"
+ },
+ "hubs": {
+  "value": 361,
+  "text": "361",
+  "source": "research/maprefine.md:38"
+ },
+ "links": {
+  "value": 3901325,
+  "text": "3,901,325",
+  "source": "research/maprefine.md:752"
+ },
+ "ari_500_250": {
+  "value": 0.8848,
+  "text": "0.8848",
+  "source": "research/maprefine.md:763"
+ },
+ "ari_500_1000": {
+  "value": 0.8734,
+  "text": "0.8734",
+  "source": "research/maprefine.md:764"
+ },
+ "nov25_tokens": {
+  "value": 22499,
+  "text": "22,499",
+  "source": "research/mapfix.md:43"
+ },
+ "nov25_median_usd": {
+  "value": 0.027539730593341187,
+  "text": "$0.03",
+  "source": "research/mapfix.md:45"
+ },
+ "vol24_positive": {
+  "value": 27586,
+  "text": "27,586",
+  "source": "research/mapfix.md:52"
+ },
+ "vol24_stale": {
+  "value": 19196,
+  "text": "19,196",
+  "source": "research/mapfix.md:53"
+ },
+ "borrowed_tokens": {
+  "value": 4297,
+  "text": "4,297",
+  "source": "research/mapfix.md:73"
+ },
+ "borrowed_core": {
+  "value": 12,
+  "text": "12",
+  "source": "research/mapfix.md:78"
+ },
+ "borrowed_core_count": {
+  "value": 417,
+  "text": "417",
+  "source": "research/mapfix.md:78"
+ },
+ "related_pairs": {
+  "value": 251,
+  "text": "251",
+  "source": "research/mapproof.md:476"
+ },
+ "related_pairs_chance": {
+  "value": 20.2,
+  "text": "20.2",
+  "source": "research/mapproof.md:476"
+ },
+ "oot_test_tokens": {
+  "value": 22166,
+  "text": "22,166",
+  "source": "research/mapproof.md:774"
+ },
+ "oot_matched": {
+  "value": 18627,
+  "text": "18,627",
+  "source": "research/mapproof.md:776"
+ },
+ "oot_matched_share": {
+  "value": 0.8403410628891095,
+  "text": "84.0%",
+  "source": "research/mapproof.md:776"
+ },
+ "oot_matched_share_round": {
+  "value": 0.8403410628891095,
+  "text": "84%",
+  "source": "research/mapproof.md:776"
+ },
+ "oot_band_days": {
+  "value": 1.3920526687044439,
+  "text": "+1.39",
+  "source": "research/mapproof.md:1005"
+ },
+ "oot_band_vol24": {
+  "value": -31850.60423001564,
+  "text": "-$31,851",
+  "source": "research/mapproof.md:1025"
+ },
+ "oot_band_lifetime": {
+  "value": -82690.42056552238,
+  "text": "-$82,690",
+  "source": "research/mapproof.md:1035"
+ },
+ "nov25_chain_wallets": {
+  "value": 86,
+  "text": "86",
+  "source": "research/mapproof.md:240"
+ },
+ "nov25_chain_trades": {
+  "value": 390,
+  "text": "390",
+  "source": "research/mapproof.md:240"
+ },
+ "age_80_90_tokens": {
+  "value": 14610,
+  "text": "14,610",
+  "source": "research/review-2026-12-05-fix-round.md:10"
+ },
+ "launch_cores_read": {
+  "value": 35,
+  "text": "35",
+  "source": "research/launchmap.md:9"
+ },
+ "launch_tokens_read": {
+  "value": 240,
+  "text": "240",
+  "source": "research/launchmap.md:9"
+ },
+ "launch_skipped": {
+  "value": 393,
+  "text": "393",
+  "source": "research/launchmap.md:9"
+ },
+ "launch_confirmed": {
+  "value": 5,
+  "text": "5",
+  "source": "research/launchmap.md:11"
+ },
+ "launch_not_confirmed": {
+  "value": 30,
+  "text": "30",
+  "source": "research/launchmap.md:11"
+ },
+ "launch_not_checked": {
+  "value": 101,
+  "text": "101",
+  "source": "research/launchmap.md:11"
+ },
+ "launch_confirmed_median_buy": {
+  "value": 0.07272577324113685,
+  "text": "$0.073",
+  "source": "research/launchmap.md:13"
+ },
+ "core1_median_buy": {
+  "value": 30.823938573257323,
+  "text": "$30.82",
+  "source": "research/launchmap.md:17"
+ },
+ "core1_share_under_1usd": {
+  "value": 0.1172465960665658,
+  "text": "11.7%",
+  "source": "research/launchmap.md:17"
+ },
+ "core1_share_recurring": {
+  "value": 0.06986027944111776,
+  "text": "7.0%",
+  "source": "research/launchmap.md:17"
+ },
+ "core1_tokens_read": {
+  "value": 60,
+  "text": "60",
+  "source": "research/launchmap.md:17"
+ },
+ "rpc_calls": {
+  "value": 54872,
+  "text": "54,872",
+  "source": "research/launchmap.md:NOT FOUND"
+ },
+ "families": {
+  "value": 5,
+  "text": "5",
+  "source": "research/launchmap.md:61"
+ },
+ "families_cores": {
+  "value": 64,
+  "text": "64",
+  "source": "research/launchmap.md:61"
+ },
+ "families_tokens": {
+  "value": 35022,
+  "text": "35,022",
+  "source": "research/launchmap.md:61"
+ }
+}
