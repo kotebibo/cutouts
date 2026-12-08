@@ -3,6 +3,8 @@
 Status: todo, running, done, failed, skipped. One line of result each. Resume from the first task that is not done.
 Site name: Token Map (no other name given).
 
+FRAMING (01:45, from the owner): the product is a check for bought crowds, with the map as its evidence. Vocabulary: wallet pool, pool wallets, sub-cent buys. Never say a crowd was bought about a specific token; say what was observed. "Holder and buy counts can be bought" allowed on landing and methods only. Task 4's card is replaced by B; Task 5's order by C.
+
 | # | Task | Status | Result |
 |---|---|---|---|
 | 0 | Setup: checklist, git init, .gitignore, pre-commit key scan | done | git repo (main), .gitignore covers .env*, data/raw, venvs, research/**/raw; pre-commit hook runs analysis/keyscan.py (307 files, 0 secrets at baseline) |
@@ -18,6 +20,12 @@ Site name: Token Map (no other name given).
 | 10 | Judge review loop (up to 3 rounds) | todo | |
 | 11 | Drafts in docs/drafts/ | todo | |
 | 12 | Fee comparison check | done | cut: no batch of tokens launched 27 Nov-2 Dec exists (re-test windows are 28 Oct, 3 Oct, 11 Sep; sample ends at tokens created 25 Nov); site/drafts to be checked for mentions |
+| A | Framing: wallet pools of confirmed cores (linking wallets, seen buying at launch or not yet), CSV + dictionary | running | n2_launch_cores.py writes wallet_pools.csv/.parquet + dictionary; first pass 5,328 pool wallets in 5 cores, 2,672 seen at launch; recompute when task 1 ends |
+| B | Framing: lookup card (first minute, pool wallets, top lists, name check, sellable liquidity, last $1 day; trades endpoint for tokens under 24 h; timeline strip vs a typical core 1 launch) | running | lookup agent redirected 01:45 |
+| C | Framing: landing order lookup box (3 examples) -> chart -> map | running | UI agent redirected 01:45 (placeholder slot); main session wires LookupBox in |
+| D | Framing: does the pattern match holder and buy bots? SOL buy sizes and fixed tiny values; pool wallet age at first buy; share of pool wallets that ever sold | todo | |
+| E | Framing: one-day census (last; probe 50 pools first; 10,000 CoinGecko calls) | todo | |
+| F | Framing: rewrite drafts and judge review | todo | (tasks 10 and 11 follow the new framing) |
 | 13 | NIGHT-REPORT.md, then Tasks 9 and 10 once more if time remains | todo | |
 
 ## Skills plan (added at the owner's request, 01:05)
