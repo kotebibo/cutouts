@@ -7,7 +7,8 @@ The creator's first sell is then searched for the corrected creator: first in th
 otherwise in the creator's own history after launch with one ascending-order call (getTransactionsForAddress,
 transactionDetails "signatures", sortOrder "asc", filters blockTime >= t0, limit 1000), intersected with the token's
 saved history, reading those transactions in order until a sell (at most 40). Tokens whose saved creator was already
-right keep their saved result.
+right keep their saved result; tokens read after 02:20 (creator_sell_path "deferred_to_creator_fix") are
+always searched here.
 RPC ledger data/derived/rpc_calls_creator.json (cap 6,000), 2 calls/s. Cached per token in data/raw/rpc/creator_fix/.
 Writes data/derived/creator_fix.json: token -> {creator, saved_creator, changed, sell_delay_s, sell_path}.
 """
@@ -76,13 +77,14 @@ def main():
         c = Q.jload(CF / f"{a}.json")
         if c is None:
             true = init_payer(a, rec) or rec.get("creator")
-            if true == rec.get("creator"):
+            if true == rec.get("creator") and rec.get("creator_sell_path") != "deferred_to_creator_fix":
                 s = rec.get("creator_sell")
                 c = {"creator": true, "saved_creator": rec.get("creator"), "changed": False,
                      "sell_delay_s": s["delay_s"] if s else None, "sell_path": rec.get("creator_sell_path")}
             else:
                 d, path = first_sell(cl, a, rec, true)
-                c = {"creator": true, "saved_creator": rec.get("creator"), "changed": True, "sell_delay_s": d, "sell_path": path}
+                c = {"creator": true, "saved_creator": rec.get("creator"), "changed": true != rec.get("creator"), "sell_delay_s": d,
+                     "sell_path": path}
             Q.jsave(CF / f"{a}.json", c)
         out[a] = c
         changed += c["changed"]

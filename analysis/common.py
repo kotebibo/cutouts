@@ -11,7 +11,7 @@ import time
 
 import psutil
 
-ROOT = pathlib.Path(r"D:\gecko")
+ROOT = pathlib.Path(__file__).resolve().parents[1]   # repository root (was a fixed D:\gecko path)
 RAW = ROOT / "data" / "raw"
 DER = ROOT / "data" / "derived"
 REPORT = ROOT / "research" / "mapfull.md"

@@ -42,6 +42,36 @@ def log(msg):
         f.write(f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M:%S} UTC  {msg}\n")
 
 
+DEFER_CREATOR_SELL = True   # from 02:20: the creator's first sell is found by n13_creator_fix.py (corrected creator)
+
+
+def prefetch(cl, mint, first60, t0):
+    """Fetch the first-minute transactions in batches of up to 100 with the ascending-order method on the mint, saving
+    exactly those in first60 (same jsonParsed transactions as getTransaction). Signatures not returned (transactions that
+    do not reference the mint) are left for getTransaction. Added at 02:20 to cut calls; the transaction set is unchanged."""
+    need = {s for s in first60 if not (Q.RAW / "tx" / f"{s}.json").exists()}
+    if len(need) < 4:
+        return
+    token = None
+    for _ in range(25):
+        o = {"transactionDetails": "full", "sortOrder": "asc", "limit": 100, "encoding": "jsonParsed",
+             "maxSupportedTransactionVersion": 1, "filters": {"blockTime": {"gte": t0, "lte": t0 + 60}, "status": "succeeded"}}
+        if token:
+            o["paginationToken"] = token
+        res = cl.call("getTransactionsForAddress", [mint, o])
+        if isinstance(res, R.Err) or not isinstance(res, dict):
+            return
+        data = res.get("data") or []
+        for t in data:
+            sig = (((t.get("transaction") or {}).get("signatures")) or [None])[0]
+            if sig in need:
+                Q.jsave(Q.RAW / "tx" / f"{sig}.json", {"tx": t})
+                need.discard(sig)
+        token = res.get("paginationToken")
+        if not token or not data or not need:
+            return
+
+
 def process_token(cl, a, pools):
     """q1_fetch.process_token without reading 2026-11-25 transactions."""
     p = Q.RAW / "token" / f"{a}.json"
@@ -73,12 +103,13 @@ def process_token(cl, a, pools):
     t0 = allx[0]["t"]
     first60 = [x["s"] for x in ok if x["t"] <= t0 + 60]
     nov25 = [x["s"] for x in ok if Q.D25 <= x["t"] < Q.D25 + 86400]
+    prefetch(cl, a, first60, t0)
     for s in first60:
         Q.get_tx(cl, s)
     creator = P.fee_payer(Q.get_tx(cl, ok[0]["s"]))
     sell, path, read = None, None, 0
     okset = {x["s"]: x["t"] for x in ok}
-    if creator:
+    if creator and not DEFER_CREATOR_SELL:
         cs = Q.sig_list(cl, creator, f"creator_{a}", max_total=5000, max_pages=5, until=allx[0]["s"])
         if "error" not in cs:
             inter = sorted((x for x in cs["sigs"] if x["s"] in okset and not x["e"]), key=lambda x: (x["t"], x["s"]))
@@ -101,6 +132,8 @@ def process_token(cl, a, pools):
                             break
                     if sell:
                         break
+    if DEFER_CREATOR_SELL:
+        path = "deferred_to_creator_fix"
     rec = {"token": a, "status": "ok", "counts": counts, "union": len(union), "n_ok": len(ok), "t0": t0,
            "first_sig": allx[0]["s"], "creator": creator, "first60": first60, "nov25": nov25, "nov25_read": False,
            "creator_sell": sell, "creator_sell_path": path, "creator_txs_read": read}
@@ -122,7 +155,15 @@ def plan():
                 picked += v["picked"]
                 tried += v["picked"] + v["skipped_over_2000"] + v["errors"]
         # tokens read in the proof round beyond a quota (batches can overshoot) are reused too
-        extra = [a for a in members if a not in set(tried) and (Q.jload(Q.RAW / "token" / f"{a}.json") or {}).get("status") == "ok"]
+        # only proof-round overshoot (records with 2026-11-25 reads, i.e. without "nov25_read") goes first; tokens read
+        # tonight keep their random position, so a restart replays the same walk with the same skip counts
+        extra = []
+        for a in members:
+            if a in set(tried):
+                continue
+            r = Q.jload(Q.RAW / "token" / f"{a}.json") or {}
+            if r.get("status") == "ok" and "nov25_read" not in r:
+                extra.append(a)
         rest = sorted(set(members) - set(tried) - set(extra))
         random.Random(7000 + c).shuffle(rest)
         order = list(dict.fromkeys(picked + tried + extra + rest))

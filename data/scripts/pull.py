@@ -27,7 +27,7 @@ import time
 
 import requests
 
-ROOT = pathlib.Path(r"D:\gecko")
+ROOT = pathlib.Path(__file__).resolve().parents[2]   # repository root (was a fixed D:\gecko path)
 RAW = ROOT / "data" / "raw"
 REPORT = ROOT / "research" / "mappull.md"
 OLD = ROOT / "research" / "maptest" / "raw"
