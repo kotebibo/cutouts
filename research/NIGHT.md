@@ -15,7 +15,7 @@ FRAMING (01:45, from the owner): the product is a check for bought crowds, with 
 | 5 | Landing page (two sentences, chart, three start-here links, one line) | done (replaced by C) | landing band: lookup slot, two sentences, line, chart (confirmed vs core 1), start-here links (3, 12, 1) |
 | 6 | Methods page, linked from every page | done | /methods with all sections, required sentence + clarifying line, bot rows, linked from header on every page |
 | 7 | Numbers audit script, npm run verify | done (final run at end) | analysis/n8_verify.py via npm run verify: facts, data rebuild, launch rows, page numbers; research/numbers-audit.md; only the moving RPC count fails until the chain read ends |
-| 8 | README and reproducibility, clean-copy test | running | README + .env.example written; clean clone in readme-test/repo following the README |
+| 8 | README and reproducibility, clean-copy test | done | README + .env.example; clean clone (readme-test/repo) followed step by step: found and fixed a missing psutil and a fixed D:\gecko root; verify then fails only on the RPC count until the final commit |
 | 9 | Quality loop (up to 5 rounds) | running | QA agent rounds (lint setup, headless flows, screenshots research/screens/round-N, research/qa-round-N.md) |
 | 10 | Judge review loop (up to 3 rounds) | todo | |
 | 11 | Drafts in docs/drafts/ | todo | |
