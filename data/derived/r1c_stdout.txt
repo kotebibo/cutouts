@@ -1,0 +1,27 @@
+[r1c_rebuild] start
+  links 3,901,325 peak 901.1 MB
+  louvain seed 0: Q=0.94526 peak 1024.7 MB
+  louvain seed 1: Q=0.94525 peak 1026.0 MB
+  louvain seed 2: Q=0.94520 peak 1026.0 MB
+  louvain seed 3: Q=0.94524 peak 1026.5 MB
+  louvain seed 4: Q=0.94524 peak 1026.9 MB
+  louvain seed 5: Q=0.94527 peak 1027.0 MB
+  louvain seed 6: Q=0.94523 peak 1027.6 MB
+  louvain seed 7: Q=0.94524 peak 1027.6 MB
+  louvain seed 8: Q=0.94522 peak 1027.9 MB
+  louvain seed 9: Q=0.94527 peak 1028.0 MB
+{
+ "links": 3901325,
+ "links_v1": 3806588,
+ "tokens_without_link": 6353,
+ "best_run_seed": 9,
+ "pairwise_ari_10_runs": {
+  "mean": 0.9896,
+  "min": 0.982
+ }
+}
+stable {'groups_2plus': 343, 'groups_2_to_4': 206, 'cores_5plus': 137, 'tokens_in_cores_5plus': 43149, 'share_all_tokens_in_cores_5plus': 0.863, 'best_run_tokens_in_5plus_community': 43174, 'of_those_in_core_5plus': 43149, 'share_in_core_5plus': 0.9994} [20063, 1707, 1689, 1646, 1505, 1095, 723, 700, 521, 505, 495, 493, 489, 487, 476, 417, 409, 375, 371, 363, 356, 297, 291, 262, 257, 242, 227, 226, 225, 225]
+comparison {'cores_5plus_v1': 132, 'cores_5plus_v2': 137, 'tokens_in_cores_v1': 43177, 'tokens_in_cores_v2': 43149, 'share_in_cores_v1': 0.8635, 'share_in_cores_v2': 0.863, 'largest_30_v1': [20280, 1690, 1679, 1508, 1333, 1259, 877, 700, 521, 519, 495, 491, 487, 485, 477, 466, 417, 417, 410, 406, 357, 319, 297, 291, 266, 263, 257, 231, 226, 225], 'largest_30_v2': [20063, 1707, 1689, 1646, 1505, 1095, 723, 700, 521, 505, 495, 493, 489, 487, 476, 417, 409, 375, 371, 363, 356, 297, 291, 262, 257, 242, 227, 226, 225, 225], 'ari_core_assignment_v1_v2_tokens_in_a_core_either': 0.9794, 'ari_best_run_v1_v2': 0.9802}
+hub groups [(1, 191, 24143, 16921), (2, 140, 29723, 25687), (3, 30, 10391, 3296)] none 4096
+[r1c_rebuild] done in 72.8 s, peak 1028.0 MB
+exit 0

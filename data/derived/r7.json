@@ -1,0 +1,543 @@
+{
+ "cap": 8000,
+ "ledger": "token_info_calls_refine2.json",
+ "calls_ledger_total": 6498,
+ "planned": 6491,
+ "statuses": {
+  "200": 6490,
+  "no_response_or_cap": 1
+ },
+ "api_seconds": 1068.8,
+ "order": "ascending core size; whole cores only",
+ "planned_cores": [
+  28,
+  27,
+  26,
+  25,
+  24,
+  23,
+  22,
+  21,
+  20,
+  19,
+  18,
+  17,
+  16,
+  15,
+  14,
+  13,
+  12,
+  11,
+  10,
+  9
+ ],
+ "skipped_cores": [],
+ "cores": [
+  {
+   "core": 9,
+   "tokens": 521,
+   "uncached_before": 467,
+   "before": {
+    "token_info_tokens": 54,
+    "token_info_coverage": 0.1036,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 54,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0556,
+    "top_dev_tokens": 1,
+    "label": "pumpswap 100%, 100% still trading, 32% names reused, median age 85 d, dev data for 10%, top-20 wallets 100% inside"
+   },
+   "after": {
+    "token_info_tokens": 521,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 492,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0269,
+    "top_dev_tokens": 6,
+    "label": "pumpswap 100%, 100% still trading, 32% names reused, median age 85 d, 492 devs, top 3 launched 3%, top-20 wallets 100% inside"
+   }
+  },
+  {
+   "core": 10,
+   "tokens": 505,
+   "uncached_before": 439,
+   "before": {
+    "token_info_tokens": 66,
+    "token_info_coverage": 0.1307,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 59,
+    "share_with_dev_address": 0.9848,
+    "top3_dev_share": 0.1212,
+    "top_dev_tokens": 4,
+    "label": "pumpswap 94%, 89% still trading, 25% names reused, median age 86 d, dev data for 13%, top-20 wallets 68% inside"
+   },
+   "after": {
+    "token_info_tokens": 505,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 356,
+    "share_with_dev_address": 0.9881,
+    "top3_dev_share": 0.0792,
+    "top_dev_tokens": 22,
+    "label": "pumpswap 94%, 89% still trading, 25% names reused, median age 86 d, 356 devs, top 3 launched 8%, top-20 wallets 68% inside"
+   }
+  },
+  {
+   "core": 11,
+   "tokens": 495,
+   "uncached_before": 441,
+   "before": {
+    "token_info_tokens": 54,
+    "token_info_coverage": 0.1091,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 53,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0741,
+    "top_dev_tokens": 2,
+    "label": "pumpswap 100%, 100% still trading, 29% names reused, median age 85 d, dev data for 11%, top-20 wallets 100% inside"
+   },
+   "after": {
+    "token_info_tokens": 495,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 440,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0202,
+    "top_dev_tokens": 4,
+    "label": "pumpswap 100%, 100% still trading, 29% names reused, median age 85 d, 440 devs, top 3 launched 2%, top-20 wallets 100% inside"
+   }
+  },
+  {
+   "core": 12,
+   "tokens": 493,
+   "uncached_before": 423,
+   "before": {
+    "token_info_tokens": 70,
+    "token_info_coverage": 0.142,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 0,
+    "share_with_dev_address": 0.0,
+    "top3_dev_share": 0.0,
+    "top_dev_tokens": 0,
+    "label": "raydium-clmm 100%, 99% still trading, 79% names reused, median age 56 d, dev data for 14%, top-20 wallets 99% inside"
+   },
+   "after": {
+    "token_info_tokens": 493,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 1,
+    "share_with_dev_address": 0.002,
+    "top3_dev_share": 0.002,
+    "top_dev_tokens": 1,
+    "label": "raydium-clmm 100%, 99% still trading, 79% names reused, median age 56 d, 1 devs, top 3 launched 0%, top-20 wallets 99% inside"
+   }
+  },
+  {
+   "core": 13,
+   "tokens": 489,
+   "uncached_before": 429,
+   "before": {
+    "token_info_tokens": 60,
+    "token_info_coverage": 0.1227,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 47,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.15,
+    "top_dev_tokens": 3,
+    "label": "meteora-damm-v2 64%, 90% still trading, 64% names reused, median age 30 d, dev data for 12%, top-20 wallets 100% inside"
+   },
+   "after": {
+    "token_info_tokens": 489,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 224,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0675,
+    "top_dev_tokens": 12,
+    "label": "meteora-damm-v2 64%, 90% still trading, 64% names reused, median age 30 d, 224 devs, top 3 launched 7%, top-20 wallets 100% inside"
+   }
+  },
+  {
+   "core": 14,
+   "tokens": 487,
+   "uncached_before": 430,
+   "before": {
+    "token_info_tokens": 57,
+    "token_info_coverage": 0.117,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 34,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.386,
+    "top_dev_tokens": 10,
+    "label": "meteora-damm-v2 66%, 94% still trading, 67% names reused, median age 30 d, dev data for 12%, top-20 wallets 100% inside"
+   },
+   "after": {
+    "token_info_tokens": 487,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 188,
+    "share_with_dev_address": 0.9959,
+    "top3_dev_share": 0.2485,
+    "top_dev_tokens": 46,
+    "label": "meteora-damm-v2 66%, 94% still trading, 67% names reused, median age 30 d, 188 devs, top 3 launched 25%, top-20 wallets 100% inside"
+   }
+  },
+  {
+   "core": 15,
+   "tokens": 476,
+   "uncached_before": 426,
+   "before": {
+    "token_info_tokens": 50,
+    "token_info_coverage": 0.105,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 50,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.06,
+    "top_dev_tokens": 1,
+    "label": "pumpswap 100%, 100% still trading, 42% names reused, median age 85 d, dev data for 10%, top-20 wallets 100% inside"
+   },
+   "after": {
+    "token_info_tokens": 476,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 390,
+    "share_with_dev_address": 0.9979,
+    "top3_dev_share": 0.0294,
+    "top_dev_tokens": 5,
+    "label": "pumpswap 100%, 100% still trading, 42% names reused, median age 85 d, 390 devs, top 3 launched 3%, top-20 wallets 100% inside"
+   }
+  },
+  {
+   "core": 16,
+   "tokens": 417,
+   "uncached_before": 366,
+   "before": {
+    "token_info_tokens": 51,
+    "token_info_coverage": 0.1223,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 42,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.1373,
+    "top_dev_tokens": 3,
+    "label": "pumpswap 100%, 100% still trading, 38% names reused, median age 86 d, dev data for 12%, top-20 wallets 100% inside"
+   },
+   "after": {
+    "token_info_tokens": 417,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 242,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0671,
+    "top_dev_tokens": 10,
+    "label": "pumpswap 100%, 100% still trading, 38% names reused, median age 86 d, 242 devs, top 3 launched 7%, top-20 wallets 100% inside"
+   }
+  },
+  {
+   "core": 17,
+   "tokens": 409,
+   "uncached_before": 358,
+   "before": {
+    "token_info_tokens": 51,
+    "token_info_coverage": 0.1247,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 48,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.1176,
+    "top_dev_tokens": 2,
+    "label": "pumpswap 100%, 100% still trading, 37% names reused, median age 86 d, dev data for 12%, top-20 wallets 100% inside"
+   },
+   "after": {
+    "token_info_tokens": 409,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 262,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0587,
+    "top_dev_tokens": 9,
+    "label": "pumpswap 100%, 100% still trading, 37% names reused, median age 86 d, 262 devs, top 3 launched 6%, top-20 wallets 100% inside"
+   }
+  },
+  {
+   "core": 18,
+   "tokens": 375,
+   "uncached_before": 335,
+   "before": {
+    "token_info_tokens": 40,
+    "token_info_coverage": 0.1067,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 6,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.725,
+    "top_dev_tokens": 13,
+    "label": "pumpswap 100%, 100% still trading, 57% names reused, median age 86 d, dev data for 11%, top-20 wallets 90% inside"
+   },
+   "after": {
+    "token_info_tokens": 375,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 9,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.608,
+    "top_dev_tokens": 94,
+    "label": "pumpswap 100%, 100% still trading, 57% names reused, median age 86 d, 9 devs, top 3 launched 61%, top-20 wallets 90% inside"
+   }
+  },
+  {
+   "core": 19,
+   "tokens": 371,
+   "uncached_before": 312,
+   "before": {
+    "token_info_tokens": 59,
+    "token_info_coverage": 0.159,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 59,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0508,
+    "top_dev_tokens": 1,
+    "label": "pumpswap 81%, 33% still trading, 1% names reused, median age 40 d, dev data for 16%, top-20 wallets 56% inside"
+   },
+   "after": {
+    "token_info_tokens": 371,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 358,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0189,
+    "top_dev_tokens": 3,
+    "label": "pumpswap 81%, 33% still trading, 1% names reused, median age 40 d, 358 devs, top 3 launched 2%, top-20 wallets 56% inside"
+   }
+  },
+  {
+   "core": 20,
+   "tokens": 363,
+   "uncached_before": 317,
+   "before": {
+    "token_info_tokens": 46,
+    "token_info_coverage": 0.1267,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 20,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.6304,
+    "top_dev_tokens": 16,
+    "label": "meteora-damm-v2 96%, 88% still trading, 40% names reused, median age 29 d, dev data for 13%, top-20 wallets 79% inside"
+   },
+   "after": {
+    "token_info_tokens": 363,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 196,
+    "share_with_dev_address": 0.9972,
+    "top3_dev_share": 0.4132,
+    "top_dev_tokens": 93,
+    "label": "meteora-damm-v2 96%, 88% still trading, 40% names reused, median age 29 d, 196 devs, top 3 launched 41%, top-20 wallets 79% inside"
+   }
+  },
+  {
+   "core": 21,
+   "tokens": 356,
+   "uncached_before": 305,
+   "before": {
+    "token_info_tokens": 51,
+    "token_info_coverage": 0.1433,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 9,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.7255,
+    "top_dev_tokens": 26,
+    "label": "meteora-damm-v2 100%, 94% still trading, 56% names reused, median age 29 d, dev data for 14%, top-20 wallets 100% inside"
+   },
+   "after": {
+    "token_info_tokens": 356,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 13,
+    "share_with_dev_address": 0.9944,
+    "top3_dev_share": 0.7809,
+    "top_dev_tokens": 197,
+    "label": "meteora-damm-v2 100%, 94% still trading, 56% names reused, median age 29 d, 13 devs, top 3 launched 78%, top-20 wallets 100% inside"
+   }
+  },
+  {
+   "core": 22,
+   "tokens": 297,
+   "uncached_before": 242,
+   "before": {
+    "token_info_tokens": 55,
+    "token_info_coverage": 0.1852,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 55,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0545,
+    "top_dev_tokens": 1,
+    "label": "meteora-damm-v2 92%, 98% still trading, 67% names reused, median age 30 d, dev data for 19%, top-20 wallets 47% inside"
+   },
+   "after": {
+    "token_info_tokens": 297,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 293,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0236,
+    "top_dev_tokens": 5,
+    "label": "meteora-damm-v2 92%, 98% still trading, 67% names reused, median age 30 d, 293 devs, top 3 launched 2%, top-20 wallets 47% inside"
+   }
+  },
+  {
+   "core": 23,
+   "tokens": 291,
+   "uncached_before": 241,
+   "before": {
+    "token_info_tokens": 50,
+    "token_info_coverage": 0.1718,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 48,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.1,
+    "top_dev_tokens": 2,
+    "label": "pumpswap 100%, 100% still trading, 45% names reused, median age 85 d, dev data for 17%, top-20 wallets 100% inside"
+   },
+   "after": {
+    "token_info_tokens": 291,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 225,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0515,
+    "top_dev_tokens": 6,
+    "label": "pumpswap 100%, 100% still trading, 45% names reused, median age 85 d, 225 devs, top 3 launched 5%, top-20 wallets 100% inside"
+   }
+  },
+  {
+   "core": 24,
+   "tokens": 262,
+   "uncached_before": 211,
+   "before": {
+    "token_info_tokens": 51,
+    "token_info_coverage": 0.1947,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 47,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.1176,
+    "top_dev_tokens": 2,
+    "label": "pumpswap 99%, 99% still trading, 35% names reused, median age 85 d, dev data for 19%, top-20 wallets 100% inside"
+   },
+   "after": {
+    "token_info_tokens": 262,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 209,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0458,
+    "top_dev_tokens": 4,
+    "label": "pumpswap 99%, 99% still trading, 35% names reused, median age 85 d, 209 devs, top 3 launched 5%, top-20 wallets 100% inside"
+   }
+  },
+  {
+   "core": 25,
+   "tokens": 257,
+   "uncached_before": 205,
+   "before": {
+    "token_info_tokens": 52,
+    "token_info_coverage": 0.2023,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 52,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0577,
+    "top_dev_tokens": 1,
+    "label": "pumpswap 100%, 99% still trading, 37% names reused, median age 86 d, dev data for 20%, top-20 wallets 100% inside"
+   },
+   "after": {
+    "token_info_tokens": 257,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 248,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0233,
+    "top_dev_tokens": 2,
+    "label": "pumpswap 100%, 99% still trading, 37% names reused, median age 86 d, 248 devs, top 3 launched 2%, top-20 wallets 100% inside"
+   }
+  },
+  {
+   "core": 26,
+   "tokens": 242,
+   "uncached_before": 193,
+   "before": {
+    "token_info_tokens": 49,
+    "token_info_coverage": 0.2025,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 28,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.3265,
+    "top_dev_tokens": 8,
+    "label": "pumpswap 100%, 100% still trading, 45% names reused, median age 85 d, dev data for 20%, top-20 wallets 100% inside"
+   },
+   "after": {
+    "token_info_tokens": 242,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 81,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.2397,
+    "top_dev_tokens": 22,
+    "label": "pumpswap 100%, 100% still trading, 45% names reused, median age 85 d, 81 devs, top 3 launched 24%, top-20 wallets 100% inside"
+   }
+  },
+  {
+   "core": 27,
+   "tokens": 227,
+   "uncached_before": 175,
+   "before": {
+    "token_info_tokens": 52,
+    "token_info_coverage": 0.2291,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 15,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.7692,
+    "top_dev_tokens": 38,
+    "label": "meteora-damm-v2 95%, 85% still trading, 84% names reused, median age 29 d, dev data for 23%, top-20 wallets 100% inside"
+   },
+   "after": {
+    "token_info_tokens": 227,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 63,
+    "share_with_dev_address": 0.9956,
+    "top3_dev_share": 0.7313,
+    "top_dev_tokens": 163,
+    "label": "meteora-damm-v2 95%, 85% still trading, 84% names reused, median age 29 d, 63 devs, top 3 launched 73%, top-20 wallets 100% inside"
+   }
+  },
+  {
+   "core": 28,
+   "tokens": 226,
+   "uncached_before": 176,
+   "before": {
+    "token_info_tokens": 50,
+    "token_info_coverage": 0.2212,
+    "dev_lookup_full": false,
+    "distinct_dev_addresses": 50,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.06,
+    "top_dev_tokens": 1,
+    "label": "pumpswap 100%, 99% still trading, 26% names reused, median age 84 d, dev data for 22%, top-20 wallets 100% inside"
+   },
+   "after": {
+    "token_info_tokens": 226,
+    "token_info_coverage": 1.0,
+    "dev_lookup_full": true,
+    "distinct_dev_addresses": 222,
+    "share_with_dev_address": 1.0,
+    "top3_dev_share": 0.0265,
+    "top_dev_tokens": 2,
+    "label": "pumpswap 100%, 99% still trading, 26% names reused, median age 84 d, 222 devs, top 3 launched 3%, top-20 wallets 100% inside"
+   }
+  }
+ ],
+ "retry": {
+  "tokens": 1,
+  "statuses": {
+   "200": 1
+  }
+ }
+}

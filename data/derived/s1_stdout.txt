@@ -1,0 +1,63 @@
+[s1_wallets] start
+  parsed 250/50,000 tokens, wallets so far 7,792, peak 520.7 MB
+  parsed 10,250/50,000 tokens, wallets so far 125,091, peak 529.1 MB
+  parsed 20,250/50,000 tokens, wallets so far 353,014, peak 589.6 MB
+  parsed 30,250/50,000 tokens, wallets so far 531,892, peak 620.7 MB
+  parsed 40,250/50,000 tokens, wallets so far 678,436, peak 650.3 MB
+{
+ "tokens": 50000,
+ "token_status": {
+  "traders": {
+   "200": 49996,
+   "404": 4
+  },
+  "holders": {
+   "200": 50000
+  }
+ },
+ "tokens_with_any_wallet_before_drop": 49999,
+ "tokens_with_any_kept_wallet": 49999,
+ "incidences_token_wallet": 2847893,
+ "incidences_kept": 2791518,
+ "distinct_addresses_before_drop": 787564,
+ "dropped_by_label": 46571,
+ "distinct_wallets_kept": 740993,
+ "label_values_dropped": [
+  [
+   "holders.label=LP",
+   46570
+  ],
+  [
+   "holders.label=Pool Authority",
+   1
+  ]
+ ],
+ "kept_wallets_that_are_api_pool_addresses": 0,
+ "kept_on_tokens": {
+  "1": 524206,
+  "2+": 216787,
+  "5+": 67769,
+  "20+": 18563,
+  "100+": 2266,
+  "500+": 180
+ },
+ "kept_k_max": 13791,
+ "kept_k_median": 1.0,
+ "kept_k_mean": 3.767,
+ "hub_rule": "kept wallet on more than 500 tokens",
+ "hubs": 180,
+ "hub_k_max": 13791,
+ "hub_k_median": 1071.0,
+ "hub_k_min": 503,
+ "hub_incidences": 403583,
+ "tokens_with_hub": 45647,
+ "share_tokens_with_hub": 0.9129,
+ "tokens_with_hub_among_traders": 38177,
+ "tokens_with_hub_among_holders": 33659,
+ "name_source": {
+  "tokens_multi": 49918,
+  "first_test_sample": 82
+ }
+}
+[s1_wallets] done in 126.6 s, peak 903.2 MB
+exit 0

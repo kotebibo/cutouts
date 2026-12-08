@@ -1,0 +1,59 @@
+{
+ "tokens": 50000,
+ "listing_ohlcv_status": {
+  "200": 50000
+ },
+ "tokens_with_second_pool_candles": 6807,
+ "activity_status": {
+  "within_7d": 49514,
+  "within_30d": 470,
+  "older": 13,
+  "no_trades": 3
+ },
+ "activity_status_1usd": {
+  "within_7d": 28056,
+  "older": 14536,
+  "within_30d": 6433,
+  "no_trades": 975
+ },
+ "last_trade_day_volume_lt_1usd": 24958,
+ "last_trade_day_top": {
+  "2026-11-25": 22499,
+  "2026-12-01": 10081,
+  "2026-11-30": 4257,
+  "2026-11-29": 3463,
+  "2026-11-26": 3439,
+  "2026-11-27": 3194,
+  "2026-11-28": 2581,
+  "2026-11-23": 147,
+  "2026-11-24": 105,
+  "2026-11-22": 60
+ },
+ "vol24_vs_dec1_candle": {
+  "tokens_compared": 50000,
+  "vol24_gt0_and_dec1_eq0": 19196,
+  "vol24_gt0": 27586,
+  "vol24_eq0_and_dec1_gt0": 1691,
+  "both_gt0": 8390,
+  "both_eq0": 20723
+ },
+ "active_days": {
+  "median": 5.0,
+  "p90": 26.0,
+  "one_day_only": 735
+ },
+ "life_days": {
+  "median": 32.0,
+  "zero": 735
+ },
+ "vol_lifetime_usd": {
+  "median": 18853.843329556825,
+  "p90": 842202.2966574783
+ },
+ "vol_first_24h_usd": {
+  "median": 15265.975807102492
+ },
+ "vol_7d_before_pull_usd": {
+  "gt0": 49514
+ }
+}

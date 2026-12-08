@@ -1,0 +1,17 @@
+{
+ "cap": 150000,
+ "calls": 52017,
+ "by_method": {
+  "getSignaturesForAddress": 10009,
+  "getTransaction": 42008
+ },
+ "statuses": {
+  "200": 51953,
+  "429": 41,
+  "exc:SSLError": 16,
+  "exc:ConnectionError": 4
+ },
+ "retries": 56,
+ "rate_limited": 41,
+ "updated_at": "2026-12-08T20:37:57.086839+00:00"
+}

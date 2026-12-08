@@ -1,0 +1,167 @@
+[p3_compare] start
+  matched 18,627 / 22,166; with v2 hubs also removed 18,264  peak 226.1 MB
+  check vs activity.parquet {'days_1usd_equal_to_activity_parquet': 22166, 'lifetime_equal_where_nothing_dropped': 16183, 'tokens_nothing_dropped': 16183, 'first24h_equal_where_nothing_dropped': 16183}
+{
+ "matching": {
+  "test_tokens": 22166,
+  "matched": 18627,
+  "unmatched": 3539,
+  "share_matched": 0.8403,
+  "test_tokens_with_kept_nonhub_wallet": 22147,
+  "kept_nonhub_wallet_incidences_on_test_tokens": 1024827,
+  "of_those_wallet_also_on_a_training_token": 586129,
+  "core_wallet_pairs": 436103,
+  "best_core_wallets": {
+   "matched_median": 31.0,
+   "matched_max": 88,
+   "unmatched_with_1_or_2": 2439,
+   "unmatched_with_0": 1100
+  },
+  "matched_tokens_with_3plus_in_2plus_cores": 12874,
+  "distinct_best_cores": 40,
+  "top_best_cores": [
+   {
+    "core": 1,
+    "training_tokens": 8904,
+    "matched_test_tokens": 13716
+   },
+   {
+    "core": 20,
+    "training_tokens": 241,
+    "matched_test_tokens": 1575
+   },
+   {
+    "core": 6,
+    "training_tokens": 746,
+    "matched_test_tokens": 999
+   },
+   {
+    "core": 5,
+    "training_tokens": 872,
+    "matched_test_tokens": 680
+   },
+   {
+    "core": 28,
+    "training_tokens": 206,
+    "matched_test_tokens": 283
+   },
+   {
+    "core": 26,
+    "training_tokens": 215,
+    "matched_test_tokens": 272
+   },
+   {
+    "core": 39,
+    "training_tokens": 100,
+    "matched_test_tokens": 257
+   },
+   {
+    "core": 64,
+    "training_tokens": 10,
+    "matched_test_tokens": 214
+   },
+   {
+    "core": 14,
+    "training_tokens": 406,
+    "matched_test_tokens": 146
+   },
+   {
+    "core": 54,
+    "training_tokens": 20,
+    "matched_test_tokens": 126
+   }
+  ],
+  "matched_best_core_1": 13716,
+  "kept_nonhub_wallets_per_test_token": {
+   "matched": {
+    "p25": 45.0,
+    "median": 50.0,
+    "p75": 67.0,
+    "under_10": 895
+   },
+   "unmatched": {
+    "p25": 2.0,
+    "median": 4.0,
+    "p75": 47.0,
+    "under_10": 2430
+   }
+  },
+  "best_cores_by_bin_top3": {
+   "7-10": [
+    {
+     "core": 1,
+     "training_tokens": 8904,
+     "matched_test_tokens": 2850
+    },
+    {
+     "core": 6,
+     "training_tokens": 746,
+     "matched_test_tokens": 390
+    },
+    {
+     "core": 5,
+     "training_tokens": 872,
+     "matched_test_tokens": 141
+    }
+   ],
+   "10-15": [
+    {
+     "core": 1,
+     "training_tokens": 8904,
+     "matched_test_tokens": 4461
+    },
+    {
+     "core": 6,
+     "training_tokens": 746,
+     "matched_test_tokens": 325
+    },
+    {
+     "core": 5,
+     "training_tokens": 872,
+     "matched_test_tokens": 115
+    }
+   ],
+   "15-20": [
+    {
+     "core": 1,
+     "training_tokens": 8904,
+     "matched_test_tokens": 2799
+    },
+    {
+     "core": 6,
+     "training_tokens": 746,
+     "matched_test_tokens": 142
+    },
+    {
+     "core": 5,
+     "training_tokens": 872,
+     "matched_test_tokens": 65
+    }
+   ],
+   "20-25": [
+    {
+     "core": 1,
+     "training_tokens": 8904,
+     "matched_test_tokens": 2065
+    },
+    {
+     "core": 6,
+     "training_tokens": 746,
+     "matched_test_tokens": 83
+    },
+    {
+     "core": 5,
+     "training_tokens": 872,
+     "matched_test_tokens": 68
+    }
+   ],
+   "25-30": [
+    {
+     "core": 1,
+     "training_tokens": 8904,
+     "matched_test_tokens": 1541
+    },
+    {
+     "core": 20,
+ 
+[p3_compare] done in 14.9 s, peak 315.8 MB

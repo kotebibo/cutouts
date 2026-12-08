@@ -1,0 +1,164 @@
+{
+ "s1_wallets": {
+  "seconds": 126.6,
+  "peak_mb": 903.2,
+  "finished_at": "2026-12-03 19:57:08 UTC",
+  "ok": true
+ },
+ "s2_links": {
+  "seconds": 80.7,
+  "peak_mb": 909.3,
+  "finished_at": "2026-12-03 20:00:42 UTC",
+  "ok": true
+ },
+ "s3_crowds": {
+  "seconds": 0.5,
+  "peak_mb": 384.4,
+  "finished_at": "2026-12-03 20:00:49 UTC",
+  "ok": true
+ },
+ "s5_layout": {
+  "seconds": 252.9,
+  "peak_mb": 542.7,
+  "finished_at": "2026-12-03 20:05:13 UTC",
+  "ok": true
+ },
+ "s4_profile": {
+  "seconds": 371.2,
+  "peak_mb": 520.0,
+  "finished_at": "2026-12-03 20:07:07 UTC",
+  "ok": true
+ },
+ "r1a_spread": {
+  "seconds": 1.0,
+  "peak_mb": 516.4,
+  "finished_at": "2026-12-03 20:24:28 UTC",
+  "ok": true
+ },
+ "r1a_options": {
+  "seconds": 2.9,
+  "peak_mb": 326.2,
+  "finished_at": "2026-12-03 20:24:57 UTC",
+  "ok": true
+ },
+ "r1b_rule": {
+  "seconds": 0.6,
+  "peak_mb": 486.9,
+  "finished_at": "2026-12-03 21:29:42 UTC",
+  "ok": true
+ },
+ "r1c_rebuild": {
+  "seconds": 72.8,
+  "peak_mb": 1028.0,
+  "finished_at": "2026-12-03 21:31:48 UTC",
+  "ok": true
+ },
+ "r2_split_core": {
+  "seconds": 67.4,
+  "peak_mb": 411.1,
+  "finished_at": "2026-12-03 21:33:09 UTC",
+  "ok": true
+ },
+ "r3_core_outcomes": {
+  "seconds": 960.9,
+  "peak_mb": 545.7,
+  "finished_at": "2026-12-03 21:49:49 UTC",
+  "ok": true
+ },
+ "r4_layout_render": {
+  "seconds": 246.4,
+  "peak_mb": 551.4,
+  "finished_at": "2026-12-03 21:54:09 UTC",
+  "ok": true
+ },
+ "r6_sensitivity": {
+  "seconds": 153.0,
+  "peak_mb": 910.6,
+  "finished_at": "2026-12-03 21:57:01 UTC",
+  "ok": true
+ },
+ "r8_stable_subcores": {
+  "seconds": 24.4,
+  "peak_mb": 411.1,
+  "finished_at": "2026-12-03 22:35:51 UTC",
+  "ok": true
+ },
+ "r7_lookups": {
+  "seconds": 1109.6,
+  "peak_mb": 483.9,
+  "finished_at": "2026-12-03 22:53:39 UTC",
+  "ok": true
+ },
+ "r9_confidence": {
+  "seconds": 5.1,
+  "peak_mb": 539.7,
+  "finished_at": "2026-12-03 22:53:53 UTC",
+  "ok": true
+ },
+ "r7b_retry": {
+  "seconds": 3.0,
+  "peak_mb": 470.9,
+  "finished_at": "2026-12-03 22:54:12 UTC",
+  "ok": true
+ },
+ "f3_borrowed": {
+  "seconds": 121.9,
+  "peak_mb": 176.1,
+  "finished_at": "2026-12-03 23:05:18 UTC",
+  "ok": true
+ },
+ "f6_related": {
+  "seconds": 3.4,
+  "peak_mb": 117.4,
+  "finished_at": "2026-12-03 23:06:35 UTC",
+  "ok": true
+ },
+ "f1b_activity": {
+  "seconds": 397.8,
+  "peak_mb": 196.4,
+  "finished_at": "2026-12-04 22:03:22 UTC",
+  "ok": true
+ },
+ "f2_liquidity": {
+  "seconds": 1.9,
+  "peak_mb": 212.1,
+  "finished_at": "2026-12-03 23:26:36 UTC",
+  "ok": true
+ },
+ "f4_launch": {
+  "seconds": 1956.5,
+  "peak_mb": 178.6,
+  "finished_at": "2026-12-03 23:59:03 UTC",
+  "ok": true
+ },
+ "f4b_linking": {
+  "seconds": 0.4,
+  "peak_mb": 405.3,
+  "finished_at": "2026-12-03 23:59:11 UTC",
+  "ok": true
+ },
+ "f5_sample": {
+  "seconds": 38.7,
+  "peak_mb": 235.1,
+  "finished_at": "2026-12-04 22:04:22 UTC",
+  "ok": true
+ },
+ "f7_final": {
+  "seconds": 3.3,
+  "peak_mb": 226.9,
+  "finished_at": "2026-12-04 22:32:34 UTC",
+  "ok": true
+ },
+ "q2_names_baseline": {
+  "seconds": 0.9,
+  "peak_mb": 137.1,
+  "finished_at": "2026-12-04 22:32:16 UTC",
+  "ok": true
+ },
+ "q1b_analyze": {
+  "seconds": 16.1,
+  "peak_mb": 688.9,
+  "finished_at": "2026-12-08 20:40:29 UTC",
+  "ok": true
+ }
+}

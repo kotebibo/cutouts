@@ -1,0 +1,160 @@
+# Build log: token map (Long Tail hackathon)
+
+Purpose: a running record for the blog article and X post about how and why this was built.
+Rule: add an entry whenever something is decided, tested, found, or abandoned. Record the number, the date, and the reason.
+Times are Tbilisi time.
+
+## How to add an entry
+
+```
+### YYYY-MM-DD HH:MM  Short title
+What was done:
+Result (with numbers):
+Decision and why:
+Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
+```
+
+## Decisions at a glance
+
+| Date | Chosen | Chosen over | What decided it | What would have reversed it |
+|---|---|---|---|---|
+| 2026-12-04 | Attribution "Data provided by CoinGecko", linked to coingecko.com | "Data by CoinGecko" | CoinGecko's attribution guide lists "Data provided by CoinGecko", not "Data by CoinGecko" | The guide accepting "Data by CoinGecko", or CoinGecko asking for another form |
+| 2026-12-04 | Next.js 16.4.6 and deck.gl 9.4.1 | The newest releases | The newest releases were only days old | A bug fix or feature needed from the newer releases |
+| 2026-12-04 | Two-part hub rule: on more than 500 tokens unless 50%+ of its tokens sit in one community holding under 5% of all tokens; or on 20 to 500 tokens with under 50% in its top community and 10+ communities touched (361 hubs) | Spread rule for every wallet on 20+ tokens (269 hubs); 4+ or 5+ shared wallets; a 1,000-token cap | The spread-only rule was estimated at 33,751,625 links, above the 25 million limit; the two-part rule was estimated at 3,886,830, under the 8 million stop line | An estimate above 8 million links, or cores that do not hold up across cutoffs (ARI 500 vs 250: 0.8848; 500 vs 1000: 0.8734) |
+| 2026-12-04 | Core 1 split at Louvain resolution 8.0 (212 sub-cores) | Resolutions 2.0 and 4.0 | Highest mean pairwise ARI over 10 seeds: 0.6899, against 0.6818 and 0.6422 | Another resolution with a higher mean ARI |
+| 2026-12-04 | Developer lookups for whole cores of 20-599 tokens, smallest first | Sampling inside cores | The 6,000-call budget covered 56 of 76 such cores fully (5,835 calls used) | A larger lookup budget |
+| 2026-12-04 | Name masking with the obscenity package plus the LDNOOBW English list, applied in build-data | LDNOOBW list alone; masking in the browser | The list alone missed run-together names; masking at build time keeps the original names out of the shipped files | A maintained list that catches run-together and spaced-out names on its own |
+| 2026-12-04 | Core 2 as a sub-core of core 1 | Core 2 as its own core | At cutoff 250, 98.8% of core 2 sits in core 1; at 1,000, 99.7% | Core 2 staying a separate core at the other cutoffs |
+| 2026-12-04 | Stable sub-cores (same sub-core in 8+ of 10 runs) | Sub-cores from the single best run | The best run's sub-cores had a mean ARI of 0.6899 across seeds; stable sub-cores keep only what repeats | Sub-cores that agree across seeds without the 8-of-10 filter |
+| 2026-12-04 | Pool-level daily OHLCV (listing pool + migrated pool, summed per day) | Token-level daily OHLCV | In the 3-token test the token-level endpoint returned one pool only and missed bonding-curve history | A token-level endpoint that covers a token across graduation |
+| 2026-12-04 | Second pool = launchpad's migrated destination pool (6,807 calls) | Also fetching a different saved top pool (332 tokens) | The 60,000-call budget | A larger call budget |
+| 2026-12-04 | Quote-side liquidity from /pools/multi?include_composition=true | The "reported liquidity not verified" flag for every token | The endpoint returns both sides per pool: 41,731 tokens got a SOL/USDC/USDT-side value | The endpoint not returning composition |
+| 2026-12-05 | $1 basis for labels, token colours and the core list's 7-day share; any-volume columns kept in the details | Any volume | On any volume 49,514 of 50,000 tokens fall in within_7d; 2026-11-25 is the last trading day of 22,499 tokens, with median volume that day of $0.03 | Any-volume shares that differ between cores |
+| 2026-12-05 | median_life_days (first to last $1+ day) | median_life_minutes | Daily candles resolve days only; minute timing comes from the part D sample (median_launch_span_minutes) | Minute candles for every token |
+| 2026-12-05 | Token history on chain = signatures of the mint, the listing pool and the migrated pool | The listing pool only | pump.fun launches trade on a bonding curve that is not among the saved pools; the mint appears in every such trade | Saved pools that include the bonding curve |
+| 2026-12-05 | First-minute buy size from the pool side of the transaction; the signer's total spend shown next to it | The signer's SOL outflow | The signer's outflow includes tips: in a 31-buy check, 8 differed by more than 20% | Signer outflows that match the pool side |
+| 2026-12-05 | Solana RPC at 4 calls per second with 4 workers | 6 calls per second | 6 per second drew 41 HTTP 429 responses in about 530 calls | 429 responses at 4 per second as well (none came) |
+| 2026-12-09 | A signer that received the token counts as a buyer when the pool side only gave tokens | Only signers whose own SOL change shows the buy | 3,730 first-60-second buys of about 0.00002 SOL (old 3,269, mid 441, core1 20) were left without a side by the account-rent adjustment | Those transactions turning out not to be buys |
+| 2026-12-09 | Funding: up to 40 tries per core | Up to 15 tries | In cores 3, 8 and 11, 14 of the first 15 buyers tried had over 10,000 signatures | A way to trace wallets with over 10,000 signatures within the call budget |
+| 2026-12-05 | Related cores = pairs above their own 99th percentile of 200 shuffles of token-to-core labels (core sizes kept) | Pairs sharing 5+ names | 835 pairs share 5+ names, against a shuffled average of 1,513.9; 251 pairs are above their 99th percentile, against 20.2 by chance | Shuffled counts far below the real ones, which would make a fixed cut safe |
+| 2026-12-05 | Out-of-time hub cutoffs scaled to the training set (278.34 and 1,391.7 tokens) | The full run's 500 and 2,500 | 500 and 2,500 are 1% and 5% of 50,000 tokens | Hub cutoffs set in absolute tokens rather than shares |
+| 2026-12-05 | Matched and unmatched test tokens also compared within wallet-count bands | The age-binned comparison only | Matched tokens have a median of 50 kept non-hub wallets, unmatched 4 | Similar wallet counts in both groups |
+| 2026-12-05 | 30-day age filter built in the browser from creation_time; colours and legend order stay based on all ages | A new build column; re-ranking colours for the 30-day view | creation_time already reaches the browser in points.bin; colours do not change on toggle | A filter that needs data the browser does not have |
+
+## Log
+
+### 2026-12-02 00:02  Starting point: the weekend idea
+What was done: asked for validation of a Track 04 idea. Do weekend prices of tokenized stocks predict Monday's stock open?
+Result: Bitquery had already run nearly the same test over 17 weekends. Tokens called 54% of Monday opens; always guessing "up" called 55%.
+Decision and why: a study alone would not win. Reframed as a live board with the study as its track record.
+Worth keeping: the first plan claimed nobody had done it. That was wrong.
+
+### 2026-12-02 00:20  Built a framework to compare ideas
+What was done: gates (rules fit, data proven by a real API call, finishable, demo-able) plus seven weighted criteria. Added "already exists" as a hard gate at Kote's request.
+Decision and why: the biggest fear was building something that already exists.
+
+### 2026-12-02 01:51  Idea search with Claude Code agents
+What was done: one finder agent, then one validator agent per idea, run in parallel with no shared context.
+Result: 20 ideas in, 16 validated. 3 already existed, 13 partly existed, none clean. Scores 51 to 67 out of 100. 11 validators ran out of web search (200-search session limit).
+Decision and why: scores could not separate the ideas. Switched to data tests.
+Worth keeping: the manager agent cut the baseline idea to save effort, so the plan everything was compared against went unscored. The prompt also told agents to shrink ideas for a solo developer, which had to be corrected: with AI, code volume is not the constraint. Time passing, verifying correctness, third-party access and missing data are.
+
+### 2026-12-02 02:37  Two kill tests
+Result: Callout Receipts (top scorer, 67/100) failed. Pump.fun callout data could not be fetched: 3 requests, 0 callouts. Weekend desk passed: 14 of 22 weekends had 15 or more tokens trading before the Sunday cutoff.
+Decision and why: chose the weekend desk as the only idea with proven data. Wrote spec.md to lock the test design before computing results.
+Worth keeping: two hours of agent research produced no new idea. It did prove what data was obtainable.
+
+### 2026-12-02 02:50  The pivot
+What was done: Kote said the goal was an idea that shows he built something hard, not a careful study.
+Decision and why: proposed a map of the whole Solana token universe, tokens placed by shared wallets. Reads as hard because of scale, a real algorithm, and a result visible in ten seconds. Geospatial background is relevant to rendering it.
+
+### 2026-12-02 03:57  First test: 2,000 tokens
+Result: 1,995 of 2,000 tokens returned trader data. 79,542 addresses. With hub wallets removed: 4,133 links between tokens, against 53.5 expected by chance. But 59.1% of tokens merged into one group at a 3-shared-wallet threshold. About 4,000 API calls.
+Decision and why: not dead, not confirmed. One wallet was a top trader on 560 of 2,000 tokens.
+
+### 2026-12-02 04:11  Second analysis on the same data
+Result: weighted links and Louvain. Timing ruled out as the cause: 86 to 97% of token pairs in the big groups were created more than 24 hours apart. With hubs removed: 72 communities, modularity 0.88.
+Decision and why: go ahead with the full pull.
+Worth keeping: 191 wallets (0.25% of all wallets seen) accounted for 96% of links between tokens: 111,443 links with them, 4,133 without.
+
+### 2026-12-02 04:20  Checked whether the finding was already known
+Result: "bots dominate new Solana tokens" is well documented (Dune dashboard: 93 of the top 100 Pump.fun wallets are bots; Bitquery: sniper bots in block 0 of 28% of new coins; Pine Analytics; an arXiv paper on 1,012 wallet groups, later withdrawn). No map of the whole token universe was found in five searches.
+Decision and why: lead with the tool and the islands, not with "bots are everywhere".
+Worth keeping: the headline was oversold an hour earlier and had to be walked back.
+
+### 2026-12-02 01:02 UTC to 2026-12-03 19:13 UTC  The 50,000-token pull
+Result: all 50,000 tokens have trader and holder responses. 559 calls failed at some point; 557 recovered. 4 trader lookups returned not found. 3,198 tokens returned an empty holder list. About 102,600 calls used; 391,623 left.
+Worth keeping: estimated 11 hours, took about 42.
+
+### 2026-12-04 00:15  Full analysis and Gate 1
+Result: 740,993 wallets. 180 hubs (on more than 500 tokens each). 91.29% of tokens have at least one hub. 3,806,588 links without hubs; about 128 million with them. Modularity 0.944. 132 stable cores of 5 or more tokens. 86.4% of tokens in a group of 5 or more. Largest core 20,280 tokens (40.6%). Peak memory 0.9 GB, 14 minutes runtime.
+Decision and why: Gate 1 passed. The weekend desk and its logger are dropped.
+Worth keeping:
+- Island 4: 1,508 tokens, all launched 3 to 15 September on pumpswap, only 1 with zero 24h volume. In the central group, 67% had zero 24h volume.
+- Island 10: 519 tokens on raydium-clmm with no creator address on any token checked. It was 26 tokens in the 2,000 sample.
+- Islands 21 and 29: one creator address behind 26 of 51 and 38 of 52 tokens checked.
+- One wallet is on 231 tokens inside its island and 0 outside.
+- First rendered images: research/map_by_core.png and research/map_by_crowd.png.
+
+### 2026-12-04 00:20  Refinements and first front end started
+What was done: two Claude Code sessions. (1) Hubs redefined by spread across groups instead of a count, the largest core split, full creator lookups. (2) First explorer in Next.js and deck.gl.
+Why: the 500-token hub rule nearly discarded the wallets that hold island 2 together (they are on 470 to 496 tokens). A 20,000-token group tells a user nothing. Creator data was a 50-token sample.
+
+### 2026-12-04 01:29  First front end built
+What was done: a Claude Code agent built the first explorer in D:\gecko\web: Next.js 16.4.6 and deck.gl 9.4.1, static files only, no API calls from the browser. A data script (`npm run build-data`) reads data/derived/*.parquet and writes compact binary files to web/public/data/; it picks up new columns (sub-cores, core labels and stats) without code changes.
+Result (with numbers): points.bin 1,550,000 bytes, strings.bin 3,635,873, pools.bin 2,397,314, cores.json 54,505, manifest.json 5,433. pool_address and symbol joined from tokens_base.parquet for all 50,000 tokens. `npm run build` succeeds; in headless Edge the page loaded every data file with no console errors, and hover, search, the core list, highlighting and URL sharing worked. Key scan of web/: 0 hits, no .env files.
+Decision and why: attribution reads "Data provided by CoinGecko" (linked to coingecko.com) instead of the requested "Data by CoinGecko", because CoinGecko's attribution guide lists the first and not the second. Next.js and deck.gl pinned one release back because the newest were days old.
+Worth keeping for the write-up: clicking a token on the map was not confirmed with a real mouse; in headless Edge the press took about 800 ms against deck.gl's 250 ms click limit. Core 1 (20,280 tokens) fills the centre as one blue area, the problem the refinement is meant to fix.
+
+### 2026-12-04 01:58  Refinements: hub rule by spread, core 1 split, core outcomes, sensitivity check
+What was done: a Claude Code agent ran the three refinements and a sensitivity check (research/maprefine.md). The spread-only hub rule as first written was estimated before building and stopped; Kote then set a two-part rule. Core 1 was split at three Louvain resolutions. Every core with 20+ tokens got outcome numbers, creator counts and a numbers-only label. The hub rule, links, communities and stable cores were repeated at cutoffs 250 and 1,000. Site data rebuilt with `npm run build-data`.
+Result (with numbers): spread-only rule: 269 hubs, estimated 33,751,625 links (95% CI 32,300,136 to 35,203,114), not built. Rule used: 361 hubs (old rule: 180), 171 from part 1 and 190 from part 2; the part 1 exception kept 9 wallets as non-hubs. Links 3,901,325 (estimated beforehand 3,886,830, 95% CI 3,763,884 to 4,009,776), before 3,806,588. Stable cores (5+) 137, before 132; tokens in cores 43,149 (86.3%). Agreement with the old cores: adjusted Rand index 0.9794. Largest core 20,063 tokens. Core 1 split at resolution 8.0: 212 sub-cores (211 with 5+ tokens, 201 with 20+), mean ARI over 10 seeds 0.6899. Token info: 5,835 HTTP calls (cap 6,000); 56 of 76 cores with 20-599 tokens fully covered. Sensitivity: cutoff 250 gives 521 hubs, 3,490,796 links, 141 cores, 42,793 tokens in cores (85.6%); cutoff 1000 gives 318 hubs, 4,431,195 links, 137 cores, 43,353 (86.7%). ARI 500 vs 250: 0.8848; 500 vs 1000: 0.8734; 250 vs 1000: 0.9603. Core 1 at 500 keeps 97.9% of its tokens together at 250 and 99.5% at 1,000.
+Decision and why: kept cutoff 500 as the main result; the layout was recomputed from the new links, so the site's x and y changed.
+Worth keeping for the write-up: the first spread rule would have made about 34 million links because the biggest wallets stop counting as hubs once their tokens sit in one community; one wallet on 9,304 tokens alone adds about 43 million pairs. Core 2 at cutoff 500 (1,707 tokens) joins core 1 at both other cutoffs (98.8% at 250, 99.7% at 1,000). New image: research/map_by_subcore.png.
+
+### 2026-12-04 03:05  Site: confidence, then fix round part G
+What was done: a Claude Code agent added core confidence to the core list (badge, sort, filter) and side panel, then did part G of the fix round: removed "still trading" and the Traded 24h colour mode (replaced by an activity status mode from part A), quote-side liquidity or the "reported liquidity not verified" flag, borrowed-name flags and counts, related cores in the core panel, name masking, centring the selection beside the side panel, restoring every URL shape on load, and creation dates for same-name search results.
+Result (with numbers): 1,555 tokens masked (1,408 names, 655 symbols), done in build-data so original names never ship. URL shapes tested on the real build: core only, token only, position only, position + token, c=2 (opens core 1), sub-core only; no console errors. `npm run build-data` and `npm run build` succeed. Parts that need the new analysis columns were tested on mock data.
+Decision and why: masking uses the obscenity package (English preset) plus the LDNOOBW English list on whole words, because a plain word list missed run-together names. Masking happens at build time, not in the browser.
+Worth keeping for the write-up: list-based masking still misses spaced-out letters and hides a few borderline meme names; the exceptions are listed in web/scripts. Click-to-pan from under the side panel is not confirmed with a real mouse.
+
+### 2026-12-04 03:32  Refinements part 2: full creator lookups, stable sub-cores, confidence
+What was done: a Claude Code agent finished developer lookups for cores 9-28, built stable sub-cores inside core 1 (same sub-core in 8+ of 10 runs at resolution 8.0), added a confidence level per core from the sensitivity check, and merged core 2 into core 1 as a sub-core (research/maprefine2.md). Site data rebuilt; confidence now shows in the core list and side panel.
+Result (with numbers): 6,498 token-info calls (cap 8,000); every token of the 20 cores looked up, none skipped. Stable sub-cores: 172 with 20+ tokens, 353 with 5+. Core 1 tokens in a stable sub-core of 20+: 16,377 (81.6%); of 5+: 18,049 (90.0%); in none: 2,014. After the merge core 1 has 21,770 tokens and 354 sub-cores (the former core 2 is sub-core 2, 1,707 tokens). Confidence, all 136 cores: high 124, medium 4, low 8; cores with 20+ tokens: high 76, medium 3, low 4. Core 1: high (98.0% / 99.5%). Core 7 (723 tokens): low (87.0% / 69.8%). Core 19 (371 tokens): medium (98.4% / 84.9%).
+Decision and why: core 2 is shown as a sub-core of core 1, because at cutoffs 250 and 1,000 almost all of it sits in core 1. Sub-cores now mean stable sub-cores; tokens outside one have no sub-core id.
+Worth keeping for the write-up: cores 9 and 10 went from 54 and 59 distinct creator addresses on the sampled tokens to 492 and 356 on all tokens.
+
+### 2026-12-05 02:10  Fix round: real activity, liquidity, borrowed names, launch pattern, sample check, related cores
+What was done: a Claude Code agent ran parts A-F of the fix round (research/mapfix.md). A: daily OHLCV for every token's listing pool, plus the migrated pool where a launch completed. B: quote-side liquidity. C: names and symbols matched against the top 1,000 coins. D: launch-day minute candles and the last 24 hours of trades for a 300/150/150 sample. E: a re-test of the pull's listing call. F: related cores. Labels were rebuilt from A-D. Part A paused overnight when the PC went into standby, and the agent stalled. Next session I finished the last steps (activity table, sample check, merge and labels, report), switched the site to the $1 basis, and rebuilt the site data and the site.
+Result (with numbers): API calls 59,273 of 60,000. A: listing-pool statuses {'200': 50000}; tokens with second-pool candles 6,807. Any volume: within_7d 49,514, within_30d 470, older 13, no_trades 3. $1+ days only: within_7d 28,056, within_30d 6,433, older 14,536, no_trades 975. 2026-11-25 is the last trading day of 22,499 tokens; their volume that day had a median of $0.03 and was under $1 for 18,926. Saved vol24 > 0 and no volume on 2026-12-01: 19,196. B: 41,731 tokens with a value, median $0.28, under $100 for 33,403; no SOL/USDC/USDT side for 8,268. C: 4,297 tokens flagged (symbol 2,899, both 1,219, name 179). D: launch-day span median 9.5 min (old), 453.0 min (mid), 236.0 min (core 1). Trades and wallets in the first 60 seconds, and the share of first-minute buys under $1, are not measurable. E: 3 windows re-tested; returned sample pools with no volume in the 30 days before the re-test: 0, 0, 0. F: 83 cores with 20+ tokens, 3,403 pairs; 2,124 share at least one name or developer; 835 share 5+ names; 1 shares 5+ developers. Key scan: 0 hits in analysis/, data/derived/, research/ and web/. `npm run build-data` and `npm run build` succeed.
+Decision and why: labels and the site use the $1 basis (a day counts only with at least $1 of volume). On any volume, 49,514 of 50,000 tokens fall in within_7d, so the 7-day share does not separate cores. The any-volume columns stay in the data and the details panel. median_life_days replaces median_life_minutes, because daily candles resolve days only.
+Worth keeping for the write-up: one day, 2026-11-25, is the last trading day of 22,499 tokens, with a median of $0.03 traded that day. For 14,260 of them, the last $1+ day is over 30 days before the pull. The saved 24h volume said 27,586 tokens traded, but 19,196 of those had no volume in the 2026-12-01 candle. Mistake: I did not keep the PC awake, so part A paused for about 8 hours in standby. A keep-awake helper now runs with every long job.
+
+### 2026-12-09 00:45  Proof round: launch buyers on chain, shared-name baseline, out-of-time test, site wording
+What was done: the four proof-round tasks (research/mapproof.md). Task 1: the chain history (mint, listing pool and migrated pool) of 240 sampled tokens, read through the Solana RPC: first-60-second buyers, the creator's first sell, 2026-11-25 traders, and the first incoming SOL of up to 5 first-minute buyers per core. Task 2: 200 shuffles of token-to-core labels as a baseline for shared names; the related-cores list now holds only pairs above their 99th percentile. Task 3 (a Claude Code agent): a map rebuilt from tokens created before 2026-11-02 only, with later tokens matched to its cores and compared within 5-day age bins and wallet-count bands. Task 4 (an agent): the dataset wording, a 30-day age filter as the default view with an all-ages toggle, the "older" shares removed, and related cores as a table. The chain read was paused at the user's request on 5 Dec and resumed on 8 Dec. After the read, two rules changed: funding tries went from 15 to 40 per core, and buys of about 0.00002 SOL now count.
+Result (with numbers): calls: CoinGecko 2 of 1,000; Solana RPC 52,017 of the 150,000 stop line; HTTP 429 responses 41. Task 1: 240 tokens read, 393 skipped for over 2,000 transactions. Linking wallets that are first-60-second buyers: old 22.6%, mid 36.5%, core 1 0.6%. 11,642 distinct first-60-second buyers; 149 of them bought on sampled tokens of 2 or more cores. Median first-60-second buyers per token: old 108.0, mid 83.5, core 1 14.0. Median buy: old $0.068 (63.6% under $1), mid $3.00 (36.6%), core 1 $30.82 (11.7%). Creator's first sell found: old 21 of 120 tokens (median 208 s), mid 15 of 60 (37 s), core 1 36 of 60 (78 s). 2026-11-25: 86 distinct wallets, 390 trades; wallets that are first-60-second buyers of the same core: old 1, mid 5, core 1 1; creators: 0 in every group. Funding: 757 wallets tried, 600 replaced for over 10,000 signatures, 157 traced, 154 with a funder found; 132 distinct funders; 8 shared by 2 or more cores. Task 2: 835 pairs share 5+ names, against a shuffled average of 1,513.9 (95% range 1,449 to 1,578); 251 pairs are above their 99th percentile, against 20.2 by chance; 61 cores have a listed pair. Task 3: 18,627 of 22,166 test tokens matched (84.0%). Age-adjusted differences, matched minus unmatched: days with $1+ of trading +1.49 (+1.33 to +1.62); a $1+ day more than 3 days after creation +3.1 pp (+1.5 pp to +4.8 pp); first-24h volume +$14,854 (+$14,117 to +$15,676); lifetime volume +$17,411 (+$16,654 to +$18,394); quote-side liquidity above $100 +13.7 pp (+12.7 pp to +14.7 pp). Within wallet-count bands: days +1.39 (+0.76 to +1.9); more than 3 days +15.3 pp (+11.2 pp to +19.3 pp); first-24h volume -$31,851 (-$56,678 to -$13,064); lifetime volume -$82,690 (-$146,194 to -$16,432); liquidity +4.0 pp (+0.2 pp to +7.9 pp). Matched tokens with a new developer address: 2,980. Task 4: the default view holds 22,166 tokens; 40 of 136 cores have no tokens in it (7,392 tokens). Key scan: 0 hits in 52,285 files (analysis/, data/derived/, research/, web/, and the new raw folders). The site was not rebuilt: its data has not changed since the 5 Dec build.
+Decision and why: the related-cores list now keeps only pairs that beat their own shuffle baseline, because real cores share fewer names than shuffled ones (835 against 1,513.9), so a fixed count of shared names does not show a link. Buy sizes come from the pool side, because the signer's spend includes tips. Out-of-time results are reported both age-adjusted and within wallet-count bands, because matched tokens have far more listed wallets (median 50 against 4).
+Worth keeping for the write-up: launch-minute buys differ by group: median $0.068 in the old cores and $30.82 in core 1. In core 1, 0.6% of linking wallets are first-minute buyers on the sample, against 22.6% in the old cores. In core 5, five traced buyers each received 0.049995 SOL from a different funder. Each funder has a complete history of 404 transactions, and the five were funded within 50 seconds of each other. Holding wallet count fixed flips the sign of the volume differences in the out-of-time test. Mistakes: the keep-awake helper timed its 8-hour cap by the wall clock, and a 321,875 s clock jump on 8 Dec stopped it; it now uses a stopwatch. The small-buy parsing gap was found only after the read ended.
+
+## Still to capture for the write-up
+
+- Screenshot of the first rough map next to the finished one
+- The moment an island is opened on a block explorer for the first time (Gate 2, 8 Dec)
+- Before and after the Pump.fun first-block fee (batches on 5 and 12 Dec)
+- Total API calls, total hours, number of Claude Code sessions
+- What was cut and why
+
+## Angles for the article and the X post
+
+- "I asked an AI to find me a hackathon idea. 20 ideas later it had found none. Here is what worked instead."
+- How the idea was chosen by killing ideas with real data calls, not by scoring them.
+- A map of 50,000 Solana tokens: what the islands are.
+- 1,508 tokens that launched in the same 12 days and never stopped trading.
+- What working with a chat assistant plus coding agents looked like: who did what, where it went wrong.
+
+## Check before publishing
+
+- Every number above against the report file it came from (research/maptest.md, maptest2.md, mappull.md, mapfull.md, maprefine.md).
+- No wallet group described as one person, an operator, or a scam. No "wash trading".
+- Prior-art claims re-searched on the day of publishing.
+- CoinGecko attribution wherever its data is shown.

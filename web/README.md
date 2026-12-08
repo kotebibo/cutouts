@@ -1,0 +1,109 @@
+# Token map explorer (web)
+
+A static explorer for the token map: 50,000 Solana pools created 7 to 90 days before 2 Dec 2026 that CoinGecko's
+pool listing still returned, with their tokens placed by shared wallets (force-directed layout from `analysis/`).
+Pools with no recent trades drop out of the listing, so long-dead tokens are under-represented and those aged 80 to
+90 days are over-represented. The site uses the same wording (`lib/dataset.ts`). Next.js (App Router, static export) and deck.gl
+(`OrthographicView`, `ScatterplotLayer`, `TextLayer` with `CollisionFilterExtension`).
+It has no backend and makes no API calls from the browser. Everything it shows comes from the files in `public/data/`.
+
+## Build the data and run the site locally
+
+Requirements: Node 20 or newer (tested with 25.6.1), plus a Python with `pyarrow` and `numpy`.
+The build script uses `../analysis/.venv` automatically. To use a different Python, set `PYTHON=/path/to/python`.
+
+```sh
+cd web
+npm install
+npm run build-data     # reads ../data/derived/*.parquet, writes public/data/*
+npm run dev            # http://localhost:3000 (hot reload)
+```
+
+Static production build (it writes `out/`, which any static host can serve):
+
+```sh
+npm run build
+npm run preview        # serves out/ on http://localhost:3000
+```
+
+Re-running `npm run build-data` is all it takes to refresh the site after the analysis changes. The dev
+server picks up the new files on the next page load. For `out/`, run `npm run build` again, because it copies `public/`.
+Options pass through to the script, e.g. `npm run build-data -- --derived D:/other/derived --out public/data`.
+
+## What build-data reads and writes
+
+`scripts/build-data.mjs` finds Python and runs `scripts/build_data.py`. That script takes column names and types
+from the files themselves and skips whatever is missing, so new analysis columns show up without code changes.
+
+| Input (in `data/derived/`) | Used for |
+|---|---|
+| `tokens.parquet` (required) | Every column is exported. Needs `token_address`, `x`, `y`. The core column is `stable_core_id` (or `core_id`). `sub_core_id` turns on the sub-core colour mode. |
+| `tokens_base.parquet` (optional) | `pool_address` (for GeckoTerminal pool links) and `symbol`, joined on token address |
+| `cores.parquet` (optional) | One row per core, keyed by `core_id`. `label` and every stat column are shown in the core panel, except `share_older` / `share_older_1usd`, which are not written (see below). |
+| `subcores.parquet` (optional) | One row per sub-core, keyed by `sub_core_id`, same treatment (`parent_core_id` links it to its core) |
+| `related_cores.parquet` (optional) | `core_id`, `related_core_id`, `shared_names`, `shared_devs`, `shuffled_mean_names`, `shuffled_p99_names` (both directions): the core pairs whose shared-name count is above the 99th percentile of 200 shuffles. Attached to each core as a `related` list, most shared names first; a core with no pair gets an empty list. Without the file, the `related_cores` string column in `cores.parquet` (`65 (names 57, shuffled avg 39.4, devs 0); ...`) is parsed. Older files without the shuffle columns still load; the panel then says the pairs are not tested against chance. |
+
+Token columns the explorer uses when they exist (and leaves out quietly when they don't): `activity_status`
+(activity colour mode, tooltip, panel), `first_trade_day`, `last_trade_day`, `active_days`, `vol_first_24h_usd`,
+`vol_lifetime_usd`, `vol_7d_before_pull_usd`, `quote_liquidity_usd`, `liquidity_flag`, `borrowed_name`,
+`borrowed_name_match`, `borrowed_name_field`. Core columns: `confidence` (+ the two shares), `share_active_7d`
+(list column and sort), `borrowed_name_count`, `merged_into` / `absorbed_core_ids` (old core links open the core
+that took them in).
+
+**Not shown:** `share_older` and `share_older_1usd` (shares of a group's tokens whose last trade, or last $1+ day, is
+over 30 days before the pull) are dropped from `cores.json` / `subcores.json`, and a label segment starting
+"last $1+ day over 30 d before the pull" is removed from older labels. The browser hides them as well
+(`lib/groups.ts`), in case the data was built by an older script. The per-token activity colour mode stays.
+
+**Names are masked in this step.** Token names and symbols that contain slurs or explicit terms are replaced
+before they are written ("SYMBOL (name hidden)"; a matching symbol becomes "(hidden)"), so the original never
+reaches the browser. The address stays. The check is `scripts/mask-names.mjs`: the obscenity package's English
+preset, then the LDNOOBW English list on whole words. Both are vendored with their licences and sources in
+`scripts/vendor/*/SOURCE.md`. build-data needs Node for this and stops rather than write unmasked names. The counts
+are in `manifest.json` under `masking`.
+
+Output in `public/data/` (each file is replaced atomically, and the manifest is written last):
+
+| File | Content |
+|---|---|
+| `manifest.json` | Column layout (type, offset, null sentinel, dictionary values), row counts, optional columns found, and source files with their modification times |
+| `points.bin` | Numeric and dictionary-coded columns as little-endian typed arrays (x/y float32, ids int8/16/32, time uint32 seconds, DEX uint8 codes) |
+| `strings.bin` | Packed strings (name, token_address, symbol): uint32 UTF-16 offsets, then the UTF-8 bytes |
+| `pools.bin` | Packed `pool_address` (loaded after the map is up) |
+| `cores.json` / `subcores.json` | One row per group: label, token count, centre (median of the linked points unless the file gives one), a 2-98 percentile box for fly-to, stats computed from the points (suffix `_calc`), and every column from the parquet file |
+
+If a parquet file is being rewritten while the script reads it, the script waits and retries (8 tries, 4 s apart).
+
+## Using the explorer
+
+- **Age filter:** by default the map shows only tokens 30 days old or less at the pull, i.e. `creation_time` on or
+  after 2026-11-02 00:00 UTC (22,166 of the 50,000 in the current data). "All ages" shows every token. The filter
+  applies to the map points, search results (with a "show all ages" line when older tokens match) and the legend
+  and unlinked counts. Core and sub-core statistics come from the analysis over all ages; the list and panel say so
+  and show how many of the group's tokens are in view. `creation_time` already reaches the browser in `points.bin`.
+- **Colour modes:** core, sub-core, hub group and activity (last trade within 7 days / 30 days / older / no
+  trades / no data, from `activity_status`). Each mode appears only when its column exists. The 8 largest groups get
+  distinct colours; the rest get muted tones. Clicking a legend entry highlights that core.
+- **Unlinked tokens** are hidden by default. A checkbox shows them in their strip under the map.
+- **Hover** shows a tooltip. **Click** opens the side panel with the token's details, its core's stats, and
+  GeckoTerminal and Solscan links. Liquidity is the quote-side figure when the data has it; otherwise the pool's
+  reported reserve, labelled "reported" and always shown with `liquidity_flag` when that is set. A borrowed name
+  shows as "name or symbol matches <coin id>, different address".
+- **Core list:** a confidence badge per core, sort by size, by share active in the last 7 days (when the data has
+  it) or by confidence, and filter by confidence. Clicking a core flies to it and highlights its tokens. The core
+  panel lists related cores, each one clickable, with shared names, the shuffled average and shared developers per
+  pair; only pairs above the 99th percentile of 200 shuffles are listed ("none above the shuffle baseline" otherwise).
+- **Search** by name, symbol, address prefix, or a full pasted address. Results with identical names show their
+  creation date.
+- **The URL hash keeps the view:** `#x=..&y=..&z=..&t=<token address>&c=<core>&s=<sub-core>&m=<core|sub|hub|activity>&u=1&age=all`.
+  Every part restores on load. A link with only a core, sub-core or token flies there and opens the panel. The
+  target is centred in the map area left of the panel. Without `age=all` the 30-day view is used; a link to a token
+  older than that switches to all ages so the token is shown. `Esc` clears the selection.
+
+24h volume and the reported reserve come from the pool records fetched on 2 Dec 2026.
+
+## Attribution
+
+The map shows "Data provided by CoinGecko", linked to https://www.coingecko.com. This is one of the text options
+in CoinGecko's attribution guide (https://brand.coingecko.com/resources/attribution-guide). The text-only
+form is used, so no logo files are bundled.

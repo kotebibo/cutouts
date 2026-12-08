@@ -1,0 +1,19 @@
+[r2_split_core] start
+  resolution 2.0: 5+ groups 51, ARI mean 0.6818, NMI mean 0.7536
+  resolution 4.0: 5+ groups 109, ARI mean 0.6422, NMI mean 0.8014
+  resolution 8.0: 5+ groups 211, ARI mean 0.6899, NMI mean 0.8539
+{
+ "core": 1,
+ "core_tokens": 20063,
+ "links_inside_core": 965597,
+ "core_tokens_without_link_inside_core": 0,
+ "chosen_resolution": 8.0,
+ "rule": "highest mean pairwise ARI over 10 seeds (ties: NMI)",
+ "sub_cores": 212,
+ "sub_cores_5plus": 211,
+ "sub_cores_20plus": 201,
+ "seconds": 67.3
+}
+sizes [496, 482, 446, 436, 424, 379, 345, 288, 286, 274, 273, 252, 245, 242, 241, 230, 230, 223, 221, 216, 202, 201, 198, 177, 170, 164, 164, 164, 163, 162, 156, 155, 154, 153, 148, 146, 146, 145, 133, 133]
+[r2_split_core] done in 67.4 s, peak 411.1 MB
+exit 0

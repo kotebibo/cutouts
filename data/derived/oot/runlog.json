@@ -1,0 +1,20 @@
+{
+ "p3_build": {
+  "seconds": 71.4,
+  "peak_mb": 635.4,
+  "finished_at": "2026-12-04 22:32:10 UTC",
+  "ok": true
+ },
+ "p3_compare": {
+  "seconds": 14.9,
+  "peak_mb": 315.8,
+  "finished_at": "2026-12-04 22:43:13 UTC",
+  "ok": true
+ },
+ "p3_bands": {
+  "seconds": 4.3,
+  "peak_mb": 223.7,
+  "finished_at": "2026-12-04 22:46:29 UTC",
+  "ok": true
+ }
+}

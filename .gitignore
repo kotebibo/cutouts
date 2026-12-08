@@ -1,0 +1,26 @@
+# secrets: never committed (.env.example is the template)
+.env
+.env.*
+!.env.example
+
+# raw API and chain responses stay local
+data/raw/
+
+# environments, caches, builds
+analysis/.venv/
+**/__pycache__/
+*.pyc
+*.tmp
+web/node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+web/*.tsbuildinfo
+
+# throwaway folders (README clean-copy test, scratch)
+readme-test/
+tmp/
+
+# virtual environments and raw responses inside research/
+**/.venv/
+research/**/raw/

@@ -1,0 +1,22 @@
+{
+ "calls": 6498,
+ "runs": [
+  {
+   "at": "2026-12-03T22:52:59.548904+00:00",
+   "planned": 6491,
+   "statuses": {
+    "200": 6490,
+    "no_response_or_cap": 1
+   },
+   "calls_total_after": 6497
+  },
+  {
+   "retry": true,
+   "planned": 1,
+   "statuses": {
+    "200": 1
+   },
+   "calls_total_after": 6498
+  }
+ ]
+}

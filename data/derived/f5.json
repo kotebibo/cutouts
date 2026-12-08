@@ -1,0 +1,139 @@
+{
+ "listing_call": "/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=N&pool_created_hour_min=..&pool_created_hour_max=..",
+ "retest": [
+  {
+   "window": 1778,
+   "interval_start": "2026-09-11 21:19:41+00:00",
+   "age_at_T0_days": 81.1,
+   "status": 200,
+   "pools_returned_now": 17,
+   "pools_returned_at_pull": 14,
+   "same_pools": 11,
+   "returned_pools_in_sample": 7,
+   "returned_sample_pools_without_volume_in_last_30_days": 0,
+   "examples": [
+    {
+     "pool": "2xTa4QyMxsYVrMeQaA83B4vfBzJ7f71YimJMpFZad5PZ",
+     "token": "6oS4GBsisvFBtHV14BEEpKyZNL8zLBs8MtSQPsQdpump",
+     "last_day_with_volume": "2026-11-28"
+    },
+    {
+     "pool": "5rpk5EQFFBAPiNSqXweRaTwUKN7Xn3VdM8dPSF4njG4s",
+     "token": "3fLPzrauvKV8fnFWRYXdDd4umSWi1TBbFyXagMEnJJjB",
+     "last_day_with_volume": "2026-12-01"
+    },
+    {
+     "pool": "FJq9Fn38wXCfa1oMwGnsfB7dFoY8y1giwriHX7Ybes8Y",
+     "token": "9Vom9P3aqhfCdtwDD56jfekniZ3j16oGGF61jBQEyhym",
+     "last_day_with_volume": "2026-12-03"
+    },
+    {
+     "pool": "FFpppadjP7VaASMxsxSFaFH4vCyzzAsm9QQcvUkiij9W",
+     "token": "8TQx8Cc9N1hJHf59bGfMK3MjPf65gP7GEgYcfHEspump",
+     "last_day_with_volume": "2026-11-30"
+    },
+    {
+     "pool": "7f4aeP7Avxc3chz8QZ9dbXx9o3gXyEPFQWDVojtWmH6M",
+     "token": "AEGci6vQzwxSi7S6RiESRSFgVwBmeXdMpse8vFDZqu2j",
+     "last_day_with_volume": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "window": 1271,
+   "interval_start": "2026-10-03 00:19:41+00:00",
+   "age_at_T0_days": 60.0,
+   "status": 200,
+   "pools_returned_now": 6,
+   "pools_returned_at_pull": 5,
+   "same_pools": 3,
+   "returned_pools_in_sample": 3,
+   "returned_sample_pools_without_volume_in_last_30_days": 0,
+   "examples": [
+    {
+     "pool": "q2K6PYE4sxZ8G4SoQAXU661v656qCfwxkg8bCBjP8tb",
+     "token": "EAZNzXCLFRjN4qgGrr71BUXxPpNwLDJMX8z7QCtb9tuh",
+     "last_day_with_volume": "2026-12-03"
+    },
+    {
+     "pool": "E5952YKjsJVnrBozAEmj5mftpStw1mKZSyuMboCT7mti",
+     "token": "8WRuTwhnn2VjWD4ZzL5qsxwDMif2f6gcS5BAHdrHorbj",
+     "last_day_with_volume": "2026-11-29"
+    },
+    {
+     "pool": "FmNZypSU2oXuyiYsEtbgkX6mDWRhVLvJc9HudYgu8iTv",
+     "token": "12D69vifQizXa7y9wTvXaBeRGAB58afRk7GXqQq7Upqm",
+     "last_day_with_volume": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "window": 671,
+   "interval_start": "2026-10-28 00:19:41+00:00",
+   "age_at_T0_days": 35.0,
+   "status": 200,
+   "pools_returned_now": 15,
+   "pools_returned_at_pull": 16,
+   "same_pools": 12,
+   "returned_pools_in_sample": 11,
+   "returned_sample_pools_without_volume_in_last_30_days": 0,
+   "examples": [
+    {
+     "pool": "2ws5V2c5jtNe5H6kSq25kuohSroMXtpw2piPKYnb8X7v",
+     "token": "DVMrV6gSL5Bk4jkmqK6u8GLNNqpnrU9tB2yWpfuwpump",
+     "last_day_with_volume": "2026-12-03"
+    },
+    {
+     "pool": "Bb3gGmt4AzL3dgfLXAbNVMjHnTgj5JVvyGuT6Aq587wQ",
+     "token": "EAisNMu6bLxqw87vvQjQnN349WWoFV9zg4LK5xhy49fj",
+     "last_day_with_volume": "2026-11-28"
+    },
+    {
+     "pool": "ADVYpeB9QaTvy9vXktdPE8duBrDdhw91TyVazPz2svKL",
+     "token": "3xwpPXRJ7zMDutnxiBPxcbYdJ1u9yZtVj8WjN6Nspump",
+     "last_day_with_volume": "2026-12-04"
+    },
+    {
+     "pool": "6dEy4r8svF2Mof5B2pqQDxk7DPutfoNzxtUb81DmDD19",
+     "token": "3ehUvrk48c5XVrcjoUcJGexN7sTLj8PkLAwZqGAMM5SM",
+     "last_day_with_volume": "2026-12-02"
+    },
+    {
+     "pool": "3vPyVgti87ghNUPCcinMgs6kk9QmkUbQmS7qZzwBgdy5",
+     "token": "B1BfFiJ5jEDqGAVbNiaHKuhz6w3aGuYPGETEAhTmpump",
+     "last_day_with_volume": "2026-12-02"
+    }
+   ]
+  }
+ ],
+ "age_bins_5d": {
+  "[5, 10)": 4771,
+  "[10, 15)": 6179,
+  "[15, 20)": 3541,
+  "[20, 25)": 2844,
+  "[25, 30)": 4822,
+  "[30, 35)": 2232,
+  "[35, 40)": 1543,
+  "[40, 45)": 1526,
+  "[45, 50)": 1246,
+  "[50, 55)": 1375,
+  "[55, 60)": 1168,
+  "[60, 65)": 1189,
+  "[65, 70)": 1014,
+  "[70, 75)": 1063,
+  "[75, 80)": 877,
+  "[80, 85)": 6501,
+  "[85, 90)": 8109
+ },
+ "age_min_days": 7.0,
+ "age_max_days": 90.0,
+ "mappull_phase_lines": [
+  "- 2026-12-02 00:19 UTC: Phase B (pool listing): 1,992 of 1,992 one-hour windows to list.",
+  "- 2026-12-02 00:20 UTC: PROBLEM: the first Phase B run listed every page of each one-hour window. The window 7 days back held about 20 pools per 30 seconds (roughly 2,400 per hour), so full listing would have used a large share of the quota. Stopped after 107 pages (moved to `data/raw/megafilter_fullhour_attempt1/`, not used). Phase B now lists a window completely only if page 1 suggests 100 or fewer pools; otherwise it collects about 100 pools from random slices of the hour (page 1 of the full hour is kept as a density probe and not used for sampling).",
+  "- 2026-12-02 00:21 UTC: Phase B (pool listing): 1,992 of 1,992 one-hour windows to list.",
+  "- 2026-12-02 00:52 UTC: Phase B: 1,992/1,992 windows listed (1,741 listed completely, 251 sampled by random slices); 65,676 pool rows collected; estimated pools in range 78,084; 5,142 calls this run.",
+  "- 2026-12-02 00:53 UTC: Phase C (first-pool check): 61,136 candidate tokens, 1,223 of 1,223 tokens/multi batches to fetch.",
+  "- 2026-12-02 01:01 UTC: Phase D (allocation): 61,136 candidates, 60,728 eligible, sample 50,000 (reused 2,000). Per-window cap 68; 1,653 of 1,992 windows had fewer eligible tokens than the cap. Tokens per day: min 151, median 320, max 1,625. Counters: {'first_pool_outside_7_90d': 490, 'reused_not_in_new_listing': 82}."
+ ],
+ "calls": 3
+}

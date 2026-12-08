@@ -1,0 +1,421 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { LinearInterpolator } from "@deck.gl/core";
+import MapView, { type MapViewState } from "./MapView";
+import SearchBox from "./SearchBox";
+import CoreList from "./CoreList";
+import DetailsPanel from "./DetailsPanel";
+import { loadDataset, loadStrings, type Dataset, type GroupRow } from "@/lib/data";
+import { computeColoring, css, type ColorMode, type LegendItem } from "@/lib/colors";
+import { int } from "@/lib/format";
+import { readUrl, writeUrl, type UrlState } from "@/lib/url";
+import { mergedInto, resolveCoreId } from "@/lib/groups";
+import { viewCounts, type AgeMode } from "@/lib/age";
+import { DATASET_CAVEAT, DATASET_DESC } from "@/lib/dataset";
+
+const INTERP = new LinearInterpolator({ transitionProps: ["target", "zoom"] });
+
+type Bounds = [number, number, number, number];
+
+/** Width the details panel covers on the right of the map (0 on narrow screens, where it overlays fully). */
+const panelW = (w: number) => (w > 900 ? 380 : 0);
+
+function fitZoomFor(b: Bounds, w: number, h: number, pad = 1.08) {
+  const dx = Math.max(b[2] - b[0], 0.05) * pad;
+  const dy = Math.max(b[3] - b[1], 0.05) * pad;
+  return Math.log2(Math.min(w / dx, h / dy));
+}
+
+const MODE_HELP: Record<ColorMode, string> = {
+  core: "Stable cores: groups of 5+ tokens that stay together across 10 clustering runs (1 = largest). The 8 largest get distinct colours, the rest muted tones.",
+  sub: "Sub-cores: finer groups inside each core. The 8 largest get distinct colours, the rest muted tones.",
+  hub: "Hub group: hubs are wallets spread across many tokens, grouped by the tokens they share; a token takes the group with the most hubs among its traders or holders.",
+  activity: "Activity: the time of each token's last trade, from its trade history up to the data pull. Statuses are shown as the data gives them; no data = not available.",
+};
+
+const MODE_NAME: Record<ColorMode, string> = { core: "Core", sub: "Sub-core", hub: "Hub group", activity: "Activity" };
+
+function modeAvailable(ds: Dataset, m: ColorMode) {
+  return m === "core" ? !!ds.core : m === "sub" ? !!ds.sub : m === "hub" ? !!ds.hub : ds.has("activity_status_1usd") || ds.has("activity_status");
+}
+
+export default function Explorer() {
+  const [ds, setDs] = useState<Dataset | null>(null);
+  const [stage, setStage] = useState("starting");
+  const [error, setError] = useState<string | null>(null);
+  const [sv, setSv] = useState(0);
+  const [mode, setMode] = useState<ColorMode>("core");
+  const [showUnlinked, setShowUnlinked] = useState(false);
+  // default view: tokens 30 days old or less at the pull; "all" shows every age (URL: age=all)
+  const [age, setAge] = useState<AgeMode>("recent");
+  const [selToken, setSelToken] = useState<number | null>(null);
+  const [selCore, setSelCore] = useState<number | null>(null);
+  const [selSub, setSelSub] = useState<number | null>(null);
+  const [initialView, setInitialView] = useState<MapViewState | null>(null);
+  const [fitZoom, setFitZoom] = useState(0);
+  const [size, setSize] = useState({ w: 1000, h: 800 });
+  const mapRef = useRef<HTMLDivElement>(null);
+  const viewRef = useRef<{ target: number[]; zoom: number } | null>(null);
+  const nonce = useRef(0);
+  const urlInit = useRef<UrlState>({});
+  const urlTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // ---- load
+  useEffect(() => {
+    const u = readUrl();
+    urlInit.current = u;
+    if (u.mode) setMode(u.mode);
+    if (u.unlinked) setShowUnlinked(true);
+    if (u.age) setAge(u.age);
+    let cancelled = false;
+    (async () => {
+      const d = await loadDataset(setStage);
+      if (cancelled) return;
+      const el = mapRef.current;
+      const w = el?.clientWidth || 1000;
+      const h = el?.clientHeight || 800;
+      const fz = fitZoomFor(u.unlinked ? d.fullBounds : d.bounds, w, h);
+      setFitZoom(fz);
+      if (u.mode && !modeAvailable(d, u.mode)) setMode("core");
+      if (u.sub && d.subById.has(u.sub)) {
+        setSelSub(u.sub);
+        const parent = d.subById.get(u.sub)!.core_id;
+        if (!u.core && parent) u.core = parent;
+      }
+      if (u.core) u.core = resolveCoreId(d, u.core) ?? undefined; // old links to a merged / absorbed core
+      if (u.core && d.coreById.has(u.core)) setSelCore(u.core);
+      const b = u.unlinked ? d.fullBounds : d.bounds;
+      const hasView = u.x !== undefined && u.y !== undefined && u.z !== undefined;
+      const target: [number, number, number] = hasView ? [u.x!, u.y!, 0] : [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 0];
+      const g = !hasView && !u.token ? ((u.sub ? d.subById.get(u.sub) : undefined) ?? (u.core ? d.coreById.get(u.core) : undefined)) : undefined;
+      if (g && Number.isFinite(g.x0)) {
+        target[0] = (g.x0 + g.x1) / 2;
+        target[1] = (g.y0 + g.y1) / 2;
+      }
+      const zoom = g && Number.isFinite(g.x0) ? Math.min(fitZoomFor([g.x0, g.y0, g.x1, g.y1], w - panelW(w), h, 1.4), fz + 8) : hasView ? u.z! : fz;
+      if (g && Number.isFinite(g.x0)) target[0] += panelW(w) / 2 / Math.pow(2, zoom);
+      setInitialView({ target, zoom, minZoom: fz - 2, maxZoom: fz + 11 });
+      viewRef.current = { target, zoom };
+      setDs(d);
+      setStage("names");
+      await loadStrings(d, "strings.bin");
+      if (cancelled) return;
+      setSv((v) => v + 1);
+      if (u.token) {
+        const i = d.findAddress(u.token);
+        if (i >= 0) {
+          setSelToken(i);
+          if (!d.linked[i]) setShowUnlinked(true);
+          if (d.recent && !d.recent[i]) setAge("all"); // a linked token outside the 30-day view: show all ages
+          if (!hasView) {
+            nonce.current++;
+            const tx = d.positions[2 * i] + panelW(w) / 2 / Math.pow(2, fz + 5);
+            const tgt: [number, number, number] = [tx, d.positions[2 * i + 1], 0];
+            setInitialView((prev) => ({ ...prev, target: tgt, zoom: fz + 5, nonce: nonce.current }));
+            viewRef.current = { target: tgt, zoom: fz + 5 };
+          }
+        }
+      }
+      setStage("ready");
+      await loadStrings(d, "pools.bin");
+      if (!cancelled) setSv((v) => v + 1);
+    })().catch((e) => setError(String(e?.message ?? e)));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // ---- size
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const effMode: ColorMode = ds && !modeAvailable(ds, mode) ? "core" : mode;
+  // age filter as a row mask (1 = in view); null when showing all ages or the data has no creation_time
+  const ageKeep = ds && ds.recent && age === "recent" ? ds.recent : null;
+  const coloring = useMemo(() => (ds ? computeColoring(ds, effMode, ageKeep) : null), [ds, effMode, ageKeep]);
+  const view = useMemo(() => (ds ? viewCounts(ds, ageKeep, showUnlinked) : null), [ds, ageKeep, showUnlinked]);
+  const showAllAges = useCallback(() => setAge("all"), []);
+
+  const highlight = useMemo(() => {
+    if (!ds) return null;
+    if (selSub && ds.sub) return ds.rowsWhere(ds.sub, selSub);
+    if (selCore && ds.core) return ds.rowsWhere(ds.core, selCore);
+    return null;
+  }, [ds, selCore, selSub]);
+  const highlightGroup: GroupRow | null = ds ? ((selSub ? ds.subById.get(selSub) : selCore ? ds.coreById.get(selCore) : null) ?? null) : null;
+
+  // ---- camera
+  const flyTo = useCallback(
+    (x: number, y: number, zoom: number) => {
+      nonce.current++;
+      setInitialView((prev) => {
+        const minZ = prev?.minZoom ?? -10;
+        const maxZ = prev?.maxZoom ?? 20;
+        return {
+          ...prev,
+          target: [x, y, 0],
+          zoom: Math.min(maxZ, Math.max(minZ, zoom)),
+          transitionDuration: 650,
+          transitionInterpolator: INTERP,
+          nonce: nonce.current,
+        };
+      });
+    },
+    [],
+  );
+
+  const flyToBounds = useCallback(
+    (b: Bounds, maxExtra = 8, withPanel = true) => {
+      const pw = withPanel ? panelW(size.w) : 0;
+      const z = Math.min(fitZoomFor(b, size.w - pw, size.h, 1.4), fitZoom + maxExtra);
+      flyTo((b[0] + b[2]) / 2 + pw / 2 / Math.pow(2, z), (b[1] + b[3]) / 2, z);
+    },
+    [flyTo, size, fitZoom],
+  );
+
+  const flyToGroup = useCallback(
+    (g: GroupRow | undefined) => {
+      if (!g || !Number.isFinite(g.x0)) return;
+      flyToBounds([g.x0, g.y0, g.x1, g.y1]);
+    },
+    [flyToBounds],
+  );
+
+  // ---- selection
+  const selectToken = useCallback(
+    (i: number) => {
+      if (!ds) return;
+      setSelToken(i);
+      if (!ds.linked[i]) setShowUnlinked(true);
+      if (ds.recent && !ds.recent[i]) setAge("all");
+      const z = Math.max(viewRef.current?.zoom ?? 0, fitZoom + 5);
+      flyTo(ds.positions[2 * i] + panelW(size.w) / 2 / Math.pow(2, z), ds.positions[2 * i + 1], z);
+    },
+    [ds, fitZoom, flyTo, size],
+  );
+
+  const selectCore = useCallback(
+    (id: number | null) => {
+      if (id && ds) id = resolveCoreId(ds, id) ?? id;
+      setSelSub(null);
+      setSelCore(id);
+      if (id && ds) flyToGroup(ds.coreById.get(id));
+    },
+    [ds, flyToGroup],
+  );
+
+  const selectSub = useCallback(
+    (id: number | null) => {
+      setSelSub(id);
+      if (id && ds) {
+        const g = ds.subById.get(id);
+        if (g?.core_id) setSelCore(g.core_id);
+        flyToGroup(g);
+      }
+    },
+    [ds, flyToGroup],
+  );
+
+  const closeAll = useCallback(() => {
+    setSelToken(null);
+    setSelCore(null);
+    setSelSub(null);
+  }, []);
+
+  // map click: select; if the token sits under the side panel, pan it into the visible part (zoom unchanged)
+  const onPick = useCallback(
+    (i: number | null, screenX?: number) => {
+      setSelToken(i);
+      const pw = panelW(size.w);
+      if (i === null || !ds || screenX === undefined || pw === 0 || screenX < size.w - pw - 24) return;
+      const z = viewRef.current?.zoom ?? fitZoom;
+      flyTo(ds.positions[2 * i] + pw / 2 / Math.pow(2, z), ds.positions[2 * i + 1], z);
+    },
+    [ds, size, fitZoom, flyTo],
+  );
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !(e.target instanceof HTMLInputElement)) closeAll();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [closeAll]);
+
+  // ---- URL
+  const writeNow = useCallback(() => {
+    if (!ds) return;
+    const v = viewRef.current;
+    const token = selToken !== null ? ds.address(selToken) || undefined : sv === 0 ? urlInit.current.token : undefined;
+    writeUrl({
+      x: v?.target[0],
+      y: v?.target[1],
+      z: v?.zoom,
+      token,
+      core: selCore ?? undefined,
+      sub: selSub ?? undefined,
+      mode: effMode,
+      unlinked: showUnlinked,
+      age,
+    });
+  }, [ds, selToken, selCore, selSub, effMode, showUnlinked, age, sv]);
+  const writeRef = useRef(writeNow);
+  useEffect(() => {
+    writeRef.current = writeNow;
+    writeNow();
+  }, [writeNow]);
+
+  const onViewChange = useCallback((vs: { target: number[]; zoom: number }) => {
+    viewRef.current = vs;
+    if (urlTimer.current) clearTimeout(urlTimer.current);
+    urlTimer.current = setTimeout(() => writeRef.current(), 300);
+  }, []);
+
+  const fitAll = () => {
+    if (ds) flyToBounds(showUnlinked ? ds.fullBounds : ds.bounds, 0, showPanel);
+  };
+
+  const showPanel = selToken !== null || selCore !== null || selSub !== null;
+
+  return (
+    <div className="app">
+      <aside className="sidebar">
+        <header>
+          <h1>Token map explorer</h1>
+          <p className="about">
+            {DATASET_DESC}. <span className="dim">{DATASET_CAVEAT}</span>
+          </p>
+          {ds ? (
+            <div className="dim small">
+              {int(ds.linkedCount)} linked · {ds.cores.filter((c) => mergedInto(c) === null).length} cores
+              {ds.subcores.length ? ` · ${ds.subcores.length} sub-cores` : ""} (all ages)
+            </div>
+          ) : (
+            <div className="dim small">loading {stage}…</div>
+          )}
+        </header>
+        {ds && coloring && view && (
+          <>
+            <SearchBox ds={ds} ready={sv > 0} onPick={selectToken} ageKeep={ageKeep} onShowAllAges={showAllAges} />
+            {ds.recent && (
+              <div className="section">
+                <div className="section-title">Age at the pull (2 Dec 2026)</div>
+                <div className="seg" role="group" aria-label="Token age">
+                  <button className={age === "recent" ? "on" : ""} aria-pressed={age === "recent"} onClick={() => setAge("recent")}>
+                    30 days or less
+                  </button>
+                  <button className={age === "all" ? "on" : ""} aria-pressed={age === "all"} onClick={() => setAge("all")}>
+                    All ages
+                  </button>
+                </div>
+                <p className="help">
+                  {age === "recent"
+                    ? `${int(ds.recentCount)} of ${int(ds.n)} tokens, created on or after 2 Nov 2026 00:00 UTC. Map, search and legend counts follow this; core and sub-core stats cover all ages.`
+                    : `Showing all ${int(ds.n)} tokens, created 7 to 90 days before the pull.`}
+                </p>
+              </div>
+            )}
+            <div className="section">
+              <div className="section-title">Colour by</div>
+              <div className="seg">
+                {(["core", "sub", "hub", "activity"] as ColorMode[])
+                  .filter((m) => modeAvailable(ds, m))
+                  .map((m) => (
+                    <button key={m} className={effMode === m ? "on" : ""} onClick={() => setMode(m)}>
+                      {MODE_NAME[m]}
+                    </button>
+                  ))}
+              </div>
+              <p className="help">{MODE_HELP[effMode]}</p>
+              <Legend items={coloring.legend} onPick={effMode === "core" ? selectCore : effMode === "sub" ? selectSub : undefined} />
+              <label className="toggle">
+                <input type="checkbox" checked={showUnlinked} onChange={(e) => setShowUnlinked(e.target.checked)} />
+                Show unlinked tokens ({int(view.unlinkedInAge)}) in the strip below the map
+              </label>
+            </div>
+            <CoreList ds={ds} selected={selCore} onSelect={selectCore} ageOn={ageKeep !== null} view={view} />
+            <footer className="dim small">
+              24h volume and reported reserve: pool records fetched 2 Dec 2026. Data built {ds.manifest.generated_utc.slice(0, 16).replace("T", " ")} UTC ·{" "}
+              <a href="data/manifest.json" target="_blank">
+                manifest
+              </a>
+            </footer>
+          </>
+        )}
+      </aside>
+      <main className="map-wrap" ref={mapRef}>
+        {ds && coloring && view && initialView && (
+          <MapView
+            ds={ds}
+            stringsVersion={sv}
+            coloring={coloring}
+            mode={effMode}
+            showUnlinked={showUnlinked}
+            ageKeep={ageKeep}
+            view={view}
+            highlight={highlight}
+            highlightGroup={highlightGroup}
+            selectedToken={selToken}
+            initialViewState={initialView}
+            fitZoom={fitZoom}
+            width={size.w}
+            onViewChange={onViewChange}
+            onPick={onPick}
+          />
+        )}
+        {!ds && !error && <div className="loading">Loading {stage}…</div>}
+        {error && <div className="error">Could not load data: {error}. Run `npm run build-data`.</div>}
+        <div className="map-controls">
+          <button onClick={fitAll} title="Fit the whole map">
+            Fit
+          </button>
+        </div>
+        <a className="attribution" href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">
+          Data provided by CoinGecko
+        </a>
+        {ds && view && showPanel && (
+          <DetailsPanel
+            ds={ds}
+            v={sv}
+            token={selToken}
+            core={selCore}
+            sub={selSub}
+            ageKeep={ageKeep}
+            view={view}
+            onShowAllAges={showAllAges}
+            onSelectCore={selectCore}
+            onSelectSub={selectSub}
+            onSelectToken={selectToken}
+            onClose={closeAll}
+          />
+        )}
+      </main>
+    </div>
+  );
+}
+
+function Legend({ items, onPick }: { items: LegendItem[]; onPick?: (id: number) => void }) {
+  return (
+    <ul className="legend">
+      {items.map((it, k) => (
+        <li key={k}>
+          <span className="swatch" style={{ background: css(it.color) }} />
+          {onPick && it.id !== undefined ? (
+            <button className="link" onClick={() => onPick(it.id!)}>
+              {it.label}
+            </button>
+          ) : (
+            <span>{it.label}</span>
+          )}
+          <span className="dim num">{int(it.count)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}

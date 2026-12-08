@@ -1,0 +1,596 @@
+{
+ "split": {
+  "rule": "training = creation_time < 2026-11-02 00:00 UTC; test = on or after",
+  "training_tokens": 27834,
+  "test_tokens": 22166,
+  "training_created_min": "2026-09-03 00:25:43+00:00",
+  "training_created_max": "2026-11-01 23:44:28+00:00",
+  "test_created_min": "2026-11-02 00:00:55+00:00",
+  "test_created_max": "2026-11-25 00:18:58+00:00"
+ },
+ "training_incidences": 1709819,
+ "training_incidences_kept": 1676305,
+ "kept_wallets_on_training_tokens": 489358,
+ "kept_wallets_on_2plus_training_tokens": 133057,
+ "cutoffs": {
+  "part1_k_gt": 278.34,
+  "island_community_under_tokens": 1391.7,
+  "part2_k_range": [
+   20,
+   278.34
+  ],
+  "top_share_lt": 0.5,
+  "min_communities": 10,
+  "note": "1% and 5% of training tokens (full run: 500 and 2,500 = 1% and 5% of 50,000)"
+ },
+ "kept_wallets_k_gt_cut": 175,
+ "kept_wallets_k_gt_500": 92,
+ "kept_k_max": 12798,
+ "seeds": {
+  "link_sampling": 7,
+  "louvain": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "limit": 8000000,
+ "first_pass": {
+  "hubs": 175,
+  "estimated_links": {
+   "estimate": 2030969,
+   "ci95_low": 1972718,
+   "ci95_high": 2089221,
+   "sampled_tokens": 5000,
+   "mean_partners": 145.934,
+   "sd_partners": 166.717
+  },
+  "link_forming_wallets": 132882,
+  "links": 2072862,
+  "tokens_without_link": 2911,
+  "best_run_seed": 1,
+  "runs": [
+   {
+    "seed": 0,
+    "modularity": 0.94604,
+    "communities_total": 3082,
+    "communities_5plus": 79,
+    "largest_5": [
+     8960,
+     1690,
+     1507,
+     1467,
+     1253
+    ],
+    "share_tokens_in_5plus": 0.8877
+   },
+   {
+    "seed": 1,
+    "modularity": 0.94627,
+    "communities_total": 3081,
+    "communities_5plus": 78,
+    "largest_5": [
+     9023,
+     1693,
+     1504,
+     1132,
+     985
+    ],
+    "share_tokens_in_5plus": 0.8877
+   },
+   {
+    "seed": 2,
+    "modularity": 0.94623,
+    "communities_total": 3081,
+    "communities_5plus": 78,
+    "largest_5": [
+     9009,
+     1693,
+     1504,
+     1141,
+     996
+    ],
+    "share_tokens_in_5plus": 0.8877
+   },
+   {
+    "seed": 3,
+    "modularity": 0.94605,
+    "communities_total": 3080,
+    "communities_5plus": 77,
+    "largest_5": [
+     9006,
+     1690,
+     1507,
+     1472,
+     1142
+    ],
+    "share_tokens_in_5plus": 0.8877
+   },
+   {
+    "seed": 4,
+    "modularity": 0.94582,
+    "communities_total": 3080,
+    "communities_5plus": 77,
+    "largest_5": [
+     9022,
+     1693,
+     1504,
+     1477,
+     1130
+    ],
+    "share_tokens_in_5plus": 0.8877
+   },
+   {
+    "seed": 5,
+    "modularity": 0.94605,
+    "communities_total": 3081,
+    "communities_5plus": 78,
+    "largest_5": [
+     9005,
+     1693,
+     1504,
+     1472,
+     1143
+    ],
+    "share_tokens_in_5plus": 0.8877
+   },
+   {
+    "seed": 6,
+    "modularity": 0.94602,
+    "communities_total": 3081,
+    "communities_5plus": 78,
+    "largest_5": [
+     8976,
+     1693,
+     1504,
+     1141,
+     991
+    ],
+    "share_tokens_in_5plus": 0.8877
+   },
+   {
+    "seed": 7,
+    "modularity": 0.94619,
+    "communities_total": 3081,
+    "communities_5plus": 78,
+    "largest_5": [
+     8943,
+     1693,
+     1504,
+     1135,
+     1063
+    ],
+    "share_tokens_in_5plus": 0.8877
+   },
+   {
+    "seed": 8,
+    "modularity": 0.94624,
+    "communities_total": 3080,
+    "communities_5plus": 77,
+    "largest_5": [
+     9014,
+     1693,
+     1504,
+     1136,
+     998
+    ],
+    "share_tokens_in_5plus": 0.8877
+   },
+   {
+    "seed": 9,
+    "modularity": 0.94626,
+    "communities_total": 3081,
+    "communities_5plus": 78,
+    "largest_5": [
+     9026,
+     1693,
+     1504,
+     1150,
+     988
+    ],
+    "share_tokens_in_5plus": 0.8877
+   }
+  ]
+ },
+ "hubs": {
+  "kept_wallets_k_ge_20": 10855,
+  "part1_candidates_k_gt_cut": 175,
+  "part1_hubs": 152,
+  "part1_rescued": 23,
+  "part1_rescued_k": [
+   721,
+   509,
+   424,
+   409,
+   407,
+   407,
+   395,
+   387,
+   386,
+   379,
+   367,
+   366,
+   356,
+   349,
+   348,
+   348,
+   348,
+   348,
+   335,
+   317,
+   287,
+   287,
+   283
+  ],
+  "part1_rescued_top_share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.984,
+   0.902,
+   0.902,
+   0.887,
+   0.845,
+   0.816,
+   0.762,
+   0.728,
+   0.724,
+   0.681,
+   0.54,
+   0.524,
+   0.523
+  ],
+  "part1_rescued_community_sizes": [
+   1132,
+   985,
+   985,
+   485,
+   485,
+   485,
+   485,
+   485,
+   485,
+   485,
+   485,
+   367,
+   367,
+   367,
+   367,
+   367,
+   367,
+   367,
+   367,
+   367,
+   367,
+   367,
+   367
+  ],
+  "part2_candidates_k_20_to_cut": 10680,
+  "part2_hubs": 142,
+  "hubs": 294,
+  "hubs_first_pass_rule": 175,
+  "hubs_both": 152,
+  "first_pass_only": 23,
+  "two_part_only": 142,
+  "hub_k": {
+   "min": 20,
+   "median": 294.5,
+   "max": 12798
+  },
+  "training_tokens_with_hub": 25746,
+  "partition": "first-pass best run (seed 1); unlinked tokens = one-token communities",
+  "also_full_run_v2_hub": 259,
+  "full_run_v2_hubs_on_training_tokens": 346
+ },
+ "estimated_links": {
+  "estimate": 2114733,
+  "ci95_low": 2054063,
+  "ci95_high": 2175402,
+  "sampled_tokens": 5000,
+  "mean_partners": 151.953,
+  "sd_partners": 173.636
+ },
+ "link_forming_wallets": 132763,
+ "links": 2155589,
+ "tokens_with_link": 24827,
+ "tokens_without_link": 3007,
+ "shared_wallets": {
+  "min": 3,
+  "median": 6.0,
+  "max": 79
+ },
+ "runs": [
+  {
+   "seed": 0,
+   "modularity": 0.94793,
+   "communities_total": 3178,
+   "communities_5plus": 73,
+   "largest_5": [
+    8933,
+    1689,
+    1505,
+    1199,
+    875
+   ],
+   "share_tokens_in_5plus": 0.8838
+  },
+  {
+   "seed": 1,
+   "modularity": 0.94788,
+   "communities_total": 3180,
+   "communities_5plus": 75,
+   "largest_5": [
+    8962,
+    1689,
+    1505,
+    1107,
+    875
+   ],
+   "share_tokens_in_5plus": 0.8838
+  },
+  {
+   "seed": 2,
+   "modularity": 0.94794,
+   "communities_total": 3181,
+   "communities_5plus": 76,
+   "largest_5": [
+    8910,
+    1689,
+    1505,
+    1107,
+    938
+   ],
+   "share_tokens_in_5plus": 0.8838
+  },
+  {
+   "seed": 3,
+   "modularity": 0.94791,
+   "communities_total": 3181,
+   "communities_5plus": 76,
+   "largest_5": [
+    8972,
+    1689,
+    1505,
+    1101,
+    882
+   ],
+   "share_tokens_in_5plus": 0.8838
+  },
+  {
+   "seed": 4,
+   "modularity": 0.94793,
+   "communities_total": 3180,
+   "communities_5plus": 75,
+   "largest_5": [
+    8917,
+    1689,
+    1505,
+    1082,
+    937
+   ],
+   "share_tokens_in_5plus": 0.8838
+  },
+  {
+   "seed": 5,
+   "modularity": 0.94789,
+   "communities_total": 3179,
+   "communities_5plus": 74,
+   "largest_5": [
+    8965,
+    1689,
+    1505,
+    1107,
+    879
+   ],
+   "share_tokens_in_5plus": 0.8838
+  },
+  {
+   "seed": 6,
+   "modularity": 0.94792,
+   "communities_total": 3181,
+   "communities_5plus": 76,
+   "largest_5": [
+    8913,
+    1689,
+    1505,
+    1088,
+    935
+   ],
+   "share_tokens_in_5plus": 0.8838
+  },
+  {
+   "seed": 7,
+   "modularity": 0.94792,
+   "communities_total": 3180,
+   "communities_5plus": 75,
+   "largest_5": [
+    8908,
+    1689,
+    1505,
+    1083,
+    945
+   ],
+   "share_tokens_in_5plus": 0.8838
+  },
+  {
+   "seed": 8,
+   "modularity": 0.94793,
+   "communities_total": 3181,
+   "communities_5plus": 76,
+   "largest_5": [
+    8928,
+    1689,
+    1505,
+    1079,
+    930
+   ],
+   "share_tokens_in_5plus": 0.8838
+  },
+  {
+   "seed": 9,
+   "modularity": 0.94794,
+   "communities_total": 3180,
+   "communities_5plus": 75,
+   "largest_5": [
+    8976,
+    1689,
+    1505,
+    1101,
+    878
+   ],
+   "share_tokens_in_5plus": 0.8838
+  }
+ ],
+ "best_run_seed": 9,
+ "pairwise_ari_10_runs": {
+  "mean": 0.9922,
+  "min": 0.9819
+ },
+ "stable": {
+  "cores_5plus": 83,
+  "core_sizes_top30": [
+   8904,
+   1689,
+   1505,
+   1081,
+   872,
+   746,
+   672,
+   517,
+   494,
+   476,
+   422,
+   419,
+   414,
+   406,
+   371,
+   291,
+   260,
+   257,
+   241,
+   241,
+   225,
+   225,
+   225,
+   218,
+   216,
+   215,
+   213,
+   206,
+   200,
+   186
+  ],
+  "core_sizes_all": [
+   8904,
+   1689,
+   1505,
+   1081,
+   872,
+   746,
+   672,
+   517,
+   494,
+   476,
+   422,
+   419,
+   414,
+   406,
+   371,
+   291,
+   260,
+   257,
+   241,
+   241,
+   225,
+   225,
+   225,
+   218,
+   216,
+   215,
+   213,
+   206,
+   200,
+   186,
+   174,
+   153,
+   143,
+   143,
+   138,
+   114,
+   111,
+   101,
+   100,
+   91,
+   86,
+   82,
+   79,
+   79,
+   74,
+   60,
+   42,
+   35,
+   28,
+   23,
+   21,
+   21,
+   20,
+   20,
+   19,
+   17,
+   15,
+   15,
+   13,
+   11,
+   10,
+   10,
+   10,
+   10,
+   9,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   7,
+   6,
+   6,
+   6,
+   6,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "tokens_in_cores_5plus": 24598,
+  "share_training_tokens_in_cores": 0.8837,
+  "cores_20plus": 54,
+  "groups_2_to_4": 98
+ },
+ "vs_full_run_cores_on_training_tokens": {
+  "full_run_cores_with_training_tokens": 109,
+  "training_tokens_in_a_full_run_core": 24708,
+  "ari_core_assignment_tokens_in_a_core_either": 0.954
+ },
+ "seconds": {
+  "final_links": 2.2,
+  "total": 71.3
+ }
+}

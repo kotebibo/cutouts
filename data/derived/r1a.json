@@ -1,0 +1,56 @@
+{
+ "rule": "kept wallet on 20+ tokens with top-community share < 0.5 and 10+ best-run communities touched",
+ "partition": "communities.npz best run (seed 8); unlinked tokens are singleton communities",
+ "wallets_on_20plus": 18563,
+ "top_share": {
+  "p10": 0.875,
+  "median": 1.0,
+  "p90": 1.0
+ },
+ "n_comm": {
+  "median": 1.0,
+  "p90": 4.0,
+  "max": 1455
+ },
+ "wallets_top_share_lt_0_5": 464,
+ "wallets_n_comm_ge_10": 547,
+ "new_hubs": 269,
+ "new_hubs_if_only_2plus_communities_counted": 217,
+ "old_hubs": 180,
+ "both_old_and_new": 79,
+ "old_only": 101,
+ "new_only": 190,
+ "new_hub_k": {
+  "min": 20,
+  "median": 159.0,
+  "max": 13791
+ },
+ "old_only_k": {
+  "min": 503,
+  "median": 1015.0,
+  "max": 9304
+ },
+ "tokens_with_new_hub": 30031,
+ "link_forming_wallets_new_rule": 216518,
+ "largest_link_forming_k": [
+  9304,
+  8895,
+  8883,
+  8318,
+  4373,
+  4146,
+  3739,
+  3510,
+  3205,
+  2997
+ ],
+ "pairs_from_largest_wallet": 43277556,
+ "estimated_links_new_rule": {
+  "estimate": 33751625,
+  "ci95_low": 32300136,
+  "ci95_high": 35203114,
+  "sampled_tokens": 5000,
+  "mean_partners": 1350.065,
+  "sd_partners": 2207.887
+ }
+}

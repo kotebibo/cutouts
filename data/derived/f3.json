@@ -1,0 +1,138 @@
+{
+ "coins_top": 1000,
+ "coins_with_solana_address": 234,
+ "real_coin_tokens_in_sample": 26,
+ "flagged": 4297,
+ "by_field": {
+  "symbol": 2899,
+  "both": 1219,
+  "name": 179
+ },
+ "symbol_only_matches": 2899,
+ "symbol_only_symbol_len_le_2": 701,
+ "symbol_only_symbol_len_3": 856,
+ "flagged_where_coin_matched_by_100plus_tokens": 1000,
+ "top_matched_coins": [
+  [
+   "super-inu-2",
+   218
+  ],
+  [
+   "artificial-inu-3",
+   196
+  ],
+  [
+   "stonk-3",
+   174
+  ],
+  [
+   "memecoin-2",
+   162
+  ],
+  [
+   "solana",
+   126
+  ],
+  [
+   "bitcoin",
+   124
+  ],
+  [
+   "dogelon-mars",
+   99
+  ],
+  [
+   "pi-network",
+   95
+  ],
+  [
+   "official-trump",
+   83
+  ],
+  [
+   "pump-fun",
+   75
+  ],
+  [
+   "marscoin-4",
+   69
+  ],
+  [
+   "pepe",
+   67
+  ],
+  [
+   "marscat-token",
+   61
+  ],
+  [
+   "useless-3",
+   58
+  ],
+  [
+   "dogecoin",
+   58
+  ],
+  [
+   "cash-cat",
+   52
+  ],
+  [
+   "anonymous-cat",
+   49
+  ],
+  [
+   "nvidia-robinhood-tokenized-stock",
+   45
+  ],
+  [
+   "usd-coin",
+   45
+  ],
+  [
+   "terra-luna-2",
+   44
+  ],
+  [
+   "aster-2",
+   41
+  ],
+  [
+   "spacex-robinhood-tokenized-stock",
+   40
+  ],
+  [
+   "max-token",
+   39
+  ],
+  [
+   "uniswap",
+   38
+  ],
+  [
+   "apecoin",
+   37
+  ],
+  [
+   "zcash",
+   36
+  ],
+  [
+   "unitas",
+   35
+  ],
+  [
+   "pons",
+   33
+  ],
+  [
+   "dog-go-to-the-moon-rune",
+   32
+  ],
+  [
+   "dogwifcoin",
+   31
+  ]
+ ],
+ "calls": 5
+}

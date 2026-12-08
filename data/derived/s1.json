@@ -1,0 +1,439 @@
+{
+ "tokens": 50000,
+ "token_status": {
+  "traders": {
+   "200": 49996,
+   "404": 4
+  },
+  "holders": {
+   "200": 50000
+  }
+ },
+ "tokens_with_any_wallet_before_drop": 49999,
+ "tokens_with_any_kept_wallet": 49999,
+ "incidences_token_wallet": 2847893,
+ "incidences_kept": 2791518,
+ "distinct_addresses_before_drop": 787564,
+ "dropped_by_label": 46571,
+ "distinct_wallets_kept": 740993,
+ "label_values_dropped": [
+  [
+   "holders.label=LP",
+   46570
+  ],
+  [
+   "holders.label=Pool Authority",
+   1
+  ]
+ ],
+ "label_values_seen_top": [
+  [
+   "holders.label=LP",
+   46570
+  ],
+  [
+   "traders.type=other",
+   11
+  ],
+  [
+   "traders.label=on X",
+   7
+  ],
+  [
+   "holders.label=on X",
+   7
+  ],
+  [
+   "holders.label=Wallet 1",
+   3
+  ],
+  [
+   "traders.type=meme",
+   2
+  ],
+  [
+   "holders.label=1",
+   2
+  ],
+  [
+   "holders.label=Wallet 2",
+   2
+  ],
+  [
+   "holders.label=Pool Authority",
+   1
+  ],
+  [
+   "traders.name=notdecu",
+   1
+  ],
+  [
+   "traders.name=orangie",
+   1
+  ],
+  [
+   "traders.name=Cented7",
+   1
+  ],
+  [
+   "traders.name=PainCrypt0",
+   1
+  ],
+  [
+   "traders.name=god.sol",
+   1
+  ],
+  [
+   "traders.name=@samsrepx",
+   1
+  ],
+  [
+   "traders.label=samsrep",
+   1
+  ],
+  [
+   "holders.label=samsrep",
+   1
+  ],
+  [
+   "holders.label=Mayhem Trading Agent",
+   1
+  ],
+  [
+   "traders.name=kadenox",
+   1
+  ],
+  [
+   "holders.label=Wallet 3",
+   1
+  ],
+  [
+   "traders.name=jijo_exe",
+   1
+  ],
+  [
+   "traders.name=bandit",
+   1
+  ],
+  [
+   "traders.label=\"ansemconzimp\" on Pump.fun",
+   1
+  ],
+  [
+   "holders.label=\"ansemconzimp\" on Pump.fun",
+   1
+  ],
+  [
+   "traders.name=ansemconzimp",
+   1
+  ],
+  [
+   "holders.label=\"PoorGoat_\" on Fomo",
+   1
+  ],
+  [
+   "holders.label=X Influencer",
+   1
+  ],
+  [
+   "traders.label=X Influencer",
+   1
+  ],
+  [
+   "traders.name=technoviking46",
+   1
+  ],
+  [
+   "traders.label=JADAWGS on X",
+   1
+  ],
+  [
+   "traders.name=@10xJDOG",
+   1
+  ],
+  [
+   "holders.label=JADAWGS on X",
+   1
+  ],
+  [
+   "traders.name=@RuneCrypto_",
+   1
+  ],
+  [
+   "traders.label=\"RuneCrypto_\" on Fomo",
+   1
+  ],
+  [
+   "holders.label=2",
+   1
+  ]
+ ],
+ "kept_wallets_that_are_api_pool_addresses": 0,
+ "kept_on_tokens": {
+  "1": 524206,
+  "2+": 216787,
+  "5+": 67769,
+  "20+": 18563,
+  "100+": 2266,
+  "500+": 180
+ },
+ "kept_k_max": 13791,
+ "kept_k_median": 1.0,
+ "kept_k_mean": 3.767,
+ "top30": [
+  {
+   "wallet": "62qc2CNXwrYqQScmEdiZFFAnJR262PxWEuNQtxfafNgV",
+   "tokens": 13791,
+   "as_trader": 0,
+   "as_holder": 13791,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+   "tokens": 12853,
+   "as_trader": 0,
+   "as_holder": 12853,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+   "tokens": 12575,
+   "as_trader": 0,
+   "as_holder": 12575,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+   "tokens": 10011,
+   "as_trader": 0,
+   "as_holder": 10011,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "kiwiC4pg5mC4N5AhpXc4Av3V6oV7Sn2p3CqB7NeHbJJ",
+   "tokens": 10007,
+   "as_trader": 1560,
+   "as_holder": 9641,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+   "tokens": 9304,
+   "as_trader": 9302,
+   "as_holder": 3,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "27HFmP7ccLadGswvQfvea4o3juLw75cPF4V6jWpHM3MX",
+   "tokens": 9296,
+   "as_trader": 2980,
+   "as_holder": 7750,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "64fcNUtAAockLpMJZ1DudHCMHJhLRBmgrmGvbrwmQzQw",
+   "tokens": 8895,
+   "as_trader": 8895,
+   "as_holder": 0,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+   "tokens": 8883,
+   "as_trader": 8880,
+   "as_holder": 3,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "8psNvWTrdNTiVRNzAgsou9kETXNJm2SXZyaKuJraVRtf",
+   "tokens": 8318,
+   "as_trader": 31,
+   "as_holder": 8298,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "7jUQAoDfjdqdMVSReQDc3CACWsaEjEuNz7g2VSB6FbHx",
+   "tokens": 7357,
+   "as_trader": 969,
+   "as_holder": 7152,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "Fs9RN3wAsuJKPbTmtX5eek1bhW5krNH8RkQxkFAtgNfR",
+   "tokens": 7223,
+   "as_trader": 3763,
+   "as_holder": 4579,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "7hTckgnGnLQR6sdH7YkqFTAA7VwTfYFaZ6EhEsU3saCX",
+   "tokens": 7009,
+   "as_trader": 0,
+   "as_holder": 7009,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "CPcMCBQq7HxMePy44hQ9QbmRWoC5Bu34xUYJdSdL2f5Y",
+   "tokens": 6838,
+   "as_trader": 6838,
+   "as_holder": 0,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+   "tokens": 6621,
+   "as_trader": 0,
+   "as_holder": 6621,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+   "tokens": 6512,
+   "as_trader": 0,
+   "as_holder": 6512,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "FWsW1xNtWscwNmKv6wVsU1iTzRN6wmmk3MjxRP5tT7hz",
+   "tokens": 6277,
+   "as_trader": 0,
+   "as_holder": 6277,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "7VtfL8fvgNfhz17qKRMjzQEXgbdpnHHHQRh54R9jP2RJ",
+   "tokens": 6243,
+   "as_trader": 0,
+   "as_holder": 6243,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "G5UZAVbAf46s7cKWoyKu8kYTip9DGTpbLZ2qa9Aq69dP",
+   "tokens": 6231,
+   "as_trader": 0,
+   "as_holder": 6231,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "9rPYyANsfQZw3DnDmKE3YCQF5E8oD89UXoHn9JFEhJUz",
+   "tokens": 6093,
+   "as_trader": 0,
+   "as_holder": 6093,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "JCRGumoE9Qi5BBgULTgdgTLjSgkCMSbF62ZZfGs84JeU",
+   "tokens": 6009,
+   "as_trader": 0,
+   "as_holder": 6009,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "AVmoTthdrX6tKt4nDjco2D775W2YK3sDhxPcMmzUAmTY",
+   "tokens": 5910,
+   "as_trader": 0,
+   "as_holder": 5910,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+   "tokens": 5715,
+   "as_trader": 0,
+   "as_holder": 5715,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+   "tokens": 5644,
+   "as_trader": 0,
+   "as_holder": 5644,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+   "tokens": 5546,
+   "as_trader": 0,
+   "as_holder": 5546,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+   "tokens": 5536,
+   "as_trader": 0,
+   "as_holder": 5536,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "FURrDAcbpHQVW3x4wzzNNKaJuQPqYN6aKHzbb211Dnzn",
+   "tokens": 4597,
+   "as_trader": 1694,
+   "as_holder": 3680,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "sssssDdMNAWKingjpEojkTNdVuZrBe7FsJLaGtexe7d",
+   "tokens": 4373,
+   "as_trader": 4369,
+   "as_holder": 7,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "Fn9n3ftUzjhcmoLwXbTqJdATzamCp3xPEu4LmLSS8ELr",
+   "tokens": 4209,
+   "as_trader": 1633,
+   "as_holder": 3306,
+   "labels": [],
+   "is_api_pool_address": false
+  },
+  {
+   "wallet": "ssssswdk4RR8HqkE3uwUWzDbd6mXFTTPjcXBKNzQ57E",
+   "tokens": 4146,
+   "as_trader": 4137,
+   "as_holder": 14,
+   "labels": [],
+   "is_api_pool_address": false
+  }
+ ],
+ "hub_rule": "kept wallet on more than 500 tokens",
+ "hubs": 180,
+ "hub_k_max": 13791,
+ "hub_k_median": 1071.0,
+ "hub_k_min": 503,
+ "hub_incidences": 403583,
+ "tokens_with_hub": 45647,
+ "share_tokens_with_hub": 0.9129,
+ "tokens_with_hub_among_traders": 38177,
+ "tokens_with_hub_among_holders": 33659,
+ "name_source": {
+  "tokens_multi": 49918,
+  "first_test_sample": 82
+ }
+}

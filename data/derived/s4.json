@@ -1,0 +1,4091 @@
+{
+ "cores_profiled": 30,
+ "token_info": {
+  "cap": 1500,
+  "calls_ledger_total": 1480,
+  "planned_this_run": 1480,
+  "per_core_level_L": 49,
+  "statuses_this_run": {
+   "200": 1480
+  },
+  "api_seconds": 355.4,
+  "uncached_before_plan": [
+   20123,
+   1681,
+   1645,
+   1493,
+   1308,
+   1252,
+   856,
+   690,
+   517,
+   493,
+   490,
+   479,
+   479,
+   472,
+   476,
+   464,
+   416,
+   415,
+   408,
+   400,
+   355,
+   310,
+   291,
+   290,
+   263,
+   261,
+   254,
+   230,
+   223,
+   222
+  ]
+ },
+ "profiles": [
+  {
+   "core": 1,
+   "tokens": 20280,
+   "token_info_new_calls_planned": 50,
+   "dev": {
+    "tokens_with_token_info": 207,
+    "tokens_without_token_info": 20073,
+    "with_developer_address": 160,
+    "without_developer_address": 47,
+    "distinct_developer_addresses": 153,
+    "developer_addresses_on_2plus_tokens": 6,
+    "max_tokens_one_developer": 3
+   },
+   "created_earliest": "2026-09-03T00:30",
+   "created_latest": "2026-11-25T00:18",
+   "dex_mix": [
+    [
+     "pump-fun",
+     12088
+    ],
+    [
+     "pumpswap",
+     5425
+    ],
+    [
+     "raydium",
+     890
+    ],
+    [
+     "stonkfun",
+     491
+    ],
+    [
+     "meteora-damm-v2",
+     480
+    ],
+    [
+     "raydium-launchlab",
+     407
+    ],
+    [
+     "meteora-dbc",
+     311
+    ],
+    [
+     "bags-fm",
+     77
+    ],
+    [
+     "raydium-clmm",
+     31
+    ],
+    [
+     "meteora",
+     29
+    ],
+    [
+     "orca",
+     25
+    ],
+    [
+     "moonshot",
+     12
+    ],
+    [
+     "letsbonk-fun",
+     12
+    ],
+    [
+     "pancakeswap-v3-solana",
+     2
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 2816,
+    "tokens_with_repeated_name": 8619,
+    "tokens_without_name": 348,
+    "examples": [
+     [
+      "Dacity coin",
+      124
+     ],
+     [
+      "AudaCity",
+      42
+     ],
+     [
+      "Apocrycoin",
+      31
+     ],
+     [
+      "iNU",
+      31
+     ],
+     [
+      "Elon Coin",
+      22
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 13655,
+    "tokens_missing": 0,
+    "share_zero": 0.6733
+   },
+   "top_wallets": [
+    {
+     "wallet": "ADpfskBkVuScD2VS8Btzqiu2eMPviQyL5tXSXBpiumY8",
+     "weight": 0.1609,
+     "total_weight_inside": 79.812,
+     "tokens_inside": 496,
+     "tokens_outside": 3
+    },
+    {
+     "wallet": "88887QrRZPZmsstEXsoXXB8E7nbmUDde4Gp5s7jG3ENu",
+     "weight": 0.1618,
+     "total_weight_inside": 76.537,
+     "tokens_inside": 473,
+     "tokens_outside": 9
+    },
+    {
+     "wallet": "64hP97Bwr5PubotcTeGgfhkFrGiLVVxT2kVo9M9b4AEz",
+     "weight": 0.1609,
+     "total_weight_inside": 75.95,
+     "tokens_inside": 472,
+     "tokens_outside": 27
+    },
+    {
+     "wallet": "6EGJV7xvNh8cNpCi7kfpNmjyNRb3NDBdm7JcJHvu1tW8",
+     "weight": 0.162,
+     "total_weight_inside": 75.804,
+     "tokens_inside": 468,
+     "tokens_outside": 11
+    },
+    {
+     "wallet": "7Cw6tHJ2noenomUQZbJdxHrXGqFwqxaiafRXCES1TffN",
+     "weight": 0.1623,
+     "total_weight_inside": 75.771,
+     "tokens_inside": 467,
+     "tokens_outside": 7
+    },
+    {
+     "wallet": "F5CYW9mFWTgCWXuJyVNFWqS36MQozaZNtdsocr7hq5uF",
+     "weight": 0.1625,
+     "total_weight_inside": 75.739,
+     "tokens_inside": 466,
+     "tokens_outside": 3
+    },
+    {
+     "wallet": "GG5ATPW7bxGm5y4aGa2uWWZV1JvjETiM2Rabc2fT8Y7f",
+     "weight": 0.1623,
+     "total_weight_inside": 75.31,
+     "tokens_inside": 464,
+     "tokens_outside": 9
+    },
+    {
+     "wallet": "7VGtqPN7CB2TSVeDZozkc5fZCVABxN6yqvQ1iD9t6tjg",
+     "weight": 0.163,
+     "total_weight_inside": 74.973,
+     "tokens_inside": 460,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "nnnPeUdKo9Sp2L29cn3hNDgCFutijnVMhuCRdEjiU9p",
+     "weight": 0.1628,
+     "total_weight_inside": 74.731,
+     "tokens_inside": 459,
+     "tokens_outside": 5
+    },
+    {
+     "wallet": "8r2N629AZTQyC9smaMWNRkntGath2YuL9YFMn8ZyZoDV",
+     "weight": 0.1626,
+     "total_weight_inside": 74.49,
+     "tokens_inside": 458,
+     "tokens_outside": 9
+    }
+   ]
+  },
+  {
+   "core": 2,
+   "tokens": 1690,
+   "token_info_new_calls_planned": 50,
+   "dev": {
+    "tokens_with_token_info": 59,
+    "tokens_without_token_info": 1631,
+    "with_developer_address": 59,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 58,
+    "developer_addresses_on_2plus_tokens": 1,
+    "max_tokens_one_developer": 2
+   },
+   "created_earliest": "2026-09-03T00:28",
+   "created_latest": "2026-10-28T06:31",
+   "dex_mix": [
+    [
+     "pumpswap",
+     1690
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 123,
+    "tokens_with_repeated_name": 974,
+    "tokens_without_name": 10,
+    "examples": [
+     [
+      "openclaw",
+      39
+     ],
+     [
+      "GTA6",
+      38
+     ],
+     [
+      "Goku",
+      31
+     ],
+     [
+      "NVIDIA",
+      30
+     ],
+     [
+      "AAPL",
+      29
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 5,
+    "tokens_missing": 0,
+    "share_zero": 0.003
+   },
+   "top_wallets": [
+    {
+     "wallet": "7Ks7z3je2J3aN9GMUBKbugbh24xtGN6uGGRPht1oYtbS",
+     "weight": 0.1836,
+     "total_weight_inside": 42.411,
+     "tokens_inside": 231,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "8EGHhhsv7Bi8wEsmyxt2PTUNT6rxbtT57zv1MuPPzJw1",
+     "weight": 0.1837,
+     "total_weight_inside": 42.261,
+     "tokens_inside": 230,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "FxdgjXodRPHJMisgubndRapBFkvqBJ9BJZud7W6L535N",
+     "weight": 0.184,
+     "total_weight_inside": 41.96,
+     "tokens_inside": 228,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "2KeECFEVkNTdQ8nx74rTcfAxsgA6uygqgQCH4CYbHQcb",
+     "weight": 0.1843,
+     "total_weight_inside": 41.659,
+     "tokens_inside": 226,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "C3S8GiSaPrBc3PLo56pr3nsoAMY4on3TpsNm6d9Hbgqz",
+     "weight": 0.1845,
+     "total_weight_inside": 41.509,
+     "tokens_inside": 225,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "9BdtFN7Z9MYVcnMUYRcU7PdeQ5aJDXB3M7P7HECewaHL",
+     "weight": 0.1849,
+     "total_weight_inside": 41.057,
+     "tokens_inside": 222,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "4YiYMw1aF3sk9KofbH4xQkbrwVYmVCpotLmwRy3UCzMV",
+     "weight": 0.1856,
+     "total_weight_inside": 40.452,
+     "tokens_inside": 218,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "BajaKJP1FGtWWDvoispqSckjvnHmYQhcLYBypkkdAw7d",
+     "weight": 0.1856,
+     "total_weight_inside": 40.452,
+     "tokens_inside": 218,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "375oy1C97tsmbD6A3uKKmmxNb9jnvUQx6reWJfGG9ESo",
+     "weight": 0.1859,
+     "total_weight_inside": 40.149,
+     "tokens_inside": 216,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "BoUTdZ8NiNE85x7BcNsz7UHmd3wxG7zXTzocaHPnvHM2",
+     "weight": 0.1859,
+     "total_weight_inside": 40.149,
+     "tokens_inside": 216,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 3,
+   "tokens": 1679,
+   "token_info_new_calls_planned": 50,
+   "dev": {
+    "tokens_with_token_info": 84,
+    "tokens_without_token_info": 1595,
+    "with_developer_address": 42,
+    "without_developer_address": 42,
+    "distinct_developer_addresses": 38,
+    "developer_addresses_on_2plus_tokens": 2,
+    "max_tokens_one_developer": 4
+   },
+   "created_earliest": "2026-09-03T00:56",
+   "created_latest": "2026-11-25T00:09",
+   "dex_mix": [
+    [
+     "meteora-damm-v2",
+     471
+    ],
+    [
+     "raydium",
+     341
+    ],
+    [
+     "pumpswap",
+     285
+    ],
+    [
+     "pump-fun",
+     196
+    ],
+    [
+     "raydium-clmm",
+     147
+    ],
+    [
+     "meteora-dbc",
+     71
+    ],
+    [
+     "meteora",
+     51
+    ],
+    [
+     "orca",
+     49
+    ],
+    [
+     "stonkfun",
+     21
+    ],
+    [
+     "manifest",
+     19
+    ],
+    [
+     "raydium-launchlab",
+     10
+    ],
+    [
+     "metadao",
+     6
+    ],
+    [
+     "fluxbeam",
+     6
+    ],
+    [
+     "pancakeswap-v3-solana",
+     2
+    ],
+    [
+     "letsbonk-fun",
+     2
+    ],
+    [
+     "moonshot",
+     1
+    ],
+    [
+     "hadron",
+     1
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 103,
+    "tokens_with_repeated_name": 262,
+    "tokens_without_name": 31,
+    "examples": [
+     [
+      "Moon Cat",
+      9
+     ],
+     [
+      "N/A",
+      9
+     ],
+     [
+      "USD Coin",
+      7
+     ],
+     [
+      "Pepe",
+      6
+     ],
+     [
+      "OnlyPairs sync test",
+      5
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 910,
+    "tokens_missing": 0,
+    "share_zero": 0.542
+   },
+   "top_wallets": [
+    {
+     "wallet": "HL2kH8yaDDQZxA35uc6TFTBoLpes731WKoPZUM2wUWVA",
+     "weight": 0.1686,
+     "total_weight_inside": 52.786,
+     "tokens_inside": 313,
+     "tokens_outside": 62
+    },
+    {
+     "wallet": "GxDC9e7SP9mzhDo4re5HbpLa2RW7gB9DtmThx4i4pXSq",
+     "weight": 0.1725,
+     "total_weight_inside": 50.552,
+     "tokens_inside": 293,
+     "tokens_outside": 35
+    },
+    {
+     "wallet": "FUEL3Te8gvaohxwQMapfMTeJVHh2z1BL9fvTCcHZeYEh",
+     "weight": 0.1683,
+     "total_weight_inside": 50.504,
+     "tokens_inside": 300,
+     "tokens_outside": 79
+    },
+    {
+     "wallet": "GGEZ2xUH1LYH4WUgXNWoxTeUdeJt7iPRB5hdj9t4aDAY",
+     "weight": 0.1743,
+     "total_weight_inside": 43.929,
+     "tokens_inside": 252,
+     "tokens_outside": 57
+    },
+    {
+     "wallet": "ricEmGn6WZ9kN2ASm1MAt7LoE1hBgu1VcQrjRwkAPfc",
+     "weight": 0.1815,
+     "total_weight_inside": 43.199,
+     "tokens_inside": 238,
+     "tokens_outside": 8
+    },
+    {
+     "wallet": "CUkKyTN2GnkLKSucTF24qjhFn6jgSDAUQHF3RzLKhsZf",
+     "weight": 0.1862,
+     "total_weight_inside": 39.101,
+     "tokens_inside": 210,
+     "tokens_outside": 4
+    },
+    {
+     "wallet": "DGcyWa3GxL4F4BcqDgHPF49qNYLE3JYocfK3yWTLaoCd",
+     "weight": 0.1837,
+     "total_weight_inside": 37.667,
+     "tokens_inside": 205,
+     "tokens_outside": 25
+    },
+    {
+     "wallet": "3U2tSmABCEnt9ePiRf2kyqgja3Bh58gtHjHvdWrZv7QF",
+     "weight": 0.178,
+     "total_weight_inside": 36.854,
+     "tokens_inside": 207,
+     "tokens_outside": 67
+    },
+    {
+     "wallet": "moodt1QXNtbmiheUJr9EGfch7h5mTxcWqCLyzXxWNu6",
+     "weight": 0.1846,
+     "total_weight_inside": 35.45,
+     "tokens_inside": 192,
+     "tokens_outside": 32
+    },
+    {
+     "wallet": "AXA2k9FKgTyUaaQSAvB7qVHUsnRJJST2rsmF6EFDZBHZ",
+     "weight": 0.1932,
+     "total_weight_inside": 33.809,
+     "tokens_inside": 175,
+     "tokens_outside": 1
+    }
+   ]
+  },
+  {
+   "core": 4,
+   "tokens": 1508,
+   "token_info_new_calls_planned": 50,
+   "dev": {
+    "tokens_with_token_info": 65,
+    "tokens_without_token_info": 1443,
+    "with_developer_address": 65,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 56,
+    "developer_addresses_on_2plus_tokens": 8,
+    "max_tokens_one_developer": 3
+   },
+   "created_earliest": "2026-09-03T00:26",
+   "created_latest": "2026-09-15T14:28",
+   "dex_mix": [
+    [
+     "pumpswap",
+     1508
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 102,
+    "tokens_with_repeated_name": 536,
+    "tokens_without_name": 5,
+    "examples": [
+     [
+      "Tesla",
+      41
+     ],
+     [
+      "MrBeast",
+      34
+     ],
+     [
+      "DeepSeek",
+      25
+     ],
+     [
+      "OpenAI",
+      25
+     ],
+     [
+      "TikTok",
+      22
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 1,
+    "tokens_missing": 0,
+    "share_zero": 0.0007
+   },
+   "top_wallets": [
+    {
+     "wallet": "86WFZUMH23vWziXA5kVzGswKnhoa6b48NnbH58bN1YpQ",
+     "weight": 0.1776,
+     "total_weight_inside": 49.368,
+     "tokens_inside": 278,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "KdmzpwdW8yXWhScZgoAJ7ft4Fo8TGDB8kt9SiPe8SZr",
+     "weight": 0.178,
+     "total_weight_inside": 48.782,
+     "tokens_inside": 274,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "AvS3fGxtqb6exwarzZeggaKGriULPaQxb8KCeaw1VsYj",
+     "weight": 0.179,
+     "total_weight_inside": 47.608,
+     "tokens_inside": 266,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "E5v2ke2AmtCGVA2GrnzsAWTMtihSYga97KH2gSShtEvz",
+     "weight": 0.1791,
+     "total_weight_inside": 47.461,
+     "tokens_inside": 265,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "FbFauvAfVyHDLayBwMTtNFUHLw8ZL68tsaqKDKfpVuwN",
+     "weight": 0.1792,
+     "total_weight_inside": 47.314,
+     "tokens_inside": 264,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "HP37m2FYx5eh1gMcTTsMGfgxVoq5qxJsH7BLtCCfGBtz",
+     "weight": 0.1793,
+     "total_weight_inside": 47.167,
+     "tokens_inside": 263,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "2r2g1xq7PZakfHoojZbSqhD7vHZzWE8V8rpH1g7TgsMy",
+     "weight": 0.1796,
+     "total_weight_inside": 46.872,
+     "tokens_inside": 261,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "9GS9CkxzouHBhoA9KrRzuV9tzAYpEracC37V9ZEQxenh",
+     "weight": 0.1796,
+     "total_weight_inside": 46.872,
+     "tokens_inside": 261,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "3VjPi2HC2ZtxKnU7TcQHwRdABKtqK7EH8zF33AoRGuiZ",
+     "weight": 0.18,
+     "total_weight_inside": 46.429,
+     "tokens_inside": 258,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "E2ZZuAX5MGyE49ZGo2m3VNa6tLYayEvFVXx2MqY7hQrq",
+     "weight": 0.1801,
+     "total_weight_inside": 46.282,
+     "tokens_inside": 257,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 5,
+   "tokens": 1333,
+   "token_info_new_calls_planned": 50,
+   "dev": {
+    "tokens_with_token_info": 75,
+    "tokens_without_token_info": 1258,
+    "with_developer_address": 75,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 73,
+    "developer_addresses_on_2plus_tokens": 2,
+    "max_tokens_one_developer": 2
+   },
+   "created_earliest": "2026-09-06T22:48",
+   "created_latest": "2026-11-25T00:18",
+   "dex_mix": [
+    [
+     "pump-fun",
+     670
+    ],
+    [
+     "pumpswap",
+     657
+    ],
+    [
+     "raydium",
+     2
+    ],
+    [
+     "raydium-clmm",
+     1
+    ],
+    [
+     "meteora-damm-v2",
+     1
+    ],
+    [
+     "meteora-dbc",
+     1
+    ],
+    [
+     "meteora",
+     1
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 146,
+    "tokens_with_repeated_name": 465,
+    "tokens_without_name": 10,
+    "examples": [
+     [
+      "goku coin",
+      12
+     ],
+     [
+      "AURACOIN",
+      11
+     ],
+     [
+      "Drink Watta",
+      10
+     ],
+     [
+      "DOGE PAID",
+      8
+     ],
+     [
+      "GTA6",
+      8
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 962,
+    "tokens_missing": 0,
+    "share_zero": 0.7217
+   },
+   "top_wallets": [
+    {
+     "wallet": "BGseYxTwTJSxtnddYmkBA7CTpsMs9ALdVQhmQoB9GjbV",
+     "weight": 0.1619,
+     "total_weight_inside": 77.372,
+     "tokens_inside": 478,
+     "tokens_outside": 3
+    },
+    {
+     "wallet": "5w8xtjc649Z628jVvJkwQE5p9aMhV2cUSWr8RVV9BieU",
+     "weight": 0.162,
+     "total_weight_inside": 76.452,
+     "tokens_inside": 472,
+     "tokens_outside": 7
+    },
+    {
+     "wallet": "GRDBKj4zpGNJsYa9gMALKBXeepD1f1YxPgxVw7Fhwdg9",
+     "weight": 0.1629,
+     "total_weight_inside": 75.246,
+     "tokens_inside": 462,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "FAuZXUTf1EjdGUTyEXr7Y7bDTHc9bRDKF1pZt2wNfH8t",
+     "weight": 0.165,
+     "total_weight_inside": 70.115,
+     "tokens_inside": 425,
+     "tokens_outside": 3
+    },
+    {
+     "wallet": "RjLJixFDxhn3CP15PXmCPg1ZDTWMUTXzmeG1w3UyvCA",
+     "weight": 0.1669,
+     "total_weight_inside": 66.595,
+     "tokens_inside": 399,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "2wKo2PhooybeQHu2kKzy3yJtxXkToEXD84oQgnSDnEHz",
+     "weight": 0.1711,
+     "total_weight_inside": 58.868,
+     "tokens_inside": 344,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "7ZQMEJT2Cnr5VWHhwiPmEB8eWrMVa4JWfgJPA8zuE9Cq",
+     "weight": 0.1714,
+     "total_weight_inside": 58.442,
+     "tokens_inside": 341,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "BwJigd5taT26gAhNcv1DMrC7epkedHBjcgbWVbEMP8Q",
+     "weight": 0.1716,
+     "total_weight_inside": 57.815,
+     "tokens_inside": 337,
+     "tokens_outside": 2
+    },
+    {
+     "wallet": "z57NvcigDJvLNZx9WnxmJGTHcLWX9tvmdwGsm44Pf2w",
+     "weight": 0.1724,
+     "total_weight_inside": 56.703,
+     "tokens_inside": 329,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "4LLrpASiWyGfxhFPexKjXzGdCdC7yA4STC3BCCVpCNDy",
+     "weight": 0.173,
+     "total_weight_inside": 55.529,
+     "tokens_inside": 321,
+     "tokens_outside": 2
+    }
+   ]
+  },
+  {
+   "core": 6,
+   "tokens": 1259,
+   "token_info_new_calls_planned": 50,
+   "dev": {
+    "tokens_with_token_info": 57,
+    "tokens_without_token_info": 1202,
+    "with_developer_address": 56,
+    "without_developer_address": 1,
+    "distinct_developer_addresses": 52,
+    "developer_addresses_on_2plus_tokens": 3,
+    "max_tokens_one_developer": 3
+   },
+   "created_earliest": "2026-09-03T00:28",
+   "created_latest": "2026-11-24T09:50",
+   "dex_mix": [
+    [
+     "pumpswap",
+     1217
+    ],
+    [
+     "meteora-damm-v2",
+     26
+    ],
+    [
+     "pump-fun",
+     8
+    ],
+    [
+     "raydium",
+     3
+    ],
+    [
+     "raydium-clmm",
+     2
+    ],
+    [
+     "orca",
+     2
+    ],
+    [
+     "meteora",
+     1
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 147,
+    "tokens_with_repeated_name": 866,
+    "tokens_without_name": 31,
+    "examples": [
+     [
+      "AnthropicAI",
+      56
+     ],
+     [
+      "Robinhood",
+      43
+     ],
+     [
+      "Google",
+      36
+     ],
+     [
+      "TikTok US",
+      34
+     ],
+     [
+      "AAPL",
+      29
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 66,
+    "tokens_missing": 0,
+    "share_zero": 0.0524
+   },
+   "top_wallets": [
+    {
+     "wallet": "6eUfwYFgioCQnoHfCdGWHygdzVykmd6TvFz8TbdMFVoQ",
+     "weight": 0.167,
+     "total_weight_inside": 46.438,
+     "tokens_inside": 278,
+     "tokens_outside": 119
+    },
+    {
+     "wallet": "6cRtXkMn9pr5EvrKddDiqKgdPidxaxmbQ4i9u5A6VDnE",
+     "weight": 0.2071,
+     "total_weight_inside": 24.853,
+     "tokens_inside": 120,
+     "tokens_outside": 4
+    },
+    {
+     "wallet": "GCBfC2CTEvw3pCt6rhXog1R9QYs4WYUy6VuMoihcUjfy",
+     "weight": 0.1745,
+     "total_weight_inside": 23.385,
+     "tokens_inside": 134,
+     "tokens_outside": 173
+    },
+    {
+     "wallet": "BN4syyHA51FkAF4n2LYG4oqX42sWBiajbReijki2tLRY",
+     "weight": 0.2181,
+     "total_weight_inside": 20.502,
+     "tokens_inside": 94,
+     "tokens_outside": 3
+    },
+    {
+     "wallet": "35QbHzEjACEHq12f6Cz4wM5yTbVLcdHdgWufxNvFG16X",
+     "weight": 0.1618,
+     "total_weight_inside": 20.22,
+     "tokens_inside": 125,
+     "tokens_outside": 358
+    },
+    {
+     "wallet": "3apkv1W62ErLf1UbTacGvVcp3EnBZYTtxrhmSquCjGAX",
+     "weight": 0.1783,
+     "total_weight_inside": 20.144,
+     "tokens_inside": 113,
+     "tokens_outside": 159
+    },
+    {
+     "wallet": "7Rgxa3fVvz8hJmCzVeSPXVMZVdJwWA2Ju9BJsVsTzHML",
+     "weight": 0.2233,
+     "total_weight_inside": 19.431,
+     "tokens_inside": 87,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "9eX452vXQYraonaFxa3eDWxo7YDjeC1j5NW6NHSk7Axe",
+     "weight": 0.1666,
+     "total_weight_inside": 18.996,
+     "tokens_inside": 114,
+     "tokens_outside": 289
+    },
+    {
+     "wallet": "66wniJpXzCF3DT4R9nuHWpdwNwLNUeTN1jLJLNkzCFJf",
+     "weight": 0.191,
+     "total_weight_inside": 18.333,
+     "tokens_inside": 96,
+     "tokens_outside": 91
+    },
+    {
+     "wallet": "H6EtpNNizCppByyt5Jj5bmpm1GN9MMpBoycBzDhiWrQS",
+     "weight": 0.1908,
+     "total_weight_inside": 17.933,
+     "tokens_inside": 94,
+     "tokens_outside": 94
+    }
+   ]
+  },
+  {
+   "core": 7,
+   "tokens": 877,
+   "token_info_new_calls_planned": 50,
+   "dev": {
+    "tokens_with_token_info": 71,
+    "tokens_without_token_info": 806,
+    "with_developer_address": 71,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 53,
+    "developer_addresses_on_2plus_tokens": 5,
+    "max_tokens_one_developer": 6
+   },
+   "created_earliest": "2026-09-03T19:21",
+   "created_latest": "2026-11-24T23:31",
+   "dex_mix": [
+    [
+     "pump-fun",
+     503
+    ],
+    [
+     "pumpswap",
+     373
+    ],
+    [
+     "meteora-damm-v2",
+     1
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 86,
+    "tokens_with_repeated_name": 510,
+    "tokens_without_name": 2,
+    "examples": [
+     [
+      "GTA6",
+      51
+     ],
+     [
+      "Rockstar Games",
+      50
+     ],
+     [
+      "DacityCoin",
+      28
+     ],
+     [
+      "Official Grand Theft Auto VI",
+      23
+     ],
+     [
+      "Anthropic Coin",
+      16
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 673,
+    "tokens_missing": 0,
+    "share_zero": 0.7674
+   },
+   "top_wallets": [
+    {
+     "wallet": "G9HvvpGgUNUhpB7YxWMp3NYEUCLJGQZc1skzX7uHJWkG",
+     "weight": 0.1904,
+     "total_weight_inside": 33.7,
+     "tokens_inside": 177,
+     "tokens_outside": 13
+    },
+    {
+     "wallet": "Gk7e7MTYqDxyBctp9AgHnbfikfQH31TMUD8MtAkGh4qp",
+     "weight": 0.198,
+     "total_weight_inside": 28.912,
+     "tokens_inside": 146,
+     "tokens_outside": 9
+    },
+    {
+     "wallet": "Bgcrbz4BvTdajCbRgAKbwVU4hQcHPYy9Nk5rL9xpA8eu",
+     "weight": 0.1926,
+     "total_weight_inside": 28.308,
+     "tokens_inside": 147,
+     "tokens_outside": 32
+    },
+    {
+     "wallet": "33NW9Zimwo9cVcgiPmrySR4B2UFF8SprTN88ratTWA87",
+     "weight": 0.1949,
+     "total_weight_inside": 27.291,
+     "tokens_inside": 140,
+     "tokens_outside": 28
+    },
+    {
+     "wallet": "AGM38jsLui7Qw8KTKiESeZ6bHytkAqk3qXunHUpYk28u",
+     "weight": 0.2004,
+     "total_weight_inside": 25.048,
+     "tokens_inside": 125,
+     "tokens_outside": 21
+    },
+    {
+     "wallet": "2mnaVa6e6DvmnN3hrHSLb8TxX7MwYPjDBVMfpLobDbYr",
+     "weight": 0.2167,
+     "total_weight_inside": 21.451,
+     "tokens_inside": 99,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "D3Rw4bbjC2ZCpwP8LsDrcyCKvj1LhEvdMabhyCaGtShz",
+     "weight": 0.2245,
+     "total_weight_inside": 19.082,
+     "tokens_inside": 85,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "Fq2EjFNGQfThoaxhVu2Q1mQA39HuaJ3coubMkZ21iR9A",
+     "weight": 0.2263,
+     "total_weight_inside": 18.557,
+     "tokens_inside": 82,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "D1STQYDEnqEDAFAQuEHgPMkinuJf4RGdU1xV2VDNUqYm",
+     "weight": 0.2251,
+     "total_weight_inside": 18.232,
+     "tokens_inside": 81,
+     "tokens_outside": 3
+    },
+    {
+     "wallet": "3NJP1dtbESMXH6jM294ppTUbQqqTTM79DwJcurYYFQMq",
+     "weight": 0.2239,
+     "total_weight_inside": 18.137,
+     "tokens_inside": 81,
+     "tokens_outside": 5
+    }
+   ]
+  },
+  {
+   "core": 8,
+   "tokens": 700,
+   "token_info_new_calls_planned": 50,
+   "dev": {
+    "tokens_with_token_info": 60,
+    "tokens_without_token_info": 640,
+    "with_developer_address": 0,
+    "without_developer_address": 60,
+    "distinct_developer_addresses": 0,
+    "developer_addresses_on_2plus_tokens": 0,
+    "max_tokens_one_developer": 0
+   },
+   "created_earliest": "2026-09-03T17:55",
+   "created_latest": "2026-11-24T23:02",
+   "dex_mix": [
+    [
+     "pumpswap",
+     700
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 23,
+    "tokens_with_repeated_name": 46,
+    "tokens_without_name": 0,
+    "examples": [
+     [
+      "AI PUPPET",
+      2
+     ],
+     [
+      "APPLE ROBOT",
+      2
+     ],
+     [
+      "Apple Watch",
+      2
+     ],
+     [
+      "Ariane Rocket",
+      2
+     ],
+     [
+      "Bessent Bond Goblin",
+      2
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 4,
+    "tokens_missing": 0,
+    "share_zero": 0.0057
+   },
+   "top_wallets": [
+    {
+     "wallet": "6L7JuHvdVrgDcVV43DdjHAEdQaHwb4H3ittNL31WupyQ",
+     "weight": 0.1814,
+     "total_weight_inside": 44.8,
+     "tokens_inside": 247,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "8gVeK7SE7JRnzo9G5Ppszj9YvHMAjcA5fGPXGRS7tb36",
+     "weight": 0.183,
+     "total_weight_inside": 43.01,
+     "tokens_inside": 235,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "EaimNCHkQhdAdsroKckxRGbiiKYgxDkb3iUawqGUwuzj",
+     "weight": 0.1839,
+     "total_weight_inside": 42.11,
+     "tokens_inside": 229,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "8oXxAHso8rs9fWWNazyzcsK4qWi3qjD9o3aNKVLQ9WZP",
+     "weight": 0.1845,
+     "total_weight_inside": 41.509,
+     "tokens_inside": 225,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "41g6ZszUMGqw5dDokJLDtGiyzpCoXYMR4BUscxaQeAtK",
+     "weight": 0.1851,
+     "total_weight_inside": 40.906,
+     "tokens_inside": 221,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "6SBFf14gxN1KYEBw2YSvjwEVm6GEYcJ2fpoZ9Ursh8bS",
+     "weight": 0.1852,
+     "total_weight_inside": 40.755,
+     "tokens_inside": 220,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "9Ltm7xhShrSN1JwTPyVXJaDJJJDGRX7dt7u4tA6pnNW9",
+     "weight": 0.1852,
+     "total_weight_inside": 40.755,
+     "tokens_inside": 220,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "92aios2R2XXhPkeBqEmwDB8EQ8sZFLBPBpt1X3N1xniD",
+     "weight": 0.1856,
+     "total_weight_inside": 40.452,
+     "tokens_inside": 218,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "GhAeuY7HSgm8tSApDs5VuZCv7TW3Kk6agu2aRQsguMsq",
+     "weight": 0.1865,
+     "total_weight_inside": 39.543,
+     "tokens_inside": 212,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "J1fnW4PrXjkLLdPSEfyBSp3zYRoi5mUQBYAAAwQVKTRn",
+     "weight": 0.1867,
+     "total_weight_inside": 39.391,
+     "tokens_inside": 211,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 9,
+   "tokens": 521,
+   "token_info_new_calls_planned": 50,
+   "dev": {
+    "tokens_with_token_info": 54,
+    "tokens_without_token_info": 467,
+    "with_developer_address": 54,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 54,
+    "developer_addresses_on_2plus_tokens": 0,
+    "max_tokens_one_developer": 1
+   },
+   "created_earliest": "2026-09-03T00:34",
+   "created_latest": "2026-11-24T04:30",
+   "dex_mix": [
+    [
+     "pumpswap",
+     520
+    ],
+    [
+     "meteora-damm-v2",
+     1
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 67,
+    "tokens_with_repeated_name": 170,
+    "tokens_without_name": 27,
+    "examples": [
+     [
+      "STONK",
+      9
+     ],
+     [
+      "ElonCoin",
+      7
+     ],
+     [
+      "Zoe",
+      6
+     ],
+     [
+      "The Memecoin Factory",
+      5
+     ],
+     [
+      "larpcoin",
+      5
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 2,
+    "tokens_missing": 0,
+    "share_zero": 0.0038
+   },
+   "top_wallets": [
+    {
+     "wallet": "7LBcSQPBBY3eaBwYdTfwjG7tHRyNUEmnv3C9KkQoCh4R",
+     "weight": 0.1856,
+     "total_weight_inside": 40.452,
+     "tokens_inside": 218,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "5naU2BVFTnsDhEZuWHn9TUoPxdNEFzwbDAmjHEAeiVqR",
+     "weight": 0.1859,
+     "total_weight_inside": 40.149,
+     "tokens_inside": 216,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "G2YLoxGyFXmrd32MqUm1zEjNXJHMsCQzhPHZNq3oT7Ho",
+     "weight": 0.1859,
+     "total_weight_inside": 40.149,
+     "tokens_inside": 216,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "HmP8tDAMjm4VtCNKH4A8rHWrQYi3so2YP5n3BbrEaiDg",
+     "weight": 0.186,
+     "total_weight_inside": 39.998,
+     "tokens_inside": 215,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "6UcavwXe4WaAqvmeAkrPZxuZABvJYcKam8DvVifAxWht",
+     "weight": 0.1864,
+     "total_weight_inside": 39.695,
+     "tokens_inside": 213,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "AxjJnVDphPLMW1BVoaZPaLnKuPJdTvEPzhZ1BvDxJ6Cb",
+     "weight": 0.1867,
+     "total_weight_inside": 39.391,
+     "tokens_inside": 211,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "2Y9xE2pFV1QuQK3dELcXSugVk7g2REaYu3nenVBQqDbd",
+     "weight": 0.1869,
+     "total_weight_inside": 39.239,
+     "tokens_inside": 210,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "AweAtA7G5njsU7kjy5C8dpVLAfVbjW7cnaq4dDu8oAJx",
+     "weight": 0.1869,
+     "total_weight_inside": 39.239,
+     "tokens_inside": 210,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "BixRwzdTmdS6kQs2pqqThuyUz1iuzQi1wHHzEKJGvh9s",
+     "weight": 0.1869,
+     "total_weight_inside": 39.239,
+     "tokens_inside": 210,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "2wpNJYSe32XYL5DmZ1SdBCt8umCq3FBaKMYX5pLTKBba",
+     "weight": 0.187,
+     "total_weight_inside": 39.087,
+     "tokens_inside": 209,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 10,
+   "tokens": 519,
+   "token_info_new_calls_planned": 50,
+   "dev": {
+    "tokens_with_token_info": 76,
+    "tokens_without_token_info": 443,
+    "with_developer_address": 0,
+    "without_developer_address": 76,
+    "distinct_developer_addresses": 0,
+    "developer_addresses_on_2plus_tokens": 0,
+    "max_tokens_one_developer": 0
+   },
+   "created_earliest": "2026-09-04T15:04",
+   "created_latest": "2026-11-24T15:47",
+   "dex_mix": [
+    [
+     "raydium-clmm",
+     516
+    ],
+    [
+     "meteora",
+     2
+    ],
+    [
+     "pumpswap",
+     1
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 96,
+    "tokens_with_repeated_name": 407,
+    "tokens_without_name": 0,
+    "examples": [
+     [
+      "Midnight",
+      24
+     ],
+     [
+      "Hedera",
+      14
+     ],
+     [
+      "Kaspa",
+      13
+     ],
+     [
+      "Pearl",
+      13
+     ],
+     [
+      "NEAR Protocol",
+      12
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 16,
+    "tokens_missing": 0,
+    "share_zero": 0.0308
+   },
+   "top_wallets": [
+    {
+     "wallet": "3QG3aFvShbd6SxN3SdPowYQbokfReLGV6L141kMJQoLc",
+     "weight": 0.1619,
+     "total_weight_inside": 77.858,
+     "tokens_inside": 481,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "8RvqEo9pqTmzhPbaEcnENY9WXJdRqHFWQVFqKA7QCCs5",
+     "weight": 0.1619,
+     "total_weight_inside": 77.858,
+     "tokens_inside": 481,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "6R1HjuRzVWCV79DktB3J2pMh6tz1wv7KLuWLHUZZn88c",
+     "weight": 0.1642,
+     "total_weight_inside": 72.398,
+     "tokens_inside": 441,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "FCQaymDTLtNQzjTuoDgWsSKPP99jCAnxZj9UpCcSkcZ8",
+     "weight": 0.1649,
+     "total_weight_inside": 70.886,
+     "tokens_inside": 430,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "6gCgASZSfzRZ2fY2ex8fqUwjLrMV9Wcm3YpLhbwiUSpg",
+     "weight": 0.1658,
+     "total_weight_inside": 68.953,
+     "tokens_inside": 416,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "BYSCyA2RybD9wZmR9nbWN1nGkYc4qgXy6NV1Li9fgfTX",
+     "weight": 0.166,
+     "total_weight_inside": 68.538,
+     "tokens_inside": 413,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "Eh7L3kGmj7ZxJptSn3cWvjYZciuP4sHBkCVHMjxyjhYE",
+     "weight": 0.1661,
+     "total_weight_inside": 68.261,
+     "tokens_inside": 411,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "H4gKYRmQ2Hci3czL8rsdU6mne9MULdTCaSJDsiawQ72L",
+     "weight": 0.1662,
+     "total_weight_inside": 67.984,
+     "tokens_inside": 409,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "projjosVCPQH49d5em7VYS7fJZzaqKixqKtus7yk416",
+     "weight": 0.1628,
+     "total_weight_inside": 65.288,
+     "tokens_inside": 401,
+     "tokens_outside": 63
+    },
+    {
+     "wallet": "5KoHRjxsvmtj1cVrskRsfuG3mU941idPz6f9sSc4RUAh",
+     "weight": 0.1687,
+     "total_weight_inside": 63.102,
+     "tokens_inside": 374,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 11,
+   "tokens": 495,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 54,
+    "tokens_without_token_info": 441,
+    "with_developer_address": 54,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 53,
+    "developer_addresses_on_2plus_tokens": 1,
+    "max_tokens_one_developer": 2
+   },
+   "created_earliest": "2026-09-03T00:34",
+   "created_latest": "2026-11-11T19:41",
+   "dex_mix": [
+    [
+     "pumpswap",
+     494
+    ],
+    [
+     "meteora-damm-v2",
+     1
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 60,
+    "tokens_with_repeated_name": 143,
+    "tokens_without_name": 21,
+    "examples": [
+     [
+      "Mooncoin",
+      5
+     ],
+     [
+      "baton",
+      5
+     ],
+     [
+      "Birkin Bag",
+      4
+     ],
+     [
+      "Catcoin",
+      4
+     ],
+     [
+      "Enduring Liberty",
+      3
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 1,
+    "tokens_missing": 0,
+    "share_zero": 0.002
+   },
+   "top_wallets": [
+    {
+     "wallet": "EANGWe2GCKQQStqwN3V2wdSwympdkS2f3TF7qE3tWW4S",
+     "weight": 0.1842,
+     "total_weight_inside": 41.81,
+     "tokens_inside": 227,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "EXaeSbYwd4YUA7uaMZJPoYx7gCcNhJxBdGUBciiYSA1A",
+     "weight": 0.1843,
+     "total_weight_inside": 41.659,
+     "tokens_inside": 226,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "BSK7ghMrWS7EEouTB297Cf3gBAg3pdnmQcTcL9VnLdkj",
+     "weight": 0.1859,
+     "total_weight_inside": 40.149,
+     "tokens_inside": 216,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "4LvhQWtvoM8HkZS4yezCpMtfbGWrYyFvMXV7L32cTH8H",
+     "weight": 0.186,
+     "total_weight_inside": 39.998,
+     "tokens_inside": 215,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "ArpcXoxWvzYEtiQENKJ624ibfdbdo88Ws5vTkG51FMXz",
+     "weight": 0.1862,
+     "total_weight_inside": 39.846,
+     "tokens_inside": 214,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "HdJh4AzF71qbk9qEmLXiYzr45Bjd7faNcmZJDQs7Ut3g",
+     "weight": 0.1862,
+     "total_weight_inside": 39.846,
+     "tokens_inside": 214,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "Sme4Ci1rkrvWeAxXwR3qL5AjEuNHvKeNixaSb5fe6oK",
+     "weight": 0.1862,
+     "total_weight_inside": 39.846,
+     "tokens_inside": 214,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "9znj8ZUXG4Q4Rc6ev7J3Dch1wsfFmZcqn7Vnu5fpg57e",
+     "weight": 0.1864,
+     "total_weight_inside": 39.695,
+     "tokens_inside": 213,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "82bQ5pzTXt71dFp5Z48SKhGteeWrNDn2aUjL3tdMAT84",
+     "weight": 0.1865,
+     "total_weight_inside": 39.543,
+     "tokens_inside": 212,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "BUNavSiwt45CufP74JorcFDxKwbmoDXAjZj1yn8WPm2M",
+     "weight": 0.1865,
+     "total_weight_inside": 39.543,
+     "tokens_inside": 212,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 12,
+   "tokens": 491,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 61,
+    "tokens_without_token_info": 430,
+    "with_developer_address": 60,
+    "without_developer_address": 1,
+    "distinct_developer_addresses": 47,
+    "developer_addresses_on_2plus_tokens": 10,
+    "max_tokens_one_developer": 3
+   },
+   "created_earliest": "2026-09-05T00:44",
+   "created_latest": "2026-11-24T21:16",
+   "dex_mix": [
+    [
+     "meteora-damm-v2",
+     313
+    ],
+    [
+     "pumpswap",
+     169
+    ],
+    [
+     "meteora-dbc",
+     9
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 71,
+    "tokens_with_repeated_name": 314,
+    "tokens_without_name": 2,
+    "examples": [
+     [
+      "Anakin Coin",
+      26
+     ],
+     [
+      "Asteroid Shiba",
+      21
+     ],
+     [
+      "Agent Wormhole",
+      16
+     ],
+     [
+      "Hoodfellas",
+      12
+     ],
+     [
+      "Panthar",
+      12
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 52,
+    "tokens_missing": 0,
+    "share_zero": 0.1059
+   },
+   "top_wallets": [
+    {
+     "wallet": "2nP3wmN9ynjQwbZczS8xx8YneBits11kcM2HV1Uic62y",
+     "weight": 0.1693,
+     "total_weight_inside": 61.978,
+     "tokens_inside": 366,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "Ga6bd5MAntDzsNLNsq43Z7BVXkXrDUtafZCQgbxS5DV1",
+     "weight": 0.1697,
+     "total_weight_inside": 61.414,
+     "tokens_inside": 362,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "ACMHBGLyEp7JEm4xDfphwdRNZ5xeYPrkkZvYcKmKPLin",
+     "weight": 0.1697,
+     "total_weight_inside": 61.273,
+     "tokens_inside": 361,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "3tuZR2WYWMAsnFgWeeS2dVore1yvS751pJTXSS1gc9iy",
+     "weight": 0.1698,
+     "total_weight_inside": 61.132,
+     "tokens_inside": 360,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "EqexHsM67BSxxQPrN2ARBgf5eMq3zexG7bwAU7mMxMRh",
+     "weight": 0.1698,
+     "total_weight_inside": 61.132,
+     "tokens_inside": 360,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "H9n3oZ3LwTxM9Ys6itkmpcmQubA7NX1EixxJft3AwznK",
+     "weight": 0.1699,
+     "total_weight_inside": 60.991,
+     "tokens_inside": 359,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "Epny8qrR43i48yJBJCpJqKgJ3c7PASFM8xmTVhQhJyTr",
+     "weight": 0.17,
+     "total_weight_inside": 60.85,
+     "tokens_inside": 358,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "HNXRjdDCu27tAc65HJozQT5GqQnfNw2unnzkbCA7s3p2",
+     "weight": 0.1701,
+     "total_weight_inside": 60.709,
+     "tokens_inside": 357,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "FhBnzyTnjHxupEoDzKaqZudorZijqT1pH3fLYzNdeFgh",
+     "weight": 0.1701,
+     "total_weight_inside": 60.568,
+     "tokens_inside": 356,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "HeTeM6hm99xXY3eo1UfN9e6h84rHVTixQEuc6e33Zm1o",
+     "weight": 0.1703,
+     "total_weight_inside": 60.285,
+     "tokens_inside": 354,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 13,
+   "tokens": 487,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 57,
+    "tokens_without_token_info": 430,
+    "with_developer_address": 57,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 34,
+    "developer_addresses_on_2plus_tokens": 7,
+    "max_tokens_one_developer": 10
+   },
+   "created_earliest": "2026-09-03T00:31",
+   "created_latest": "2026-11-22T21:14",
+   "dex_mix": [
+    [
+     "meteora-damm-v2",
+     322
+    ],
+    [
+     "pumpswap",
+     164
+    ],
+    [
+     "meteora-dbc",
+     1
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 81,
+    "tokens_with_repeated_name": 327,
+    "tokens_without_name": 1,
+    "examples": [
+     [
+      "Cash Cat",
+      20
+     ],
+     [
+      "Ashpad",
+      17
+     ],
+     [
+      "GTA6CAT",
+      16
+     ],
+     [
+      "Hellhound",
+      15
+     ],
+     [
+      "SANTAHOOD",
+      14
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 31,
+    "tokens_missing": 0,
+    "share_zero": 0.0637
+   },
+   "top_wallets": [
+    {
+     "wallet": "4Ka69oPznkuisaqToZf6TkyRw8HhVwXtPfpVnRD63tjm",
+     "weight": 0.1694,
+     "total_weight_inside": 61.837,
+     "tokens_inside": 365,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "7x95wTvYJAomky7oAxw9Jrmjgr8vribT9ZphrQxhEoq5",
+     "weight": 0.1694,
+     "total_weight_inside": 61.837,
+     "tokens_inside": 365,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "EgCzPCxADPFNjkkstUQUvX1QA8MxLg8PGmatsozt2tNy",
+     "weight": 0.1694,
+     "total_weight_inside": 61.837,
+     "tokens_inside": 365,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "7P5vvojaUrVLE4iqSXfgcvXomjDXSboYW763n4qsqZNc",
+     "weight": 0.1696,
+     "total_weight_inside": 61.555,
+     "tokens_inside": 363,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "2djzGHsE9WbDtuVPrcWdHnRyWtSGyBjHHLC7tWJNyeN2",
+     "weight": 0.1697,
+     "total_weight_inside": 61.414,
+     "tokens_inside": 362,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "GzRFdVZkxsY1pZL9Me3AghmkSuCTPsKLsEaJuqvP5YkX",
+     "weight": 0.1697,
+     "total_weight_inside": 61.414,
+     "tokens_inside": 362,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "DQ83k5q7ac35FC2DP9avuvXc5pbX4tjLJM4WfgRwNK2E",
+     "weight": 0.1698,
+     "total_weight_inside": 61.132,
+     "tokens_inside": 360,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "3eDmLM3DTpJvrgMQtovRFfxsEnkiWsssH5sC7WVD5KGY",
+     "weight": 0.1699,
+     "total_weight_inside": 60.991,
+     "tokens_inside": 359,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "5Q1vjhEra1izDRc6aQwwM5gZBYekN6fLiWtusSJ4S9pi",
+     "weight": 0.17,
+     "total_weight_inside": 60.85,
+     "tokens_inside": 358,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "B5D3S2ZpF7ekiCExE7h6mb3hrsQqrVKc6uvHWaqxjLzc",
+     "weight": 0.1701,
+     "total_weight_inside": 60.568,
+     "tokens_inside": 356,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 14,
+   "tokens": 485,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 62,
+    "tokens_without_token_info": 423,
+    "with_developer_address": 61,
+    "without_developer_address": 1,
+    "distinct_developer_addresses": 55,
+    "developer_addresses_on_2plus_tokens": 4,
+    "max_tokens_one_developer": 4
+   },
+   "created_earliest": "2026-09-03T01:01",
+   "created_latest": "2026-10-02T22:49",
+   "dex_mix": [
+    [
+     "pumpswap",
+     473
+    ],
+    [
+     "pump-fun",
+     12
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 43,
+    "tokens_with_repeated_name": 121,
+    "tokens_without_name": 5,
+    "examples": [
+     [
+      "LMAO",
+      7
+     ],
+     [
+      "up",
+      7
+     ],
+     [
+      "Chaotic Rocket",
+      4
+     ],
+     [
+      "Freaky ah",
+      4
+     ],
+     [
+      "MAYHEM",
+      4
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 42,
+    "tokens_missing": 0,
+    "share_zero": 0.0866
+   },
+   "top_wallets": [
+    {
+     "wallet": "6cHyfCf2G3kroK7Ys8qAUckH3GDYpmAgy3kVwyHV52ww",
+     "weight": 0.1652,
+     "total_weight_inside": 70.058,
+     "tokens_inside": 424,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "6UuMWNCGEupX9aNGxAtiB4P37e2xnrt3L3qu9goWCmpy",
+     "weight": 0.1662,
+     "total_weight_inside": 67.984,
+     "tokens_inside": 409,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "3ct4z3q2XHEGTb4Noe3Wh5iySA8e5UZawUXkWAnkfh5J",
+     "weight": 0.1683,
+     "total_weight_inside": 62.793,
+     "tokens_inside": 373,
+     "tokens_outside": 6
+    },
+    {
+     "wallet": "FoZhwdxM8hwM1PGXW5Nie3a8YmWoj7aEqr34rpapgQP2",
+     "weight": 0.1735,
+     "total_weight_inside": 55.015,
+     "tokens_inside": 317,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "9qtoxCHwfjwKy2uLus3vtehGE7Xiybpf8mkM5gykdeWh",
+     "weight": 0.1714,
+     "total_weight_inside": 51.073,
+     "tokens_inside": 298,
+     "tokens_outside": 43
+    },
+    {
+     "wallet": "38HGfTmj2y3Q3PPWpsfrMVHxdwvJJQvDP1HuT5DyjHQV",
+     "weight": 0.1795,
+     "total_weight_inside": 46.84,
+     "tokens_inside": 261,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "6TNAxJbdkbALmtZuMv6i9MRNkRz51t1GDGQ1RHLPfN45",
+     "weight": 0.1839,
+     "total_weight_inside": 42.11,
+     "tokens_inside": 229,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "DZJB1dDq55P4U7EHf3Pjhgi5Sa54t7SUR7vWnrRMh9mD",
+     "weight": 0.1846,
+     "total_weight_inside": 41.174,
+     "tokens_inside": 223,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "4vWg8DzorbrNWcdRCMF8TfMmvwbiqRS5ZsQNpprPNAux",
+     "weight": 0.1859,
+     "total_weight_inside": 40.149,
+     "tokens_inside": 216,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "Fyuywhynm5yhda4iwQKCiFs3EQWsN4AnfMKC9pXc7bJf",
+     "weight": 0.186,
+     "total_weight_inside": 37.765,
+     "tokens_inside": 203,
+     "tokens_outside": 12
+    }
+   ]
+  },
+  {
+   "core": 15,
+   "tokens": 477,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 50,
+    "tokens_without_token_info": 427,
+    "with_developer_address": 50,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 50,
+    "developer_addresses_on_2plus_tokens": 0,
+    "max_tokens_one_developer": 1
+   },
+   "created_earliest": "2026-09-03T03:30",
+   "created_latest": "2026-09-20T18:04",
+   "dex_mix": [
+    [
+     "pumpswap",
+     475
+    ],
+    [
+     "meteora-damm-v2",
+     2
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 77,
+    "tokens_with_repeated_name": 202,
+    "tokens_without_name": 24,
+    "examples": [
+     [
+      "STONK",
+      9
+     ],
+     [
+      "Anonymous Dog",
+      7
+     ],
+     [
+      "401jk",
+      5
+     ],
+     [
+      "Navier-Stokes",
+      5
+     ],
+     [
+      "Piggy Bank",
+      5
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 1,
+    "tokens_missing": 0,
+    "share_zero": 0.0021
+   },
+   "top_wallets": [
+    {
+     "wallet": "8Ec6UP6ofVoxB33A6MmaSAsnnk5QVgbTWVKgkSif51HH",
+     "weight": 0.1845,
+     "total_weight_inside": 41.509,
+     "tokens_inside": 225,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "A53m3QjfUnMY2TcA9c4FtFuPm7KcfmKuUn9EmqFy8Dkx",
+     "weight": 0.1845,
+     "total_weight_inside": 41.509,
+     "tokens_inside": 225,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "2fqBk9uWaHJHjK9SXQ9hTCRVQC3m5EVfeXy1Vk42Miek",
+     "weight": 0.1848,
+     "total_weight_inside": 41.207,
+     "tokens_inside": 223,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "9pkHYgCDh131hQAfjsk9DyzqpKoVo4rfoXGzg2V2bSgt",
+     "weight": 0.1859,
+     "total_weight_inside": 40.149,
+     "tokens_inside": 216,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "2iegPk67QnUmnHEexHSukyH1zJ9k89DwH4AdMhTUZ8M5",
+     "weight": 0.1862,
+     "total_weight_inside": 39.846,
+     "tokens_inside": 214,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "7T98VjnmCoEUpsG5F9meRMspuZMUzWu7tnG7hwhrFQLH",
+     "weight": 0.1862,
+     "total_weight_inside": 39.846,
+     "tokens_inside": 214,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "4pRvHRFt2GubqxA8Fx5yfhPNrnXMZSMWcECjzvJX1koM",
+     "weight": 0.1864,
+     "total_weight_inside": 39.695,
+     "tokens_inside": 213,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "48cPVZbmouZqYD9biEy6Q8UwWtnxuK6Zjxe8iWiP7xMn",
+     "weight": 0.1862,
+     "total_weight_inside": 39.66,
+     "tokens_inside": 213,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "2s576z2d4Sa5H838CB8Ct4jj8AmpnE5dZNGapmSfkTw5",
+     "weight": 0.1869,
+     "total_weight_inside": 39.239,
+     "tokens_inside": 210,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "C6a2DvKQbX4MGo4PAEuYvQSVyxrUMjuz5Mt8k8cJKJYP",
+     "weight": 0.1869,
+     "total_weight_inside": 39.239,
+     "tokens_inside": 210,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 16,
+   "tokens": 466,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 51,
+    "tokens_without_token_info": 415,
+    "with_developer_address": 51,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 11,
+    "developer_addresses_on_2plus_tokens": 8,
+    "max_tokens_one_developer": 13
+   },
+   "created_earliest": "2026-09-03T00:30",
+   "created_latest": "2026-11-11T14:20",
+   "dex_mix": [
+    [
+     "pumpswap",
+     466
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 69,
+    "tokens_with_repeated_name": 281,
+    "tokens_without_name": 97,
+    "examples": [
+     [
+      "Trump $1 Coin",
+      26
+     ],
+     [
+      "iphone duo",
+      14
+     ],
+     [
+      "Nexchain Ai",
+      12
+     ],
+     [
+      "Mona Lisa",
+      11
+     ],
+     [
+      "Anonymous Cat",
+      10
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 2,
+    "tokens_missing": 0,
+    "share_zero": 0.0043
+   },
+   "top_wallets": [
+    {
+     "wallet": "HcpsFY1tDhuzEGGwuqyYy6PSi6hHEjGbFKMz4oA5BicY",
+     "weight": 0.2309,
+     "total_weight_inside": 16.625,
+     "tokens_inside": 72,
+     "tokens_outside": 3
+    },
+    {
+     "wallet": "4Sb2EACG2E1kozPxdawTbnCFQBhzUP22Wb6oZbD3DNs8",
+     "weight": 0.2316,
+     "total_weight_inside": 16.213,
+     "tokens_inside": 70,
+     "tokens_outside": 4
+    },
+    {
+     "wallet": "3v9G67q361eJtMLD8vwFRB2nGQv1pZYLGN1bXc3NXuJL",
+     "weight": 0.2149,
+     "total_weight_inside": 15.471,
+     "tokens_inside": 72,
+     "tokens_outside": 32
+    },
+    {
+     "wallet": "HQsdj5wncMr5n3Dps9C1DM5bHW97DiLpxzb5tZADGr21",
+     "weight": 0.2659,
+     "total_weight_inside": 11.167,
+     "tokens_inside": 42,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "2rEhh2ypZoDcndHmByTCMu8CSL5Zhw4kV78jdHzXDX1s",
+     "weight": 0.2675,
+     "total_weight_inside": 10.969,
+     "tokens_inside": 41,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "H3yvL6GUYXrVFt7R2xQVfVMKEnTeaivno4daoLpfPUhz",
+     "weight": 0.2531,
+     "total_weight_inside": 10.883,
+     "tokens_inside": 43,
+     "tokens_outside": 8
+    },
+    {
+     "wallet": "EAkqxqrie7B9DRMbSWBGecAX8QWEPqmvP9W4iSPPVhpu",
+     "weight": 0.2693,
+     "total_weight_inside": 10.771,
+     "tokens_inside": 40,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "FVUMWrwWhJmww6PuAxAdVQzYjQ8CgRJhEdQAW4DPC2ZC",
+     "weight": 0.2583,
+     "total_weight_inside": 10.591,
+     "tokens_inside": 41,
+     "tokens_outside": 6
+    },
+    {
+     "wallet": "8TBBk1ijGEqFxArmtYNCvi5rdkdpS2cr4VfxSnNK29Bb",
+     "weight": 0.2519,
+     "total_weight_inside": 10.579,
+     "tokens_inside": 42,
+     "tokens_outside": 10
+    },
+    {
+     "wallet": "9zC19j8wcQmctEuD5KAmf54p8wrTv6sJthMbj5xwCSoU",
+     "weight": 0.2711,
+     "total_weight_inside": 10.572,
+     "tokens_inside": 39,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 17,
+   "tokens": 417,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 50,
+    "tokens_without_token_info": 367,
+    "with_developer_address": 50,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 32,
+    "developer_addresses_on_2plus_tokens": 11,
+    "max_tokens_one_developer": 6
+   },
+   "created_earliest": "2026-09-03T00:26",
+   "created_latest": "2026-11-11T03:04",
+   "dex_mix": [
+    [
+     "pumpswap",
+     409
+    ],
+    [
+     "meteora-damm-v2",
+     8
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 63,
+    "tokens_with_repeated_name": 187,
+    "tokens_without_name": 48,
+    "examples": [
+     [
+      "Baton",
+      8
+     ],
+     [
+      "Just Do It",
+      8
+     ],
+     [
+      "Ben",
+      7
+     ],
+     [
+      "long boi",
+      7
+     ],
+     [
+      "BNB\u034f",
+      6
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 3,
+    "tokens_missing": 0,
+    "share_zero": 0.0072
+   },
+   "top_wallets": [
+    {
+     "wallet": "LTSq9cZhQFbJjESAc8nfboqvG5ZHmvX7N4JwAMS4WHx",
+     "weight": 0.2104,
+     "total_weight_inside": 23.982,
+     "tokens_inside": 114,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "DdwfjfVurXwujbADY6r11s63hAdiD3P1MN3MSZCSB9io",
+     "weight": 0.2119,
+     "total_weight_inside": 23.524,
+     "tokens_inside": 111,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "AeVZ5EXGv7cx1n6nV5b41wwUsKEsHU8c3g8n2o7qYFmb",
+     "weight": 0.2302,
+     "total_weight_inside": 17.496,
+     "tokens_inside": 76,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "FPNm783g83taLnRmTubG7PJBhSQSNexBs52s9FFsc9A3",
+     "weight": 0.2302,
+     "total_weight_inside": 17.496,
+     "tokens_inside": 76,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "FHD7oUJmKaPN3V6knPPVZSoWa6ftbi3tCZfWWZyPZ9VH",
+     "weight": 0.2323,
+     "total_weight_inside": 16.961,
+     "tokens_inside": 73,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "4Rb6ZrSD1Vdq2XrVNWSFZ3BDdsJZ9cwHyHpjSuzVZwvM",
+     "weight": 0.2338,
+     "total_weight_inside": 16.602,
+     "tokens_inside": 71,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "6SPF9kvmFbmkxTX9ABn2tjxqeLWQzoAa78ic7yqNcQqp",
+     "weight": 0.2338,
+     "total_weight_inside": 16.602,
+     "tokens_inside": 71,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "BSLtwLnGFHZcnw7PNtJZGfhTcEG4cFUVnpo9e8us1mPw",
+     "weight": 0.2338,
+     "total_weight_inside": 16.602,
+     "tokens_inside": 71,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "EzqzT8AGN8S5T6GNFh5WKYYEwq7yb7tEtFT4J7wU8juW",
+     "weight": 0.2338,
+     "total_weight_inside": 16.602,
+     "tokens_inside": 71,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "H3RXtzGEt2FEVEa2w9HiPXaYTHq7iLuzBRLp67Yj5Q8i",
+     "weight": 0.2338,
+     "total_weight_inside": 16.602,
+     "tokens_inside": 71,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 18,
+   "tokens": 417,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 51,
+    "tokens_without_token_info": 366,
+    "with_developer_address": 51,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 42,
+    "developer_addresses_on_2plus_tokens": 8,
+    "max_tokens_one_developer": 3
+   },
+   "created_earliest": "2026-09-03T01:28",
+   "created_latest": "2026-10-01T19:07",
+   "dex_mix": [
+    [
+     "pumpswap",
+     416
+    ],
+    [
+     "meteora-damm-v2",
+     1
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 63,
+    "tokens_with_repeated_name": 159,
+    "tokens_without_name": 15,
+    "examples": [
+     [
+      "Exponential Trust Fund",
+      5
+     ],
+     [
+      "4Stock",
+      4
+     ],
+     [
+      "Artificial Gooner Intelligence",
+      4
+     ],
+     [
+      "Collectible Coin",
+      4
+     ],
+     [
+      "Debtcoin",
+      4
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 2,
+    "tokens_missing": 0,
+    "share_zero": 0.0048
+   },
+   "top_wallets": [
+    {
+     "wallet": "Agyk2onQtJUneBTtQqGKUWaSwwXewhVehAY9GDeDLHf5",
+     "weight": 0.1934,
+     "total_weight_inside": 33.846,
+     "tokens_inside": 175,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "DD2KqQCWU9Rdbyprg4QTJcvUufkDGrxtFfNrdjhbZo19",
+     "weight": 0.1943,
+     "total_weight_inside": 33.22,
+     "tokens_inside": 171,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "7BZ2DGTrRBuFiapWpE9vBJECp3grGNvyjnSA12Xey71h",
+     "weight": 0.1945,
+     "total_weight_inside": 33.063,
+     "tokens_inside": 170,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "HpyPCtGzVymfy5kpvssyB7RiKHuXbY3yovn4DR2dCxXi",
+     "weight": 0.1945,
+     "total_weight_inside": 33.063,
+     "tokens_inside": 170,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "AZQfLuxPygomfTVNst73rUaD4X6Sbd683Ryk5mGTytKp",
+     "weight": 0.1947,
+     "total_weight_inside": 32.906,
+     "tokens_inside": 169,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "7cfWSujyUedXtzukeDh2sAe7oVVmtWbnhtHTudn3vo3w",
+     "weight": 0.1949,
+     "total_weight_inside": 32.749,
+     "tokens_inside": 168,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "Fgkqn7KdZSTzYJFmzNjb9C63t5gTSj5hSma49xpX8nhq",
+     "weight": 0.1954,
+     "total_weight_inside": 32.435,
+     "tokens_inside": 166,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "6EmvV9LFbZ1kEzAW4ZwQy4QsKW9P14SquHqVpbGRe7Pc",
+     "weight": 0.1961,
+     "total_weight_inside": 31.962,
+     "tokens_inside": 163,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "DERxXcn3mDmoLWpQdUpXsDtTggPfQ8TZEX5dsCSPzZAr",
+     "weight": 0.1963,
+     "total_weight_inside": 31.804,
+     "tokens_inside": 162,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "DEKKedN6t4nahifprgiJkSpqJ6kAmf7hWX3SDXYfmd4",
+     "weight": 0.1966,
+     "total_weight_inside": 31.646,
+     "tokens_inside": 161,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 19,
+   "tokens": 410,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 51,
+    "tokens_without_token_info": 359,
+    "with_developer_address": 51,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 48,
+    "developer_addresses_on_2plus_tokens": 3,
+    "max_tokens_one_developer": 2
+   },
+   "created_earliest": "2026-09-03T01:11",
+   "created_latest": "2026-09-18T05:18",
+   "dex_mix": [
+    [
+     "pumpswap",
+     410
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 61,
+    "tokens_with_repeated_name": 152,
+    "tokens_without_name": 31,
+    "examples": [
+     [
+      "CLAWDHOOD",
+      6
+     ],
+     [
+      "stonk",
+      6
+     ],
+     [
+      "cyberbeer",
+      5
+     ],
+     [
+      "BRAINDEAD",
+      4
+     ],
+     [
+      "Catcoin",
+      4
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 0,
+    "tokens_missing": 0,
+    "share_zero": 0.0
+   },
+   "top_wallets": [
+    {
+     "wallet": "D2nyZodbyuomUdz2txs4pFaK5bHyonkM39stWh3rsfa1",
+     "weight": 0.1896,
+     "total_weight_inside": 36.791,
+     "tokens_inside": 194,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "TreR1qyB22oZ3f47vQDbzF9P2bkAhNgMPty4B9DH9pG",
+     "weight": 0.1912,
+     "total_weight_inside": 35.557,
+     "tokens_inside": 186,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "2nZkKfvGJesQuTYeBu1MELyVRXpZSSv7ZGnnD7y2pwSP",
+     "weight": 0.1916,
+     "total_weight_inside": 35.247,
+     "tokens_inside": 184,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "EJhofqPewL7whhwFJarNTfYzdZTRbxkGrHVRxyMdzsWh",
+     "weight": 0.1916,
+     "total_weight_inside": 35.247,
+     "tokens_inside": 184,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "H32tkAdxc2SD1pepJjKaVxqpHGikYi1Npz4JcB96vfBp",
+     "weight": 0.1918,
+     "total_weight_inside": 35.092,
+     "tokens_inside": 183,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "nMbiHj85jXWfk44XQmvSosVED4WaP2m1ZNeko7NkkWB",
+     "weight": 0.1918,
+     "total_weight_inside": 35.092,
+     "tokens_inside": 183,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "4DJuA7TU93vDR8FePez7exTDpYTKEgQMkJ3Li6MBKwiX",
+     "weight": 0.192,
+     "total_weight_inside": 34.936,
+     "tokens_inside": 182,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "GLNrM4sNZdGsYKKvKGkXxvpGEzqbh6WYopjgL9x8u5xi",
+     "weight": 0.1922,
+     "total_weight_inside": 34.781,
+     "tokens_inside": 181,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "Ncm76iyh4m6B2uVxCsCpphTNhHtaS9nF4UduLEogvWK",
+     "weight": 0.1922,
+     "total_weight_inside": 34.781,
+     "tokens_inside": 181,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "3v6zEUW1FGaz9g3xResPBes4X2gaRzEveMmrooGGvf5p",
+     "weight": 0.1924,
+     "total_weight_inside": 34.625,
+     "tokens_inside": 180,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 20,
+   "tokens": 406,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 55,
+    "tokens_without_token_info": 351,
+    "with_developer_address": 55,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 27,
+    "developer_addresses_on_2plus_tokens": 5,
+    "max_tokens_one_developer": 16
+   },
+   "created_earliest": "2026-10-03T03:06",
+   "created_latest": "2026-11-24T21:17",
+   "dex_mix": [
+    [
+     "meteora-damm-v2",
+     384
+    ],
+    [
+     "bags-fm",
+     13
+    ],
+    [
+     "meteora-dbc",
+     6
+    ],
+    [
+     "pumpswap",
+     3
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 49,
+    "tokens_with_repeated_name": 171,
+    "tokens_without_name": 2,
+    "examples": [
+     [
+      "Super Inu",
+      9
+     ],
+     [
+      "Anonymous inu",
+      8
+     ],
+     [
+      "Just Stealth It",
+      8
+     ],
+     [
+      "Warcoin",
+      8
+     ],
+     [
+      "NVIDIA COIN",
+      7
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 72,
+    "tokens_missing": 0,
+    "share_zero": 0.1773
+   },
+   "top_wallets": [
+    {
+     "wallet": "AvdQRq82hfuTLAmFMkkPy2XsTdoNzGmU7mq54vGjGDEZ",
+     "weight": 0.1988,
+     "total_weight_inside": 29.818,
+     "tokens_inside": 150,
+     "tokens_outside": 2
+    },
+    {
+     "wallet": "8TPACXaKotSZ7WXktfmKDRhgoypyGXNzo1ctr2YBzxLc",
+     "weight": 0.1996,
+     "total_weight_inside": 29.537,
+     "tokens_inside": 148,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "HXKZK3HuKPe5HxXQCKRUiHKpRU3s4JLBZyAwD5nvSoQ5",
+     "weight": 0.2061,
+     "total_weight_inside": 23.495,
+     "tokens_inside": 114,
+     "tokens_outside": 13
+    },
+    {
+     "wallet": "6rjyg3wBQgvEViWNNFoFJNCSYv3583LmM4KXYBzCgMJE",
+     "weight": 0.2127,
+     "total_weight_inside": 23.189,
+     "tokens_inside": 109,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "3bTqgbphfRbpb8MWLyf1pb7GfoZ8H1xH8feozeDvH7FD",
+     "weight": 0.1662,
+     "total_weight_inside": 21.442,
+     "tokens_inside": 129,
+     "tokens_outside": 280
+    },
+    {
+     "wallet": "FumtZYfNiyaWYEUTkiBGE4AMTE66cH5nA2fTwDKcGQzQ",
+     "weight": 0.1961,
+     "total_weight_inside": 19.216,
+     "tokens_inside": 98,
+     "tokens_outside": 65
+    },
+    {
+     "wallet": "6iuhuVyE7PMTLraNud7FH64byeNgdxJm1NfJNVPd1dyS",
+     "weight": 0.1837,
+     "total_weight_inside": 17.088,
+     "tokens_inside": 93,
+     "tokens_outside": 137
+    },
+    {
+     "wallet": "vS6NJBVYMQspDR5cfPuT3Zbf4rKnuqXMTHa6ngDBvCp",
+     "weight": 0.2433,
+     "total_weight_inside": 14.595,
+     "tokens_inside": 60,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "5kGadrQbtuyi5KHDM69oVuFsUwsw98xopsRsRF3QnuFR",
+     "weight": 0.1839,
+     "total_weight_inside": 13.424,
+     "tokens_inside": 73,
+     "tokens_outside": 156
+    },
+    {
+     "wallet": "GhnFzZ53yiDbnS1UQ2vyjuJqVh32MBxrUfCCRx3aeK21",
+     "weight": 0.2519,
+     "total_weight_inside": 13.097,
+     "tokens_inside": 52,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 21,
+   "tokens": 357,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 51,
+    "tokens_without_token_info": 306,
+    "with_developer_address": 51,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 9,
+    "developer_addresses_on_2plus_tokens": 5,
+    "max_tokens_one_developer": 26
+   },
+   "created_earliest": "2026-09-24T16:41",
+   "created_latest": "2026-11-24T08:27",
+   "dex_mix": [
+    [
+     "meteora-damm-v2",
+     356
+    ],
+    [
+     "meteora-dbc",
+     1
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 66,
+    "tokens_with_repeated_name": 203,
+    "tokens_without_name": 6,
+    "examples": [
+     [
+      "Never Miss Out",
+      13
+     ],
+     [
+      "BLOBBO",
+      11
+     ],
+     [
+      "Buy And Shill",
+      7
+     ],
+     [
+      "Capycoin",
+      6
+     ],
+     [
+      "bob says fuck your stocks",
+      6
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 20,
+    "tokens_missing": 0,
+    "share_zero": 0.056
+   },
+   "top_wallets": [
+    {
+     "wallet": "EnRTHjyns8TkEK7MMQ4t9WpaSNN763sGkgh7ehNj9L3F",
+     "weight": 0.1845,
+     "total_weight_inside": 41.509,
+     "tokens_inside": 225,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "4o2BpzqB7Y1gpQ44snfVKcz92fLVBsecarxxjBxGWDSY",
+     "weight": 0.1846,
+     "total_weight_inside": 41.358,
+     "tokens_inside": 224,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "3HH37fcrpXsvmcpGiaXhEBuBD9coimA1R9DGrRnosSoB",
+     "weight": 0.1851,
+     "total_weight_inside": 40.906,
+     "tokens_inside": 221,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "FWxmqjD5d3du3BWNFzpgdYiMTjQvPJUQBzVJCFcssXu4",
+     "weight": 0.1852,
+     "total_weight_inside": 40.755,
+     "tokens_inside": 220,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "27nMj8F5Xv2g7sMjYo5Cm6rrXd332A2ZB178n26dbpxH",
+     "weight": 0.1857,
+     "total_weight_inside": 40.301,
+     "tokens_inside": 217,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "5y17d9WiwrRaA3DgHVFrVNyDNzym8wJb7gymhvsMMq9c",
+     "weight": 0.1857,
+     "total_weight_inside": 40.301,
+     "tokens_inside": 217,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "84LNWQ11weSB7K1pdJGvpP8ucTRrN8zG6sXPMDrSVSZs",
+     "weight": 0.1857,
+     "total_weight_inside": 40.301,
+     "tokens_inside": 217,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "E64JNH91ztjFUHf2L6RaTRMyveviEQ3jkqs2pxdNoUhZ",
+     "weight": 0.1857,
+     "total_weight_inside": 40.301,
+     "tokens_inside": 217,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "BhpENdQH4KbXTV4JbwCh2s7ugi1mMUgFRDZhg4C2ttwU",
+     "weight": 0.186,
+     "total_weight_inside": 39.998,
+     "tokens_inside": 215,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "DbSSdEw6Zz1qmcpmtVMeWqEhhAJ2h3K2jmfy8MKXdh9m",
+     "weight": 0.186,
+     "total_weight_inside": 39.998,
+     "tokens_inside": 215,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 22,
+   "tokens": 319,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 58,
+    "tokens_without_token_info": 261,
+    "with_developer_address": 58,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 58,
+    "developer_addresses_on_2plus_tokens": 0,
+    "max_tokens_one_developer": 1
+   },
+   "created_earliest": "2026-09-04T22:41",
+   "created_latest": "2026-11-24T23:31",
+   "dex_mix": [
+    [
+     "pumpswap",
+     271
+    ],
+    [
+     "pump-fun",
+     43
+    ],
+    [
+     "meteora-damm-v2",
+     4
+    ],
+    [
+     "meteora-dbc",
+     1
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 2,
+    "tokens_with_repeated_name": 4,
+    "tokens_without_name": 0,
+    "examples": [
+     [
+      "FART ATM COIN",
+      2
+     ],
+     [
+      "LSD FIH",
+      2
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 214,
+    "tokens_missing": 0,
+    "share_zero": 0.6708
+   },
+   "top_wallets": [
+    {
+     "wallet": "g5HcBNwSo2GyeKwdsgLzCrmqeB3KeihLd87nS79kDaG",
+     "weight": 0.2217,
+     "total_weight_inside": 8.424,
+     "tokens_inside": 38,
+     "tokens_outside": 52
+    },
+    {
+     "wallet": "7y5aRdzh5ZBYDhM4qKBwXzUUjKBSBperbrgWiE7AoAHG",
+     "weight": 0.2659,
+     "total_weight_inside": 7.71,
+     "tokens_inside": 29,
+     "tokens_outside": 13
+    },
+    {
+     "wallet": "14HDbSrjCJKgwCXDBXv8PGRGFaLrAqDBq2mCwSA46q5x",
+     "weight": 0.3069,
+     "total_weight_inside": 7.673,
+     "tokens_inside": 25,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "5K3N1vqmdgPNfk79SXJdmdhbR2q5KvcunZiWd6D7iTUT",
+     "weight": 0.3069,
+     "total_weight_inside": 7.366,
+     "tokens_inside": 24,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "F7LqQscxh7NK8S3AJaEZ7vryxvQbqKksQAZKtVgJYwmE",
+     "weight": 0.3069,
+     "total_weight_inside": 7.059,
+     "tokens_inside": 23,
+     "tokens_outside": 2
+    },
+    {
+     "wallet": "2T5NgDDidkvhJQg8AHDi74uCFwgp25pYFMRZXBaCUNBH",
+     "weight": 0.182,
+     "total_weight_inside": 6.736,
+     "tokens_inside": 37,
+     "tokens_outside": 205
+    },
+    {
+     "wallet": "BVaxtJ1xG7d7cA6n81NwxeMYA8DyQoRr3PBcxCpkbKE3",
+     "weight": 0.3189,
+     "total_weight_inside": 6.698,
+     "tokens_inside": 21,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "Cf4YaJKZg3R3GKZPomy5AMGvCMHwewxoDddtJmmNdoWN",
+     "weight": 0.3338,
+     "total_weight_inside": 6.342,
+     "tokens_inside": 19,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "HkUarWAnv3w2FMUNdQhn6FCMm45mwk9bd5pMYEXCQZqj",
+     "weight": 0.3235,
+     "total_weight_inside": 6.147,
+     "tokens_inside": 19,
+     "tokens_outside": 2
+    },
+    {
+     "wallet": "14k7D9HA5zff4EmQD6QTPBqM25CRiEA7ZqTjM3fhypgz",
+     "weight": 0.3396,
+     "total_weight_inside": 6.113,
+     "tokens_inside": 18,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 23,
+   "tokens": 297,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 55,
+    "tokens_without_token_info": 242,
+    "with_developer_address": 55,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 55,
+    "developer_addresses_on_2plus_tokens": 0,
+    "max_tokens_one_developer": 1
+   },
+   "created_earliest": "2026-10-24T21:05",
+   "created_latest": "2026-11-21T22:52",
+   "dex_mix": [
+    [
+     "meteora-damm-v2",
+     272
+    ],
+    [
+     "pumpswap",
+     22
+    ],
+    [
+     "meteora-dbc",
+     3
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 38,
+    "tokens_with_repeated_name": 200,
+    "tokens_without_name": 4,
+    "examples": [
+     [
+      "MAMESUKE",
+      29
+     ],
+     [
+      "Peace Coin",
+      28
+     ],
+     [
+      "Anakin Skywalker",
+      17
+     ],
+     [
+      "Capycoin",
+      11
+     ],
+     [
+      "A Meme Dog",
+      8
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 7,
+    "tokens_missing": 0,
+    "share_zero": 0.0236
+   },
+   "top_wallets": [
+    {
+     "wallet": "7oDFfJ8FegJC5ksRqNeZ6ChJmpgGntNMRvhjn9CkQ2A",
+     "weight": 0.1743,
+     "total_weight_inside": 48.81,
+     "tokens_inside": 280,
+     "tokens_outside": 29
+    },
+    {
+     "wallet": "FAdmLvhCBgAvjK5gw2Qn9m7UUZqBehhydVeBLULJGvjY",
+     "weight": 0.1837,
+     "total_weight_inside": 42.261,
+     "tokens_inside": 230,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
+     "weight": 0.2001,
+     "total_weight_inside": 16.609,
+     "tokens_inside": 83,
+     "tokens_outside": 64
+    },
+    {
+     "wallet": "1UVuP6PvcQH8RnBHby7MHvJVYJjvr3zycfEQRY1hGuW",
+     "weight": 0.2096,
+     "total_weight_inside": 16.14,
+     "tokens_inside": 77,
+     "tokens_outside": 40
+    },
+    {
+     "wallet": "kass1i6gAww4sXUAZ6tMJY91Xdbb2p23FbZamf4tfWz",
+     "weight": 0.1949,
+     "total_weight_inside": 13.645,
+     "tokens_inside": 70,
+     "tokens_outside": 98
+    },
+    {
+     "wallet": "GytNwVzZ9VD7AM2QP7ySerGa8bFbQUMX2X3RkQ6m8SHE",
+     "weight": 0.2362,
+     "total_weight_inside": 10.864,
+     "tokens_inside": 46,
+     "tokens_outside": 22
+    },
+    {
+     "wallet": "84gSswWwMQyMDRdZe9Ki49Rhftk4MZb4nwgfUSx1Lqrm",
+     "weight": 0.2813,
+     "total_weight_inside": 9.001,
+     "tokens_inside": 32,
+     "tokens_outside": 2
+    },
+    {
+     "wallet": "3XvgqqdnW1NNLZE3Kha1oom7fpQbidNhPsNqW8jTafVP",
+     "weight": 0.294,
+     "total_weight_inside": 8.526,
+     "tokens_inside": 29,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "CL1SdNjpBh1E2Mt4MbpRdL2Zk3qLDQYNUFyAQJQnYQUj",
+     "weight": 0.3001,
+     "total_weight_inside": 8.103,
+     "tokens_inside": 27,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "Hdih8s7YevwnSQ2goirV4M6ig6QPb1kR8qy1pGhPyWMN",
+     "weight": 0.3001,
+     "total_weight_inside": 8.103,
+     "tokens_inside": 27,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 24,
+   "tokens": 291,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 50,
+    "tokens_without_token_info": 241,
+    "with_developer_address": 50,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 48,
+    "developer_addresses_on_2plus_tokens": 2,
+    "max_tokens_one_developer": 2
+   },
+   "created_earliest": "2026-09-03T00:37",
+   "created_latest": "2026-09-11T20:42",
+   "dex_mix": [
+    [
+     "pumpswap",
+     291
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 57,
+    "tokens_with_repeated_name": 132,
+    "tokens_without_name": 4,
+    "examples": [
+     [
+      "stocklana",
+      5
+     ],
+     [
+      "ur coin",
+      5
+     ],
+     [
+      "Minecraft Fruit Fly",
+      4
+     ],
+     [
+      "fun",
+      4
+     ],
+     [
+      "AICoin",
+      3
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 1,
+    "tokens_missing": 0,
+    "share_zero": 0.0034
+   },
+   "top_wallets": [
+    {
+     "wallet": "Gcxdh4Qm9ahhyY4kWxbximDGkbjX3PEq4fr1E7KeQ9Wo",
+     "weight": 0.2092,
+     "total_weight_inside": 24.691,
+     "tokens_inside": 118,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "3Jca3aFxdw4XLwHc7w76jDZ3C5o4mEXKHCnNgCB24Yky",
+     "weight": 0.2104,
+     "total_weight_inside": 24.192,
+     "tokens_inside": 115,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "4suL6sgqS44k67STxtp9qFzwp4FC5Uaucvc4U95Rzvho",
+     "weight": 0.2108,
+     "total_weight_inside": 24.026,
+     "tokens_inside": 114,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "3pbGMwTGy72dQQ6wd9zHTYKthWPcfa22N2cHm96WwTKA",
+     "weight": 0.2111,
+     "total_weight_inside": 23.859,
+     "tokens_inside": 113,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "77e7e4hzJxxkHdQjBHxoJCZ2bYqiDjsTQ8X3kHjnN9kN",
+     "weight": 0.2111,
+     "total_weight_inside": 23.859,
+     "tokens_inside": 113,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "4sMz3xxNXd5CH12jZqe4xyBFWTX83QRa391MuSnLFf8C",
+     "weight": 0.2123,
+     "total_weight_inside": 23.357,
+     "tokens_inside": 110,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "BUR32J9d5i7FnyAHqqQW3oURERGP5D1q1DRxqKTN6x9f",
+     "weight": 0.2127,
+     "total_weight_inside": 23.189,
+     "tokens_inside": 109,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "FH3PFYLWQFTqKnq3R2357cRghpywXL6CNJAYxh4nen1b",
+     "weight": 0.2127,
+     "total_weight_inside": 23.189,
+     "tokens_inside": 109,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "C1gqtSpzgqRVZpncM8VBbxc68uZEpDaHnt3Dk7mr8bLy",
+     "weight": 0.2132,
+     "total_weight_inside": 23.021,
+     "tokens_inside": 108,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "6htCwqMHQ7xPPXeAdCs9npb456DZtGfLxptoeU8SEcjV",
+     "weight": 0.2136,
+     "total_weight_inside": 22.853,
+     "tokens_inside": 107,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 25,
+   "tokens": 266,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 52,
+    "tokens_without_token_info": 214,
+    "with_developer_address": 52,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 31,
+    "developer_addresses_on_2plus_tokens": 8,
+    "max_tokens_one_developer": 8
+   },
+   "created_earliest": "2026-09-03T00:32",
+   "created_latest": "2026-09-18T06:51",
+   "dex_mix": [
+    [
+     "pumpswap",
+     265
+    ],
+    [
+     "meteora-damm-v2",
+     1
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 49,
+    "tokens_with_repeated_name": 124,
+    "tokens_without_name": 30,
+    "examples": [
+     [
+      "A Meme Coin",
+      7
+     ],
+     [
+      "4Stock",
+      6
+     ],
+     [
+      "ZZZ",
+      6
+     ],
+     [
+      "Binance Town",
+      4
+     ],
+     [
+      "Trump $1 Coin",
+      4
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 1,
+    "tokens_missing": 0,
+    "share_zero": 0.0038
+   },
+   "top_wallets": [
+    {
+     "wallet": "GurWHaasjUmJDcu3qheVoDi5UegTQgrjupQtxRdnEqTo",
+     "weight": 0.1949,
+     "total_weight_inside": 32.554,
+     "tokens_inside": 167,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "75vrjBnddzCXPcYvYMV19r8G3vUjuEkL3ddHqXeMkP64",
+     "weight": 0.2092,
+     "total_weight_inside": 24.691,
+     "tokens_inside": 118,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "EhXuHNdBDtzBTQU78DeqWaPa5Bt3i2rME7NnA6bZLNAE",
+     "weight": 0.21,
+     "total_weight_inside": 24.359,
+     "tokens_inside": 116,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "7zrRnXJmZ4pojTWmvKDCUj6VXYDBWR7ctuMco5ZgqhKQ",
+     "weight": 0.2104,
+     "total_weight_inside": 24.192,
+     "tokens_inside": 115,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "EewEeFTrWqVizn5krEmz5WEtL9YQGoXvponoJEeK3aR9",
+     "weight": 0.2111,
+     "total_weight_inside": 23.859,
+     "tokens_inside": 113,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "2JUPPSjZRhAKfqCTi28rFZTPgfvZcPLEjrbp9Ee3JfKD",
+     "weight": 0.2119,
+     "total_weight_inside": 23.524,
+     "tokens_inside": 111,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "5PH88gBRcHSW2DYjHU13d2LCvMHHf37c7vLBshZvXdt8",
+     "weight": 0.2119,
+     "total_weight_inside": 23.524,
+     "tokens_inside": 111,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "9sGqdXGWW4naHHKXBCgoSpchWqxeZkKpU8JLSx26exam",
+     "weight": 0.2123,
+     "total_weight_inside": 23.357,
+     "tokens_inside": 110,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "3uZUQ7HuuasGym753sk93hjdhwjDr4hp1pDTAsbZ2ZRF",
+     "weight": 0.2127,
+     "total_weight_inside": 23.189,
+     "tokens_inside": 109,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "6HLmZWpgeHhWJNBtYsnFyi2cTgb1EgNqUbhfXWfnuy5S",
+     "weight": 0.2127,
+     "total_weight_inside": 23.189,
+     "tokens_inside": 109,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 26,
+   "tokens": 263,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 51,
+    "tokens_without_token_info": 212,
+    "with_developer_address": 51,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 47,
+    "developer_addresses_on_2plus_tokens": 4,
+    "max_tokens_one_developer": 2
+   },
+   "created_earliest": "2026-09-03T02:01",
+   "created_latest": "2026-11-22T18:12",
+   "dex_mix": [
+    [
+     "pumpswap",
+     259
+    ],
+    [
+     "meteora-damm-v2",
+     2
+    ],
+    [
+     "meteora-dbc",
+     2
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 35,
+    "tokens_with_repeated_name": 91,
+    "tokens_without_name": 7,
+    "examples": [
+     [
+      "SuerMarioBrosCoin",
+      6
+     ],
+     [
+      "Ben",
+      4
+     ],
+     [
+      "MAGAslug",
+      4
+     ],
+     [
+      "Quantum Inu",
+      4
+     ],
+     [
+      "The Bag",
+      4
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 3,
+    "tokens_missing": 0,
+    "share_zero": 0.0114
+   },
+   "top_wallets": [
+    {
+     "wallet": "4KKbhhS2TYq7brkxiVMPjj1Y1g2kD5Szm2AHQgEoMkBM",
+     "weight": 0.214,
+     "total_weight_inside": 22.684,
+     "tokens_inside": 106,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "5fy8n3eFVcrv4KPzUmgiVoSR1LAqmLw84i4m3KS8BXnT",
+     "weight": 0.2162,
+     "total_weight_inside": 21.838,
+     "tokens_inside": 101,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "GYkE5vYfFjLRzkkpFV2B2CYTKZPT4RLgg94ixBt5yoTh",
+     "weight": 0.2176,
+     "total_weight_inside": 21.327,
+     "tokens_inside": 98,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "4UotucXQLEfdQKhhiGFijRy1Ut6ag1KA3uYsJ6tYEj8p",
+     "weight": 0.2181,
+     "total_weight_inside": 21.156,
+     "tokens_inside": 97,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "BnU1eS7ZU6uExyfwtGJUwt8W5R5BFXz8fPZHvyt3aT9g",
+     "weight": 0.2181,
+     "total_weight_inside": 21.156,
+     "tokens_inside": 97,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "4cByaKAXBy4SiBBfPw8ZbcZ9UoLQyyLCyAtJdSN4Gb8m",
+     "weight": 0.2186,
+     "total_weight_inside": 20.985,
+     "tokens_inside": 96,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "B3NaR1hscaAWbheCQ3oPHWqRheoNC9wGFyV7WGzg4xfv",
+     "weight": 0.2186,
+     "total_weight_inside": 20.985,
+     "tokens_inside": 96,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "283B8dofqE2pPfYVDGvGp6SDZz6KMNF5EcYxMUHNKPZB",
+     "weight": 0.2191,
+     "total_weight_inside": 20.813,
+     "tokens_inside": 95,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "5dYtHKgdrzSVVsMm3X4zKZp1MV2wvPtUwBiJBuHTDsgz",
+     "weight": 0.2191,
+     "total_weight_inside": 20.813,
+     "tokens_inside": 95,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "3kFmT8KjqFJN5zNJnHjA284fWaagHHDk5B82bf9a14w5",
+     "weight": 0.2196,
+     "total_weight_inside": 20.642,
+     "tokens_inside": 94,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 27,
+   "tokens": 257,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 52,
+    "tokens_without_token_info": 205,
+    "with_developer_address": 52,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 52,
+    "developer_addresses_on_2plus_tokens": 0,
+    "max_tokens_one_developer": 1
+   },
+   "created_earliest": "2026-09-03T00:26",
+   "created_latest": "2026-09-16T07:16",
+   "dex_mix": [
+    [
+     "pumpswap",
+     256
+    ],
+    [
+     "meteora-damm-v2",
+     1
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 41,
+    "tokens_with_repeated_name": 92,
+    "tokens_without_name": 3,
+    "examples": [
+     [
+      "Nemotron",
+      4
+     ],
+     [
+      "onthecomputer",
+      4
+     ],
+     [
+      "Duct-Taped Man",
+      3
+     ],
+     [
+      "I'll Be Rich Later",
+      3
+     ],
+     [
+      "PLUM \u00b7 Paired with",
+      3
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 2,
+    "tokens_missing": 0,
+    "share_zero": 0.0078
+   },
+   "top_wallets": [
+    {
+     "wallet": "8QeJDBmJ4Jc9sD5PN7pNLqh8VY1BwbDDLEj3qiDV4oZZ",
+     "weight": 0.2108,
+     "total_weight_inside": 23.815,
+     "tokens_inside": 113,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "CWYyFj7gmuPq2wMQBX1P1PKyRsmDhdmyAUu2kTAcgb3N",
+     "weight": 0.2136,
+     "total_weight_inside": 22.853,
+     "tokens_inside": 107,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "7yVd4yLVyrbUuepsVyZBbuqo24KeeTHBfEPcPb89bwJo",
+     "weight": 0.2149,
+     "total_weight_inside": 22.347,
+     "tokens_inside": 104,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "8sAa9Amfg89tjeiq6LVE61gkyz4uy25G4GgjHuwYJT1q",
+     "weight": 0.2158,
+     "total_weight_inside": 22.008,
+     "tokens_inside": 102,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "FMHDeXWEzyQ54pT1ZU5Bowq9eMNRnukmN7t7xVv5DXvW",
+     "weight": 0.2167,
+     "total_weight_inside": 21.668,
+     "tokens_inside": 100,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "F57ttmBTzKprYqY9meR6J19842YbuW8hZpVu2B44CYEr",
+     "weight": 0.2181,
+     "total_weight_inside": 21.156,
+     "tokens_inside": 97,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "FGT4SJEsZdf5HkatNPw4NmvLZQuziMUMusipfnpRzxHf",
+     "weight": 0.2181,
+     "total_weight_inside": 21.156,
+     "tokens_inside": 97,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "E6jhP1mxmBuTwoJy8rWJtpbeaZX1R4yw3BQd6oo1dPA9",
+     "weight": 0.2186,
+     "total_weight_inside": 20.985,
+     "tokens_inside": 96,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "FLhNLP1v8uZ7o8opRwfTXb623vfcawk9t6KMhV6Jba4b",
+     "weight": 0.2186,
+     "total_weight_inside": 20.985,
+     "tokens_inside": 96,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "GRpuYQnRjzNpMJGKRVVH26u9yFVCWSHdg8CWHXc4uhJb",
+     "weight": 0.2186,
+     "total_weight_inside": 20.985,
+     "tokens_inside": 96,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 28,
+   "tokens": 231,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 50,
+    "tokens_without_token_info": 181,
+    "with_developer_address": 50,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 50,
+    "developer_addresses_on_2plus_tokens": 0,
+    "max_tokens_one_developer": 1
+   },
+   "created_earliest": "2026-09-04T14:28",
+   "created_latest": "2026-11-10T23:28",
+   "dex_mix": [
+    [
+     "pumpswap",
+     231
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 26,
+    "tokens_with_repeated_name": 59,
+    "tokens_without_name": 3,
+    "examples": [
+     [
+      "It's a lot of computer",
+      4
+     ],
+     [
+      "NIMB",
+      4
+     ],
+     [
+      "Boring Company Coin",
+      3
+     ],
+     [
+      "Fatty Coin",
+      3
+     ],
+     [
+      "Just Do It",
+      3
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 3,
+    "tokens_missing": 0,
+    "share_zero": 0.013
+   },
+   "top_wallets": [
+    {
+     "wallet": "CNmwCRedUjtMjUBV1vNVvsRhG2FZ8NLCK9rUYKeFVR4S",
+     "weight": 0.2162,
+     "total_weight_inside": 21.838,
+     "tokens_inside": 101,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "A3FXcCC1opMuiSrp4menLzPWHhAybdjFZM3fcQeEVUGZ",
+     "weight": 0.2162,
+     "total_weight_inside": 21.622,
+     "tokens_inside": 100,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "6iTPygAvZmLyBWzKggZZ7j56PwkAH9gjBnkaamjqqeTD",
+     "weight": 0.2186,
+     "total_weight_inside": 20.985,
+     "tokens_inside": 96,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "FnXTA2hZWSa7SorR8cAiEr43fj5WKWWvbdGaZmLAu7v2",
+     "weight": 0.2186,
+     "total_weight_inside": 20.985,
+     "tokens_inside": 96,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "4sZWPJHVaPsaLkK6EbhVtdACq6kxcUoFVRFbnVUqAfJp",
+     "weight": 0.2181,
+     "total_weight_inside": 20.938,
+     "tokens_inside": 96,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "A2wmpReYhibgVonPDgCjgAQERb65pwqe4ieBXcMD63qU",
+     "weight": 0.2191,
+     "total_weight_inside": 20.813,
+     "tokens_inside": 95,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "9mv3cVEruKo5om3MFdHCwyNGWfiwzSRgsMpYUaFLM5tY",
+     "weight": 0.2186,
+     "total_weight_inside": 20.766,
+     "tokens_inside": 95,
+     "tokens_outside": 1
+    },
+    {
+     "wallet": "7teAFueVWzzccjt6ZbHQf9o6EFez8DQh7DVsyjNtnDTw",
+     "weight": 0.2201,
+     "total_weight_inside": 20.47,
+     "tokens_inside": 93,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "AUHPtEWYMVdGtVnVpwStcv5ZPcU8MBNTeibAAM53k9Hk",
+     "weight": 0.2201,
+     "total_weight_inside": 20.47,
+     "tokens_inside": 93,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "BSg7UCqhg8FTKXZD2ePvqkLkc6jU3BUMWScdT4zHGBP7",
+     "weight": 0.2201,
+     "total_weight_inside": 20.47,
+     "tokens_inside": 93,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 29,
+   "tokens": 226,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 52,
+    "tokens_without_token_info": 174,
+    "with_developer_address": 52,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 15,
+    "developer_addresses_on_2plus_tokens": 1,
+    "max_tokens_one_developer": 38
+   },
+   "created_earliest": "2026-10-05T09:48",
+   "created_latest": "2026-11-24T19:12",
+   "dex_mix": [
+    [
+     "meteora-damm-v2",
+     216
+    ],
+    [
+     "meteora-dbc",
+     10
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 47,
+    "tokens_with_repeated_name": 190,
+    "tokens_without_name": 4,
+    "examples": [
+     [
+      "exposure",
+      14
+     ],
+     [
+      "GTA VI",
+      11
+     ],
+     [
+      "MAMESUKE",
+      11
+     ],
+     [
+      "STONKS",
+      11
+     ],
+     [
+      "Peace Coin",
+      9
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 32,
+    "tokens_missing": 0,
+    "share_zero": 0.1416
+   },
+   "top_wallets": [
+    {
+     "wallet": "4QFQX8GPSsxtsiJXLApQPv2KAA9kBmFpBF3HqRR5Ae4s",
+     "weight": 0.2018,
+     "total_weight_inside": 28.451,
+     "tokens_inside": 141,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "4ux6wB89YePdrnrhzewuWUHjdzrZVfbi31J5m5qu6EgU",
+     "weight": 0.2051,
+     "total_weight_inside": 26.255,
+     "tokens_inside": 128,
+     "tokens_outside": 2
+    },
+    {
+     "wallet": "GTpMijVVXUjr1tWJh6ofbC3LtvetaDWscxRvCWbYADbn",
+     "weight": 0.2071,
+     "total_weight_inside": 25.682,
+     "tokens_inside": 124,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "43Ynwqa1qpRfTfaRtmxqXNNLgvZTZiCcJ9iB3R61Ja6s",
+     "weight": 0.2096,
+     "total_weight_inside": 24.525,
+     "tokens_inside": 117,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "4VQwWYRJvq9wCwV5q24JEoXamjhP5JAT14LcRVSCFavt",
+     "weight": 0.21,
+     "total_weight_inside": 24.359,
+     "tokens_inside": 116,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "2MRGahkP7pG8P6fkxANG7RnxMSVuwyLhpcyVKgeY17qM",
+     "weight": 0.2115,
+     "total_weight_inside": 23.692,
+     "tokens_inside": 112,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "2LxUFFZYsFcVVg8d9Pnm23fUdYFZixuYT9Tx3BRnkFYw",
+     "weight": 0.2119,
+     "total_weight_inside": 23.524,
+     "tokens_inside": 111,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "4TBCWtxv1Wi8M37F6Ab1RqYGFoaZXKGEd2JhWfhZNePg",
+     "weight": 0.2119,
+     "total_weight_inside": 23.524,
+     "tokens_inside": 111,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "69TmwZBswiW1Hg6sp4FH9nACxKGkd5EhKKKZQinWtsba",
+     "weight": 0.2119,
+     "total_weight_inside": 23.524,
+     "tokens_inside": 111,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "47GiKu5tWVgTmYopt6H2uEFWFXsPiMr58dmeqgw62R1B",
+     "weight": 0.2123,
+     "total_weight_inside": 23.357,
+     "tokens_inside": 110,
+     "tokens_outside": 0
+    }
+   ]
+  },
+  {
+   "core": 30,
+   "tokens": 225,
+   "token_info_new_calls_planned": 49,
+   "dev": {
+    "tokens_with_token_info": 52,
+    "tokens_without_token_info": 173,
+    "with_developer_address": 52,
+    "without_developer_address": 0,
+    "distinct_developer_addresses": 52,
+    "developer_addresses_on_2plus_tokens": 0,
+    "max_tokens_one_developer": 1
+   },
+   "created_earliest": "2026-09-03T03:43",
+   "created_latest": "2026-10-18T13:35",
+   "dex_mix": [
+    [
+     "pumpswap",
+     225
+    ]
+   ],
+   "duplicate_names": {
+    "distinct_names_repeated": 28,
+    "tokens_with_repeated_name": 125,
+    "tokens_without_name": 3,
+    "examples": [
+     [
+      "Coca-Cola",
+      16
+     ],
+     [
+      "Steam PVE Fest",
+      15
+     ],
+     [
+      "U. S. National Airlines",
+      10
+     ],
+     [
+      "Xiaomi",
+      10
+     ],
+     [
+      "Pokemon",
+      9
+     ]
+    ]
+   },
+   "zero_vol24": {
+    "tokens_zero": 3,
+    "tokens_missing": 0,
+    "share_zero": 0.0133
+   },
+   "top_wallets": [
+    {
+     "wallet": "DZfXDBeZuCHrfB3EKZQXVHjibjfjB6AKtdR6fF6tEXiw",
+     "weight": 0.2362,
+     "total_weight_inside": 16.06,
+     "tokens_inside": 68,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "7gvvDfnvQYrVd1d4mSKLFzfLzjq5WrYpiez9FrzEjzJu",
+     "weight": 0.2378,
+     "total_weight_inside": 15.697,
+     "tokens_inside": 66,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "7DqV96jx5gKq71RoR8kehYwicX9SYHtJuZczHLQRc7Ch",
+     "weight": 0.2396,
+     "total_weight_inside": 15.332,
+     "tokens_inside": 64,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "DE3Q8bjGSK379MSddx1aNf6wjqmr93joZhq8wrZtBx6i",
+     "weight": 0.2396,
+     "total_weight_inside": 15.332,
+     "tokens_inside": 64,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "CP962C5QDseQUQHM73hYXDjC4fr7fjQRGC66yAmbeNx7",
+     "weight": 0.2414,
+     "total_weight_inside": 14.965,
+     "tokens_inside": 62,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "CqVJ6JL8oSQarm1ysxihixSzTAX4dw8UmdCjdvJPzoPf",
+     "weight": 0.2414,
+     "total_weight_inside": 14.965,
+     "tokens_inside": 62,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "CPmkfNE3SeMnMg5RDeCtFf6u4NpUtkFi2ptsZgQG4Zvq",
+     "weight": 0.2423,
+     "total_weight_inside": 14.78,
+     "tokens_inside": 61,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "7Pa6JcvsjTZ8SwWL256xKZo2CbLLNu75BQeTQ48A8LmT",
+     "weight": 0.2433,
+     "total_weight_inside": 14.595,
+     "tokens_inside": 60,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "HPqTe4U98YcebD4yhRte78ZKo7kt7CXHWz5idmVQjeir",
+     "weight": 0.2433,
+     "total_weight_inside": 14.595,
+     "tokens_inside": 60,
+     "tokens_outside": 0
+    },
+    {
+     "wallet": "6Gx5HppRUTf4S8derch8PProuRchcnRgyNBZ1XkTpUVM",
+     "weight": 0.2442,
+     "total_weight_inside": 14.41,
+     "tokens_inside": 59,
+     "tokens_outside": 0
+    }
+   ]
+  }
+ ]
+}

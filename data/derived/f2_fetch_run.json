@@ -1,0 +1,31 @@
+{
+ "pools": 49998,
+ "calls_this_run": {
+  "200": 1000
+ },
+ "batches": 1000,
+ "pools_returned": 49998,
+ "main_pool_source": {
+  "listing": 43193,
+  "migrated_destination": 6807
+ },
+ "flags": {
+  "NaN": 41732,
+  "no SOL/USDC/USDT side": 8268
+ },
+ "quote_side_token": {
+  "SOL": 40193,
+  "NaN": 8268,
+  "USDC": 1446,
+  "USDT": 93
+ },
+ "quote_liquidity_usd": {
+  "n": 41731,
+  "zero": 109,
+  "lt_100": 33403,
+  "lt_1000": 39882,
+  "median": 0.28407681088923015,
+  "p90": 299.825245973996
+ },
+ "seconds": 1418.6
+}

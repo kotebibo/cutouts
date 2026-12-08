@@ -1,0 +1,33 @@
+{
+ "tokens_laid_out": 43647,
+ "unlinked_in_band": 6353,
+ "links_total": 3901325,
+ "layout_edges_used": 823069,
+ "layout_thinned_to_topk": 15,
+ "layout": "igraph 1.0.0 layout_drl, weights=strength, random.seed(0); x/y in tokens.parquet replaced",
+ "seconds": {
+  "layout": 242.5,
+  "render": 1.4,
+  "total": 246.4
+ },
+ "tokens_parquet_columns": [
+  "token_address",
+  "name",
+  "x",
+  "y",
+  "linked",
+  "stable_core_id",
+  "stable_group_size",
+  "best_run_community_id",
+  "best_run_community_size",
+  "hub_group",
+  "creation_time",
+  "dex",
+  "vol24_usd",
+  "reserve_usd",
+  "stable_core_id_v1",
+  "hub_group_v1",
+  "best_run_community_id_v1",
+  "sub_core_id"
+ ]
+}

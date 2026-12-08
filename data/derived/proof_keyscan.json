@@ -1,0 +1,1 @@
+{"files": 52285, "hits": 0, "secrets": ["COINGECKO_API_KEY", "SOLANA_RPC_URL and its api-key value"], "roots": ["analysis/", "data/derived/", "research/", "web/ (node_modules excluded)", "data/raw/rpc/", "data/raw/proof_cg/"]}

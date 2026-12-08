@@ -1,0 +1,94 @@
+{
+ "partition": "communities.npz best run (seed 8); unlinked tokens = one-token communities",
+ "island_max_tokens": 2500,
+ "kept_wallets_k_gt_500": 180,
+ "part1_hubs": 171,
+ "part1_rescued": 9,
+ "part2_candidates_k_20_500": 18383,
+ "part2_hubs": 190,
+ "overlap_part1_part2": 0,
+ "hubs_v2": 361,
+ "hubs_v1": 180,
+ "v1_and_v2": 171,
+ "v1_only": 9,
+ "v2_only": 190,
+ "hub_v2_k": {
+  "min": 20,
+  "median": 383.0,
+  "max": 13791
+ },
+ "tokens_with_hub_v2": 45904,
+ "rescued_by_community": [
+  {
+   "community_id_v1": 6,
+   "community_size": 1332,
+   "rescued_wallets": 6,
+   "rescued_k": [
+    2215,
+    1172,
+    608,
+    600,
+    520,
+    504
+   ],
+   "rescued_top_share": [
+    0.983,
+    0.8,
+    0.775,
+    0.77,
+    0.521,
+    0.507
+   ],
+   "old_stable_core_of_most_tokens": 5
+  },
+  {
+   "community_id_v1": 2,
+   "community_size": 1834,
+   "rescued_wallets": 2,
+   "rescued_k": [
+    605,
+    574
+   ],
+   "rescued_top_share": [
+    0.716,
+    0.566
+   ],
+   "old_stable_core_of_most_tokens": 3
+  },
+  {
+   "community_id_v1": 17,
+   "community_size": 485,
+   "rescued_wallets": 1,
+   "rescued_k": [
+    820
+   ],
+   "rescued_top_share": [
+    0.523
+   ],
+   "old_stable_core_of_most_tokens": 14
+  }
+ ],
+ "link_forming_wallets": 216426,
+ "largest_link_forming_k": [
+  2215,
+  1172,
+  820,
+  608,
+  605,
+  600,
+  574,
+  520,
+  504,
+  499
+ ],
+ "estimated_links": {
+  "estimate": 3886830,
+  "ci95_low": 3763884,
+  "ci95_high": 4009776,
+  "sampled_tokens": 5000,
+  "mean_partners": 155.473,
+  "sd_partners": 187.015
+ },
+ "limit": 8000000,
+ "over_limit": false
+}

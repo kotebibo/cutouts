@@ -1,0 +1,74 @@
+[
+ {
+  "variant": "spread rule, 3+ shared (as asked)",
+  "hubs": 269,
+  "min_shared": 3,
+  "largest_link_forming_k": 9304,
+  "estimate": 33751625,
+  "ci95_low": 32300136,
+  "ci95_high": 35203114,
+  "sampled_tokens": 5000,
+  "mean_partners": 1350.065,
+  "sd_partners": 2207.887
+ },
+ {
+  "variant": "spread rule, 4+ shared",
+  "hubs": 269,
+  "min_shared": 4,
+  "largest_link_forming_k": 9304,
+  "estimate": 17700040,
+  "ci95_low": 16854822,
+  "ci95_high": 18545258,
+  "sampled_tokens": 5000,
+  "mean_partners": 708.002,
+  "sd_partners": 1285.678
+ },
+ {
+  "variant": "spread rule, 5+ shared",
+  "hubs": 269,
+  "min_shared": 5,
+  "largest_link_forming_k": 9304,
+  "estimate": 9905745,
+  "ci95_low": 9399946,
+  "ci95_high": 10411544,
+  "sampled_tokens": 5000,
+  "mean_partners": 396.23,
+  "sd_partners": 769.38
+ },
+ {
+  "variant": "spread rule OR on more than 2,000 tokens, 3+ shared",
+  "hubs": 287,
+  "min_shared": 3,
+  "largest_link_forming_k": 1913,
+  "estimate": 7332810,
+  "ci95_low": 7086722,
+  "ci95_high": 7578898,
+  "sampled_tokens": 5000,
+  "mean_partners": 293.312,
+  "sd_partners": 374.329
+ },
+ {
+  "variant": "spread rule OR on more than 1,000 tokens, 3+ shared",
+  "hubs": 320,
+  "min_shared": 3,
+  "largest_link_forming_k": 987,
+  "estimate": 4329355,
+  "ci95_low": 4205163,
+  "ci95_high": 4453547,
+  "sampled_tokens": 5000,
+  "mean_partners": 173.174,
+  "sd_partners": 188.912
+ },
+ {
+  "variant": "spread rule OR old rule (on more than 500 tokens), 3+ shared",
+  "hubs": 370,
+  "min_shared": 3,
+  "largest_link_forming_k": 499,
+  "estimate": 3674965,
+  "ci95_low": 3563683,
+  "ci95_high": 3786247,
+  "sampled_tokens": 5000,
+  "mean_partners": 146.999,
+  "sd_partners": 169.273
+ }
+]

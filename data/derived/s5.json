@@ -1,0 +1,20 @@
+{
+ "tokens_laid_out": 43677,
+ "unlinked_in_band": 6323,
+ "links_total": 3806588,
+ "layout_edges_used": 822297,
+ "layout_thinned_to_topk": 15,
+ "layout": "igraph 1.0.0 layout_drl, weights=strength, random.seed(0)",
+ "seconds": {
+  "layout": 249.5,
+  "render_two_pngs": 0.9,
+  "total": 252.9
+ },
+ "png": {
+  "map_by_core": "research/map_by_core.png",
+  "map_by_crowd": "research/map_by_crowd.png",
+  "width_px": 4000
+ },
+ "colour_rule": "8 largest cores / hub groups in fixed categorical order, rest one neutral, none grey (analysis/s5_render.py)",
+ "rerendered": "pictures redrawn with analysis/s5_render.py from tokens.parquet (legend wrap, brighter grey, band label); layout unchanged"
+}

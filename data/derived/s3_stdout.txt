@@ -1,0 +1,160 @@
+[s3_crowds] start
+{
+ "hubs": 180,
+ "hub_hub_edges": 10793,
+ "hub_hub_possible_pairs": 16110,
+ "hub_hub_density": 0.67,
+ "shared_tokens_per_hub_pair": {
+  "median": 42.0,
+  "max": 12265
+ },
+ "louvain_runs": [
+  {
+   "seed": 0,
+   "modularity": 0.3279,
+   "modularity_full": 0.3278689955463797,
+   "groups": 3,
+   "sizes": [
+    98,
+    64,
+    18
+   ]
+  },
+  {
+   "seed": 1,
+   "modularity": 0.3278,
+   "modularity_full": 0.3278343477551341,
+   "groups": 3,
+   "sizes": [
+    99,
+    63,
+    18
+   ]
+  },
+  {
+   "seed": 2,
+   "modularity": 0.3279,
+   "modularity_full": 0.3278689955463797,
+   "groups": 3,
+   "sizes": [
+    98,
+    64,
+    18
+   ]
+  },
+  {
+   "seed": 3,
+   "modularity": 0.3278,
+   "modularity_full": 0.3278343477551341,
+   "groups": 3,
+   "sizes": [
+    99,
+    63,
+    18
+   ]
+  },
+  {
+   "seed": 4,
+   "modularity": 0.3279,
+   "modularity_full": 0.3278689955463797,
+   "groups": 3,
+   "sizes": [
+    98,
+    64,
+    18
+   ]
+  },
+  {
+   "seed": 5,
+   "modularity": 0.3278,
+   "modularity_full": 0.3278343477551341,
+   "groups": 3,
+   "sizes": [
+    99,
+    63,
+    18
+   ]
+  },
+  {
+   "seed": 6,
+   "modularity": 0.3279,
+   "modularity_full": 0.3278689955463797,
+   "groups": 3,
+   "sizes": [
+    98,
+    64,
+    18
+   ]
+  },
+  {
+   "seed": 7,
+   "modularity": 0.3279,
+   "modularity_full": 0.3278689955463797,
+   "groups": 3,
+   "sizes": [
+    98,
+    64,
+    18
+   ]
+  },
+  {
+   "seed": 8,
+   "modularity": 0.3279,
+   "modularity_full": 0.3278689955463797,
+   "groups": 3,
+   "sizes": [
+    98,
+    64,
+    18
+   ]
+  },
+  {
+   "seed": 9,
+   "modularity": 0.3279,
+   "modularity_full": 0.3278689955463797,
+   "groups": 3,
+   "sizes": [
+    98,
+    64,
+    18
+   ]
+  }
+ ],
+ "best_run_seed": 0,
+ "hub_groups": 3,
+ "groups": [
+  {
+   "group": 1,
+   "hubs": 98,
+   "hub_k_median": 1001.0,
+   "hub_k_max": 9304,
+   "tokens_touched": 28726,
+   "tokens_assigned": 25370
+  },
+  {
+   "group": 2,
+   "hubs": 64,
+   "hub_k_median": 1820.0,
+   "hub_k_max": 13791,
+   "tokens_touched": 23585,
+   "tokens_assigned": 16670
+  },
+  {
+   "group": 3,
+   "hubs": 18,
+   "hub_k_median": 822.5,
+   "hub_k_max": 7223,
+   "tokens_touched": 10744,
+   "tokens_assigned": 3607
+  }
+ ],
+ "tokens_with_any_hub": 45647,
+ "tokens_none": 4353,
+ "hubs_per_token": {
+  "median_among_tokens_with_hub": 6.0,
+  "max": 47
+ },
+ "assignment_ties_broken_to_larger_group": 2034
+}
+[s3_crowds] done in 0.5 s, peak 384.4 MB
+exit 0

@@ -1,0 +1,39 @@
+[p3_build] start
+  training 27,834  test 22,166
+  first pass: hubs 175, estimated links 2,030,969 (CI 1,972,718-2,089,221)
+  first pass links 2,072,862 peak 573.8 MB
+  [pass1] louvain seed 0: Q=0.94604 5+=79 peak 627.8 MB
+  [pass1] louvain seed 1: Q=0.94627 5+=78 peak 627.8 MB
+  [pass1] louvain seed 2: Q=0.94623 5+=78 peak 627.8 MB
+  [pass1] louvain seed 3: Q=0.94605 5+=77 peak 627.8 MB
+  [pass1] louvain seed 4: Q=0.94582 5+=77 peak 627.8 MB
+  [pass1] louvain seed 5: Q=0.94605 5+=78 peak 627.8 MB
+  [pass1] louvain seed 6: Q=0.94602 5+=78 peak 627.8 MB
+  [pass1] louvain seed 7: Q=0.94619 5+=78 peak 627.8 MB
+  [pass1] louvain seed 8: Q=0.94624 5+=77 peak 627.8 MB
+  [pass1] louvain seed 9: Q=0.94626 5+=78 peak 627.8 MB
+  two-part hubs 294 (part 1 152, part 2 142, rescued 23)
+  estimated links 2,114,733 (CI 2,054,063-2,175,402)
+  links 2,155,589 peak 627.8 MB
+  [final] louvain seed 0: Q=0.94793 5+=73 peak 635.4 MB
+  [final] louvain seed 1: Q=0.94788 5+=75 peak 635.4 MB
+  [final] louvain seed 2: Q=0.94794 5+=76 peak 635.4 MB
+  [final] louvain seed 3: Q=0.94791 5+=76 peak 635.4 MB
+  [final] louvain seed 4: Q=0.94793 5+=75 peak 635.4 MB
+  [final] louvain seed 5: Q=0.94789 5+=74 peak 635.4 MB
+  [final] louvain seed 6: Q=0.94792 5+=76 peak 635.4 MB
+  [final] louvain seed 7: Q=0.94792 5+=75 peak 635.4 MB
+  [final] louvain seed 8: Q=0.94793 5+=76 peak 635.4 MB
+  [final] louvain seed 9: Q=0.94794 5+=75 peak 635.4 MB
+{
+ "links": 2155589,
+ "tokens_without_link": 3007,
+ "best_run_seed": 9,
+ "pairwise_ari_10_runs": {
+  "mean": 0.9922,
+  "min": 0.9819
+ }
+}
+stable {'cores_5plus': 83, 'core_sizes_top30': [8904, 1689, 1505, 1081, 872, 746, 672, 517, 494, 476, 422, 419, 414, 406, 371, 291, 260, 257, 241, 241, 225, 225, 225, 218, 216, 215, 213, 206, 200, 186], 'tokens_in_cores_5plus': 24598, 'share_training_tokens_in_cores': 0.8837, 'cores_20plus': 54, 'groups_2_to_4': 98}
+vs full {'full_run_cores_with_training_tokens': 109, 'training_tokens_in_a_full_run_core': 24708, 'ari_core_assignment_tokens_in_a_core_either': 0.954}
+[p3_build] done in 71.4 s, peak 635.4 MB

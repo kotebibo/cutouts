@@ -1,0 +1,56 @@
+{
+ "cap_total": 60000,
+ "calls_total": 59273,
+ "parts": {
+  "A": {
+   "calls": 56861,
+   "cap": 56900,
+   "statuses": {
+    "200": 56789
+   },
+   "retries": 62
+  },
+  "B": {
+   "calls": 1000,
+   "cap": 1100,
+   "statuses": {
+    "200": 1000
+   },
+   "retries": 0
+  },
+  "C": {
+   "calls": 5,
+   "cap": 20,
+   "statuses": {
+    "200": 5
+   },
+   "retries": 0
+  },
+  "D": {
+   "calls": 1377,
+   "cap": 1500,
+   "statuses": {
+    "200": 1375
+   },
+   "retries": 2
+  },
+  "E": {
+   "calls": 3,
+   "cap": 10,
+   "statuses": {
+    "200": 3
+   },
+   "retries": 0
+  },
+  "probe": {
+   "calls": 27,
+   "cap": 400,
+   "statuses": {
+    "404": 6,
+    "200": 21
+   },
+   "retries": 0
+  }
+ },
+ "updated_at": "2026-12-04T22:04:22.352785+00:00"
+}

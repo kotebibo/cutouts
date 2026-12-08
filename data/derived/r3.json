@@ -1,0 +1,278 @@
+{
+ "token_info": {
+  "cap": 6000,
+  "calls_ledger_total": 5835,
+  "planned_this_run": 5835,
+  "statuses_this_run": {
+   "200": 5835
+  },
+  "api_seconds": 921.7,
+  "order": "cores with 20-599 tokens, ascending size; whole cores only",
+  "target_cores": 76,
+  "fully_covered_cores": 56,
+  "cores_skipped_budget": [
+   {
+    "core": 28,
+    "tokens": 226,
+    "uncached": 176
+   },
+   {
+    "core": 27,
+    "tokens": 227,
+    "uncached": 175
+   },
+   {
+    "core": 26,
+    "tokens": 242,
+    "uncached": 193
+   },
+   {
+    "core": 25,
+    "tokens": 257,
+    "uncached": 205
+   },
+   {
+    "core": 24,
+    "tokens": 262,
+    "uncached": 211
+   },
+   {
+    "core": 23,
+    "tokens": 291,
+    "uncached": 241
+   },
+   {
+    "core": 22,
+    "tokens": 297,
+    "uncached": 242
+   },
+   {
+    "core": 21,
+    "tokens": 356,
+    "uncached": 305
+   },
+   {
+    "core": 20,
+    "tokens": 363,
+    "uncached": 317
+   },
+   {
+    "core": 19,
+    "tokens": 371,
+    "uncached": 312
+   },
+   {
+    "core": 18,
+    "tokens": 375,
+    "uncached": 335
+   },
+   {
+    "core": 17,
+    "tokens": 409,
+    "uncached": 358
+   },
+   {
+    "core": 16,
+    "tokens": 417,
+    "uncached": 366
+   },
+   {
+    "core": 15,
+    "tokens": 476,
+    "uncached": 426
+   },
+   {
+    "core": 14,
+    "tokens": 487,
+    "uncached": 430
+   },
+   {
+    "core": 13,
+    "tokens": 489,
+    "uncached": 429
+   },
+   {
+    "core": 12,
+    "tokens": 493,
+    "uncached": 423
+   },
+   {
+    "core": 11,
+    "tokens": 495,
+    "uncached": 441
+   },
+   {
+    "core": 10,
+    "tokens": 505,
+    "uncached": 439
+   },
+   {
+    "core": 9,
+    "tokens": 521,
+    "uncached": 467
+   }
+  ],
+  "target_cores_not_fully_covered": [
+   {
+    "core": 28,
+    "tokens": 226,
+    "coverage": 0.2212
+   },
+   {
+    "core": 27,
+    "tokens": 227,
+    "coverage": 0.2291
+   },
+   {
+    "core": 26,
+    "tokens": 242,
+    "coverage": 0.2025
+   },
+   {
+    "core": 25,
+    "tokens": 257,
+    "coverage": 0.2023
+   },
+   {
+    "core": 24,
+    "tokens": 262,
+    "coverage": 0.1947
+   },
+   {
+    "core": 23,
+    "tokens": 291,
+    "coverage": 0.1718
+   },
+   {
+    "core": 22,
+    "tokens": 297,
+    "coverage": 0.1852
+   },
+   {
+    "core": 21,
+    "tokens": 356,
+    "coverage": 0.1433
+   },
+   {
+    "core": 20,
+    "tokens": 363,
+    "coverage": 0.1267
+   },
+   {
+    "core": 19,
+    "tokens": 371,
+    "coverage": 0.159
+   },
+   {
+    "core": 18,
+    "tokens": 375,
+    "coverage": 0.1067
+   },
+   {
+    "core": 17,
+    "tokens": 409,
+    "coverage": 0.1247
+   },
+   {
+    "core": 16,
+    "tokens": 417,
+    "coverage": 0.1223
+   },
+   {
+    "core": 15,
+    "tokens": 476,
+    "coverage": 0.105
+   },
+   {
+    "core": 14,
+    "tokens": 487,
+    "coverage": 0.117
+   },
+   {
+    "core": 13,
+    "tokens": 489,
+    "coverage": 0.1227
+   },
+   {
+    "core": 12,
+    "tokens": 493,
+    "coverage": 0.142
+   },
+   {
+    "core": 11,
+    "tokens": 495,
+    "coverage": 0.1091
+   },
+   {
+    "core": 10,
+    "tokens": 505,
+    "coverage": 0.1307
+   },
+   {
+    "core": 9,
+    "tokens": 521,
+    "coverage": 0.1036
+   }
+  ]
+ },
+ "cores_total": 137,
+ "cores_20plus": 84,
+ "cores_labelled": 84,
+ "sub_cores": 212,
+ "sub_cores_labelled": 201,
+ "cores_parquet_columns": [
+  "core_id",
+  "label",
+  "tokens",
+  "share_zero_vol24",
+  "share_traded_24h",
+  "vol24_missing",
+  "median_reserve_usd",
+  "median_age_days",
+  "created_earliest",
+  "created_latest",
+  "dex_mix",
+  "top_dex",
+  "top_dex_share",
+  "n_dex",
+  "share_name_repeated",
+  "token_info_tokens",
+  "token_info_coverage",
+  "dev_lookup_full",
+  "distinct_dev_addresses",
+  "share_with_dev_address",
+  "top3_dev_share",
+  "top_dev_tokens",
+  "top20_wallets",
+  "top20_wallet_inside_share",
+  "main_v1_core",
+  "has_sub_cores"
+ ],
+ "subcores_parquet_columns": [
+  "sub_core_id",
+  "parent_core_id",
+  "label",
+  "tokens",
+  "share_zero_vol24",
+  "share_traded_24h",
+  "vol24_missing",
+  "median_reserve_usd",
+  "median_age_days",
+  "created_earliest",
+  "created_latest",
+  "dex_mix",
+  "top_dex",
+  "top_dex_share",
+  "n_dex",
+  "share_name_repeated",
+  "token_info_tokens",
+  "token_info_coverage",
+  "dev_lookup_full",
+  "distinct_dev_addresses",
+  "share_with_dev_address",
+  "top3_dev_share",
+  "top_dev_tokens",
+  "top20_wallets",
+  "top20_wallet_inside_share"
+ ]
+}
