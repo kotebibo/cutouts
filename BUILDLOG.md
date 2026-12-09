@@ -108,6 +108,11 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-09 | Hosted lookup as a plain-JavaScript Vercel function reading static data over HTTP | TypeScript in the Next build; bundling the data | Keeps the static build unchanged and the function bundle at 0.2 MB | A server build of the site |
 | 2026-12-09 | Shared rate limits and caps in Upstash Redis when configured, per-instance memory otherwise (stated in a response header) | Requiring a store | No new account was to be created; the owner can add the free store (steps in docs/hosted-lookup.md) | |
 | 2026-12-09 | Each RPC call reserved against the daily cap before it is sent | Counting after the lookup | The cap cannot be overshot (tested at exactly 1 call) | |
+| 2026-12-09 | Report-style rounding on the site (half to even on the stored value, like Python) | JavaScript toFixed | 18.25 showed as 18.3 where the report says 18.2 | |
+| 2026-12-09 | Production build fails without SITE_URL (Vercel production domain as fallback) | A warning only | A missed warning ships share images pointing at localhost | A CI that cannot set environment variables |
+| 2026-12-09 | Rendered-page check: Node captures pages in headless Chrome, Python checks the numbers | An all-Node check | Reuses the facts and rules code already in Python | |
+| 2026-12-09 | Pool-free summary placed against core 1's per-launch spread (120 launches read) | The pooled 10.9% share | A position needs a per-launch distribution | |
+| 2026-12-09 | Map default all ages, confirmed cores outlined with a light disc under each dot | 30-day default; rings over dots | The brief; a disc under the dot hides no other dot | |
 
 ## Log
 
@@ -286,3 +291,17 @@ Worth keeping for the write-up: a silent block: no build log and status UNKNOWN 
 - No wallet group described as one person, an operator, or a scam. No "wash trading".
 - Prior-art claims re-searched on the day of publishing.
 - CoinGecko attribution wherever its data is shown.
+
+## 2026-12-09 — Reframe round (items 1 to 5; item 6 data and pages)
+
+- Item 1: headline, subline (67 launches, $0.0047 median, checked against the data), lookup label and "regulars" on the site,
+  README and drafts; methods paragraph on groups defined by shared wallets added; share images regenerated.
+- Item 2: core 1 panel 2 figures fixed (8.0; 18.2), core 3 panel 2 fixed; SITE_URL guard; npm run verify extended with
+  rendered pages (headless Chrome), share-image URLs, draft placeholders and the random list: PASS.
+- Item 3: random list 712 of 712; pool-free core 1 summary (120 launches, 102 with buys); map default all ages with the nine
+  confirmed cores outlined; hosted live lookup prepared, not deployed (docs/hosted-lookup.md; local harness 37 of 37).
+- Item 4: fee study, 1,728 sampling calls; results in research/reframe.md section 4.
+- Item 5: funding study, 913 RPC calls; results in research/reframe.md section 5. Site wording unchanged.
+- Item 6: data/derived/token_flags.parquet and core_profiles.parquet (136 cores), research/profiles.md, /core/ pages and
+  /data/ downloads page. Lookup card fields pending.
+- Nothing pushed or deployed.

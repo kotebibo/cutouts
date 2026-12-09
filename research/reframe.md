@@ -29,7 +29,35 @@ recurrence within a group is built in; the first-minute read came from the chain
 
 ## 2. Accuracy bugs
 
-(filled when the site agent reports)
+(a) Core 1 panel against the report: 17 figures checked. Two differed and were fixed:
+- median first-minute buyers showed "8"; launchmap.md line 17 says 8.0;
+- core 75 shuffled average showed 18.3; mapproof.md line 557 says 18.2 (the site rounded exact halves up; a new
+  report-style rounding in web/lib/format.ts matched Python on 80,060 test cases).
+Core 3: 17 figures checked against launchmap.md lines 18 and 109; two fixed: the share with sellable liquidity under
+$100 showed ">99.9%" (now 99.9%), and the median reported reserve appeared twice, once as "$0" (now $0.0000015, once;
+web/scripts/build_data.py had rounded medians under $1 to four decimals).
+
+(b) Share-image URL: a production build now stops when SITE_URL is not set (on Vercel it falls back to the production
+domain; a localhost URL is allowed with a warning). Every page's share image points at https://cutouts-henna.vercel.app.
+
+(c) Placeholders in docs/drafts: none left in the 4 files (verify check 7).
+
+(d) npm run verify now also renders the main pages in headless Chrome (web/scripts/verify-pages.mjs, local requests
+only) and checks every number drawn there against facts, rules, dates or data files:
+
+| page | numbers | from facts | from rules | dates | from data files | derived | failing |
+|---|---|---|---|---|---|---|---|
+| landing | 308 | 28 | 40 | 6 | 236 | 3 | 0 |
+| lookup example 1 | 90 | 13 | 17 | 10 | 52 | 6 | 0 |
+| lookup example 2 | 27 | 8 | 10 | 9 | 6 | 2 | 0 |
+| lookup example 3 | 74 | 9 | 17 | 8 | 39 | 9 | 0 |
+| core 1 panel | 387 | 30 | 50 | 12 | 291 | 15 | 0 |
+| core 3 panel | 342 | 30 | 47 | 13 | 261 | 3 | 0 |
+| methods | 90 | 65 | 25 | 7 | 0 | 0 | 0 |
+| wallet | 48 | 7 | 10 | 4 | 28 | 0 | 0 |
+
+Launch figures tagged on the rendered pages against launchmap.md: 74 of 74. New checks: share-image URLs, draft
+placeholders, the random list (712 of 712). Result: verify PASS.
 
 ## 3. Make it tryable
 
@@ -54,7 +82,14 @@ harness), docs/hosted-lookup.md (the owner's steps). Owner steps: docs/hosted-lo
   server" wording).
 
 ### Site parts
-(filled when the site agent reports)
+- Random button: picks only from the 712 tokens with a saved first minute and first-minute buys (it already did;
+  verify check 8 now guards it).
+- Pool-free summary on every card, including tokens in no core and live reads: first-minute buyers and share of buys
+  under $1, placed against the 120 core 1 launches read from the chain (102 of them with first-minute buys). Core 1
+  launches: buyers median 8.0, middle half 2.0 to 26.5; share of buys under $1 median 7.9%, middle half 0% to 24.4%
+  (web/public/data/core1_launches.json, from analysis/lookup_index.py --core1-only).
+- Map: opens on all ages (30-day view as a toggle); the nine confirmed cores are outlined and labelled, with a legend
+  line "launch pattern confirmed (9 cores)".
 
 ## 4. Before and after the fee
 
