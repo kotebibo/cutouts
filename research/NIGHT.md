@@ -19,7 +19,7 @@ FRAMING (01:45, from the owner): the product is a check for bought crowds, with 
 | 7 | Numbers audit script, npm run verify | done | npm run verify PASS at the final build (facts 0, data files 0, launch rows 0, page numbers 0 failing) |
 | 8 | README and reproducibility, clean-copy test | done | README + .env.example; clean clone (readme-test/repo) followed step by step: found and fixed a missing psutil and a fixed D:\gecko root; verify then fails only on the RPC count until the final commit |
 | 9 | Quality loop (up to 5 rounds) | done | 3 rounds (stopped: round 3 nothing above minor); lint added; 88 of 88 headless checks; map shown 638 ms (was 2,291); research/qa-round-1..3.md, screens round-1..3 |
-| 10 | Judge review loop (up to 3 rounds) | running | round 1: research/judge-round-1.md (scores 4/8/5/7/5), doc fixes + site fixes done, held-out check added; round 2 on the deployed site running |
+| 10 | Judge review loop (up to 3 rounds) | done | 2 rounds: round 1 scores 4/8/5/7/5, round 2 (deployed site) 5/8/6/7/7; fixes applied after each; open items in research/NIGHT-REPORT.md |
 | 11 | Drafts in docs/drafts/ | done | docs/drafts/: submission, 3-minute video script, four posts, note to CoinGecko; generated from facts (analysis/n11_drafts.py), all numbers pass verify; rewritten for the framing and the judge's flags |
 | 12 | Fee comparison check | done | cut: no batch of tokens launched 27 Nov-2 Dec exists (re-test windows are 28 Oct, 3 Oct, 11 Sep; sample ends at tokens created 25 Nov); site/drafts to be checked for mentions |
 | A | Framing: wallet pools of confirmed cores (linking wallets, seen buying at launch or not yet), CSV + dictionary | done | final: pools of the 9 confirmed cores: 10,718 rows, 10,450 distinct wallets, 7,386 seen buying at launch; wallet_pools.csv + dictionary on the site |
@@ -28,7 +28,7 @@ FRAMING (01:45, from the owner): the product is a check for bought crowds, with 
 | D | Framing: does the pattern match holder and buy bots? SOL buy sizes and fixed tiny values; pool wallet age at first buy; share of pool wallets that ever sold | done | final (9 cores): none of the three bot traces matched (top-5 exact amounts 5.5% of 31,477 buys; median wallet age 37.9 days; 49.1% of pool wallets ever sold, core 1 97.8%); methods page states each verdict |
 | E | Framing: one-day census (last; probe 50 pools first; 10,000 CoinGecko calls) | done | probe 44 of 50 recovered (88.0%) -> census: 3,000 pools, 2,682 recovered, 19 (0.7%) with 20+ sub-cent first-minute buys, 0 of those with 5+ buyers from a known pool; 3,151 CoinGecko calls; on the methods page |
 | F | Framing: rewrite drafts and judge review | done | drafts and judge round 2 written around the framing |
-| 13 | NIGHT-REPORT.md, then Tasks 9 and 10 once more if time remains | todo | |
+| 13 | NIGHT-REPORT.md, then Tasks 9 and 10 once more if time remains | done | research/NIGHT-REPORT.md; QA ran 3 rounds and the judge 2, so no extra pass was needed beyond the round-2 fixes |
 | X1 | Extra (only after all tasks done and verified): wallet history line on the card + wallet page | done | wallet list on the card (other dataset tokens, pool, Solscan) + /wallet/ page; 225,787 of 787,564 wallets shipped (sharded) |
 | X2 | Extra: evidence links for every number on the card (Solscan tx, GeckoTerminal pool, map) or "not enough data" with why | done | every number on the card links to Solscan tx, GeckoTerminal pool or the map; 'not enough data' with a reason |
 | X3 | Extra: replay of the launch timeline (60 s in about 8 s, running counts), on the 3 landing examples | done | replay: 60 s in about 8 s with running counts; reduced-motion step control |
@@ -45,7 +45,7 @@ FRAMING (01:45, from the owner): the product is a check for bought crowds, with 
 | 6 | frontend-design-guidelines | done | /methods with all sections, required sentence + clarifying line, bot rows, linked from header on every page |
 | 7 | number-formatting | done | npm run verify PASS at the final build (facts 0, data files 0, launch rows 0, page numbers 0 failing) |
 | 9 | run, impeccable (audit), code-review (medium) | done | 3 rounds (stopped: round 3 nothing above minor); lint added; 88 of 88 headless checks; map shown 638 ms (was 2,291); research/qa-round-1..3.md, screens round-1..3 |
-| 10 | roast-my-product, product-review | running | round 1: research/judge-round-1.md (scores 4/8/5/7/5), doc fixes + site fixes done, held-out check added; round 2 on the deployed site running |
+| 10 | roast-my-product, product-review | done | 2 rounds: round 1 scores 4/8/5/7/5, round 2 (deployed site) 5/8/6/7/7; fixes applied after each; open items in research/NIGHT-REPORT.md |
 | 11 | submit-to-hackathon (structure only; nothing submitted) | done | docs/drafts/: submission, 3-minute video script, four posts, note to CoinGecko; generated from facts (analysis/n11_drafts.py), all numbers pass verify; rewritten for the framing and the judge's flags |
 Not used: anything that publishes or sends (DevRelay publishing, Artifact, deploy), per the no-send rule.
 
@@ -64,4 +64,4 @@ Not used: anything that publishes or sends (DevRelay publishing, Artifact, deplo
 - Creator rule: the saved creator was wrong in 110 of 315 launch reads (same-second ties broken by signature text). Tonight's numbers use the corrected creator (fee payer of the mint's initializing transaction, analysis/n13_creator_fix.py). research/mapproof.md (proof round) was not rewritten; its creator-sell figures used the old rule.
 
 ## Open weaknesses
-(filled by the judge review)
+See research/NIGHT-REPORT.md (from judge round 2).

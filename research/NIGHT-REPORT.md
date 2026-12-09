@@ -79,7 +79,23 @@ wording; held-out check; census on the methods page; static deploy.
 
 ## Open weaknesses
 
-(judge round 2, research/judge-round-2.md; filled in below when the round ends)
+From judge round 2 (research/judge-round-2.md), still open after its fixes, most damaging first:
+
+1. **New launches:** the hosted site has no live read, and the one-day census found the known pools in 0 of the 19
+   new launches it could test; the check says little about a token launched today. Longer fix (3-6 h): a pool-free
+   signal from the token's own first minute, plus a hosted, rate-limited lookup (needs keys on a host).
+2. **The out-of-sample check is not independent:** 97 of the 100 group-A tokens belong to the core whose pool they
+   matched (now stated on the site). Longer fix (2-4 h): rebuild the pools from tokens created before 2 Nov and test
+   newer tokens from other cores.
+3. **The numbers audit skips numbers drawn in the browser** (core panels, chart labels): only page text, facts and data
+   files are checked. Fix (1-2 h): render the main states in headless Chrome and check their numbers too.
+4. **The default 30-day map view shows 0 tokens for cores 3, 5, 15, 16 and 17** (confirmed cores of older launches);
+   kept because the owner asked for the 30-day default; links to a core switch to all ages.
+5. **Headline against the evidence:** "a check for bought crowds" while none of the bot traces matched (see Needs Kote).
+
+Minor: random-token cards are titled "Token in the dataset" although masked names exist; core 3's reserve median shows
+"$0" after rounding; one long token name makes the wallet table scroll sideways; on phones the example summary sits
+below the fold; research/mapproof.md (proof round) still carries creator-sell figures from the old creator rule.
 
 ## Calls used
 
