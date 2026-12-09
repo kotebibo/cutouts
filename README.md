@@ -1,5 +1,8 @@
 # Cutouts
 
+**Live site: https://cutouts-henna.vercel.app** (static copy: the 50,000 dataset tokens and the three examples are
+answered from the 2 Dec snapshot; live chain reads for other tokens need the local server, see "Run it").
+
 A map of 50,000 Solana pools created 7 to 90 days before 2 Dec 2026 that CoinGecko's pool listing still returned.
 Pools with no recent trades drop out of the listing, so long-dead tokens are under-represented and those aged 80 to
 90 days are over-represented.
