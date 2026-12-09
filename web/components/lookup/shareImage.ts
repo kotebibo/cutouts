@@ -475,34 +475,53 @@ export function drawSiteImage(
   const ampMax = Math.min(5.5, pitch * 0.48);
   const amp = (usd: number) => Math.min(1, Math.max(0.12, (Math.log10(Math.max(usd, 1e-4)) + 4) / 7)) * ampMax;
   const xs = (sec: number) => left + (Math.min(Math.max(sec, 0), LAUNCH_WINDOW_S) / LAUNCH_WINDOW_S) * (right - left);
+  // as on the landing: other regulars a step down in red, the one wallet's first buy per row a ringed mark on the
+  // baseline, its marks joined row to row by a red thread
+  const marks: [number, number][] = [];
   sheetRows.forEach((row, r) => {
     const y = sy + 30 + r * pitch;
-    ctx.strokeStyle = C.dim;
-    ctx.globalAlpha = 0.35;
+    ctx.strokeStyle = C.text;
+    ctx.globalAlpha = 0.4;
     ctx.lineWidth = 0.5;
     ctx.beginPath();
     ctx.moveTo(left, y);
     ctx.lineTo(right, y);
     ctx.stroke();
+    let marked = false;
     row.buys.forEach(([sec, usd, kind], j) => {
       const a = amp(usd) * (j % 2 === 0 ? -1 : 1);
       ctx.strokeStyle = kind ? C.pool : C.text;
-      ctx.globalAlpha = kind ? 1 : 0.55;
-      ctx.lineWidth = kind ? 1.1 : 0.9;
+      ctx.globalAlpha = kind ? 0.62 : 0.5;
+      ctx.lineWidth = kind ? 0.9 : 0.8;
       ctx.beginPath();
       ctx.moveTo(xs(sec), y);
       ctx.lineTo(xs(sec), y + a);
       ctx.stroke();
-      if (kind === 2) {
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = C.pool;
-        ctx.beginPath();
-        ctx.arc(xs(sec), y - ampMax - 1.6, 1.6, 0, Math.PI * 2);
-        ctx.fill();
+      if (kind === 2 && !marked) {
+        marks.push([xs(sec), y]);
+        marked = true;
       }
     });
     ctx.globalAlpha = 1;
   });
+  if (marks.length) {
+    ctx.strokeStyle = C.pool;
+    ctx.globalAlpha = 0.9;
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    marks.forEach(([mx, my], k) => (k ? ctx.lineTo(mx, my) : ctx.moveTo(mx, my)));
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    for (const [mx, my] of marks) {
+      ctx.fillStyle = C.pool;
+      ctx.strokeStyle = C.panel;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(mx, my, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
 
   // the record (left): mark and name, headline, lede
   drawWordmark(ctx, P, 112);

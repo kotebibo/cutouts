@@ -197,7 +197,7 @@ export default function Helicorder() {
                 {d.red && <path d={d.red} className={s.red} />}
               </g>
             ))}
-            {thread && <path d={thread} className={s.thread} />}
+            {thread && <path d={thread} pathLength={1} className={s.thread} />}
             {drawn?.map((d) =>
               d.mark ? <circle key={d.row.token} cx={d.mark.x} cy={d.mark.y} r={2.4} className={s.mark} style={{ ["--i" as string]: d.i }} /> : null,
             )}

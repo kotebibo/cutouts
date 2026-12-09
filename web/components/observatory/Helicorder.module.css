@@ -110,9 +110,10 @@
     animation: pen 900ms var(--ease-pen) forwards;
     animation-delay: calc(var(--i) * 22ms + 150ms);
   }
+  /* pathLength=1 on the path: one dash exactly as long as the thread, drawn from its start */
   .thread {
-    stroke-dasharray: 2400;
-    stroke-dashoffset: 2400;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
     animation: thread 1400ms var(--ease-pen) 1500ms forwards;
   }
   .mark {
