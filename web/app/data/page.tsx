@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Icon from "@/components/Icon";
 import SiteHeader from "@/components/SiteHeader";
 import {
   ATTRIBUTION,
@@ -23,7 +24,6 @@ export default function DataPage() {
       <SiteHeader current="data" />
       <main className={s.main}>
         <header className={s.head}>
-          <p className={s.kicker}>Data catalogue</p>
           <h1 className={s.title}>Downloads</h1>
           <p className={s.lede}>
             {DATASET_DESC}. {DATASET_CAVEAT}
@@ -41,7 +41,7 @@ export default function DataPage() {
                 href="/data/downloads/groups_per_token.csv"
                 download
               >
-                groups_per_token.csv
+                <Icon name="download" /> groups_per_token.csv
               </a>
               <a href="/data/downloads/groups_per_token_notes.md">
                 notes and columns
@@ -75,7 +75,7 @@ export default function DataPage() {
                 href="/data/downloads/wallet_pools.csv"
                 download
               >
-                wallet_pools.csv
+                <Icon name="download" /> wallet_pools.csv
               </a>
               <a href="/data/downloads/wallet_pools_dictionary.md">
                 data dictionary

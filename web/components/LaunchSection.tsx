@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import type { Dataset, GroupRow } from "@/lib/data";
 import { fixedPy, int, pct, usdP } from "@/lib/format";
 import { groupName } from "@/lib/groups";
@@ -22,7 +23,7 @@ function Rule({ ok, text }: { ok: boolean | null; text: string }) {
   if (ok === null) return <span className="lt-rule">no number · rule: {text}</span>;
   return (
     <span className={`lt-rule ${ok ? "lt-ok" : "lt-no"}`}>
-      <span aria-hidden="true">{ok ? "✓" : "✗"}</span> {ok ? "meets" : "misses"}: {text}
+      <Icon name={ok ? "check" : "cross"} /> {ok ? "meets" : "misses"}: {text}
     </span>
   );
 }

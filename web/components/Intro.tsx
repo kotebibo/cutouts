@@ -52,10 +52,6 @@ export default function Intro() {
     <>
       <section className="hero" aria-labelledby="hero-h">
         <div className="hero-copy">
-          <p className="hero-kicker">
-            <span className="hero-kicker-dot" aria-hidden="true" />
-            Solana launches · the first {LAUNCH_WINDOW_S} seconds, read from the chain
-          </p>
           <h1 id="hero-h" className="hero-headline">
             {HEADLINE}
           </h1>

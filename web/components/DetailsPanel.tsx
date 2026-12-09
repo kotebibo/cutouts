@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Dataset, GroupRow } from "@/lib/data";
 import { ageDaysAtPull, type ViewCounts } from "@/lib/age";
@@ -144,7 +145,11 @@ function LiquidityCell({ ds, i }: { ds: Dataset; i: number }) {
   return (
     <>
       {usd(l.value)} {l.reported && <span className="dim small">(reported, {PULL_SHORT})</span>}
-      {l.flag && <div className="flag small">⚑ {l.flag}</div>}
+      {l.flag && (
+        <div className="flag small">
+          <Icon name="flag" /> {l.flag}
+        </div>
+      )}
     </>
   );
 }
@@ -183,7 +188,7 @@ export default function DetailsPanel(p: Props) {
   return (
     <aside className="details" ref={ref} tabIndex={-1} aria-label="Selection details">
       <button className="close" onClick={p.onClose} title="Close (Esc)" aria-label="Close the details (Esc)">
-        ×
+        <Icon name="close" />
       </button>
       {token !== null && <TokenSection {...p} token={token} />}
       {sub && (
@@ -254,7 +259,6 @@ function TokenSection({ ds, token: i, onSelectCore, onSelectSub }: Props & { tok
 
   return (
     <section>
-      <div className="kicker">Token</div>
       <h2>
         <span data-name="">{name || "…"}</span>{" "}
         {sym && sym !== name && !masked ? (
@@ -283,21 +287,21 @@ function TokenSection({ ds, token: i, onSelectCore, onSelectSub }: Props & { tok
       {addr && (
         <div className="links">
           <a href={gt} target="_blank" rel="noopener noreferrer">
-            GeckoTerminal{pool ? " (pool)" : ""} ↗
+            GeckoTerminal{pool ? " (pool)" : ""} <Icon name="external" />
           </a>
           <a href={`https://solscan.io/token/${addr}`} target="_blank" rel="noopener noreferrer">
-            Solscan ↗
+            Solscan <Icon name="external" />
           </a>
         </div>
       )}
       {borrowed && (
         <p className="flag">
-          ⚑ {borrowed}
+          <Icon name="flag" /> {borrowed}
           {coinId && (
             <>
               {" "}
               <a href={`https://www.coingecko.com/en/coins/${encodeURIComponent(coinId)}`} target="_blank" rel="noopener noreferrer">
-                (CoinGecko ↗)
+                (CoinGecko <Icon name="external" />)
               </a>
             </>
           )}
@@ -386,7 +390,7 @@ function TokenSection({ ds, token: i, onSelectCore, onSelectSub }: Props & { tok
               // the reported reserve is never shown without its flag
               if (c.name === "reserve_usd" && v !== null) {
                 const f = liquidity(ds, i).flag ?? (typeof ds.value("liquidity_flag", i) === "string" ? String(ds.value("liquidity_flag", i)) : null);
-                s = `${s} reported${f ? ` · ⚑ ${f}` : ""}`;
+                s = `${s} reported${f ? ` · flag: ${f}` : ""}`;
               }
               return (
                 <tr key={c.name}>
@@ -480,19 +484,15 @@ function GroupSection({
 
   return (
     <section>
-      <div className="kicker">
-        {kind === "core" ? "Core" : "Sub-core"}
-        {parent ? (
-          <>
-            {" "}
-            in{" "}
-            <button className="link kicker-link" onClick={() => onSelectCore(parent)}>
-              {groupName(undefined, "core", parent)}
-            </button>
-          </>
-        ) : null}
-      </div>
       <h2>{groupName(g, kind)}</h2>
+      {parent ? (
+        <p className="parent-line">
+          Sub-core of{" "}
+          <button className="link kicker-link" onClick={() => onSelectCore(parent)}>
+            {groupName(undefined, "core", parent)}
+          </button>
+        </p>
+      ) : null}
       {desc && <p className="desc">{desc}</p>}
       {absorbed.length > 0 && (
         <p className="merged">

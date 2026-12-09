@@ -15,8 +15,6 @@
   --channel: #24518f; /* channel blue: core 1, the comparison channel; links; 7.3:1 */
   --channel-wash: rgba(36, 81, 143, 0.08);
   --ruling: #4f7a5c; /* ruling green */
-  --amber: #8f5a0a; /* annotation amber: stale flags, warnings; 5.9:1 */
-  --amber-wash: rgba(168, 106, 18, 0.1);
 
   --font-sans: var(--font-barlow), "Barlow", system-ui, sans-serif;
   --font-display: var(--font-barlow-sc), "Barlow Semi Condensed", var(--font-sans);
@@ -65,6 +63,19 @@ body {
 }
 ::selection {
   background: rgba(194, 48, 28, 0.18);
+}
+input,
+textarea {
+  caret-color: var(--record);
+}
+* {
+  scrollbar-color: var(--rule-strong) transparent;
+}
+.sidebar,
+.details,
+.cl-rows,
+.results {
+  scrollbar-width: thin;
 }
 
 a {
@@ -380,7 +391,20 @@ button.link:hover {
   grid-template-columns: 12px minmax(0, 1fr) 50px 56px;
 }
 .flag {
-  color: var(--amber);
+  color: var(--ink);
+  font-weight: 500;
+}
+.icon {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  vertical-align: -0.12em;
+  flex: none;
+}
+.parent-line {
+  margin: -2px 0 var(--s-2);
+  color: var(--ink-2);
+  font-size: 14px;
 }
 .cl-row:hover {
   background: var(--paper-band);
@@ -417,7 +441,7 @@ button.link:hover {
   max-width: 120px;
 }
 
-/* confidence marks: ink weight steps, not traffic lights (high = solid, medium = outlined, low = dashed) */
+/* confidence marks: ink weight steps, not traffic lights (high = ink outline, medium = grey outline, low = dashed) */
 .conf {
   display: inline-block;
   min-width: 46px;
@@ -431,19 +455,19 @@ button.link:hover {
   border: 1px solid transparent;
 }
 .conf-high {
-  background: var(--ruling);
-  color: #fff;
-  border-color: var(--ruling);
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
 }
 .conf-medium {
   background: transparent;
-  color: var(--ruling);
-  border-color: var(--ruling);
+  color: var(--ink-2);
+  border-color: var(--rule-strong);
 }
 .conf-low {
   background: transparent;
-  color: var(--amber);
-  border: 1px dashed var(--amber);
+  color: var(--ink-3);
+  border: 1px dashed var(--ink-3);
 }
 .conf-na {
   color: var(--ink-3);
@@ -493,8 +517,8 @@ button.link:hover {
 .cl-share .bar {
   position: absolute;
   inset: 0 auto 0 0;
-  background: rgba(79, 122, 92, 0.38);
-  border-right: 1.5px solid var(--ruling);
+  background: rgba(27, 31, 29, 0.14);
+  border-right: 1.5px solid var(--ink);
 }
 .cl-share .bar-text {
   position: relative;
@@ -511,18 +535,7 @@ button.link:hover {
   position: relative;
   min-width: 0;
   overflow: hidden;
-  background-color: var(--atlas);
-  background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-  background-size: 96px 96px;
-  background-position: -1px -1px;
-}
-.map-wrap::after {
-  /* a paper margin over the graticule, so the ruling reads as the sheet and not as data */
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 55%, rgba(243, 245, 241, 0.7) 100%);
+  background: var(--atlas);
 }
 .loading,
 .error {
@@ -645,14 +658,6 @@ button.link:hover {
 .close:hover {
   border-color: var(--ink);
 }
-.kicker {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--ink-3);
-}
 .addr {
   display: flex;
   gap: 6px;
@@ -736,10 +741,9 @@ button.link:hover {
 /* borrowed-names core: reported against sellable liquidity (three numbers that can be long, so the row wraps) */
 .liq-story {
   margin: 10px 0 6px;
-  padding: var(--s-3) var(--s-3) var(--s-3) calc(var(--s-3) - 3px);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--amber);
-  background: var(--amber-wash);
+  padding: var(--s-3);
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
 }
 .liq-story .sub-title {
   margin-top: 0;
@@ -956,26 +960,6 @@ button.link.inline {
   min-width: 0;
   padding-top: var(--s-2);
 }
-.hero-kicker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 var(--s-5);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-.hero-kicker-dot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--record);
-  box-shadow: 0 0 0 3px var(--record-wash);
-}
 .hero-headline {
   margin: 0;
   font-family: var(--font-display);
@@ -1035,7 +1019,6 @@ button.link.inline {
   padding-bottom: var(--s-6);
 }
 .intro-preview:not(:empty) {
-  max-width: 1120px;
   padding-bottom: var(--s-6);
 }
 
@@ -1075,28 +1058,14 @@ button.link.inline {
   counter-reset: rec;
 }
 .start-list li {
-  position: relative;
-  padding: var(--s-4) 0 var(--s-4) 44px;
+  padding: var(--s-4) 0;
   border-bottom: 1px solid var(--rule);
-  counter-increment: rec;
-}
-.start-list li::before {
-  content: counter(rec, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: calc(var(--s-4) + 5px);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink-3);
 }
 .start-list li.skel {
   height: 76px;
   padding: 0;
   margin: var(--s-2) 0;
   border: 0;
-}
-.start-list li.skel::before {
-  content: none;
 }
 .start-top {
   display: flex;
@@ -1287,17 +1256,16 @@ button.link.inline {
   }
   .site-nav {
     order: 3;
-    width: 100%;
-    overflow-x: auto;
-    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
-    mask-image: linear-gradient(90deg, #000 85%, transparent);
+    width: calc(100% + 2 * var(--s-4));
+    justify-content: space-between;
     margin: 0 calc(-1 * var(--s-4));
     padding: 0 var(--s-2);
-    scrollbar-width: none;
     border-top: 1px solid var(--rule);
   }
   .site-nav a {
     min-height: 44px;
+    padding: 0 6px;
+    font-size: 14px;
     white-space: nowrap;
   }
   .site-attr {
@@ -1442,7 +1410,7 @@ button.link.inline {
   white-space: nowrap;
   vertical-align: 1px;
 }
-/* the confirmed stamp: outlined red caps, set a touch off true like a hand stamp */
+/* the confirmed label: outlined red caps, a ruled record label */
 .lb-confirmed {
   font-family: var(--font-display);
   font-weight: 700;
@@ -1452,7 +1420,6 @@ button.link.inline {
   color: var(--record);
   border: 1.5px solid var(--record);
   background: transparent;
-  transform: rotate(-1.5deg);
 }
 .lb-not-checked {
   color: var(--dim);
@@ -1544,7 +1511,7 @@ button.link.inline {
   margin-left: 4px;
 }
 .lt-ok {
-  color: var(--ruling);
+  color: var(--ink);
   font-weight: 600;
 }
 .lt-no {
@@ -1697,13 +1664,15 @@ button.link.inline {
 }
 .doc-report > section > h2::before {
   content: counter(sec, decimal-leading-zero);
-  display: block;
-  margin-bottom: 6px;
+  display: inline-block;
+  min-width: 2.2em;
+  margin-right: 0.35em;
   font-family: var(--font-mono);
   font-weight: 400;
-  font-size: 12px;
+  font-size: 0.5em;
   letter-spacing: 0;
-  color: var(--record);
+  vertical-align: 0.42em;
+  color: var(--ink-3);
 }
 /* prose rules for the doc pages: :where() keeps them at element weight, so components inside a doc page (the check
    card on /lookup/) keep their own classes */

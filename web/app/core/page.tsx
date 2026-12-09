@@ -17,7 +17,6 @@ export default function CoresIndex() {
       <SiteHeader current="cores" />
       <main className={`${s.main} ${s.wide}`}>
         <header className={s.head}>
-          <p className={s.kicker}>Core profiles</p>
           <h1 className={s.title}>{pInt(f.cores.length)} cores</h1>
           <p className={s.lede}>
             <span className="num">{pInt(f.linked)}</span> of <span className="num">{pInt(f.tokens)}</span> tokens sit in a stable

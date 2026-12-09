@@ -4,7 +4,7 @@
 import { ATTRIBUTION, SITE_NAME } from "@/lib/dataset";
 import { usdPow10 } from "@/lib/format";
 import { BADGE_MEDIAN_BUY_MAX_USD, LAUNCH_WINDOW_S } from "@/lib/rules";
-import { radius } from "./LaunchTimeline";
+import { hash01 as jitter, needleFrac } from "@/components/observatory/needle";
 import { dayText, intText, moneyText, shareText } from "./fmt";
 import type { TimelineBuy } from "./types";
 
@@ -134,16 +134,6 @@ function sheet(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
-
-function hash01(i: number, salt: number): number {
-  let h = Math.imul(i + 1, 2654435761) ^ Math.imul(salt + 7, 40503);
-  h ^= h >>> 15;
-  h = Math.imul(h, 2246822507);
-  h ^= h >>> 13;
-  h = Math.imul(h, 3266489909);
-  h ^= h >>> 16;
-  return (h >>> 0) / 4294967296;
-}
 
 function fit(ctx: CanvasRenderingContext2D, text: string, max: number): string {
   if (ctx.measureText(text).width <= max) return text;
@@ -358,35 +348,39 @@ export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
   ctx.moveTo(sx + ml, base);
   ctx.lineTo(sx + ml + plotW, base);
   ctx.stroke();
-  const scale = 1.45;
-  const rMax = radius(1e4) * scale;
-  const band = Math.max(4, base - top - 2 * rMax);
+  // the first minute as a pen trace (components/observatory/needle.ts): a stroke per buy at its second, height by USD
+  // on the sheet's log scale, alternating up and down in time order; regulars in red over graphite
+  const mid = (top + base) / 2;
+  const swing = (base - top) / 2 - 4;
+  ctx.strokeStyle = C.text;
+  ctx.globalAlpha = 0.45;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(sx + ml, mid);
+  ctx.lineTo(sx + ml + plotW, mid);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
   const dots = d.timeline
-    .map((b, i) => ({
+    .map((b, i) => ({ b, i }))
+    .sort((p, q) => p.b[0] - q.b[0] || p.i - q.i)
+    .map(({ b, i }, k) => ({
       b,
-      x: xAt(Math.min(LAUNCH_WINDOW_S, Math.max(0, b[0])) + 0.1 + hash01(i, 1) * 0.8),
-      y: top + rMax + hash01(i, 2) * band,
-      r: radius(b[1]) * scale,
-    }))
-    .sort((a, c) => c.r - a.r);
-  for (const p of dots) {
-    const pool = p.b[2] !== 0;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    if (p.b[1] === null) {
+      x: xAt(Math.min(LAUNCH_WINDOW_S, Math.max(0, b[0])) + 0.1 + jitter(i, 1) * 0.8),
+      dy: needleFrac(b[1]) * swing * (k % 2 === 0 ? -1 : 1),
+    }));
+  for (const pool of [false, true]) {
+    for (const p of dots) {
+      if ((p.b[2] !== 0) !== pool) continue;
       ctx.strokeStyle = pool ? C.pool : C.other;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    } else {
-      ctx.globalAlpha = 0.9;
-      ctx.fillStyle = pool ? C.pool : C.other;
-      ctx.fill();
-      ctx.globalAlpha = 1;
-      ctx.strokeStyle = C.panel;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = pool ? 2.2 : 1.8;
+      ctx.setLineDash(p.b[1] === null ? [2, 2] : []);
+      ctx.beginPath();
+      ctx.moveTo(p.x, mid);
+      ctx.lineTo(p.x, mid + p.dy);
       ctx.stroke();
     }
   }
+  ctx.setLineDash([]);
   if (!dots.length) {
     ctx.fillStyle = C.dim;
     ctx.font = `400 20px ${SANS}`;
@@ -403,16 +397,18 @@ export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
     [C.pool, "regulars"],
     [C.other, "other wallets"],
   ] as const) {
-    ctx.fillStyle = color;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.arc(lx + 7, ly - 6, 7, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.moveTo(lx + 5, ly - 16);
+    ctx.lineTo(lx + 5, ly + 2);
+    ctx.stroke();
     ctx.fillStyle = C.text2;
-    ctx.fillText(label, lx + 22, ly);
-    lx += 22 + ctx.measureText(label).width + 28;
+    ctx.fillText(label, lx + 18, ly);
+    lx += 18 + ctx.measureText(label).width + 28;
   }
   ctx.fillStyle = C.text2;
-  ctx.fillText("dot size: buy in USD", lx, ly);
+  ctx.fillText("stroke height: buy in USD (log scale)", lx, ly);
 
   drawFooter(ctx, P, d);
 }

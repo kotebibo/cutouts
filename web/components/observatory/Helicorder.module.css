@@ -1,4 +1,4 @@
-/* Helicorder sheet. Colours come from the observatory tokens (app/globals.css); fallbacks keep it legible alone. */
+/* Helicorder sheet (tokens in app/globals.css; DESIGN.md). */
 .figure {
   margin: 0;
   display: grid;
@@ -6,9 +6,10 @@
 }
 .paper {
   position: relative;
-  background: var(--paper-sheet, #f7f8f5);
-  border: 1px solid var(--rule-strong, #9fb0a4);
-  box-shadow: 0 1px 0 var(--rule, #cfd8d0), 0 18px 40px -28px rgba(27, 31, 29, 0.35);
+  background: var(--paper-sheet);
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--ink);
+  box-shadow: var(--shadow-sheet);
   padding: 6px 4px 2px;
 }
 .svg {
@@ -16,68 +17,108 @@
   width: 100%;
   height: auto;
   overflow: visible;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.svg:focus {
+  outline: none;
+}
+.svg:focus-visible {
+  outline: 2px solid var(--record);
+  outline-offset: 4px;
 }
 .ruleMajor {
-  stroke: var(--rule, #cfd8d0);
+  stroke: var(--rule);
   stroke-width: 0.8;
 }
 .ruleMinor {
-  stroke: var(--rule, #cfd8d0);
+  stroke: var(--rule);
   stroke-width: 0.4;
-  stroke-dasharray: 1 2;
+  opacity: 0.7;
+}
+/* red time marks every 10 seconds, at the head and foot of the sheet */
+.tick {
+  stroke: var(--record);
+  stroke-width: 1.1;
 }
 .axis text {
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font-mono);
   font-size: 9.5px;
-  fill: var(--ink-2, #48514c);
+  fill: var(--ink-2);
   letter-spacing: 0.02em;
 }
 .zero {
-  stroke: var(--record, #c8321e);
+  stroke: var(--record);
   stroke-width: 1;
 }
-.row {
-  cursor: pointer;
+.rowOn {
+  fill: var(--record-wash);
+  stroke: var(--record);
+  stroke-width: 0.5;
+  stroke-opacity: 0.5;
 }
-.hit {
-  fill: transparent;
-}
-.rowOn .hit {
-  fill: var(--record-wash, rgba(200, 50, 30, 0.07));
-}
+/* the pen's continuous baseline per row */
 .base {
-  stroke: var(--ink-3, #6b746f);
+  stroke: var(--ink);
   stroke-width: 0.35;
-  opacity: 0.55;
+  opacity: 0.4;
 }
 .ink {
-  stroke: var(--ink, #1b1f1d);
+  stroke: var(--ink);
+  stroke-width: 0.7;
+  opacity: 0.5;
+  fill: none;
+}
+/* other regulars: the same red, a step down so the one wallet's path reads first */
+.red {
+  stroke: var(--record);
   stroke-width: 0.75;
   opacity: 0.62;
   fill: none;
 }
-.red {
-  stroke: var(--record, #c8321e);
-  stroke-width: 0.9;
+/* the one wallet: a ringed mark on each row's baseline, joined row to row */
+.thread {
+  stroke: var(--record);
+  stroke-width: 0.7;
   fill: none;
+  opacity: 0.9;
 }
-.cap {
-  fill: var(--record, #c8321e);
+.mark {
+  fill: var(--record);
+  stroke: var(--paper-sheet);
+  stroke-width: 1;
+}
+.months text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  fill: var(--ink-2);
+}
+.monthRule {
+  stroke: var(--ink-3);
+  stroke-width: 0.8;
 }
 
-/* pen draw: each row's strokes sweep in from the left, rows following like a drum turning */
+/* pen draw: each row sweeps in from the left like a drum turning; then the one wallet's path is drawn down the sheet */
 @media (prefers-reduced-motion: no-preference) {
   .row .ink,
   .row .red,
   .row .base {
     clip-path: inset(0 100% 0 0);
-    animation: pen 900ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation: pen 900ms var(--ease-pen) forwards;
     animation-delay: calc(var(--i) * 22ms + 150ms);
   }
-  .row .cap {
+  .thread {
+    stroke-dasharray: 2400;
+    stroke-dashoffset: 2400;
+    animation: thread 1400ms var(--ease-pen) 1500ms forwards;
+  }
+  .mark {
     opacity: 0;
-    animation: cap 260ms ease-out forwards;
-    animation-delay: calc(var(--i) * 22ms + 900ms);
+    animation: fade 240ms ease-out forwards;
+    animation-delay: calc(var(--i) * 20ms + 1500ms);
   }
 }
 @keyframes pen {
@@ -85,7 +126,12 @@
     clip-path: inset(0 0 0 0);
   }
 }
-@keyframes cap {
+@keyframes thread {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fade {
   to {
     opacity: 1;
   }
@@ -93,10 +139,10 @@
 
 .caption {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   font-size: 14px;
   line-height: 1.45;
-  color: var(--ink-2, #48514c);
+  color: var(--ink-2);
 }
 .key {
   display: flex;
@@ -105,56 +151,77 @@
   gap: 6px 18px;
   font-size: 13.5px;
   font-weight: 500;
-  color: var(--ink, #1b1f1d);
+  color: var(--ink);
+}
+.key > span {
+  white-space: nowrap;
 }
 .key i {
   display: inline-block;
-  margin-right: 5px;
+  margin-right: 6px;
   vertical-align: -1px;
+}
+.keyMark {
+  width: 22px;
+  height: 9px;
+  background:
+    radial-gradient(circle at 4px 4.5px, var(--record) 3px, transparent 3.5px),
+    radial-gradient(circle at 18px 4.5px, var(--record) 3px, transparent 3.5px),
+    linear-gradient(var(--record), var(--record)) center / 14px 1px no-repeat;
 }
 .keyRed {
   width: 2px;
-  height: 11px;
-  background: var(--record, #c8321e);
+  height: 12px;
+  background: var(--record);
+  opacity: 0.62;
 }
 .keyInk {
   width: 2px;
-  height: 11px;
-  background: var(--ink, #1b1f1d);
-  opacity: 0.62;
-}
-.keyCap {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--record, #c8321e);
+  height: 12px;
+  background: var(--ink);
+  opacity: 0.5;
 }
 .readout {
-  min-height: 1.45em;
-  font-size: 13px;
-  color: var(--ink-3, #5c6660);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  min-height: 34px;
+  font-size: 13.5px;
+  color: var(--ink-2);
 }
-.note {
-  margin: 12px;
-  color: var(--ink-2, #48514c);
+.checkBtn {
+  min-height: 32px;
+  padding: 3px 12px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-instrument);
+  background: var(--ink);
+  color: var(--paper-sheet);
+  font: 600 13.5px/1.2 var(--font-sans);
+  cursor: pointer;
 }
-.months text {
-  font-family: var(--font-display, sans-serif);
-  font-weight: 600;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  fill: var(--ink-2, #47504b);
+.checkBtn:hover {
+  background: var(--record-deep);
+  border-color: var(--record-deep);
 }
-.monthRule {
-  stroke: var(--ink-3, #5c6660);
-  stroke-width: 0.8;
+.checkBtn:focus-visible {
+  outline: 2px solid var(--record);
+  outline-offset: 2px;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 .nowrap {
   white-space: nowrap;
 }
-.key > span {
-  white-space: nowrap;
+.note {
+  margin: 12px;
+  color: var(--ink-2);
 }
 /* phones: the sheet is drawn at about half size, so its labels are set twice as large in drawing units */
 @media (max-width: 640px) {
@@ -169,5 +236,11 @@
   }
   .months text {
     font-size: 17px;
+  }
+  .mark {
+    r: 3.6;
+  }
+  .checkBtn {
+    min-height: 44px;
   }
 }

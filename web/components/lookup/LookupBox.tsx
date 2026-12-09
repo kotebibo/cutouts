@@ -265,7 +265,7 @@ export default function LookupBox({
             autoCapitalize="off"
             autoCorrect="off"
             spellCheck={false}
-            placeholder="Paste a Solana token (mint) address"
+            placeholder="Paste a token (mint) address"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             aria-invalid={fieldError ? true : undefined}

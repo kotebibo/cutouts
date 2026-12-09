@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { TimelineBuy } from "./types";
 import { intText, moneyText, secText } from "./fmt";
+import { hash01, needleFrac } from "@/components/observatory/needle";
 import s from "./lookup.module.css";
 
 // The helicorder's inks (DESIGN.md): other wallets in graphite, regulars of confirmed cores in recording red. On the
@@ -11,13 +12,9 @@ import s from "./lookup.module.css";
 const C_OTHER = "#7f8881";
 const C_POOL = "#c2301c";
 
-const H = 104;
+const H = 112;
 const M = { top: 16, right: 14, bottom: 22, left: 14 };
 const DOMAIN_S = 61; // seconds 0-60; a buy at second t is spread over [t, t+1) (block times resolve one second)
-const R_MIN = 3;
-const R_MAX = 11;
-const LOG_LO = -3; // $0.001
-const LOG_HI = 4; // $10,000
 
 export type Strip = {
   key: string;
@@ -26,25 +23,7 @@ export type Strip = {
   creatorSellS?: number | null;
 };
 
-/** Dot radius on one fixed log scale ($0.001 -> 3 px, $10,000 -> 11 px) so strips compare. */
-export function radius(usd: number | null): number {
-  if (usd === null || !(usd > 0)) return R_MIN;
-  const l = Math.min(LOG_HI, Math.max(LOG_LO, Math.log10(usd)));
-  return R_MIN + ((l - LOG_LO) / (LOG_HI - LOG_LO)) * (R_MAX - R_MIN);
-}
-
-/** Deterministic jitter in [0, 1). */
-function hash01(i: number, salt: number): number {
-  let h = Math.imul(i + 1, 2654435761) ^ Math.imul(salt + 7, 40503);
-  h ^= h >>> 15;
-  h = Math.imul(h, 2246822507);
-  h ^= h >>> 13;
-  h = Math.imul(h, 3266489909);
-  h ^= h >>> 16;
-  return (h >>> 0) / 4294967296;
-}
-
-function dotLabel(b: TimelineBuy): string {
+function buyLabel(b: TimelineBuy): string {
   const who = b[2] ? `regular of core ${b[2]}` : "other wallet";
   const m = moneyText(b[1]);
   return `second ${b[0]}: ${b[1] === null ? "size not known" : m.label}, ${who}`;
@@ -53,34 +32,39 @@ function dotLabel(b: TimelineBuy): string {
 function summary(strip: Strip): string {
   const n = strip.timeline.length;
   const pool = strip.timeline.filter((b) => b[2] !== 0).length;
-  return `${strip.title}: ${intText(n)} first-minute buys, ${intText(pool)} by regulars of confirmed cores, placed by second 0 to 60, dot size by buy amount.`;
+  return `${strip.title}: ${intText(n)} first-minute buys, ${intText(pool)} by regulars of confirmed cores, placed by second 0 to 60, stroke height by buy amount.`;
 }
-
-const Y_TOP = M.top + R_MAX;
-const Y_BAND = Math.max(4, H - M.bottom - R_MAX - Y_TOP);
 
 /** x position of second t on a plot `width` pixels wide. */
 const xAt = (t: number, width: number) => M.left + (t / DOMAIN_S) * Math.max(40, width - M.left - M.right);
+const BASE_Y = (M.top + (H - M.bottom)) / 2; // the pen's baseline
+const SWING = (H - M.bottom - M.top) / 2 - 3; // the full swing either side of it
 
+/** One launch's first minute as a pen trace: each buy a needle stroke at its second (spread across that second), height
+ *  by USD on the sheet's log scale (components/observatory/needle.ts), alternating up and down in time order; regulars
+ *  in recording red over graphite. */
 function StripChart({ strip, width, upTo = null }: { strip: Strip; width: number; upTo?: number | null }) {
   const plotW = Math.max(40, width - M.left - M.right);
   const x = (t: number) => xAt(t, width);
   const base = H - M.bottom;
-  const dots = useMemo(
-    () =>
-      strip.timeline
-        .map((b, i) => ({
-          b,
-          cx: xAt(Math.min(60, Math.max(0, b[0])) + 0.1 + hash01(i, 1) * 0.8, width),
-          cy: Y_TOP + hash01(i, 2) * Y_BAND,
-          r: radius(b[1]),
-        }))
-        .sort((a, c) => c.r - a.r), // large first, so small dots stay on top
-    [strip.timeline, width],
-  );
+  const marks = useMemo(() => {
+    const order = strip.timeline.map((b, i) => ({ b, i })).sort((a, c) => a.b[0] - c.b[0] || a.i - c.i);
+    return order.map(({ b, i }, k) => ({
+      b,
+      x: xAt(Math.min(60, Math.max(0, b[0])) + 0.1 + hash01(i, 1) * 0.8, width),
+      dy: needleFrac(b[1]) * SWING * (k % 2 === 0 ? -1 : 1),
+      pool: b[2] !== 0,
+    }));
+  }, [strip.timeline, width]);
   const sell = strip.creatorSellS;
   const sellX = sell !== null && sell !== undefined && sell <= 60 ? x(Math.max(0, sell) + 0.5) : null;
   const label = summary(strip);
+  const shown = upTo === null ? marks : marks.filter((m) => m.b[0] <= upTo); // replay (ReplayTimeline): not bought yet
+  const path = (pool: boolean, known: boolean) =>
+    shown
+      .filter((m) => m.pool === pool && (m.b[1] !== null) === known)
+      .map((m) => `M${m.x.toFixed(1)} ${BASE_Y}v${m.dy.toFixed(1)}`)
+      .join("");
   return (
     <svg className={s.stripSvg} width={width} height={H} viewBox={`0 0 ${width} ${H}`} role="img" aria-label={label}>
       <title>{label}</title>
@@ -93,30 +77,22 @@ function StripChart({ strip, width, upTo = null }: { strip: Strip; width: number
         </g>
       ))}
       <line x1={M.left} x2={M.left + plotW} y1={base} y2={base} className={s.axis} />
-      {dots.length === 0 && (
-        <text x={M.left + plotW / 2} y={(M.top + base) / 2 + 4} textAnchor="middle" className={s.tick}>
+      <line x1={M.left} x2={M.left + plotW} y1={BASE_Y} y2={BASE_Y} className={s.penBase} />
+      {marks.length === 0 && (
+        <text x={M.left + plotW / 2} y={BASE_Y - 8} textAnchor="middle" className={s.tick}>
           No first-minute buys by wallets other than the creator
         </text>
       )}
-      {dots.map((d, i) => {
-        if (upTo !== null && d.b[0] > upTo) return null; // replay (ReplayTimeline): not bought yet
-        const pool = d.b[2] !== 0;
-        const hollow = d.b[1] === null;
-        return (
-          <g key={i}>
-            <title>{dotLabel(d.b)}</title>
-            <circle
-              cx={d.cx}
-              cy={d.cy}
-              r={d.r}
-              fill={hollow ? "none" : pool ? C_POOL : C_OTHER}
-              stroke={hollow ? (pool ? C_POOL : C_OTHER) : "var(--panel)"}
-              strokeWidth={hollow ? 1.5 : 1.25}
-              fillOpacity={0.9}
-            />
-          </g>
-        );
-      })}
+      <path d={path(false, true)} stroke={C_OTHER} strokeWidth={1.3} fill="none" />
+      <path d={path(false, false)} stroke={C_OTHER} strokeWidth={1.3} strokeDasharray="1.5 1.5" fill="none" />
+      <path d={path(true, true)} stroke={C_POOL} strokeWidth={1.5} fill="none" />
+      <path d={path(true, false)} stroke={C_POOL} strokeWidth={1.5} strokeDasharray="1.5 1.5" fill="none" />
+      {shown.length <= 60 &&
+        shown.map((m, k) => (
+          <rect key={k} x={m.x - 2} y={BASE_Y - SWING} width={4} height={2 * SWING} fill="transparent">
+            <title>{buyLabel(m.b)}</title>
+          </rect>
+        ))}
       {upTo !== null && upTo < 60 && (
         <line x1={x(Math.floor(upTo) + 1)} x2={x(Math.floor(upTo) + 1)} y1={M.top - 4} y2={base} className={s.playhead} />
       )}
@@ -160,7 +136,7 @@ function bins(tl: TimelineBuy[]) {
   return out;
 }
 
-/** First-minute buys as dot strips on one 0-60 s axis: this token, and the typical core 1 launch for comparison. */
+/** First-minute buys as pen traces on one 0-60 s axis: this token, and the typical core 1 launch for comparison. */
 /** `upTo` (launch seconds, set by ./ReplayTimeline.tsx while replaying): draw only the buys at or before that second. */
 export default function LaunchTimeline({ strips, upTo = null }: { strips: Strip[]; upTo?: number | null }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -176,24 +152,25 @@ export default function LaunchTimeline({ strips, upTo = null }: { strips: Strip[
     <figure className={s.timeline}>
       <figcaption className={s.legend}>
         <span className={s.legendItem}>
-          <svg width="12" height="12" aria-hidden="true">
-            <circle cx="6" cy="6" r="5" fill={C_POOL} />
+          <svg width="8" height="16" aria-hidden="true">
+            <line x1="4" x2="4" y1="1" y2="15" stroke={C_POOL} strokeWidth="2" />
           </svg>
           regulars of confirmed cores
         </span>
         <span className={s.legendItem}>
-          <svg width="12" height="12" aria-hidden="true">
-            <circle cx="6" cy="6" r="5" fill={C_OTHER} />
+          <svg width="8" height="16" aria-hidden="true">
+            <line x1="4" x2="4" y1="1" y2="15" stroke={C_OTHER} strokeWidth="2" />
           </svg>
           other wallets
         </span>
         <span className={s.legendItem}>
-          <svg width="58" height="24" aria-hidden="true">
+          <svg width="40" height="24" aria-hidden="true">
+            <line x1="2" x2="38" y1="12" y2="12" className={s.penBase} />
             {[0.01, 1, 100].map((v, i) => (
-              <circle key={v} cx={8 + i * 20} cy={12} r={radius(v)} fill="none" stroke="var(--text-2)" strokeWidth="1.25" />
+              <line key={v} x1={8 + i * 12} x2={8 + i * 12} y1={12} y2={12 - needleFrac(v) * 11} stroke="var(--ink-2)" strokeWidth="1.5" />
             ))}
           </svg>
-          size: $0.01, $1, $100
+          height: $0.01, $1, $100
         </span>
         <span className={s.legendItem}>
           <svg width="14" height="14" aria-hidden="true">

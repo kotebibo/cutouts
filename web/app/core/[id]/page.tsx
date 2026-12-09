@@ -34,9 +34,6 @@ export default async function CorePage({ params }: { params: Promise<{ id: strin
       <SiteHeader current="cores" />
       <main className={s.main}>
         <header className={s.head}>
-          <p className={s.kicker}>
-            Core profile · <a href="/core/">all {pInt(loadProfiles().cores.length)} cores</a>
-          </p>
           <h1 className={s.title}>
             Core {p.core_id}
             {confirmed && <span className={s.stamp}>launch pattern confirmed</span>}
@@ -55,6 +52,7 @@ export default async function CorePage({ params }: { params: Promise<{ id: strin
             <a className={s.primary} href={`/#c=${p.core_id}&age=all`}>
               Open core {p.core_id} on the map
             </a>
+            <a href="/core/">All {pInt(loadProfiles().cores.length)} cores</a>
             <a href="/data/">Downloads</a>
           </p>
         </header>

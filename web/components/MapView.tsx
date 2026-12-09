@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useCallback, useMemo, useRef, useState } from "react";
 import DeckGL from "@deck.gl/react";
 import { OrthographicView, type OrthographicViewState, type PickingInfo } from "@deck.gl/core";
@@ -404,7 +405,11 @@ function Tooltip({ ds, i, x, y }: { ds: Dataset; i: number; x: number; y: number
         {(ds.value("dex", i) as string) ?? "n/a"} · 24h vol {usd(ds.num("vol24_usd", i))}
       </div>
       {activity && <div>activity: {activity}</div>}
-      {borrowed && <div className="flag">⚑ {borrowed}</div>}
+      {borrowed && (
+        <div className="flag">
+          <Icon name="flag" /> {borrowed}
+        </div>
+      )}
       <div className="dim small">24h volume: pool snapshot {PULL_DATE_TEXT}</div>
     </div>
   );

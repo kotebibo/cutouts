@@ -132,6 +132,7 @@
   gap: var(--s-2);
 }
 .exampleLabel {
+  flex-basis: 100%;
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 600;
@@ -143,8 +144,9 @@
 .exampleChip {
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
-  font-size: 15px;
+  gap: 7px;
+  padding: 6px 11px;
+  font-size: 14.5px;
   background: var(--paper);
 }
 .exampleChip[aria-pressed="true"] {
@@ -211,7 +213,6 @@
 }
 .message {
   border: 1px solid var(--rule-strong);
-  border-left: 3px solid var(--ink-3);
   background: var(--paper-sheet);
   padding: var(--s-3) var(--s-4);
   display: grid;
@@ -222,13 +223,13 @@
   color: var(--ink-2);
 }
 .messageError {
-  border-left-color: var(--record);
+  border-color: var(--record);
+  background: var(--record-wash);
 }
 .notice {
   margin: 0;
   border: 1px solid var(--rule);
-  border-left: 3px solid var(--channel);
-  background: var(--paper-sheet);
+  background: var(--channel-wash);
   padding: var(--s-2) var(--s-3);
   color: var(--ink-2);
   font-size: 14px;
@@ -390,11 +391,20 @@ a.chip:hover {
   margin-right: var(--s-5);
 }
 
-/* the summary: what was observed, in plain numbers */
+/* the summary: what was observed, in plain numbers; a red needle stroke marks it in the margin, as on the sheet */
 .summary {
-  padding: var(--s-4) var(--s-5) var(--s-4) calc(var(--s-5) - 3px);
+  position: relative;
+  padding: var(--s-4) var(--s-5);
   border-bottom: 1px solid var(--rule);
-  border-left: 3px solid var(--record);
+}
+.summary::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--s-5) / 2 - 1px);
+  top: calc(var(--s-4) + 4px);
+  width: 2px;
+  height: 19px;
+  background: var(--record);
 }
 .card .summary p {
   margin: 0;
@@ -408,12 +418,20 @@ a.chip:hover {
   font-weight: 600;
 }
 
-/* first minute against core 1 launches (Core1Range.tsx): no pools; core 1 is the blue channel */
+/* first minute against core 1 launches (Core1Range.tsx): no pools; core 1 is the blue channel, keyed like the chart */
 .range {
-  padding: var(--s-4) var(--s-5) var(--s-4) calc(var(--s-5) - 3px);
+  padding: var(--s-4) var(--s-5);
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
-  border-left: 3px solid var(--channel);
+}
+.rangeHead::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  vertical-align: 0;
+  background: var(--channel);
 }
 .rangeHead {
   margin: 0 0 6px;
@@ -548,8 +566,9 @@ a.chip:hover {
 .card p.note {
   font-size: 14px;
   color: var(--ink-2);
-  border-left: 2px solid var(--rule-strong);
-  padding-left: var(--s-3);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  padding: var(--s-2) var(--s-3);
 }
 .stats,
 .pair {
@@ -718,6 +737,12 @@ a.chip:hover {
   stroke: var(--rule-strong);
   stroke-width: 1;
 }
+/* the pen's baseline through a trace */
+.penBase {
+  stroke: var(--ink);
+  stroke-width: 0.75;
+  opacity: 0.45;
+}
 .tick {
   fill: var(--ink-3);
   font-family: var(--font-mono);
@@ -804,9 +829,8 @@ a.chip:hover {
     padding-left: var(--s-4);
     padding-right: var(--s-4);
   }
-  .summary,
-  .range {
-    padding-left: calc(var(--s-4) - 3px);
+  .summary::before {
+    left: calc(var(--s-4) / 2 - 1px);
   }
   .card > section:first-of-type {
     margin-left: var(--s-4);

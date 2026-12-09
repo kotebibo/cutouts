@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { memo, useMemo, useState } from "react";
 import type { Dataset, GroupRow } from "@/lib/data";
 import { css, groupColor, rankMap } from "@/lib/colors";
@@ -76,7 +77,7 @@ function CoreList({ ds, selected, onSelect, ageOn, view }: Props) {
         }
       }}
     >
-      {label} {sortKey === k ? (desc ? "↓" : "↑") : ""}
+      {label} {sortKey === k ? <Icon name={desc ? "down" : "up"} /> : null}
     </button>
   );
 

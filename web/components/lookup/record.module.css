@@ -70,18 +70,19 @@
   color: var(--ink-3);
   font-weight: 400;
 }
+/* a raised flag: ink, with the record's flag mark */
 .flag dd {
-  color: var(--amber);
+  color: var(--ink);
 }
 .flag dd::before {
   content: "";
   display: inline-block;
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 11px;
   margin-right: 7px;
-  vertical-align: 2px;
-  background: var(--amber);
-  transform: rotate(45deg);
+  vertical-align: -1px;
+  border-left: 1.75px solid var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) 1.5px 0 / 7px 6px no-repeat;
 }
 .dim dd {
   color: var(--ink-3);
