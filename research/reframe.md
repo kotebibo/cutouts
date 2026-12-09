@@ -42,8 +42,11 @@ Script: analysis/n15_fee.py; output data/derived/fee.json; raw data data/raw/rpc
 How each sample was drawn (the same in both periods):
 - Periods (UTC days, inclusive): before 20 to 30 Nov 2026 (11 days), after 6 to 8 Dec 2026 (3 days).
 - One-minute windows drawn at random, uniformly over the period, without repeats (seeded per group); every token
-  creation in a drawn minute is taken until the group's count is reached (the last minute trimmed at random). Every
-  launch in a period has the same chance of selection; the drawn minutes are the clusters for the 95% ranges.
+  creation in a drawn minute goes into a pool; minutes are drawn until the pool holds at least 3 times the group's
+  count and at least 100 minutes were drawn (at most 1,500); the group is a simple random sample from the pool. Every
+  launch in a period has the same chance of selection; the drawn minutes are the clusters for the 95% ranges. A first
+  run that took every creation of each drawn minute was replaced: its 300 Pump.fun launches before the fee came from
+  9 minutes.
 - Pump.fun creations: the transactions of Pump.fun's mint-authority account (TSLvdd1pWpHVjahSpsvCXUbgwsL3JAcvokwaKt1eokM),
   which appears only in Pump.fun creations (in a probe, every transaction of that account initialised a mint through
   the Pump.fun program).

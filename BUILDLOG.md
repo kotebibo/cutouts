@@ -103,6 +103,8 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-09 | "Regulars" in user-facing copy for the pool wallets; internal fields and wallet_pools.csv keep their names | Renaming files and fields | Copy change only; the audit and scripts keep working | |
 | 2026-12-09 | Auto-push hook disabled; commits stay local | Pushing every commit | The owner will push and deploy after reading the report | |
 | 2026-12-09 | Funding: first incoming SOL within the first 25 transactions of each wallet, read with one ascending call; known exchange or hub = map hub or CoinGecko-labelled address; creator links checked in the first 25 transactions of each wallet and funder | Full wallet histories | One call per wallet keeps 1,000 wallets well inside the 60,000-call budget; the limit is stated in the report | |
+| 2026-12-09 | Fee sample: pool all creations of random minutes (at least 3x the count and 100 minutes), then a simple random sample | Every creation of each drawn minute until the count | Pump.fun creates about 34 tokens a minute, so the first run's 300 launches came from 9 minutes; the 95% ranges would rest on 9 clusters | |
+| 2026-12-09 | The two chain studies run one after the other at 3 calls/s | Running both at 4/s at once | Together they drew 60 rate-limit answers and the funding study stopped itself | |
 
 ## Log
 

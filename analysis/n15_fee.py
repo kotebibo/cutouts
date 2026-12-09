@@ -2,9 +2,12 @@
 
 Groups: Pump.fun launches created 20-30 Nov 2026 (300) and 6-8 Dec 2026 (300); the largest other launchpad over the same
 dates (150 and 150). Dates are UTC days, inclusive.
-Sampling (the same for both periods): one-minute windows drawn at random (uniform over the period, seed per group) and
-EVERY token creation in a drawn minute taken, until the group's count is reached (the last window is trimmed at random).
-Every launch in a period therefore has the same chance of selection. Creations are found on the chain:
+Sampling (the same for both periods): one-minute windows drawn at random (uniform over the period, without repeats, seed
+per group); every token creation in a drawn minute goes into a pool; minutes are drawn until the pool holds at least 3
+times the group's count and at least 100 minutes were drawn (at most 1,500); then a simple random sample of the group's
+count is taken from the pool. Every launch in a period has the same chance of selection, and the sample is spread over
+many minutes. (A first run took every creation of each drawn minute until the count was reached: 300 Pump.fun launches
+came from 9 minutes, so it was replaced.) Creations are found on the chain:
   Pump.fun: transactions of its mint-authority account (TSLvdd1p...), which appears only in Pump.fun creations (checked:
             every such transaction initialised a mint through the Pump.fun program).
   other launchpad: all transactions of the launchpad's program in the minute (no creation-only account), keeping those
@@ -107,29 +110,34 @@ def window(cl, address, program, t0):
     return d
 
 
+POOL_FACTOR, MIN_MINUTES, MAX_MINUTES = 3, 100, 1500
+
+
 def draw(cl, address, program, period, n, seed):
-    """Random minutes (uniform, without repeats) until n creations; returns (rows, windows used)."""
+    """Random minutes (uniform, without repeats) until the pooled creations reach POOL_FACTOR x n and at least MIN_MINUTES
+    minutes are drawn (at most MAX_MINUTES); then a simple random sample of n from the pool. Every creation in the period has
+    the same chance of selection, and the sample is spread over many minutes. Returns (rows, windows drawn)."""
     lo, hi = period_minutes(period)
     minutes = list(range(lo, hi, 60))
     rng = random.Random(seed)
     rng.shuffle(minutes)
-    rows, wins = [], []
+    pool, wins = [], []
     i = 0
-    with cf.ThreadPoolExecutor(8) as ex:   # windows fetched 8 at a time, consumed in the drawn order (same sample)
-        while len(rows) < n and i < len(minutes):
-            batch = minutes[i:i + 8]
+    with cf.ThreadPoolExecutor(4) as ex:   # windows fetched 4 at a time, consumed in the drawn order
+        while (len(pool) < POOL_FACTOR * n or len(wins) < MIN_MINUTES) and i < min(len(minutes), MAX_MINUTES):
+            batch = minutes[i:i + 4]
             i += len(batch)
             for t0, d in zip(batch, ex.map(lambda m: window(cl, address, program, m), batch)):
-                if len(rows) >= n:
-                    break
                 if "error" in d:
                     continue
-                got = [dict(c, window=t0) for c in d["creations"]]
-                if len(rows) + len(got) > n:
-                    got = rng.sample(got, n - len(rows))
-                rows += got
-                wins.append({"t0": t0, "creations": len(d["creations"]), "used": len(got), "pages": d["pages"], "txs": d["txs"],
-                             "complete": d["complete"]})
+                pool += [dict(c, window=t0) for c in d["creations"]]
+                wins.append({"t0": t0, "creations": len(d["creations"]), "pages": d["pages"], "txs": d["txs"], "complete": d["complete"]})
+    rows = rng.sample(pool, min(n, len(pool)))
+    used = {}
+    for r in rows:
+        used[r["window"]] = used.get(r["window"], 0) + 1
+    for w in wins:
+        w["used"] = used.get(w["t0"], 0)
     return rows, wins
 
 
@@ -164,7 +172,7 @@ def boot(rows, key, n_boot=2000, seed=15):
 
 def main():
     with C.Step("n15_fee"):
-        cl = R.RPC(rate_per_s=4.0, cap=120_000, ledger=C.DER / "rpc_calls_fee.json", min_rate=2.0, max_rate=5.0)
+        cl = R.RPC(rate_per_s=3.0, cap=120_000, ledger=C.DER / "rpc_calls_fee.json", min_rate=1.5, max_rate=4.0)
         out = {"periods": PERIODS, "targets": TARGET, "rules": {"sub_cent_usd": SUB_CENT, "under_usd": UNDER_1, "min_buys": MIN_BUYS}}
         # phase 0: which other launchpad creates more tokens (20 random minutes per period each)
         rate = {}
@@ -189,7 +197,7 @@ def main():
             for per in PERIODS:
                 key = f"{lp}_{per}"
                 rows, wins = draw(cl, address, program, per, TARGET[lp], seed=f"{key}-15")
-                with cf.ThreadPoolExecutor(4) as ex:
+                with cf.ThreadPoolExecutor(2) as ex:   # each read has its own rate limiter (lookup.make_rpc)
                     reads = list(ex.map(lambda r: read_first_minute(r["mint"], cg), rows))
                 for r, d in zip(rows, reads):
                     if "buys" in d:

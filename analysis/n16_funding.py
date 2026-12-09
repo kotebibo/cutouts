@@ -100,7 +100,7 @@ def summarize(rows, known):
 
 def main():
     with C.Step("n16_funding"):
-        cl = R.RPC(rate_per_s=4.0, cap=60_000, ledger=C.DER / "rpc_calls_funding.json", min_rate=2.0, max_rate=5.0)
+        cl = R.RPC(rate_per_s=3.0, cap=60_000, ledger=C.DER / "rpc_calls_funding.json", min_rate=1.5, max_rate=4.0)
         lc = pd.read_parquet(C.DER / "launch_cores.parquet")
         conf = lc.loc[lc["launch_badge"] == "confirmed", "core_id"].astype(int).tolist()
         pools = pd.read_parquet(C.DER / "wallet_pools.parquet")
