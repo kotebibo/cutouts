@@ -450,3 +450,14 @@ Result (with numbers): npm run verify PASS; screenshots retaken for all 8 pages 
 (research/screens/redesign-cutouts/, 16 files). One live read happened during capture on the local preview server
 (3 RPC calls, ledger data/derived/rpc_calls_lookup.json); its cache file was removed so no data file changed.
 Not pushed or deployed.
+
+### 2026-12-09 18:10  Deployed the Cutouts redesign and the map page
+What was done: on the owner's "deploy", committed the two data logs (the 3 RPC calls made by the local preview during
+screenshot capture), pushed main to GitHub (80e1b99..1f8f8ab: the /map/ page, the Cutouts redesign, DESIGN.md and the
+logs) and deployed the existing web/out build (built 15:58, newer than every source file) to Vercel production.
+Result (with numbers): deployment cutouts-qju0ift2o, 2,352 files, live at https://cutouts-henna.vercel.app. Live checks:
+/, /map/, /groups/, /groups/1/, /methods/, /wallet/, /token/_/, an example token page and a non-example token page all
+200. Old URLs 308: /lookup/ -> /, /lookup/?token=<address> -> /token/<address>/ (the query is carried along, harmless),
+/core/ -> /groups/, /core/3/ -> /groups/3/, /data/ -> /methods/#downloads. A non-address ?token value goes to Home, by design.
+Worth keeping for the write-up: the submission drafts (docs/drafts) still describe the old site ("core", the old click
+path) and need rewriting before the video is recorded.
