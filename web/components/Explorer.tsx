@@ -1,5 +1,6 @@
 "use client";
 
+import { MAP_LEDE } from "@/lib/copy";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LinearInterpolator } from "@deck.gl/core";
 import MapView, { type MapViewState } from "./MapView";
@@ -12,7 +13,7 @@ import { int } from "@/lib/format";
 import { readUrl, writeUrl, type UrlState } from "@/lib/url";
 import { mergedInto, resolveCoreId } from "@/lib/groups";
 import { recentInGroup, viewCounts, type AgeMode } from "@/lib/age";
-import { DATASET_CAVEAT, DATASET_DESC } from "@/lib/dataset";
+import { DATASET_CAVEAT, DATASET_DESC, DISCLAIMER } from "@/lib/dataset";
 import { BADGE_LABEL, confirmedCoreIds, familyColumn } from "@/lib/launch";
 import { fact } from "@/lib/facts";
 import {
@@ -270,7 +271,7 @@ export default function Explorer() {
     setSelFamily(null);
   }, []);
 
-  // links that change only the hash (the landing's start-here links, "#c=<core>") open their target without a reload
+  // links that change only the hash ("#c=<core>") open their target without a reload
   useEffect(() => {
     if (!ds) return;
     const onHash = () => {
@@ -369,6 +370,8 @@ export default function Explorer() {
     <div className="app">
       <aside className="sidebar">
         <header>
+          <h1 className="atlas-h1">The map</h1>
+          <p className="atlas-sub">{MAP_LEDE}</p>
           <p className="about">
             {DATASET_DESC}. <span className="dim">{DATASET_CAVEAT}</span>
           </p>
@@ -434,8 +437,8 @@ export default function Explorer() {
             </div>
             <CoreList ds={ds} selected={selCore} onSelect={selectCore} ageOn={ageKeep !== null} view={view} />
             <footer className="dim small">
-              24h volume and reported reserve: pool records fetched {PULL_DATE_TEXT}. Data built {ds.manifest.generated_utc.slice(0, 16).replace("T", " ")} UTC ·{" "}
-              <a href="data/manifest.json" target="_blank">
+              <span className="atlas-disclaimer">{DISCLAIMER}</span> 24h volume and reported reserve: pool records fetched {PULL_DATE_TEXT}. Data built {ds.manifest.generated_utc.slice(0, 16).replace("T", " ")} UTC ·{" "}
+              <a href="/data/manifest.json" target="_blank">
                 manifest
               </a>
             </footer>

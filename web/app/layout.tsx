@@ -41,7 +41,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             a recording-red pen for regulars and launch marks, a channel-blue pen for core 1, typed bulletin figures,
             an atlas for the map. Seismology shapes the form, never the words on screen.
           STORY: headline and the check first; the sheet beside it shows 67 launches with one regular in each; then the
-            check's answer as a station report, three records to start from, the buy-size chart, and the atlas.
+            check's answer as a station report, three records to start from, the buy-size chart, and a band that opens the
+            atlas, which has its own page (/map/).
           FIRST VIEWPORT: the headline "The first-minute crowd is the same crowd." on the left with the check under it;
             the helicorder sheet on the right, one ruled row per launch, regulars' strokes in red.
           FORM: paper ground, sheets with cut edges and ruled tables, condensed caps for record labels, tabular mono

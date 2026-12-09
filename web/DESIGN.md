@@ -193,7 +193,7 @@ The direction refused two looks, and the build stays clear of both: the near-bla
 
 **The Observed-Words Rule.** Wording describes what was observed. Never "operator", "scam", "wash trading", "safe", "unsafe", "avoid", "fake", "hired" or "bought crowds"; never "buy" as advice, and never that a crowd or token "was bought". "First-minute buy" describing an on-chain purchase is allowed.
 
-**The Form-Not-Words Rule.** Seismology shapes the form, never the words on screen. The sheet, the needle, the pen draw, the stamp and the atlas are visual devices. Their names stay in code and comments. On screen, the landing's sheet is labelled "Sheet of first minutes" with the role "launch sheet", and the atlas is headed "The map". Accessible names count as words on screen.
+**The Form-Not-Words Rule.** Seismology shapes the form, never the words on screen. The sheet, the needle, the pen draw, the stamp and the atlas are visual devices. Their names stay in code and comments. On screen, the landing's sheet is labelled "Sheet of first minutes" with the role "launch sheet", and the atlas is headed "The map" (on its page, /map/, and in the landing's band that opens it). Accessible names count as words on screen.
 
 **The Attribution Rule.** Every view that shows CoinGecko's data carries "Data provided by CoinGecko" linked to CoinGecko, and "Past patterns, not a prediction or a recommendation." The build places them in the masthead (attribution, right), under the check (disclaimer), in the colophon, on the map sheet's corner, in the card foot, in every doc and core page footer, and on the share image. A new view adds both before it ships.
 
@@ -252,7 +252,7 @@ A paper-and-ink palette with two pens: near-neutral green-greys carry everything
 
 ### Hierarchy
 - **Display** (600, `clamp(46px, 5vw, 80px)`, 0.96, -0.022em, balanced wrap): the landing headline only, "The first-minute crowd is the same crowd."
-- **Headline** (600, `clamp(44px, 4.6vw, 68px)`, 1, -0.02em): doc-page titles. Core and download pages set their title at `clamp(40px, 5vw, 64px)` and the map's heading at `clamp(36px, 3.4vw, 52px)`, both in this face and weight.
+- **Headline** (600, `clamp(44px, 4.6vw, 68px)`, 1, -0.02em): doc-page titles. Core and download pages set their title at `clamp(40px, 5vw, 64px)` and the landing's map band at `clamp(36px, 3.4vw, 52px)`, both in this face and weight; the map page's own heading sits at the top of its key column at 32px.
 - **Title** (600, 30px, 1.1, -0.01em): doc-page section heads and the record slip's core name. The check card's token name is 34px/1.05 (28px on phones). Doc section heads drop to 25px on phones.
 - **Title small** (600, 24px, 1.15): the check's heading and the names in "Three records to start from".
 - **Label** (Semi Condensed 600, 12px, 0.14em, uppercase, `ink-3`): field labels, control-group labels in the map key, the snapshot record's head. Variants at 12.5px and 13px head the report's sub-blocks and the core sheets.
@@ -274,11 +274,11 @@ A paper-and-ink palette with two pens: near-neutral green-greys carry everything
 
 ## Layout
 
-The page is a 12-column grid inside a 1360px measure (`--max`) with 32px gutters (`s-6`) and 32px side padding, 16px on phones. The landing splits 5 and 7: the headline and the check on the left, the helicorder sheet on the right; the records list and the buy-size chart repeat the split below; the map's heading sets title 5 and lede 7. The colophon runs 3, 6 and 3. Below 1100px every split collapses to one column.
+The page is a 12-column grid inside a 1360px measure (`--max`) with 32px gutters (`s-6`) and 32px side padding, 16px on phones. The landing splits 5 and 7: the headline and the check on the left, the helicorder sheet on the right; the records list and the buy-size chart repeat the split below; the closing map band sets title 5 and lede 7, with an ink "Open the map" button under the lede. The colophon runs 3, 6 and 3. Below 1100px every split collapses to one column.
 
 Vertical rhythm comes from the spacing scale (4, 8, 12, 16, 24, 32, 48, 72, 112px). Bands open with 72px (`s-8`) above the hero and 48px between record bands; sheets pad at 24px (`s-5`) and drop to 16px on phones.
 
-The map is a full-height working panel: a 360px key column beside the atlas, at `clamp(640px, 100vh - 56px, 1000px)` on the landing; the record slip (400px) is laid over the atlas 12px in from the top, right and bottom. At 760px and below the atlas takes 62vh, the key follows under it, and the slip spans the width with 8px margins.
+The map has its own page (/map/): the masthead, then a full-window working panel (100dvh less the 56px masthead), a 360px key column beside the atlas. The key opens with the page's heading ("The map"), what the map shows and the dataset line; its foot carries the disclaimer. The record slip (400px) is laid over the atlas 12px in from the top, right and bottom. At 760px and below the page scrolls: the atlas takes 62vh, the key follows under it, and the slip spans the width with 8px margins. Older links that carried a map view in the landing's hash (/#c=3) open the same view on /map/.
 
 Doc pages read in a 760px column. The methods report adds a 260px sticky contents rail beside a 70ch column at 1180px and wider. Core and download pages use a 1120px column; the cores index widens to 1360px.
 

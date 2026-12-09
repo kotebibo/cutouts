@@ -11,7 +11,7 @@ export default function SiteFooter() {
         </p>
         <nav aria-label="Footer" className="foot-nav">
           <a href="/lookup/">Check a token</a>
-          <a href="/#atlas">Map</a>
+          <a href="/map/">Map</a>
           <a href="/core/">Cores</a>
           <a href="/methods/">Methods</a>
           <a href="/data/">Downloads</a>

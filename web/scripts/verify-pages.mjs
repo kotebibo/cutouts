@@ -128,11 +128,11 @@ const PAGES = [
   {
     name: "landing",
     path: "/",
-    ready: "!!document.querySelector('#lk-prev-sum') && !!document.querySelector('.corelist .cl-row') && !!document.querySelector('.intro-chart svg') && !!document.querySelector('[data-fig-block=pool-free]')",
+    ready: "!!document.querySelector('#lk-prev-sum') && !!document.querySelector('.intro-chart svg') && !!document.querySelector('[data-fig-block=pool-free]')",
   },
   ...examples.map((e, i) => ({ name: `lookup-example-${i + 1}`, path: `/lookup/?token=${encodeURIComponent(e.token)}`, ready: LOOKUP_READY, token: e.token })),
-  { name: "core1", path: "/#c=1&age=all", ready: PANEL_READY(1) },
-  { name: "core3", path: "/#c=3&age=all", ready: PANEL_READY(3) },
+  { name: "core1", path: "/map/#c=1&age=all", ready: PANEL_READY(1) },
+  { name: "core3", path: "/map/#c=3&age=all", ready: PANEL_READY(3) },
   { name: "methods", path: "/methods/", ready: "!!document.querySelector('main h1')" },
 ];
 const wallet = pickWallet();

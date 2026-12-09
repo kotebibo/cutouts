@@ -96,7 +96,7 @@ const CTORS: Record<string, { new (b: ArrayBuffer, o: number, n: number): NumArr
   uint32: Uint32Array,
 };
 
-const BASE = "data/";
+const BASE = "/data/"; // absolute: the map page is /map/
 
 async function getBuf(file: string, version: string): Promise<ArrayBuffer> {
   const r = await fetch(`${BASE}${file}?v=${version}`);

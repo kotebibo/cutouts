@@ -125,6 +125,7 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-09 | Full-page review captures stitched from frames at a fixed window | Resizing the window to the page height | The resize stretched every vh unit (map band 3,324 px instead of 523 on a phone) | |
 | 2026-12-09 | DESIGN.md written after the build, from the shipped code (impeccable documenter on degraded instructions) | Writing the rulebook before building | A rulebook written after the build describes what shipped | |
 | 2026-12-09 | Fix the documenter's 4 defects (selection side stripes, seismology word in an accessible label, CSS-drawn flag, rounded bars), then re-document | Recording them as known defects | Owner rules: no side stripes, seismology never in on-screen words | The owner allowing a side stripe to mark a selection |
+| 2026-12-09 | The map on its own page (/map/); the landing ends with a band that opens it; old /#c= links redirect to /map/#c= | The map as the landing's last section | Owner request; the landing also stops loading the map's code and data | |
 
 ## Log
 
@@ -362,3 +363,15 @@ Worth keeping for the write-up: a silent block: no build log and status UNKNOWN 
   READY, production. Live checks: landing, /core/, /core/3/, /data/, /methods/, /lookup/, hero data, default share
   image and the groups CSV all answer 200; the live landing renders the new design.
 - The hosted live lookup is not part of this deploy (static site; no keys set).
+
+## 2026-12-09 — The map as a separate page
+
+- New page /map/ (web/app/map/page.tsx): masthead, then the map filling the window; the key column opens with "The map",
+  what it shows and the dataset line, and carries the disclaimer in its foot. Phones: map 62vh, key below, page scrolls.
+- Landing: the map section is replaced by a band with "Open the map". Every map link (nav, colophon, start-here records,
+  card core links, evidence links, wallet pages, core profiles, methods, 404) points at /map/#c=<core>; old links with a
+  map view in the landing's hash (/#c=3&age=all) redirect to /map/ with the same hash (components/LegacyMapRedirect.tsx).
+- Data paths made absolute (lib/data.ts "/data/", the manifest link, the landing's launch.json) so the map loads under
+  /map/. npm run verify now opens core 1's and core 3's panels at /map/#c=…: PASS. DESIGN.md and the direction contract
+  updated for the new page order.
+- Committed locally; not pushed or deployed.

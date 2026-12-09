@@ -124,11 +124,6 @@ button {
   overflow-x: hidden;
   overflow-y: auto; /* short windows: the sidebar scrolls instead of squeezing the core list */
 }
-.sidebar header h1 {
-  font-size: 16px;
-  margin: 0 0 2px;
-  font-weight: 600;
-}
 .sidebar header .about {
   margin: 0 0 var(--s-1);
   font-size: 13px;
@@ -1161,13 +1156,75 @@ button.link.inline {
   line-height: 1.55;
   color: var(--ink-2);
 }
-.atlas {
-  height: clamp(640px, calc(100vh - 56px), 1000px);
-  border-top: 1px solid var(--rule-strong);
-  border-bottom: 1px solid var(--rule-strong);
+/* the map page: the masthead, then the atlas filling the window */
+.page-atlas {
+  min-height: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.atlas-page {
+  flex: 1 1 auto;
+  min-height: 0;
 }
 .atlas .app {
   height: 100%;
+}
+.sidebar .atlas-h1 {
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.atlas-sub {
+  margin: 0 0 var(--s-3);
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.atlas-disclaimer {
+  display: block;
+  margin-bottom: var(--s-1);
+  color: var(--ink-2);
+}
+/* the landing's band that opens the map */
+.atlas-band {
+  align-items: center;
+  padding-bottom: var(--s-8);
+}
+.atlas-lede p {
+  margin: 0;
+}
+.atlas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-4) !important;
+}
+.atlas-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  background: var(--ink);
+  color: var(--paper-sheet);
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  border-radius: var(--radius-instrument);
+  transition: background-color 140ms var(--ease-pen);
+}
+.atlas-open:hover {
+  background: var(--record-deep);
+  color: var(--paper-sheet);
+}
+.atlas-open:focus-visible {
+  outline: 2px solid var(--record);
+  outline-offset: 3px;
 }
 
 /* ---------- colophon */
@@ -1857,6 +1914,10 @@ button.link.inline {
   }
   .atlas .app {
     height: auto;
+  }
+  .page-atlas {
+    height: auto;
+    overflow: visible;
   }
   .sidebar {
     order: 2;

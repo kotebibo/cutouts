@@ -8,20 +8,19 @@ import Helicorder from "@/components/observatory/Helicorder";
 import { fact, factValue } from "@/lib/facts";
 import { int, usdP } from "@/lib/format";
 import { DISCLAIMER, SITE_DESCRIPTION } from "@/lib/dataset";
-import { CHECK_HEADING, HEADLINE } from "@/lib/copy";
+import { CHECK_HEADING, HEADLINE, MAP_LEDE, MAP_PATH, mapCoreHref } from "@/lib/copy";
 import { BADGE_LABEL, POOLS_CSV, POOLS_DICT, type LaunchDoc } from "@/lib/launch";
 import { BADGE_MEDIAN_BUY_MAX_USD, LAUNCH_WINDOW_S, SELLABLE_LOW_USD } from "@/lib/rules";
 
 /** The landing's subline (owner, 9 Dec); the numbers are fact texts (lib/facts.json). */
 const SUBLINE_FIGURE = `One wallet bought ${fact("regular_top_median_buy")} in the first minute of ${fact("regular_top_launches")} launches.`;
-const LEDE = `Each dot is one of ${fact("dataset_tokens")} Solana tokens, and tokens sit close together when the same wallets trade or hold them; wallets seen together across launches of the same core are its regulars.`;
 
 type Load = { state: "loading" } | { state: "ready"; doc: LaunchDoc } | { state: "error"; message: string };
 
 /**
- * The landing above the atlas, in reading order: the headline with the check under it and the helicorder sheet beside it
- * (first viewport); the check's answer, full width (the first example's summary until a token is checked); three records
- * to start from and the first-minute buy-size chart; then the atlas heading (the map itself follows, app/page.tsx).
+ * The landing, in reading order: the headline with the check under it and the helicorder sheet beside it (first
+ * viewport); the check's answer, full width (the first example's summary until a token is checked); three records to start
+ * from and the first-minute buy-size chart; then a band that opens the map, which has its own page (app/map/page.tsx).
  */
 export default function Intro() {
   const [load, setLoad] = useState<Load>({ state: "loading" });
@@ -32,7 +31,7 @@ export default function Intro() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("data/launch.json", { cache: "no-cache" })
+    fetch("/data/launch.json", { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status === 404 ? "not built yet" : `HTTP ${r.status}`))))
       .then((doc: LaunchDoc) => !cancelled && setLoad({ state: "ready", doc }))
       .catch((e: Error) => !cancelled && setLoad({ state: "error", message: e.message }));
@@ -91,7 +90,7 @@ export default function Intro() {
                 {pick ? (
                   <li>
                     <div className="start-top">
-                      <a href={`#c=${pick.id}`} className="start-core">
+                      <a href={mapCoreHref(pick.id)} className="start-core">
                         Core {pick.id}
                       </a>
                       <LaunchBadge badge="confirmed" />
@@ -134,7 +133,7 @@ export default function Intro() {
                 )}
                 <li>
                   <div className="start-top">
-                    <a href={`#c=${borrowedId}`} className="start-core">
+                    <a href={mapCoreHref(borrowedId)} className="start-core">
                       Core {borrowed}
                     </a>
                     <span className="start-tag">borrowed names, reported vs sellable</span>
@@ -149,7 +148,7 @@ export default function Intro() {
                 {ref && (
                   <li>
                     <div className="start-top">
-                      <a href={`#c=${ref.id}`} className="start-core start-core-ref">
+                      <a href={mapCoreHref(ref.id)} className="start-core start-core-ref">
                         Core {ref.id}
                       </a>
                       <span className="start-tag">the general crowd, for contrast</span>
@@ -208,10 +207,19 @@ export default function Intro() {
         </div>
       </section>
 
-      <header id="atlas" className="atlas-head">
-        <h2 className="atlas-title">The map</h2>
-        <p className="atlas-lede">{LEDE}</p>
-      </header>
+      <section className="atlas-head atlas-band" aria-labelledby="atlas-h">
+        <h2 id="atlas-h" className="atlas-title">
+          The map
+        </h2>
+        <div className="atlas-lede">
+          <p>{MAP_LEDE}</p>
+          <p className="atlas-actions">
+            <a className="atlas-open" href={MAP_PATH}>
+              Open the map
+            </a>
+          </p>
+        </div>
+      </section>
     </>
   );
 }

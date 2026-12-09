@@ -372,7 +372,7 @@ export default function LookupBox({
             <p>{view.message}</p>
             {view.mapHint && (
               <p>
-                Tokens in the dataset can also be found with the search on the <a href="/">map</a>.
+                Tokens in the dataset can also be found with the search on the <a href="/map/">map</a>.
               </p>
             )}
             {view.retryToken && (

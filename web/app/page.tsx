@@ -1,17 +1,15 @@
 import SiteHeader from "@/components/SiteHeader";
 import Intro from "@/components/Intro";
-import ExplorerLoader from "@/components/ExplorerLoader";
 import SiteFooter from "@/components/SiteFooter";
+import LegacyMapRedirect from "@/components/LegacyMapRedirect";
 
 export default function Page() {
   return (
-    <div className="page page-map">
+    <div className="page">
+      <LegacyMapRedirect />
       <SiteHeader />
       <main>
         <Intro />
-        <div className="atlas">
-          <ExplorerLoader />
-        </div>
       </main>
       <SiteFooter />
     </div>

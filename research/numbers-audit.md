@@ -2528,12 +2528,12 @@ Each number must be a fact text (web/lib/facts.json), a rule constant (web/lib/r
 
 | page | numbers | fact | rule constant | date | data file | derived | FAIL | browser errors |
 |---|---|---|---|---|---|---|---|---|
-| landing | 310 | 30 | 40 | 8 | 237 | 2 | 0 | none |
+| landing | 37 | 15 | 8 | 4 | 13 | 0 | 0 | none |
 | lookup-example-1 | 93 | 13 | 18 | 11 | 55 | 5 | 0 | none |
 | lookup-example-2 | 29 | 8 | 11 | 10 | 9 | 0 | 0 | none |
 | lookup-example-3 | 75 | 9 | 17 | 9 | 44 | 5 | 0 | none |
-| core1 | 389 | 32 | 50 | 14 | 292 | 14 | 0 | none |
-| core3 | 344 | 32 | 47 | 15 | 262 | 2 | 0 | none |
+| core1 | 371 | 26 | 49 | 10 | 281 | 15 | 0 | none |
+| core3 | 327 | 25 | 45 | 12 | 253 | 3 | 0 | none |
 | methods | 90 | 65 | 25 | 7 | 0 | 0 | 0 | none |
 | wallet | 48 | 7 | 10 | 4 | 28 | 0 | 0 | none |
 
@@ -2569,38 +2569,30 @@ Every element marked data-fig (core 1's and the confirmed cores' launch figures 
 | lookup-example-3 | share_buys_under_1usd | 1 | 10.9% | line 17: 10.9% | ok |
 | lookup-example-3 | share_sub_cent_buys | 1 | 2.0% | line 17: 2.0% | ok |
 | lookup-example-3 | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
-| core1 | tokens_read | 1 | 120 | line 17: 120 | ok |
-| core1 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
-| core1 | pool_launches_seen | 3 | 30 | line 18: 30 | ok |
-| core1 | share_buys_under_1usd | 1 | 10.9% | line 17: 10.9% | ok |
-| core1 | pool_wallets | 3 | 2,043 | line 18: 2,043 | ok |
-| core1 | pool_wallets_seen_at_launch | 3 | 1,327 | line 18: 1,327 | ok |
-| core1 | median_buy_usd | 3 | $0.055 | line 18: $0.055 | ok |
 | core1 | tokens | 1 | 21,770 | line 17: 21,770 | ok |
-| core1 | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
 | core1 | launch_badge | 1 | not confirmed | line 17: not confirmed | ok |
 | core1 | share_buyers_recurring | 1 | 8.7% | line 17: 8.7% | ok |
+| core1 | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
+| core1 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
+| core1 | share_buys_under_1usd | 1 | 10.9% | line 17: 10.9% | ok |
 | core1 | share_sub_cent_buys | 1 | 2.0% | line 17: 2.0% | ok |
 | core1 | buyers_recurring | 1 | 156 | line 17: 156 | ok |
 | core1 | first_minute_buyers | 1 | 1,789 | line 17: 1,789 | ok |
 | core1 | linking_wallets | 1 | 131,082 | line 17: 131,082 | ok |
+| core1 | tokens_read | 1 | 120 | line 17: 120 | ok |
 | core1 | skipped_over_2000 | 1 | 293 | line 17: 293 | ok |
 | core1 | median_reported_reserve | 1 | $1,734 | line 119: $1,734 | ok |
 | core1 | median_sellable | 1 | $0.69 | line 119: $0.69 | ok |
 | core1 | share_sellable_under_100 | 1 | 70.3% | line 119: 70.3% | ok |
-| core3 | tokens_read | 1 | 120 | line 17: 120 | ok |
-| core3 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
-| core3 | pool_launches_seen | 3 | 30 | line 18: 30 | ok |
-| core3 | share_buys_under_1usd | 1 | 10.9% | line 17: 10.9% | ok |
-| core3 | pool_wallets | 3 | 2,043 | line 18: 2,043 | ok |
-| core3 | pool_wallets_seen_at_launch | 3 | 1,327 | line 18: 1,327 | ok |
-| core3 | median_buy_usd | 3 | $0.055 | line 18: $0.055 | ok |
-| core3 | tokens | 1 | 21,770 | line 17: 21,770 | ok |
-| core3 | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
 | core3 | tokens | 3 | 1,689 | line 18: 1,689 | ok |
 | core3 | launch_badge | 3 | LAUNCH PATTERN CONFIRMED | line 18: confirmed | ok |
 | core3 | share_buyers_recurring | 3 | 74.2% | line 18: 74.2% | ok |
 | core3 | share_buyers_recurring | 1 | 8.7% | line 17: 8.7% | ok |
+| core3 | median_buy_usd | 3 | $0.055 | line 18: $0.055 | ok |
+| core3 | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
+| core3 | pool_wallets | 3 | 2,043 | line 18: 2,043 | ok |
+| core3 | pool_wallets_seen_at_launch | 3 | 1,327 | line 18: 1,327 | ok |
+| core3 | pool_launches_seen | 3 | 30 | line 18: 30 | ok |
 | core3 | median_first_minute_buyers | 3 | 118.5 | line 18: 118.5 | ok |
 | core3 | share_buys_under_1usd | 3 | 94.7% | line 18: 94.7% | ok |
 | core3 | share_sub_cent_buys | 3 | 5.6% | line 18: 5.6% | ok |
@@ -2910,6 +2902,8 @@ Hosts: https://cutouts-henna.vercel.app.
 | out/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
 | out/lookup/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
 | out/lookup/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/map/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/map/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
 | out/methods/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
 | out/methods/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
 | out/share/22xagf1TAoyHSiQ32qGK6NC7LeYhtMYZPLTfMAcAgRUX/index.html | og:image: https://cutouts-henna.vercel.app/og/22xagf1TAoyHSiQ32qGK6NC7LeYhtMYZPLTfMAcAgRUX.png | ok |

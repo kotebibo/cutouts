@@ -10,8 +10,8 @@
 4. Page text: every number in the visible text of the built pages (web/out/*.html) must be a fact text, a rule constant
    (web/lib/rules.ts) or a date/year.
 5. Rendered pages: web/scripts/verify-pages.mjs serves web/out on a free local port and opens the landing (with its
-   example summary), /lookup/ with each of the three examples, core 1's and core 3's panels (/#c=1&age=all,
-   /#c=3&age=all), /methods/ and a wallet page in headless Chrome (one at a time). Every number in each page's visible
+   example summary), /lookup/ with each of the three examples, core 1's and core 3's panels on the map page (/map/#c=1&age=all,
+   /map/#c=3&age=all), /methods/ and a wallet page in headless Chrome (one at a time). Every number in each page's visible
    text must be a fact text, a rule constant, a date, or a value in the data files that page loaded, in one of the site's
    formats (or derived from them as the page derives it); every launch figure marked data-fig must equal its core's row
    in research/launchmap.md. Without Chrome the check says so and fails.

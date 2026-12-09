@@ -32,7 +32,7 @@ const med1 = (v: number | null | undefined) => (typeof v === "number" && Number.
 const decoded = (v: string | null | undefined) => (v ? decodeEntities(v) : v);
 
 /** Map link for a core (web/lib/url.ts: c = core id; age=all so the core shows at every token age). */
-export const coreHref = (core: number) => `/#c=${core}&age=all`;
+export const coreHref = (core: number) => `/map/#c=${core}&age=all`;
 
 function CoreLink({ core, children }: { core: number; children?: ReactNode }) {
   return <a href={coreHref(core)}>{children ?? `core ${core}`}</a>;

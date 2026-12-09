@@ -4,7 +4,7 @@ export type PageKey = "map" | "lookup" | "cores" | "methods" | "data" | null;
 
 const NAV: { key: Exclude<PageKey, null>; href: string; label: string }[] = [
   { key: "lookup", href: "/lookup/", label: "Check a token" },
-  { key: "map", href: "/#atlas", label: "Map" },
+  { key: "map", href: "/map/", label: "Map" },
   { key: "cores", href: "/core/", label: "Cores" },
   { key: "methods", href: "/methods/", label: "Methods" },
   { key: "data", href: "/data/", label: "Downloads" },

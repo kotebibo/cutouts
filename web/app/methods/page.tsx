@@ -531,7 +531,7 @@ export default function Methods() {
             <a href={COINGECKO_URL} target="_blank" rel="noopener noreferrer">
               {ATTRIBUTION}
             </a>{" "}
-            · <a href="/">Back to the map</a>
+            · <a href="/map/">Open the map</a>
           </p>
         </footer>
       </main>

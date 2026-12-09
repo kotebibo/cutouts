@@ -49,7 +49,7 @@ export default async function CorePage({ params }: { params: Promise<{ id: strin
             .
           </p>
           <p className={s.actions}>
-            <a className={s.primary} href={`/#c=${p.core_id}&age=all`}>
+            <a className={s.primary} href={`/map/#c=${p.core_id}&age=all`}>
               Open core {p.core_id} on the map
             </a>
             <a href="/core/">All {pInt(loadProfiles().cores.length)} cores</a>

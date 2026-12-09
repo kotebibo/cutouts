@@ -9,7 +9,7 @@ export const solscanTx = (sig: string) => `https://solscan.io/tx/${sig}`;
 export const solscanAccount = (address: string) => `https://solscan.io/account/${address}`;
 export const gtPool = (pool: string) => `https://www.geckoterminal.com/solana/pools/${pool}`;
 /** The core on the map (web/lib/url.ts: c = core id; age=all so it shows at every token age). */
-export const mapCore = (core: number) => `/#c=${core}&age=all`;
+export const mapCore = (core: number) => `/map/#c=${core}&age=all`;
 /** The token on the map. */
 export const mapToken = (token: string) => `/#t=${token}&age=all`;
 export const walletPage = (address: string) => `/wallet/?address=${encodeURIComponent(address)}`;
