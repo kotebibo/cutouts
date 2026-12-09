@@ -122,3 +122,26 @@ export const CENSUS_MIN_SUB_CENT_BUYS = 20;
  *  first-minute buyers are at least this share regulars of confirmed groups reads "This crowd has been here before.";
  *  above zero but below it, "Mostly new faces, some regulars."; none, "Mostly new faces." A display rule, not analysis. */
 export const VERDICT_REGULARS_MIN_PCT = 50;
+
+// funding studies (analysis/n16_funding.py, n19_funding2.py; reports research/reframe.md section 5 and research/funding2.md)
+/** A regular's funder: the sender of its first incoming SOL, searched in this many of its first transactions. */
+export const FUNDING_FIRST_TXS = 25;
+/** Regulars traced at random per confirmed group in the first study ... */
+export const FUNDING_SAMPLE = 50;
+/** ... and per group in the wider trace of groups 16, 17 and 22. */
+export const FUNDING_WIDE_SAMPLE = 400;
+/** A group's funding reads as concentrated when its three most common funders funded at least this percent of its traced
+ *  regulars; below it the page says the regulars were funded by many wallets (analysis/n19c_report.py). */
+export const FUNDING_CONCENTRATED_TOP3_PCT = 50;
+
+// fee study (analysis/n15_fee.py; research/reframe.md section 4)
+export const FEE_BEFORE_TEXT = "20 Nov to 30 Nov 2026";
+export const FEE_AFTER_TEXT = "6 Dec to 8 Dec 2026";
+/** The fee study's ranges: this percent, from 2,000 resamples of the drawn minutes (cluster bootstrap). */
+export const FEE_RANGE_PCT = 95;
+/** Funder judged an exchange or service wallet (rule B of research/funding2.md): this many transactions or more ... */
+export const FUNDING_BUSY_TXS = 10000;
+/** ... SOL or tokens sent to this many distinct wallets or more in the sampled history ... */
+export const FUNDING_MANY_RECIPIENTS = 100;
+/** ... and under this percent of those wallets are regulars or first-minute buyers in the dataset. */
+export const FUNDING_DATASET_SHARE_PCT = 25;

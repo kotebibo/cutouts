@@ -34,12 +34,22 @@ import {
   LAUNCH_WINDOW_S,
   LINK_MIN_SHARED_WALLETS,
   LINK_WEIGHT_FORMULA,
+  LOOKUP_MAX_TXS,
   LOUVAIN_RUNS,
   NOV25_DATE_TEXT,
   NO_SIDE_SELLABLE_USD,
   POOL_LAUNCH_MIN_WALLETS,
   CENSUS_HOURS,
   CENSUS_MIN_SUB_CENT_BUYS,
+  FEE_AFTER_TEXT,
+  FEE_BEFORE_TEXT,
+  FEE_RANGE_PCT,
+  FUNDING_BUSY_TXS,
+  FUNDING_DATASET_SHARE_PCT,
+  FUNDING_FIRST_TXS,
+  FUNDING_MANY_RECIPIENTS,
+  FUNDING_SAMPLE,
+  FUNDING_WIDE_SAMPLE,
   POOL_MIN_TOKENS,
   PULL_DATE_TEXT,
   RECENT_DAYS,
@@ -109,6 +119,17 @@ const shipped = (href: string) => existsSync(join(process.cwd(), "public", ...hr
 const n = (v: number) => v.toLocaleString("en-US");
 
 const hasCensus = () => !!factText("census_probe_share");
+const hasFee = () => !!factText("fee_pump_before_sub_cent_share");
+const hasFunding = () => !!factText("funding_g16_funders");
+
+/** One fee-study cell: the share with its range, e.g. "0.3% (0.0% to 1.2%)". */
+const feeCell = (g: string, m: string) => `${ft(`fee_${g}_${m}_share`)} (${ft(`fee_${g}_${m}_lo`)} to ${ft(`fee_${g}_${m}_hi`)})`;
+const FEE_ROWS: [string, string, string][] = [
+  ["pump_before", "Pump.fun", FEE_BEFORE_TEXT],
+  ["pump_after", "Pump.fun", FEE_AFTER_TEXT],
+  ["other_before", "Meteora DBC", FEE_BEFORE_TEXT],
+  ["other_after", "Meteora DBC", FEE_AFTER_TEXT],
+];
 
 const SECTIONS: [string, string][] = [
   ["regular", "The regular seen most"],
@@ -128,8 +149,10 @@ const SECTIONS: [string, string][] = [
   ["pools", "Regulars, launches seen and sub-cent buys"],
   ["holdout", "Out-of-sample check (tokens not read before, same groups)"],
   ["census", "One-day census of new pools"],
+  ["fee", "Before and after Pump.fun's first-block fee"],
   ["families", "How families are made"],
   ["bots", "Does the pattern match holder and buy bots?"],
+  ["funding", "Who funded the regulars"],
   ["outcomes", "What the groups do not predict"],
   ["downloads", "Downloads"],
 ];
@@ -156,7 +179,7 @@ function TocList({ items }: { items: [string, string][] }) {
 }
 
 export default function Methods() {
-  const sections = SECTIONS.filter(([id]) => id !== "census" || hasCensus());
+  const sections = SECTIONS.filter(([id]) => (id !== "census" || hasCensus()) && (id !== "fee" || hasFee()) && (id !== "funding" || hasFunding()));
   const has = { groups: shipped(DL.groups), groupsNotes: shipped(DL.groupsNotes), pools: shipped(DL.pools), poolsDict: shipped(DL.poolsDict) };
   return (
     <div className="page">
@@ -307,8 +330,9 @@ export default function Methods() {
               <p>
                 The sample is skewed. Pools with no recent trades drop out of the listing, so tokens that stopped trading long
                 ago are under-represented and those aged {SKEW_AGE_FROM_DAYS} to {SAMPLE_MAX_DAYS} days are over-represented:{" "}
-                {fact("age_80_90_tokens")} tokens are {SKEW_AGE_FROM_DAYS} to {SAMPLE_MAX_DAYS} days old. The map opens on tokens{" "}
-                {RECENT_DAYS} days old or less ({fact("tokens_30d")} tokens); the &quot;All ages&quot; switch shows the rest.
+                {fact("age_80_90_tokens")} tokens are {SKEW_AGE_FROM_DAYS} to {SAMPLE_MAX_DAYS} days old. The map opens on tokens of every age;
+                under &quot;More&quot;, the &quot;{RECENT_DAYS} days or less&quot; switch shows only the {fact("tokens_30d")} tokens
+                created on or after {RECENT_FROM_TEXT}.
               </p>
             </section>
 
@@ -521,6 +545,54 @@ export default function Methods() {
               </section>
             )}
 
+            {hasFee() && (
+              <section className={s.section} aria-labelledby="fee">
+                <H id="fee" />
+                <p>
+                  Did Pump.fun&apos;s first-block fee change how many launches draw a crowd of tiny first-minute buys? Launches
+                  were drawn at random from the chain in two periods, {FEE_BEFORE_TEXT} (before) and {FEE_AFTER_TEXT}{" "}
+                  (after): {ft("fee_pump_before_sampled")} Pump.fun launches and {ft("fee_other_before_sampled")} from Meteora
+                  DBC, the largest other launchpad, in each period. Every first minute was read from the chain with the token
+                  check&apos;s reader.
+                </p>
+                <div className={s.tableWrap}>
+                  <table className={s.table}>
+                    <caption>
+                      Launches with {CENSUS_MIN_SUB_CENT_BUYS} or more first-minute buys, with {FEE_RANGE_PCT}% ranges
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Launchpad and period</th>
+                        <th scope="col">First minute read</th>
+                        <th scope="col">{CENSUS_MIN_SUB_CENT_BUYS}+ buys under one cent</th>
+                        <th scope="col">
+                          {CENSUS_MIN_SUB_CENT_BUYS}+ buys under ${BADGE_MEDIAN_BUY_MAX_USD}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {FEE_ROWS.map(([g, pad, period]) => (
+                        <tr key={g}>
+                          <th scope="row">
+                            {pad}, {period}
+                          </th>
+                          <td>
+                            {ft(`fee_${g}_read`)} of {ft(`fee_${g}_sampled`)}
+                          </td>
+                          <td>{feeCell(g, "sub_cent")}</td>
+                          <td>{feeCell(g, "under_1usd")}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  The study found no effect: on both launchpads the ranges before and after the fee overlap. Launches whose first
+                  minute holds more than {n(LOOKUP_MAX_TXS)} successful transactions are left out of the shares.
+                </p>
+              </section>
+            )}
+
             <section className={s.section} aria-labelledby="families">
               <H id="families" />
               <p>
@@ -578,6 +650,46 @@ export default function Methods() {
                 </p>
               )}
             </section>
+
+            {hasFunding() && (
+              <section className={s.section} aria-labelledby="funding">
+                <H id="funding" />
+                <p>
+                  A regular&apos;s <dfn>funder</dfn> is the wallet that sent it its first SOL, found in its first{" "}
+                  {FUNDING_FIRST_TXS} transactions. For each group with the pattern confirmed, {FUNDING_SAMPLE} regulars picked at
+                  random were traced this way; so were {FUNDING_SAMPLE} of group 1&apos;s first-minute buyers, for comparison:{" "}
+                  {ft("funding_c1_with_funder")} of them had a funder found, from {ft("funding_c1_funders")} different wallets.
+                </p>
+                <p>
+                  In six of the groups the regulars were funded by many wallets: the three most common funders funded{" "}
+                  {ft("funding_spread_top3_lo")} to {ft("funding_spread_top3_hi")} of the traced regulars. In groups <a href="/groups/16/">16</a>,{" "}
+                  <a href="/groups/17/">17</a> and <a href="/groups/22/">22</a> a few wallets funded most of them, so {FUNDING_WIDE_SAMPLE} regulars of each were traced. Group 16 was funded
+                  by {ft("funding_g16_funders")} wallets, group 17 by {ft("funding_g17_funders")} and group 22 by{" "}
+                  {ft("funding_g22_funders")}; the three most common funders funded {ft("funding_g16_top3")},{" "}
+                  {ft("funding_g17_top3")} and {ft("funding_g22_top3")} of the traced regulars.
+                </p>
+                <p>
+                  Of the {ft("funding_checked")} funders checked for exchange or service activity, {ft("funding_judged")} was
+                  judged one: a hub wallet of the map. A funder counts as one when it is a hub of the map or carries a CoinGecko
+                  address label, or when it has {n(FUNDING_BUSY_TXS)} or more transactions and, in a sample of its history, sends
+                  SOL or tokens to {FUNDING_MANY_RECIPIENTS} or more wallets, under {FUNDING_DATASET_SHARE_PCT}% of them regulars
+                  or first-minute buyers in the dataset. Solscan&apos;s public labels could not be read by a script.
+                </p>
+                <p>
+                  In group 22, {ft("funding_g22_creator_any")} of the {FUNDING_WIDE_SAMPLE} traced regulars received SOL from a
+                  creator of the group&apos;s tokens in their first {FUNDING_FIRST_TXS} transactions, and{" "}
+                  {ft("funding_g22_creator_first")} got their first SOL from the same one. That creator made one token of the group: of
+                  its {ft("funding_g22_creator_token_buyers")} first-minute buyers, {ft("funding_g22_creator_token_first")} got
+                  their first SOL from it. In group 16, {ft("funding_g16_creator_any")} traced regulars received SOL from a
+                  creator of its tokens; in group 17,{" "}
+                  {factText("funding_g17_creator_any") === "0" ? "none did" : `${ft("funding_g17_creator_any")} did`}.
+                </p>
+                <p>
+                  Funding says where a wallet&apos;s first SOL came from. It does not say who controls the wallet. Each confirmed
+                  group&apos;s page shows its own figures.
+                </p>
+              </section>
+            )}
 
             <section className={s.section} aria-labelledby="outcomes">
               <H id="outcomes" />

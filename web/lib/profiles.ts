@@ -109,3 +109,29 @@ export function referenceCoreId(): number | null {
   }
   return best ? best.core_id : null;
 }
+
+/** "Who funded the regulars" for a confirmed group (public/data/funding.json, analysis/n19c_report.py; report
+ *  research/funding2.md). creator_first is null where the first study did not count it. */
+export type GroupFunding = {
+  traced: number;
+  with_funder: number;
+  distinct_funders: number;
+  top3_share: number;
+  top_funder_regulars: number;
+  concentrated: boolean;
+  creator_any: number;
+  creator_first: number | null;
+  exchange_or_service_funded: number | null;
+};
+
+let fundingCache: { first_transactions: number; groups: Record<string, GroupFunding> } | null = null;
+export function fundingOf(id: number): GroupFunding | undefined {
+  if (!fundingCache) {
+    try {
+      fundingCache = JSON.parse(readFileSync(join(process.cwd(), "public", "data", "funding.json"), "utf-8"));
+    } catch {
+      fundingCache = { first_transactions: 0, groups: {} };
+    }
+  }
+  return fundingCache!.groups[String(id)];
+}

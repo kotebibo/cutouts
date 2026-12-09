@@ -359,6 +359,15 @@ export default function Explorer() {
     writeNow();
   }, [writeNow]);
 
+  // a click on a group label on the map: select the group and fly to it (a second click flies there again, it does not clear)
+  const onPickGroup = useCallback(
+    (kind: "core" | "sub", id: number) => {
+      if (kind === "sub") selectSub(id);
+      else selectCore(id);
+    },
+    [selectCore, selectSub],
+  );
+
   const onViewChange = useCallback((vs: { target: number[]; zoom: number }) => {
     viewRef.current = vs;
     if (urlTimer.current) clearTimeout(urlTimer.current);
@@ -510,6 +519,7 @@ export default function Explorer() {
             width={size.w}
             onViewChange={onViewChange}
             onPick={onPick}
+            onPickGroup={onPickGroup}
           />
         )}
         {!ds && !error && <div className="loading">Loading {stage}…</div>}

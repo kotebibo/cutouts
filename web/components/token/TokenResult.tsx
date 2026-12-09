@@ -51,7 +51,7 @@ function useRecord(r: LookupResult): TokenRecord | null | undefined {
   return rec && rec.token === r.token ? rec.v : undefined;
 }
 
-/** One pair of bars: this token against the group 1 median launch, on one scale. */
+/** One pair of bars: this token against a typical launch (the median of group 1's launches read from the chain), on one scale. */
 function BarPair({ title, a, b, aText, bText }: { title: string; a: number; b: number; aText: ReactNode; bText: ReactNode }) {
   const max = Math.max(a, b, 1e-9);
   return (
@@ -65,7 +65,7 @@ function BarPair({ title, a, b, aText, bText }: { title: string; a: number; b: n
         <span className={s.barValue}>{aText}</span>
       </div>
       <div className={s.barRow}>
-        <span className={s.barLabel}>Group 1 median</span>
+        <span className={s.barLabel}>Typical launch</span>
         <span className={s.barTrack}>
           <span className={`${s.bar} ${s.barTypical}`} style={{ width: `${Math.max(1.5, (100 * b) / max)}%` }} />
         </span>

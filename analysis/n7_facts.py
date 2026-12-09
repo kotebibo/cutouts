@@ -255,6 +255,70 @@ if (D / "census.json").exists():
         })
 
 
+# fee study (analysis/n15_fee.py; research/reframe.md section 4)
+def _fee_facts():
+    rows = {"pump_before": r"^\| Pump\.fun, 20-30 Nov", "pump_after": r"^\| Pump\.fun, 6-8 Dec",
+            "other_before": r"^\| Meteora DBC, 20-30 Nov", "other_after": r"^\| Meteora DBC, 6-8 Dec"}
+    out = {}
+    for g, pat in rows.items():
+        out[f"fee_{g}_sampled"] = (lambda g=g: J("fee.json")["groups"][g]["sampled"], fint, "research/reframe.md", pat)
+        out[f"fee_{g}_read"] = (lambda g=g: J("fee.json")["groups"][g]["status"]["read"], fint, "research/reframe.md", pat)
+        for m, k in (("sub_cent", "share_20plus_sub_cent"), ("under_1usd", "share_20plus_under_1usd")):
+            for part in ("share", "lo", "hi"):
+                out[f"fee_{g}_{m}_{part}"] = (lambda g=g, k=k, part=part: J("fee.json")["groups"][g][k][part], fpct,
+                                              "research/reframe.md", pat)
+    return out
+
+
+# funding studies (analysis/n16_funding.py, n19_funding2.py; research/funding2.md, written by analysis/n19c_report.py)
+def _f2(c, k):
+    return J("funding2.json")["step2"][str(c)]["all"][k]
+
+
+def _spread():
+    cores_ = J("funding.json")["cores"]
+    return [v["all"]["top3_share"] for k, v in cores_.items() if k not in ("16", "17", "22", "core1_baseline")]
+
+
+def _site(c, k):
+    return json.loads((ROOT / "web" / "public" / "data" / "funding.json").read_text(encoding="utf-8"))["groups"][str(c)][k]
+
+
+def _tok22(creator_prefix, k):
+    rows = J("funding2.json")["step3"]["22"]["creators_that_sent_sol_to_traced_regulars"]
+    return [r for r in rows if r["creator"].startswith(creator_prefix)][0]["tokens"][0][k]
+
+
+def _funding_facts():
+    out = {}
+    for c in (16, 17, 22):
+        out[f"funding_g{c}_funders"] = (lambda c=c: _f2(c, "distinct_funders"), fint, "research/funding2.md", rf"^\| group {c}, 400 traced")
+        out[f"funding_g{c}_top3"] = (lambda c=c: _f2(c, "top3_share"), fpct, "research/funding2.md", rf"^\| group {c}, 400 traced")
+        out[f"funding_g{c}_creator_any"] = (lambda c=c: _site(c, "creator_any"), fint, "research/funding2.md",
+                                            rf"^Creator link, 400 traced, group {c}:")
+    out.update({
+        "funding_spread_top3_lo": (lambda: min(_spread()), fpct, "research/funding2.md", r"^Spread groups"),
+        "funding_spread_top3_hi": (lambda: max(_spread()), fpct, "research/funding2.md", r"^Spread groups"),
+        "funding_c1_funders": (lambda: J("funding.json")["cores"]["core1_baseline"]["all"]["distinct_funders"], fint,
+                               "research/funding2.md", r"^\| group 1 first-minute buyers"),
+        "funding_c1_with_funder": (lambda: J("funding.json")["cores"]["core1_baseline"]["all"]["wallets_with_funder"], fint,
+                                   "research/funding2.md", r"^\| group 1 first-minute buyers"),
+        "funding_checked": (lambda: len(J("funding2.json")["step1_funders"]), fint, "research/funding2.md", r"^Exchange or service check"),
+        "funding_judged": (lambda: sum(1 for f in J("funding2.json")["step1_funders"] if f["exchange_or_service"]), fint,
+                           "research/funding2.md", r"^Exchange or service check"),
+        "funding_g22_creator_first": (lambda: _site(22, "creator_first"), fint, "research/funding2.md", r"^Creator link, 400 traced, group 22:"),
+        "funding_g22_creator_token_buyers": (lambda: _tok22("cYCW", "first_minute_buyers"), fint, "research/funding2.md", r"^\| cYCW"),
+        "funding_g22_creator_token_first": (lambda: _tok22("cYCW", "buyers_first_sol_from_creator"), fint, "research/funding2.md", r"^\| cYCW"),
+    })
+    return out
+
+
+if (D / "fee.json").exists():
+    FACTS.update(_fee_facts())
+if (D / "funding2.json").exists():
+    FACTS.update(_funding_facts())
+
+
 def locate(path, text, pattern):
     lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
     for i, line in enumerate(lines, 1):

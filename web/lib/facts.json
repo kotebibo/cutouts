@@ -453,5 +453,255 @@
   "value": 0.0,
   "text": "0.0%",
   "source": "research/launchmap.md:127"
+ },
+ "fee_pump_before_sampled": {
+  "value": 300,
+  "text": "300",
+  "source": "research/reframe.md:124"
+ },
+ "fee_pump_before_read": {
+  "value": 290,
+  "text": "290",
+  "source": "research/reframe.md:124"
+ },
+ "fee_pump_before_sub_cent_share": {
+  "value": 0.0034,
+  "text": "0.3%",
+  "source": "research/reframe.md:124"
+ },
+ "fee_pump_before_sub_cent_lo": {
+  "value": 0.0,
+  "text": "0.0%",
+  "source": "research/reframe.md:124"
+ },
+ "fee_pump_before_sub_cent_hi": {
+  "value": 0.0118,
+  "text": "1.2%",
+  "source": "research/reframe.md:124"
+ },
+ "fee_pump_before_under_1usd_share": {
+  "value": 0.0276,
+  "text": "2.8%",
+  "source": "research/reframe.md:124"
+ },
+ "fee_pump_before_under_1usd_lo": {
+  "value": 0.0118,
+  "text": "1.2%",
+  "source": "research/reframe.md:124"
+ },
+ "fee_pump_before_under_1usd_hi": {
+  "value": 0.0485,
+  "text": "4.9%",
+  "source": "research/reframe.md:124"
+ },
+ "fee_pump_after_sampled": {
+  "value": 300,
+  "text": "300",
+  "source": "research/reframe.md:125"
+ },
+ "fee_pump_after_read": {
+  "value": 291,
+  "text": "291",
+  "source": "research/reframe.md:125"
+ },
+ "fee_pump_after_sub_cent_share": {
+  "value": 0.0,
+  "text": "0.0%",
+  "source": "research/reframe.md:125"
+ },
+ "fee_pump_after_sub_cent_lo": {
+  "value": 0.0,
+  "text": "0.0%",
+  "source": "research/reframe.md:125"
+ },
+ "fee_pump_after_sub_cent_hi": {
+  "value": 0.0,
+  "text": "0.0%",
+  "source": "research/reframe.md:125"
+ },
+ "fee_pump_after_under_1usd_share": {
+  "value": 0.0309,
+  "text": "3.1%",
+  "source": "research/reframe.md:125"
+ },
+ "fee_pump_after_under_1usd_lo": {
+  "value": 0.0113,
+  "text": "1.1%",
+  "source": "research/reframe.md:125"
+ },
+ "fee_pump_after_under_1usd_hi": {
+  "value": 0.0538,
+  "text": "5.4%",
+  "source": "research/reframe.md:125"
+ },
+ "fee_other_before_sampled": {
+  "value": 150,
+  "text": "150",
+  "source": "research/reframe.md:126"
+ },
+ "fee_other_before_read": {
+  "value": 150,
+  "text": "150",
+  "source": "research/reframe.md:126"
+ },
+ "fee_other_before_sub_cent_share": {
+  "value": 0.0933,
+  "text": "9.3%",
+  "source": "research/reframe.md:126"
+ },
+ "fee_other_before_sub_cent_lo": {
+  "value": 0.0519,
+  "text": "5.2%",
+  "source": "research/reframe.md:126"
+ },
+ "fee_other_before_sub_cent_hi": {
+  "value": 0.1418,
+  "text": "14.2%",
+  "source": "research/reframe.md:126"
+ },
+ "fee_other_before_under_1usd_share": {
+  "value": 0.1467,
+  "text": "14.7%",
+  "source": "research/reframe.md:126"
+ },
+ "fee_other_before_under_1usd_lo": {
+  "value": 0.0915,
+  "text": "9.2%",
+  "source": "research/reframe.md:126"
+ },
+ "fee_other_before_under_1usd_hi": {
+  "value": 0.2072,
+  "text": "20.7%",
+  "source": "research/reframe.md:126"
+ },
+ "fee_other_after_sampled": {
+  "value": 150,
+  "text": "150",
+  "source": "research/reframe.md:127"
+ },
+ "fee_other_after_read": {
+  "value": 150,
+  "text": "150",
+  "source": "research/reframe.md:127"
+ },
+ "fee_other_after_sub_cent_share": {
+  "value": 0.1267,
+  "text": "12.7%",
+  "source": "research/reframe.md:127"
+ },
+ "fee_other_after_sub_cent_lo": {
+  "value": 0.0738,
+  "text": "7.4%",
+  "source": "research/reframe.md:127"
+ },
+ "fee_other_after_sub_cent_hi": {
+  "value": 0.1795,
+  "text": "17.9%",
+  "source": "research/reframe.md:127"
+ },
+ "fee_other_after_under_1usd_share": {
+  "value": 0.2,
+  "text": "20.0%",
+  "source": "research/reframe.md:127"
+ },
+ "fee_other_after_under_1usd_lo": {
+  "value": 0.1389,
+  "text": "13.9%",
+  "source": "research/reframe.md:127"
+ },
+ "fee_other_after_under_1usd_hi": {
+  "value": 0.2597,
+  "text": "26.0%",
+  "source": "research/reframe.md:127"
+ },
+ "funding_g16_funders": {
+  "value": 32,
+  "text": "32",
+  "source": "research/funding2.md:94"
+ },
+ "funding_g16_top3": {
+  "value": 0.9075,
+  "text": "90.8%",
+  "source": "research/funding2.md:94"
+ },
+ "funding_g16_creator_any": {
+  "value": 4,
+  "text": "4",
+  "source": "research/funding2.md:120"
+ },
+ "funding_g17_funders": {
+  "value": 28,
+  "text": "28",
+  "source": "research/funding2.md:95"
+ },
+ "funding_g17_top3": {
+  "value": 0.935,
+  "text": "93.5%",
+  "source": "research/funding2.md:95"
+ },
+ "funding_g17_creator_any": {
+  "value": 0,
+  "text": "0",
+  "source": "research/funding2.md:163"
+ },
+ "funding_g22_funders": {
+  "value": 31,
+  "text": "31",
+  "source": "research/funding2.md:96"
+ },
+ "funding_g22_top3": {
+  "value": 0.7475,
+  "text": "74.8%",
+  "source": "research/funding2.md:96"
+ },
+ "funding_g22_creator_any": {
+  "value": 194,
+  "text": "194",
+  "source": "research/funding2.md:168"
+ },
+ "funding_spread_top3_lo": {
+  "value": 0.06,
+  "text": "6.0%",
+  "source": "research/funding2.md:113"
+ },
+ "funding_spread_top3_hi": {
+  "value": 0.28,
+  "text": "28.0%",
+  "source": "research/funding2.md:113"
+ },
+ "funding_c1_funders": {
+  "value": 44,
+  "text": "44",
+  "source": "research/funding2.md:111"
+ },
+ "funding_c1_with_funder": {
+  "value": 49,
+  "text": "49",
+  "source": "research/funding2.md:111"
+ },
+ "funding_checked": {
+  "value": 20,
+  "text": "20",
+  "source": "research/funding2.md:60"
+ },
+ "funding_judged": {
+  "value": 1,
+  "text": "1",
+  "source": "research/funding2.md:60"
+ },
+ "funding_g22_creator_first": {
+  "value": 98,
+  "text": "98",
+  "source": "research/funding2.md:168"
+ },
+ "funding_g22_creator_token_buyers": {
+  "value": 72,
+  "text": "72",
+  "source": "research/funding2.md:174"
+ },
+ "funding_g22_creator_token_first": {
+  "value": 61,
+  "text": "61",
+  "source": "research/funding2.md:174"
  }
 }

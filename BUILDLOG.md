@@ -148,6 +148,13 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-09 | Dots on the 67-launch chart (How it works) instead of needle strokes | Needle strokes | The brief's rule needs solid vs hollow, which a stroke cannot show | Dots unreadable at phone width |
 | 2026-12-09 | DESIGN.md replaced for the Cutouts brand (written from the built code) | Merging with the observatory DESIGN.md | The owner's brief replaced the whole look; a merge fits only if old visual decisions survived | |
 | 2026-12-09 | Fix the documenter's defects before handing over: 44px targets (Copy, group chip, buyer-list buttons, table toggle, map legend rows, Fit), no amber on fold/card hover or invalid input, card detail headings in sentence case, figures in Space Grotesk, no blue square on the group 1 block, map panel text 15px | Recording them as known defects | They break the brief's quality list (44px, amber means regulars, body 15 to 19px) | |
+| 2026-12-09 | Exchange or service funder = a hub or CoinGecko label, or 10,000+ transactions, 100+ distinct recipients in a sample of its history and under 25% of them in the dataset (fixed before the run) | Labels only; transaction count only | Solscan's pages and API answered 403 to a script, so labels alone would judge almost nothing; a busy wallet is not a service unless it serves wallets outside the dataset | Readable public labels, or a funder that pays out through a program (its direct-transfer count would miss it) |
+| 2026-12-09 | Funder sample counts direct (top-level) transfers only | Every transfer in the transaction, inner ones included | A swap sends SOL to a different bonding curve or pool per token, which would count as many recipients and make a trading wallet look like a service | A distributor that pays through a batching program |
+| 2026-12-09 | Wider trace: 400 regulars at random per group (seed 19), apart from the first study's 50 | Every regular | The brief's cap; the groups have 827 to 1,955 regulars; 3,181 RPC calls of the 40,000 allowed | A budget for all 4,554 regulars |
+| 2026-12-09 | Group pages: groups 16, 17 and 22 show the 400-regular trace, the other six the first study's 50; a group reads "funded by many wallets" when its top three funders funded under 50% | One sample size everywhere; a sentence for every group | Only three groups were traced wider; the six spread groups sit at 6.0% to 28.0% and the three at 74.8% to 93.5%, so any cut between 28% and 74% splits them the same way | A tenth group between 28% and 74% |
+| 2026-12-09 | Map fit: fix the map page's box (desktop: main may shrink to the window) | Recomputing the fit after layout | `.page > main` (flex 1 0 auto) let the map box grow to the key panel's height, so the fit was right for the wrong box | A layout where the panel overlays the map |
+| 2026-12-09 | A click on a group label selects the group and flies to it, every time | Toggling like the legend (a second press clears) | A label on the map is a place to go; clearing on a second click would undo a deliberate move | Owner preferring the legend's toggle |
+| 2026-12-09 | Proposed home example: Port (group 17), not applied | MarsCoin (group 22) | Port's figures read in one line (369 buyers, 296 regulars, 292 first-funded by one wallet); MarsCoin's point is the creator link, which needs a sentence of method | Owner wanting the creator link on the home page |
 
 ## Log
 
@@ -469,3 +476,28 @@ pages, the checks, mistakes, open decisions and what is left before 15 Dec. Numb
 research reports; no new analysis.
 Result (with numbers): 67 commits at the time of writing, all pushed; repository still private.
 Worth keeping for the write-up: the report's "Mistakes" section collects the lessons in one place.
+
+### 2026-12-09 21:30  Funding follow-up (groups 16, 17, 22) and site round
+What was done: analysis/n19_funding2.py checked the 18 funders of the first funding study's samples of groups 16, 17
+and 22 plus 2 new top-three funders (transactions, first and latest transaction, a sample of up to 700 transactions,
+labels), traced 400 regulars at random per group, and checked which creators of each group's tokens sent SOL to traced
+regulars, reading those creators' tokens' first minutes and tracing their buyers. analysis/n19b_examples.py traced the
+buyers of three home example candidates. analysis/n19c_report.py wrote research/funding2.md and
+web/public/data/funding.json. Site: a "Who funded the regulars" fold on each confirmed group's page; How it works gained
+"Before and after Pump.fun's first-block fee" and "Who funded the regulars"; the sentence on the map's starting view now
+says it opens on every age; the result page's bar reads "Typical launch"; the map opens fitted to the window and a group
+label flies to its group. 50 new facts (fee and funding; 91 before, 141 now) in web/lib/facts.json, each located in its report line.
+Result (with numbers): Solana RPC calls 3,181 of 40,000 (0 HTTP 429). 1 of 20 funders judged an exchange or service wallet
+(DEFR...cjA7, a map hub), which funded 1 traced regular in the first study and 0 in the wider trace. Wider trace: group 16
+32 funders, top three 90.8%; group 17 28, 93.5%; group 22 31, 74.8% (the same with the judged funder left out). Creator
+link, 400 traced: group 22 194 received SOL from a creator of the group's tokens, 98 their first SOL; group 16 4 and 3;
+group 17 0. The creator that first-funded group 22's regulars made one group token: 61 of its 72 first-minute buyers got
+their first SOL from it. Proposed home example (not applied): Port, group 17, 369 first-minute buyers, 296 regulars, 292
+first-funded by one wallet. npm run verify PASS (facts 0, data files 0, launch rows 0, page numbers 0, rendered pages 0,
+share images 0, drafts 0, random list 0, profiles 0 failing). No page scrolls sideways at 390 px. Not pushed or deployed.
+Decision and why: see the seven funding and map rows of 9 Dec in "Decisions at a glance".
+Worth keeping for the write-up: four of group 22's funders made their first transaction on the same day, 15 Sep 2025,
+and each sent 0.005 SOL in 55.0% to 97.8% of its SOL transfers. Group 16's 15 one-regular creator links all come from a
+single regular. Solscan could not be read by a script. verify's page-number check accepts a number found inside any
+fact's text, so "31" and "61" on the new sections passed by matching other facts; both are also funding facts, but the
+check is looser than it looks.

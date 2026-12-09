@@ -153,7 +153,7 @@ def page_text(html):
 # static pages generated from a data file at build time (web/app/core/**, web/app/data/page.tsx: lib/profiles.ts;
 # web/app/share/[token]/page.tsx) -> the files they read
 BUILD_TIME_DATA = {"core/": ["core_profiles.json"], "data/": ["core_profiles.json"], "share/": ["lookup_examples.json"],
-                   "groups/": ["core_profiles.json", "cores.json", "launch.json"], "token/": ["lookup_examples.json"]}
+                   "groups/": ["core_profiles.json", "cores.json", "launch.json", "funding.json"], "token/": ["lookup_examples.json"]}
 
 
 def check_pages(lines, facts):

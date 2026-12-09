@@ -21,6 +21,7 @@ import {
 } from "@/lib/launch";
 import {
   asGroupRow,
+  fundingOf,
   loadCoreRows,
   loadLaunchFile,
   loadProfiles,
@@ -31,11 +32,13 @@ import {
   profileOf,
   referenceCoreId,
   type CoreProfile,
+  type GroupFunding,
 } from "@/lib/profiles";
 import {
   BADGE_MEDIAN_BUY_MAX_USD,
   BADGE_RECURRING_MIN_PCT,
   CANDLE_CHECK_DATE_TEXT,
+  FUNDING_FIRST_TXS,
   LAUNCH_MAX_TXS,
   LAUNCH_WINDOW_S,
   NAME_CHECK_TOP_COINS,
@@ -123,6 +126,43 @@ function Test({ label, value, ok, rule, note, refLine }: { label: string; value:
   );
 }
 
+/** Who funded the regulars (public/data/funding.json; research/funding2.md): the regulars traced at random, how many
+ *  wallets funded them and the three most common funders' share, then one plain line; the creator line only where a
+ *  traced regular received SOL from a creator of the group's tokens. */
+function Funding({ f }: { f: GroupFunding }) {
+  return (
+    <Fold title="Who funded the regulars" id="funding">
+      <div className={s.foldStack}>
+        <dl className={s.figs}>
+          <Fig label="Regulars traced" value={int(f.traced)} note="picked at random" />
+          <Fig
+            label="Funded by"
+            value={`${int(f.distinct_funders)} wallets`}
+            note={f.with_funder < f.traced ? `${int(f.with_funder)} with a funder found` : undefined}
+          />
+          <Fig label="Top three funders" value={pct(f.top3_share)} note="share of the traced regulars they funded" />
+        </dl>
+        <p className={s.note}>
+          {f.concentrated
+            ? `${int(f.top_funder_regulars)} of the ${int(f.with_funder)} got their first SOL from the same wallet.`
+            : `Funded by many wallets: ${int(f.distinct_funders)} different funders for ${int(f.with_funder)} regulars.`}
+        </p>
+        {f.creator_any > 0 && (
+          <p className={s.note}>
+            {int(f.creator_any)} of the {int(f.traced)} received SOL from a creator of this group&apos;s tokens in their first{" "}
+            {FUNDING_FIRST_TXS}{" "}
+            transactions{f.creator_first ? `; ${int(f.creator_first)} got their first SOL from one` : ""}.
+          </p>
+        )}
+        <p className={s.note}>
+          A regular&apos;s funder is the wallet that sent it its first SOL, found in its first {FUNDING_FIRST_TXS} transactions.{" "}
+          <a href="/methods/#funding">How funders were traced</a>
+        </p>
+      </div>
+    </Fold>
+  );
+}
+
 export default async function GroupPage({ params }: { params: Promise<{ id: string }> }) {
   const { id: raw } = await params;
   const id = Number(raw);
@@ -162,6 +202,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
   const reserveShown = reserve === null ? null : statDisplay("median_reserve_usd", reserve);
   const reserveSub = reserveShown?.full !== undefined && /[₀-₉]/.test(reserveShown.text);
 
+  const funding = confirmed ? fundingOf(id) : undefined;
   const fam = familyOf(g);
   const famOthers = fam ? fam.members.filter((m) => m !== id) : [];
   const related = relatedCores(g);
@@ -379,6 +420,8 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
               </div>
             </Fold>
           )}
+
+          {funding && <Funding f={funding} />}
 
           <Fold title="Its tokens" id="tokens">
             <dl className={s.figs}>

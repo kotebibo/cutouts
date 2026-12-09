@@ -1,0 +1,1531 @@
+{
+ "rule": {
+  "groups": [
+   16,
+   17,
+   22
+  ],
+  "step2_sample": 400,
+  "step2_seed": 19,
+  "first_transactions_scanned": 25,
+  "signature_pages": 20,
+  "sample_first": 300,
+  "sample_at_first_funding": 100,
+  "sample_latest": 300,
+  "busy_txs": 10000,
+  "many_recipients": 100,
+  "dataset_share_under": 0.25,
+  "run_at": "2026-12-09T17:03:17+00:00"
+ },
+ "step1_funders": [
+  {
+   "address": "ECCYYedBgTsvEz6zTTCM68wQ6pqLyZYjxqBetbCXmFez",
+   "transactions": 2003,
+   "transactions_capped": false,
+   "first_tx": 1786737272,
+   "first_tx_day": "2026-08-14",
+   "age_days": 116.9,
+   "latest_tx_day": "2026-08-30",
+   "labels": [],
+   "sample": {
+    "sample_txs": 600,
+    "signed_by_it": 598,
+    "sol_transfers": 599,
+    "wallets_sent_sol": 599,
+    "wallets_sent_first_sol": 598,
+    "token_mints_sent": 0,
+    "wallets_sent_sol_or_tokens": 599,
+    "recipients_regulars": 511,
+    "recipients_dataset": 573,
+    "most_common_sol": 0.02,
+    "most_common_sol_share": 0.9967
+   },
+   "recipients_dataset_share": 0.9566,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions, 25% or more of recipients are in the dataset",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 44,
+     "step2_sample": 346
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    }
+   }
+  },
+  {
+   "address": "DEFRxr4i3Pr8pVCYtzdhNaBxUELNBpuGGNsweuKAcjA7",
+   "transactions": 473,
+   "transactions_capped": false,
+   "first_tx": 1788688216,
+   "first_tx_day": "2026-09-06",
+   "age_days": 94.3,
+   "latest_tx_day": "2026-09-09",
+   "labels": [
+    "map hub"
+   ],
+   "sample": {
+    "sample_txs": 386,
+    "signed_by_it": 379,
+    "sol_transfers": 301,
+    "wallets_sent_sol": 25,
+    "wallets_sent_first_sol": 5,
+    "token_mints_sent": 0,
+    "wallets_sent_sol_or_tokens": 25,
+    "recipients_regulars": 1,
+    "recipients_dataset": 1,
+    "most_common_sol": 0.0175,
+    "most_common_sol_share": 0.5781
+   },
+   "recipients_dataset_share": 0.04,
+   "exchange_or_service": true,
+   "why": "label: map hub",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 1,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    }
+   }
+  },
+  {
+   "address": "Cczo7BQxuV3oxpDJB2CQv2d9SGFwwTzaLtwXXYaUUrVR",
+   "transactions": 3721,
+   "transactions_capped": false,
+   "first_tx": 1788298587,
+   "first_tx_day": "2026-09-01",
+   "age_days": 98.8,
+   "latest_tx_day": "2026-09-02",
+   "labels": [],
+   "sample": {
+    "sample_txs": 600,
+    "signed_by_it": 591,
+    "sol_transfers": 386,
+    "wallets_sent_sol": 316,
+    "wallets_sent_first_sol": 305,
+    "token_mints_sent": 0,
+    "wallets_sent_sol_or_tokens": 316,
+    "recipients_regulars": 280,
+    "recipients_dataset": 297,
+    "most_common_sol": 2.0,
+    "most_common_sol_share": 0.1425
+   },
+   "recipients_dataset_share": 0.9399,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions, 25% or more of recipients are in the dataset",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 1,
+     "step2_sample": 4
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    }
+   }
+  },
+  {
+   "address": "8TWhhc8RDPkfHa7icsLeDwQiziJQ7ZQBanVmCSHnQaNH",
+   "transactions": 20000,
+   "transactions_capped": true,
+   "first_tx": 1787305096,
+   "first_tx_day": "2026-08-21",
+   "age_days": 110.3,
+   "latest_tx_day": "2026-12-09",
+   "labels": [],
+   "sample": {
+    "sample_txs": 561,
+    "signed_by_it": 531,
+    "sol_transfers": 280,
+    "wallets_sent_sol": 9,
+    "wallets_sent_first_sol": 2,
+    "token_mints_sent": 0,
+    "wallets_sent_sol_or_tokens": 9,
+    "recipients_regulars": 1,
+    "recipients_dataset": 1,
+    "most_common_sol": 0.1,
+    "most_common_sol_share": 0.0071
+   },
+   "recipients_dataset_share": 0.1111,
+   "exchange_or_service": false,
+   "why": "under 100 recipients in the sample",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 1,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    }
+   }
+  },
+  {
+   "address": "A7CxJ8v856tFYpQBQgC6SCvv57avokaKnGAwWpZMbybC",
+   "transactions": 494,
+   "transactions_capped": false,
+   "first_tx": 1788266179,
+   "first_tx_day": "2026-09-01",
+   "age_days": 99.2,
+   "latest_tx_day": "2026-09-02",
+   "labels": [],
+   "sample": {
+    "sample_txs": 441,
+    "signed_by_it": 434,
+    "sol_transfers": 354,
+    "wallets_sent_sol": 151,
+    "wallets_sent_first_sol": 148,
+    "token_mints_sent": 0,
+    "wallets_sent_sol_or_tokens": 151,
+    "recipients_regulars": 60,
+    "recipients_dataset": 60,
+    "most_common_sol": 1.6,
+    "most_common_sol_share": 0.226
+   },
+   "recipients_dataset_share": 0.3974,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions, 25% or more of recipients are in the dataset",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 1,
+     "step2_sample": 7
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    }
+   }
+  },
+  {
+   "address": "DW45HjG83ng77pcthxbMbUmqdpHS4eqGg6Jofcw1Rafa",
+   "transactions": 259,
+   "transactions_capped": false,
+   "first_tx": 1788090260,
+   "first_tx_day": "2026-08-30",
+   "age_days": 101.2,
+   "latest_tx_day": "2026-10-22",
+   "labels": [],
+   "sample": {
+    "sample_txs": 259,
+    "signed_by_it": 0,
+    "sol_transfers": 259,
+    "wallets_sent_sol": 1,
+    "wallets_sent_first_sol": 1,
+    "token_mints_sent": 0,
+    "wallets_sent_sol_or_tokens": 1,
+    "recipients_regulars": 1,
+    "recipients_dataset": 1,
+    "most_common_sol": 4.0,
+    "most_common_sol_share": 0.2664
+   },
+   "recipients_dataset_share": 1.0,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 1,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    }
+   }
+  },
+  {
+   "address": "9JNnUeuaGPuZhLV9zBfFFrf52ifboCSTaNYvKSdWDHDD",
+   "transactions": 20000,
+   "transactions_capped": true,
+   "first_tx": 1787577450,
+   "first_tx_day": "2026-08-24",
+   "age_days": 107.2,
+   "latest_tx_day": "2026-12-09",
+   "labels": [],
+   "sample": {
+    "sample_txs": 557,
+    "signed_by_it": 527,
+    "sol_transfers": 287,
+    "wallets_sent_sol": 8,
+    "wallets_sent_first_sol": 2,
+    "token_mints_sent": 0,
+    "wallets_sent_sol_or_tokens": 8,
+    "recipients_regulars": 1,
+    "recipients_dataset": 1,
+    "most_common_sol": 1e-05,
+    "most_common_sol_share": 0.007
+   },
+   "recipients_dataset_share": 0.125,
+   "exchange_or_service": false,
+   "why": "under 100 recipients in the sample",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 1,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    }
+   }
+  },
+  {
+   "address": "FC49Hwkgcupq1jjmTV1bV8fzrbtk42KYZQPGCntrYVn6",
+   "transactions": 2005,
+   "transactions_capped": false,
+   "first_tx": 1786732366,
+   "first_tx_day": "2026-08-14",
+   "age_days": 116.9,
+   "latest_tx_day": "2026-08-25",
+   "labels": [],
+   "sample": {
+    "sample_txs": 600,
+    "signed_by_it": 596,
+    "sol_transfers": 597,
+    "wallets_sent_sol": 597,
+    "wallets_sent_first_sol": 596,
+    "token_mints_sent": 0,
+    "wallets_sent_sol_or_tokens": 597,
+    "recipients_regulars": 453,
+    "recipients_dataset": 553,
+    "most_common_sol": 0.02,
+    "most_common_sol_share": 0.9966
+   },
+   "recipients_dataset_share": 0.9263,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions, 25% or more of recipients are in the dataset",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 46,
+     "step2_sample": 357
+    },
+    "22": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    }
+   }
+  },
+  {
+   "address": "EXLVreS8kozNiw4RmwXHvQDwrgSBqiVMindk6wtg93VN",
+   "transactions": 20000,
+   "transactions_capped": true,
+   "first_tx": 1788085413,
+   "first_tx_day": "2026-08-30",
+   "age_days": 101.3,
+   "latest_tx_day": "2026-10-19",
+   "labels": [],
+   "sample": {
+    "sample_txs": 571,
+    "signed_by_it": 545,
+    "sol_transfers": 270,
+    "wallets_sent_sol": 7,
+    "wallets_sent_first_sol": 2,
+    "token_mints_sent": 0,
+    "wallets_sent_sol_or_tokens": 7,
+    "recipients_regulars": 1,
+    "recipients_dataset": 1,
+    "most_common_sol": 1e-05,
+    "most_common_sol_share": 0.0074
+   },
+   "recipients_dataset_share": 0.1429,
+   "exchange_or_service": false,
+   "why": "under 100 recipients in the sample",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 1,
+     "step2_sample": 1
+    },
+    "22": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    }
+   }
+  },
+  {
+   "address": "E4Fcm23Libxz4jctF5dsWUbivWySCkU2vT4khKvqbPHB",
+   "transactions": 7594,
+   "transactions_capped": false,
+   "first_tx": 1787648542,
+   "first_tx_day": "2026-08-25",
+   "age_days": 106.3,
+   "latest_tx_day": "2026-08-25",
+   "labels": [],
+   "sample": {
+    "sample_txs": 660,
+    "signed_by_it": 654,
+    "sol_transfers": 457,
+    "wallets_sent_sol": 318,
+    "wallets_sent_first_sol": 103,
+    "token_mints_sent": 0,
+    "wallets_sent_sol_or_tokens": 318,
+    "recipients_regulars": 80,
+    "recipients_dataset": 80,
+    "most_common_sol": 0.2,
+    "most_common_sol_share": 0.6521
+   },
+   "recipients_dataset_share": 0.2516,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions, 25% or more of recipients are in the dataset",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 2,
+     "step2_sample": 13
+    },
+    "22": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    }
+   }
+  },
+  {
+   "address": "9idSzKt776ZkHBjfgZQnhm5W8xWFLDpmihhWsLSrPxJe",
+   "transactions": 1,
+   "transactions_capped": false,
+   "first_tx": 1789076889,
+   "first_tx_day": "2026-09-10",
+   "age_days": 89.8,
+   "latest_tx_day": "2026-09-10",
+   "labels": [],
+   "sample": {
+    "sample_txs": 1,
+    "signed_by_it": 0,
+    "sol_transfers": 1,
+    "wallets_sent_sol": 1,
+    "wallets_sent_first_sol": 1,
+    "token_mints_sent": 0,
+    "wallets_sent_sol_or_tokens": 1,
+    "recipients_regulars": 1,
+    "recipients_dataset": 1,
+    "most_common_sol": 102.578692895,
+    "most_common_sol_share": 1.0
+   },
+   "recipients_dataset_share": 1.0,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 1,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    }
+   }
+  },
+  {
+   "address": "HuiFvQa3RVFZYpxyhshHbxJqxoZhxWzuaYRcJLQGpzHe",
+   "transactions": 4233,
+   "transactions_capped": false,
+   "first_tx": 1757945778,
+   "first_tx_day": "2025-09-15",
+   "age_days": 450.1,
+   "latest_tx_day": "2026-11-07",
+   "labels": [],
+   "sample": {
+    "sample_txs": 598,
+    "signed_by_it": 555,
+    "sol_transfers": 416,
+    "wallets_sent_sol": 214,
+    "wallets_sent_first_sol": 212,
+    "token_mints_sent": 4,
+    "wallets_sent_sol_or_tokens": 571,
+    "recipients_regulars": 34,
+    "recipients_dataset": 77,
+    "most_common_sol": 0.005,
+    "most_common_sol_share": 0.9615
+   },
+   "recipients_dataset_share": 0.1349,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 3,
+     "step2_sample": 15
+    }
+   }
+  },
+  {
+   "address": "96dxaLq8y1PabkfUEvm2B2Mi8uhAuUTkoZCd949P61ss",
+   "transactions": 6368,
+   "transactions_capped": false,
+   "first_tx": 1757941713,
+   "first_tx_day": "2025-09-15",
+   "age_days": 450.2,
+   "latest_tx_day": "2026-11-16",
+   "labels": [],
+   "sample": {
+    "sample_txs": 598,
+    "signed_by_it": 561,
+    "sol_transfers": 417,
+    "wallets_sent_sol": 214,
+    "wallets_sent_first_sol": 212,
+    "token_mints_sent": 4,
+    "wallets_sent_sol_or_tokens": 562,
+    "recipients_regulars": 200,
+    "recipients_dataset": 200,
+    "most_common_sol": 0.005,
+    "most_common_sol_share": 0.9592
+   },
+   "recipients_dataset_share": 0.3559,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions, 25% or more of recipients are in the dataset",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 10,
+     "step2_sample": 97
+    }
+   }
+  },
+  {
+   "address": "cYCWX7gPVhKWC6cCHEb5L96o5PPkybXT9j3gsg7xtMK",
+   "transactions": 4226,
+   "transactions_capped": false,
+   "first_tx": 1757961301,
+   "first_tx_day": "2025-09-15",
+   "age_days": 449.9,
+   "latest_tx_day": "2026-11-03",
+   "labels": [],
+   "sample": {
+    "sample_txs": 599,
+    "signed_by_it": 540,
+    "sol_transfers": 409,
+    "wallets_sent_sol": 205,
+    "wallets_sent_first_sol": 204,
+    "token_mints_sent": 4,
+    "wallets_sent_sol_or_tokens": 564,
+    "recipients_regulars": 200,
+    "recipients_dataset": 200,
+    "most_common_sol": 0.005,
+    "most_common_sol_share": 0.978
+   },
+   "recipients_dataset_share": 0.3546,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions, 25% or more of recipients are in the dataset",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 13,
+     "step2_sample": 98
+    }
+   }
+  },
+  {
+   "address": "H8SwnZvcy5MwSSSLkan2wty8TakcB6tC5pfqLkSj5czx",
+   "transactions": 5462,
+   "transactions_capped": false,
+   "first_tx": 1757943968,
+   "first_tx_day": "2025-09-15",
+   "age_days": 450.1,
+   "latest_tx_day": "2026-09-21",
+   "labels": [],
+   "sample": {
+    "sample_txs": 598,
+    "signed_by_it": 533,
+    "sol_transfers": 727,
+    "wallets_sent_sol": 315,
+    "wallets_sent_first_sol": 313,
+    "token_mints_sent": 5,
+    "wallets_sent_sol_or_tokens": 315,
+    "recipients_regulars": 200,
+    "recipients_dataset": 200,
+    "most_common_sol": 0.005,
+    "most_common_sol_share": 0.5502
+   },
+   "recipients_dataset_share": 0.6349,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions, 25% or more of recipients are in the dataset",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 15,
+     "step2_sample": 101
+    }
+   }
+  },
+  {
+   "address": "F8JtKqk1GKwqWGYzHwYbDLMt4nefe4AquPfeSTHGTScH",
+   "transactions": 367,
+   "transactions_capped": false,
+   "first_tx": 1793335585,
+   "first_tx_day": "2026-10-30",
+   "age_days": 40.5,
+   "latest_tx_day": "2026-10-30",
+   "labels": [],
+   "sample": {
+    "sample_txs": 367,
+    "signed_by_it": 363,
+    "sol_transfers": 105,
+    "wallets_sent_sol": 105,
+    "wallets_sent_first_sol": 103,
+    "token_mints_sent": 2,
+    "wallets_sent_sol_or_tokens": 1126,
+    "recipients_regulars": 100,
+    "recipients_dataset": 100,
+    "most_common_sol": 0.01,
+    "most_common_sol_share": 0.9619
+   },
+   "recipients_dataset_share": 0.0888,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 5,
+     "step2_sample": 50
+    }
+   }
+  },
+  {
+   "address": "8Eqasa4Mj3sXGihD8EV9iU83CHKh7PDG2k2usWRyVLRT",
+   "transactions": 162,
+   "transactions_capped": false,
+   "first_tx": 1793401460,
+   "first_tx_day": "2026-10-30",
+   "age_days": 39.7,
+   "latest_tx_day": "2026-11-04",
+   "labels": [],
+   "sample": {
+    "sample_txs": 162,
+    "signed_by_it": 64,
+    "sol_transfers": 64,
+    "wallets_sent_sol": 59,
+    "wallets_sent_first_sol": 59,
+    "token_mints_sent": 0,
+    "wallets_sent_sol_or_tokens": 59,
+    "recipients_regulars": 23,
+    "recipients_dataset": 37,
+    "most_common_sol": 0.3,
+    "most_common_sol_share": 0.9062
+   },
+   "recipients_dataset_share": 0.6271,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 1,
+     "step2_sample": 9
+    }
+   }
+  },
+  {
+   "address": "FFhBbsoLrpK97cZKRBywgWyK5jmuVjYwzGKuuDTN57n5",
+   "transactions": 20000,
+   "transactions_capped": true,
+   "first_tx": 1790945448,
+   "first_tx_day": "2026-10-02",
+   "age_days": 68.2,
+   "latest_tx_day": "2026-12-09",
+   "labels": [],
+   "sample": {
+    "sample_txs": 698,
+    "signed_by_it": 671,
+    "sol_transfers": 1059,
+    "wallets_sent_sol": 56,
+    "wallets_sent_first_sol": 9,
+    "token_mints_sent": 1,
+    "wallets_sent_sol_or_tokens": 56,
+    "recipients_regulars": 1,
+    "recipients_dataset": 1,
+    "most_common_sol": 1e-05,
+    "most_common_sol_share": 0.39
+   },
+   "recipients_dataset_share": 0.0179,
+   "exchange_or_service": false,
+   "why": "under 100 recipients in the sample",
+   "errors": [],
+   "in_n16_sample": true,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 1,
+     "step2_sample": 1
+    }
+   }
+  },
+  {
+   "address": "CUhv5bA4rSaeTWcq4fTGm9pqdccXcTFyFqfXQwRSp6i2",
+   "transactions": 62,
+   "transactions_capped": false,
+   "first_tx": 1788525468,
+   "first_tx_day": "2026-09-04",
+   "age_days": 96.2,
+   "latest_tx_day": "2026-09-04",
+   "labels": [],
+   "sample": {
+    "sample_txs": 62,
+    "signed_by_it": 58,
+    "sol_transfers": 59,
+    "wallets_sent_sol": 59,
+    "wallets_sent_first_sol": 58,
+    "token_mints_sent": 0,
+    "wallets_sent_sol_or_tokens": 59,
+    "recipients_regulars": 56,
+    "recipients_dataset": 58,
+    "most_common_sol": 3.0,
+    "most_common_sol_share": 0.8475
+   },
+   "recipients_dataset_share": 0.9831,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset",
+   "errors": [],
+   "in_n16_sample": false,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 0,
+     "step2_sample": 10
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "22": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    }
+   }
+  },
+  {
+   "address": "5NWuTUaWgtnwicF3re2XhvwVDb4NsyKoZJeKzt4bGtCy",
+   "transactions": 48,
+   "transactions_capped": false,
+   "first_tx": 1786734650,
+   "first_tx_day": "2026-08-14",
+   "age_days": 116.9,
+   "latest_tx_day": "2026-08-25",
+   "labels": [],
+   "sample": {
+    "sample_txs": 48,
+    "signed_by_it": 44,
+    "sol_transfers": 44,
+    "wallets_sent_sol": 44,
+    "wallets_sent_first_sol": 43,
+    "token_mints_sent": 0,
+    "wallets_sent_sol_or_tokens": 44,
+    "recipients_regulars": 12,
+    "recipients_dataset": 15,
+    "most_common_sol": 5.0,
+    "most_common_sol_share": 0.9091
+   },
+   "recipients_dataset_share": 0.3409,
+   "exchange_or_service": false,
+   "why": "under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset",
+   "errors": [],
+   "in_n16_sample": false,
+   "regulars_funded": {
+    "16": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    },
+    "17": {
+     "n16_sample": 0,
+     "step2_sample": 4
+    },
+    "22": {
+     "n16_sample": 0,
+     "step2_sample": 0
+    }
+   }
+  }
+ ],
+ "step2": {
+  "16": {
+   "regulars_in_group": 1955,
+   "sampled": 400,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 400,
+    "distinct_funders": 32,
+    "top3_share": 0.9075,
+    "top5": [
+     {
+      "funder": "ECCYYedBgTsvEz6zTTCM68wQ6pqLyZYjxqBetbCXmFez",
+      "wallets": 346
+     },
+     {
+      "funder": "CUhv5bA4rSaeTWcq4fTGm9pqdccXcTFyFqfXQwRSp6i2",
+      "wallets": 10
+     },
+     {
+      "funder": "A7CxJ8v856tFYpQBQgC6SCvv57avokaKnGAwWpZMbybC",
+      "wallets": 7
+     },
+     {
+      "funder": "FV2pvbDoeZ3efbEWJYoMddFu96cGWs1KXVVsc8arKGcU",
+      "wallets": 4
+     },
+     {
+      "funder": "Cczo7BQxuV3oxpDJB2CQv2d9SGFwwTzaLtwXXYaUUrVR",
+      "wallets": 4
+     }
+    ]
+   },
+   "without_exchange_or_service": {
+    "wallets_with_funder": 400,
+    "distinct_funders": 32,
+    "top3_share": 0.9075,
+    "top5": [
+     {
+      "funder": "ECCYYedBgTsvEz6zTTCM68wQ6pqLyZYjxqBetbCXmFez",
+      "wallets": 346
+     },
+     {
+      "funder": "CUhv5bA4rSaeTWcq4fTGm9pqdccXcTFyFqfXQwRSp6i2",
+      "wallets": 10
+     },
+     {
+      "funder": "A7CxJ8v856tFYpQBQgC6SCvv57avokaKnGAwWpZMbybC",
+      "wallets": 7
+     },
+     {
+      "funder": "FV2pvbDoeZ3efbEWJYoMddFu96cGWs1KXVVsc8arKGcU",
+      "wallets": 4
+     },
+     {
+      "funder": "Cczo7BQxuV3oxpDJB2CQv2d9SGFwwTzaLtwXXYaUUrVR",
+      "wallets": 4
+     }
+    ]
+   },
+   "wallets_funded_by_exchange_or_service": 0,
+   "wallets_funded_by_n16_funders": 357
+  },
+  "17": {
+   "regulars_in_group": 1772,
+   "sampled": 400,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 400,
+    "distinct_funders": 28,
+    "top3_share": 0.935,
+    "top5": [
+     {
+      "funder": "FC49Hwkgcupq1jjmTV1bV8fzrbtk42KYZQPGCntrYVn6",
+      "wallets": 357
+     },
+     {
+      "funder": "E4Fcm23Libxz4jctF5dsWUbivWySCkU2vT4khKvqbPHB",
+      "wallets": 13
+     },
+     {
+      "funder": "5NWuTUaWgtnwicF3re2XhvwVDb4NsyKoZJeKzt4bGtCy",
+      "wallets": 4
+     },
+     {
+      "funder": "BSzYMfVnuqyTqqu9Cv6xiZac6YpzypaiV51G27FNCRUq",
+      "wallets": 2
+     },
+     {
+      "funder": "AuhCQgucfgyQiKMptTdAjvuEibjybU67MUHHV5SghcBA",
+      "wallets": 1
+     }
+    ]
+   },
+   "without_exchange_or_service": {
+    "wallets_with_funder": 400,
+    "distinct_funders": 28,
+    "top3_share": 0.935,
+    "top5": [
+     {
+      "funder": "FC49Hwkgcupq1jjmTV1bV8fzrbtk42KYZQPGCntrYVn6",
+      "wallets": 357
+     },
+     {
+      "funder": "E4Fcm23Libxz4jctF5dsWUbivWySCkU2vT4khKvqbPHB",
+      "wallets": 13
+     },
+     {
+      "funder": "5NWuTUaWgtnwicF3re2XhvwVDb4NsyKoZJeKzt4bGtCy",
+      "wallets": 4
+     },
+     {
+      "funder": "BSzYMfVnuqyTqqu9Cv6xiZac6YpzypaiV51G27FNCRUq",
+      "wallets": 2
+     },
+     {
+      "funder": "AuhCQgucfgyQiKMptTdAjvuEibjybU67MUHHV5SghcBA",
+      "wallets": 1
+     }
+    ]
+   },
+   "wallets_funded_by_exchange_or_service": 0,
+   "wallets_funded_by_n16_funders": 371
+  },
+  "22": {
+   "regulars_in_group": 827,
+   "sampled": 400,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 4,
+   "all": {
+    "wallets_with_funder": 396,
+    "distinct_funders": 31,
+    "top3_share": 0.7475,
+    "top5": [
+     {
+      "funder": "H8SwnZvcy5MwSSSLkan2wty8TakcB6tC5pfqLkSj5czx",
+      "wallets": 101
+     },
+     {
+      "funder": "cYCWX7gPVhKWC6cCHEb5L96o5PPkybXT9j3gsg7xtMK",
+      "wallets": 98
+     },
+     {
+      "funder": "96dxaLq8y1PabkfUEvm2B2Mi8uhAuUTkoZCd949P61ss",
+      "wallets": 97
+     },
+     {
+      "funder": "F8JtKqk1GKwqWGYzHwYbDLMt4nefe4AquPfeSTHGTScH",
+      "wallets": 50
+     },
+     {
+      "funder": "HuiFvQa3RVFZYpxyhshHbxJqxoZhxWzuaYRcJLQGpzHe",
+      "wallets": 15
+     }
+    ]
+   },
+   "without_exchange_or_service": {
+    "wallets_with_funder": 396,
+    "distinct_funders": 31,
+    "top3_share": 0.7475,
+    "top5": [
+     {
+      "funder": "H8SwnZvcy5MwSSSLkan2wty8TakcB6tC5pfqLkSj5czx",
+      "wallets": 101
+     },
+     {
+      "funder": "cYCWX7gPVhKWC6cCHEb5L96o5PPkybXT9j3gsg7xtMK",
+      "wallets": 98
+     },
+     {
+      "funder": "96dxaLq8y1PabkfUEvm2B2Mi8uhAuUTkoZCd949P61ss",
+      "wallets": 97
+     },
+     {
+      "funder": "F8JtKqk1GKwqWGYzHwYbDLMt4nefe4AquPfeSTHGTScH",
+      "wallets": 50
+     },
+     {
+      "funder": "HuiFvQa3RVFZYpxyhshHbxJqxoZhxWzuaYRcJLQGpzHe",
+      "wallets": 15
+     }
+    ]
+   },
+   "wallets_funded_by_exchange_or_service": 0,
+   "wallets_funded_by_n16_funders": 371
+  }
+ },
+ "step3": {
+  "16": {
+   "traced_regulars": 442,
+   "creators_of_group": 242,
+   "tokens_in_group": 417,
+   "creators_that_sent_sol_to_traced_regulars": [
+    {
+     "creator": "Acp7wNgoW3rdKYqJGouYWeCyTy1DWNpjsM8gvgCjbiNi",
+     "regulars_first_sol": 3,
+     "regulars_any_sol": 3,
+     "tokens_created_in_group": 10,
+     "tokens": [
+      {
+       "token": "2YBCh1JCfUpBeP1bA2CbezMJdSHpgk4Uvmt7SsssHHTA",
+       "source": "read now",
+       "first_minute_buyers": 172,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 141,
+       "buyer_read_errors": 0
+      },
+      {
+       "token": "61sVgMWJPkQVeA6vzmhMP3DVvhL8V4djAWJpuxGKzS9d",
+       "source": "read now",
+       "first_minute_buyers": 170,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 139,
+       "buyer_read_errors": 0
+      },
+      {
+       "token": "69QKQhg2ctd77cjm7hthCJYVDNrncnj52jSAmxb7oPjz",
+       "source": "read now",
+       "first_minute_buyers": 26,
+       "buyers_first_sol_from_creator": 1,
+       "buyers_any_sol_from_creator": 1,
+       "buyers_regulars_of_group": 16,
+       "buyer_read_errors": 0
+      },
+      {
+       "token": "79U9aW8Nppvz7qW1XLoTqMNjpwB8tW7cjxkm5hZQpA4Z",
+       "source": "saved read",
+       "first_minute_buyers": 47,
+       "buyers_first_sol_from_creator": 2,
+       "buyers_any_sol_from_creator": 2,
+       "buyers_regulars_of_group": 33,
+       "buyer_read_errors": 0
+      },
+      {
+       "token": "8JuXNyNMDdf32Kuy5WpLXvbqFhi1iyjpepZCjUtjjFCY",
+       "source": "read now",
+       "first_minute_buyers": 101,
+       "buyers_first_sol_from_creator": 6,
+       "buyers_any_sol_from_creator": 6,
+       "buyers_regulars_of_group": 81,
+       "buyer_read_errors": 0
+      },
+      {
+       "token": "AFCVgvn2xSVVSkMFhZ1nr2M1Db3vLZhJFsBmDrAiMtHs",
+       "source": "read now",
+       "first_minute_buyers": 29,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 16,
+       "buyer_read_errors": 0
+      },
+      {
+       "token": "AvgoH441JFSKKaC9Y2QtT3VgSJRjLciG8gAEzB54tnsW",
+       "source": "read now",
+       "first_minute_buyers": 155,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 132,
+       "buyer_read_errors": 0
+      },
+      {
+       "token": "D67kqxjF61tM4dpLk7faT1dvs34qqC3X26WB9cWVaQrN",
+       "source": "read now",
+       "first_minute_buyers": 215,
+       "buyers_first_sol_from_creator": 15,
+       "buyers_any_sol_from_creator": 15,
+       "buyers_regulars_of_group": 175,
+       "buyer_read_errors": 0
+      },
+      {
+       "token": "DNEGT8YUKAJvjyrWxL7odUSdX1k1nz6Xroc4chjxYUuA",
+       "source": "read now",
+       "first_minute_buyers": 169,
+       "buyers_first_sol_from_creator": 24,
+       "buyers_any_sol_from_creator": 24,
+       "buyers_regulars_of_group": 109,
+       "buyer_read_errors": 0
+      },
+      {
+       "token": "U7EiEeCULdBx1iYCXcWSpUsa7joQ3Hi9AUGUULNU7zi",
+       "source": "saved read",
+       "first_minute_buyers": 63,
+       "buyers_first_sol_from_creator": 7,
+       "buyers_any_sol_from_creator": 7,
+       "buyers_regulars_of_group": 46,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "4t5i1aPHhY5fjuk7EHzyC2Cqj8R9oEkYsQa3KgfGzv6M",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 2,
+     "tokens": [
+      {
+       "token": "4E753tWNQRaM29qYgVPYnBmuCKrNJHHYhqKHvoy8W9FB",
+       "source": "read now",
+       "first_minute_buyers": 51,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 41,
+       "buyer_read_errors": 0
+      },
+      {
+       "token": "H3eKk5UYujiinxU7zU6h4yYWF4WxJ8SRc3Ya42tYzHu1",
+       "source": "read now",
+       "first_minute_buyers": 89,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 74,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "5cGo66AxxLYw8zA38fDBHKN6XKmUHcyH5j4VARJnQG3o",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "8zSgpC4RmbkQTuBSKZhGG3gYpvqBvMVDKFo8ZS4tXd4q",
+       "source": "read now",
+       "first_minute_buyers": 101,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 88,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "5jcHWa8QU11MSRv5Q8kJvH76NpVPHuUik6wHkeCnQKrN",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "CjR9MamVZ2fd3x1qjRw25ZgFWFjrB8CA9shUHYDUpvWL",
+       "source": "read now",
+       "first_minute_buyers": 86,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 69,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "6RPLzirr9cBRrz2iSqo2GTZoqtzniXFpbTiR6D93XQZJ",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "3EjFx1AXzD6ueukUcmh6KXmCj1wGPxq1MhKioRn5iaU1",
+       "source": "read now",
+       "first_minute_buyers": 107,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 93,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "7jodJtcqA2n5F1xcmu2525gZkwtueFCQgbT7nfADfAHT",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "DBpe2aLmoeRhGJF3Fnhfhi2xyzW4qUuYCbPPH2frzP1a",
+       "source": "read now",
+       "first_minute_buyers": 109,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 95,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "9c4KmHVq38PgnHTUJKHEPBTA3VsV8K9zHFqhSLKKP4YN",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "6yQCfpZWjTaCHT52aT7JAnjSupUK7euskaubmjwi4UmJ",
+       "source": "read now",
+       "first_minute_buyers": 99,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 84,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "9uGNorXHRBpUUwrVZL5k3H2i2gdHsLnyQWkjVx7pURFH",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "ERtVZFMCxjk1CkoehLmFbmtSzUGMVCoPL6cj7UbTXDkc",
+       "source": "read now",
+       "first_minute_buyers": 114,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 94,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "9vrqY7JAXUGyd72BNE9JCyNA2aUEZZyKq96fUBJCPs1n",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "C7exkFb1qfPKmA2qr6wjfHjahW7e1cjtZLdAD33HRmko",
+       "source": "read now",
+       "first_minute_buyers": 110,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 92,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "ACTnVe4RUS4Pma5z2LvUSov593f5ZdqA5jDzdB4KYdu8",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "AzDnERZznbsq2t8ZUEM2Lgz4BvndgttP4GCfpje1ZapS",
+       "source": "read now",
+       "first_minute_buyers": 80,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 69,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "AM49jS6guUsrdB12yDgFdU3UJfuDzvwfhYHgRqoxEXRp",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "LFU9ZjfkHi87SGqqWzzXkcE1c6GzfQx2tyFEGMaMUWf",
+       "source": "read now",
+       "first_minute_buyers": 50,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 35,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "ECDaL5hWcybJWjg5en3u3eyEdzS9ZfC2G4JNbNwbi7kV",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "72uxtpwTVtCQ7iMt2EG4a6nGFnpMofZ436o63ZLtWTo3",
+       "source": "read now",
+       "first_minute_buyers": 91,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 79,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "FbArbhpfGbK7T3sE3Mgq3K2TVpxouuGDEjpazsRnc64T",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "Hc5RswchDLdH5jpVPoJxgJN3wnzJNJ1P1PM49y4zqqwd",
+       "source": "read now",
+       "first_minute_buyers": 66,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 54,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "Hfabp3mY31b1KvRv9iNVTcZkNSEeyq9e8ZRrCAftJdge",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 2,
+     "tokens": [
+      {
+       "token": "38ixTT4vf84eQCSzTg4eiJvyswk5m3kQXNt7Ugo79drK",
+       "source": "read now",
+       "first_minute_buyers": 92,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 78,
+       "buyer_read_errors": 0
+      },
+      {
+       "token": "6aQbxV7DNxvfmPqg9XkBqCdwzTzAJuXspsaEqiHKVBYm",
+       "source": "read now",
+       "first_minute_buyers": 76,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 65,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "JvbTqiX3afUndnc2ibWtaKDLLZPr9mXfiGshekRiUma",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "AMfDCivNkcmn6EV8viKKrv5p8Quxe8hGRc9bkuJRx5xi",
+       "source": "read now",
+       "first_minute_buyers": 89,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 76,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "L1TvRDpamrCNEnhLrJhXZfuq3zDgSVziVZ1KoynoqEx",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 1,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "A215Msmp8BYCWzcPmyVKG5xEdJ4QaTYPbCP2uRfwhz94",
+       "source": "read now",
+       "first_minute_buyers": 116,
+       "buyers_first_sol_from_creator": 0,
+       "buyers_any_sol_from_creator": 0,
+       "buyers_regulars_of_group": 102,
+       "buyer_read_errors": 0
+      }
+     ]
+    }
+   ]
+  },
+  "17": {
+   "traced_regulars": 440,
+   "creators_of_group": 262,
+   "tokens_in_group": 409,
+   "creators_that_sent_sol_to_traced_regulars": []
+  },
+  "22": {
+   "traced_regulars": 421,
+   "creators_of_group": 293,
+   "tokens_in_group": 297,
+   "creators_that_sent_sol_to_traced_regulars": [
+    {
+     "creator": "9NHxG8tPD4PeFNMiv6oKkcXj6eDK4oFLfnjJoVd9j9L8",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 102,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "MZGMQoqgkYDWUTdkj8DtDPMsXv8vpVQJ8ZcYqXN3tzk",
+       "source": "saved read",
+       "first_minute_buyers": 80,
+       "buyers_first_sol_from_creator": 1,
+       "buyers_any_sol_from_creator": 64,
+       "buyers_regulars_of_group": 66,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "B3YkAyARoA2bqpgGMMBBFZMa26Rvfi6k1yAdFnZrxpWR",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 102,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "HPzZ1FBQASDE9PqYCxiJzrQBJLCgoNMdKVQg3PRNUTe3",
+       "source": "saved read",
+       "first_minute_buyers": 67,
+       "buyers_first_sol_from_creator": 1,
+       "buyers_any_sol_from_creator": 57,
+       "buyers_regulars_of_group": 59,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "cYCWX7gPVhKWC6cCHEb5L96o5PPkybXT9j3gsg7xtMK",
+     "regulars_first_sol": 102,
+     "regulars_any_sol": 102,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "Bpm6AcYAhca2pGHH3tKAjispSy7Pa3p4rqVpFsKj5rz",
+       "source": "read now",
+       "first_minute_buyers": 72,
+       "buyers_first_sol_from_creator": 61,
+       "buyers_any_sol_from_creator": 61,
+       "buyers_regulars_of_group": 64,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "5PSxsAXdLYiPKCMA9jqYi6ghWrxuQrLnYxGUk2BYBZKf",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 92,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "A8MVCu2g7ws9WLrTbsmmUXaFtKSLyLnzDv2fdMw8hbu8",
+       "source": "read now",
+       "first_minute_buyers": 67,
+       "buyers_first_sol_from_creator": 1,
+       "buyers_any_sol_from_creator": 49,
+       "buyers_regulars_of_group": 59,
+       "buyer_read_errors": 0
+      }
+     ]
+    },
+    {
+     "creator": "H9R7XyNzQ53WEaM4NQddtiERcq8qZp5sWBEt4z3qnC6F",
+     "regulars_first_sol": 0,
+     "regulars_any_sol": 17,
+     "tokens_created_in_group": 1,
+     "tokens": [
+      {
+       "token": "6o5mHJ6VSihXFpPyFQdUYzf4KSUw4saYcjArn8PFq653",
+       "source": "read now",
+       "first_minute_buyers": 64,
+       "buyers_first_sol_from_creator": 1,
+       "buyers_any_sol_from_creator": 8,
+       "buyers_regulars_of_group": 56,
+       "buyer_read_errors": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rpc_calls_ledger": 2707
+}

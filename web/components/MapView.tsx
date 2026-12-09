@@ -41,6 +41,8 @@ type Props = {
   width: number;
   onViewChange: (vs: { target: number[]; zoom: number }) => void;
   onPick: (index: number | null, screenX?: number) => void;
+  /** a group or sub-group label was clicked: select it and fly to it */
+  onPickGroup?: (kind: "core" | "sub", id: number) => void;
 };
 
 type C4 = [number, number, number, number];
@@ -263,6 +265,7 @@ export default function MapView(p: Props) {
       out.push(
         new TextLayer<GroupRow>({
           id: "sub-labels",
+          pickable: true,
           data: subLabels.slice(0, labelCount(zoomQ, p.fitZoom + 1, subLabels.length, 20)),
           getPosition: below,
           getText: (d: GroupRow) => groupName(d, "sub"),
@@ -287,6 +290,7 @@ export default function MapView(p: Props) {
       out.push(
         new TextLayer<GroupRow>({
           id: "core-labels",
+          pickable: true,
           data: coreLabels.slice(0, labelCount(zoomQ, p.fitZoom, coreLabels.length, 24)),
           getPosition: above,
           getText: (d: GroupRow) => coreLabel(d, p.mode),
@@ -320,6 +324,7 @@ export default function MapView(p: Props) {
       out.push(
         new TextLayer<GroupRow>({
           id: "selected-label",
+          pickable: true,
           data: [p.highlightGroup],
           getPosition: (d: GroupRow) => [d.cx, d.cy],
           getText: (d: GroupRow) => groupName(d, ds.subById.get(d.id) === d ? "sub" : "core"),
@@ -359,12 +364,19 @@ export default function MapView(p: Props) {
     setHover(info.layer?.id === "points" && info.index >= 0 ? { i: info.index, x: info.x, y: info.y } : null);
   }, []);
 
-  const { onPick, onViewChange } = p;
+  const { onPick, onPickGroup, onViewChange } = p;
   const onClick = useCallback(
     (info: PickingInfo) => {
-      onPick(info.layer?.id === "points" && info.index >= 0 ? info.index : null, info.x);
+      const lid = info.layer?.id;
+      if ((lid === "core-labels" || lid === "sub-labels" || lid === "selected-label") && info.object && onPickGroup) {
+        const g = info.object as GroupRow;
+        const sub = lid === "sub-labels" || (lid === "selected-label" && ds.subById.get(g.id) === g);
+        onPickGroup(sub ? "sub" : "core", g.id);
+        return;
+      }
+      onPick(lid === "points" && info.index >= 0 ? info.index : null, info.x);
     },
-    [onPick],
+    [onPick, onPickGroup, ds],
   );
 
   const onViewStateChange = useCallback(

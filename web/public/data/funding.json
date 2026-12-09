@@ -1,0 +1,105 @@
+{
+ "source": "analysis/n19c_report.py from data/derived/funding.json and funding2.json; report research/funding2.md",
+ "first_transactions": 25,
+ "groups": {
+  "3": {
+   "traced": 50,
+   "with_funder": 49,
+   "distinct_funders": 42,
+   "top3_share": 0.2041,
+   "top_funder_regulars": 8,
+   "concentrated": false,
+   "creator_any": 0,
+   "creator_first": null,
+   "exchange_or_service_funded": null
+  },
+  "5": {
+   "traced": 50,
+   "with_funder": 50,
+   "distinct_funders": 39,
+   "top3_share": 0.28,
+   "top_funder_regulars": 10,
+   "concentrated": false,
+   "creator_any": 0,
+   "creator_first": null,
+   "exchange_or_service_funded": null
+  },
+  "9": {
+   "traced": 50,
+   "with_funder": 50,
+   "distinct_funders": 50,
+   "top3_share": 0.06,
+   "top_funder_regulars": 1,
+   "concentrated": false,
+   "creator_any": 0,
+   "creator_first": null,
+   "exchange_or_service_funded": null
+  },
+  "15": {
+   "traced": 50,
+   "with_funder": 50,
+   "distinct_funders": 46,
+   "top3_share": 0.14,
+   "top_funder_regulars": 4,
+   "concentrated": false,
+   "creator_any": 0,
+   "creator_first": null,
+   "exchange_or_service_funded": null
+  },
+  "16": {
+   "traced": 400,
+   "with_funder": 400,
+   "distinct_funders": 32,
+   "top3_share": 0.9075,
+   "top_funder_regulars": 346,
+   "concentrated": true,
+   "creator_any": 4,
+   "creator_first": 3,
+   "exchange_or_service_funded": 0
+  },
+  "17": {
+   "traced": 400,
+   "with_funder": 400,
+   "distinct_funders": 28,
+   "top3_share": 0.935,
+   "top_funder_regulars": 357,
+   "concentrated": true,
+   "creator_any": 0,
+   "creator_first": 0,
+   "exchange_or_service_funded": 0
+  },
+  "22": {
+   "traced": 400,
+   "with_funder": 396,
+   "distinct_funders": 31,
+   "top3_share": 0.7475,
+   "top_funder_regulars": 101,
+   "concentrated": true,
+   "creator_any": 194,
+   "creator_first": 98,
+   "exchange_or_service_funded": 0
+  },
+  "39": {
+   "traced": 50,
+   "with_funder": 50,
+   "distinct_funders": 50,
+   "top3_share": 0.06,
+   "top_funder_regulars": 1,
+   "concentrated": false,
+   "creator_any": 0,
+   "creator_first": null,
+   "exchange_or_service_funded": null
+  },
+  "56": {
+   "traced": 50,
+   "with_funder": 50,
+   "distinct_funders": 50,
+   "top3_share": 0.06,
+   "top_funder_regulars": 1,
+   "concentrated": false,
+   "creator_any": 0,
+   "creator_first": null,
+   "exchange_or_service_funded": null
+  }
+ }
+}
