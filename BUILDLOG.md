@@ -352,3 +352,13 @@ Worth keeping for the write-up: a silent block: no build log and status UNKNOWN 
   paper, 5.3:1 on a sheet; graphite 3.3:1 on the strip ground, marks only).
 - The documenter found 4 defects; all fixed in source, then the document updated over the changed surface.
 - Final: npm run verify PASS, tsc and eslint clean, share images regenerated. Nothing pushed or deployed.
+
+## 2026-12-09 — Deployed: reframe round and redesign
+
+- Owner asked to deploy. Pushed 20 commits to GitHub (kotebibo/cutouts, main 1165c33..e31f613) after a key scan of the
+  183 changed text files (0 with a secret).
+- Rebuilt with SITE_URL=https://cutouts-henna.vercel.app, regenerated share images, npm run verify PASS, copied web/out
+  to tmp/cutouts and deployed with GIT_CEILING_DIRECTORIES (Vercel team mercato2): deployment cutouts-rh4mxd2dd,
+  READY, production. Live checks: landing, /core/, /core/3/, /data/, /methods/, /lookup/, hero data, default share
+  image and the groups CSV all answer 200; the live landing renders the new design.
+- The hosted live lookup is not part of this deploy (static site; no keys set).
