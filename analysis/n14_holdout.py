@@ -112,6 +112,9 @@ def main():
                              "sub_cent": float(np.mean([u < 0.01 for u in usd])) if usd else 0.0})
             out[name] = summary(rows)
             out[name + "_rows"] = rows
+        core_of = dict(zip(tok["token_address"], tok["stable_core_id"]))
+        ra = [r for r in out["A_rows"] if r.get("best_pool_in_lists") is not None]
+        out["A"]["same_core_as_pool"] = sum(1 for r in ra if core_of.get(r["token"]) == r["best_pool_in_lists"])
         out["rpc_ledger_lookup"] = LK.read_ledger(LK.RPC_LEDGER).get("calls")
         C.save_json("holdout.json", out)
         print(json.dumps({k: v for k, v in out.items() if not k.endswith("_rows")}, indent=1))

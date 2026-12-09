@@ -59,9 +59,9 @@ def main():
       f"{n(n2['confirmed_pooled_buys'])}, median {usd(n2['confirmed_pooled_median_buy_usd'])}.")
     w("")
     rd = lc[lc["tokens_read"] > 0].sort_values(["tokens", "core_id"], ascending=[False, True])
-    L += table(["core", "tokens", "read from chain", "skipped (over 2,000 txs)", "median first-minute buyers", "median first-minute buy",
+    L += table(["core", "tokens", "read from chain", "skipped (over 2,000 txs)", "first-minute buys", "median first-minute buyers", "median first-minute buy",
                 "share of buys under $1", "sub-cent buys", "first-minute buyers", "seen on 2+ read tokens", "share", "linking wallets", "pool wallets", "pool wallets seen at launch", "launches the pool was seen on", "badge"],
-               [[n(r.core_id), n(r.tokens), n(r.tokens_read), n(r.skipped_over_2000), f(r.median_first_minute_buyers),
+               [[n(r.core_id), n(r.tokens), n(r.tokens_read), n(r.skipped_over_2000), n(r.buys), f(r.median_first_minute_buyers),
                  usd(r.median_buy_usd), pc(r.share_buys_under_1usd), pc(r.share_sub_cent_buys), n(r.first_minute_buyers), n(r.buyers_recurring),
                  pc(r.share_buyers_recurring), n(r.linking_wallets), n(r.pool_wallets) if r.pool_wallets == r.pool_wallets else "", n(r.pool_wallets_seen_at_launch) if r.pool_wallets == r.pool_wallets else "", n(r.pool_launches_seen) if r.pool_wallets == r.pool_wallets else "", r.launch_badge] for r in rd.itertuples()])
     w("")
@@ -176,13 +176,18 @@ def main():
     if hp.exists():
         h = json.loads(hp.read_text(encoding="utf-8"))
         A, B = h["A"], h["B"]
-        w("## Held-out check of the wallet pools")
+        w("## Out-of-sample check of the wallet pools (tokens not read before, same cores)")
         w("")
         w(f"Tokens not read from the chain before. A: tokens whose saved top-trader and top-holder lists hold "
           f"{h['rule']['group_A_min_pool_wallets_in_top_lists']} or more wallets of one pool (seeded random {n(A['tokens'])} "
           f"of {n(h['candidates_A'])}). B: tokens whose lists hold no pool wallet, each the nearest in creation time to an A "
           f"token. First minutes read live from the chain with the token check's reader (analysis/n14_holdout.py).")
         w("")
+        if A.get("same_core_as_pool") is not None:
+            w(f"Group A tokens that belong to the core whose pool they matched: {n(A['same_core_as_pool'])} of {n(A['tokens'])}. "
+              f"Their own wallet lists helped define that pool, so this shows that pool wallets in a token's top lists go with "
+              f"pool wallets in its first minute, not that the pools predict tokens from other groups.")
+            w("")
 
         def g(x, k, fmt):
             v = x.get(k)

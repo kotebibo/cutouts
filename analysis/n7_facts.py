@@ -191,6 +191,7 @@ FACTS = {
     "bots_match_amounts": (lambda: B("matched", "fixed_tiny_amounts"), matched, "research/launchmap.md", r"fixed tiny amounts"),
     "bots_match_fresh": (lambda: B("matched", "fresh_wallets"), matched, "research/launchmap.md", r"fresh wallets"),
     "bots_match_sells": (lambda: B("matched", "never_selling"), matched, "research/launchmap.md", r"never selling"),
+    "holdout_A_same_core": (lambda: J("holdout.json")["A"]["same_core_as_pool"], fint, "research/launchmap.md", r"belong to the core whose pool they matched"),
     "holdout_read_A": (lambda: J("holdout.json")["A"]["read"], fint, "research/launchmap.md", r"^\| tokens read \|"),
     "holdout_read_B": (lambda: J("holdout.json")["B"]["read"], fint, "research/launchmap.md", r"^\| tokens read \|"),
     "holdout_A_buyers": (lambda: J("holdout.json")["A"]["median_buyers"], lambda x: f"{x:,.1f}", "research/launchmap.md", r"median first-minute buyers \|"),

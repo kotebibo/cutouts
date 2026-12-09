@@ -14,7 +14,8 @@
   "median_pool_share_of_buyers": 0.8468468468468469,
   "median_share_buys_under_1usd": 0.9306930693069307,
   "median_share_sub_cent": 0.04954954954954955,
-  "not_read": {}
+  "not_read": {},
+  "same_core_as_pool": 97
  },
  "A_rows": [
   {
@@ -2016,5 +2017,5 @@
    "sub_cent": 0.0
   }
  ],
- "rpc_ledger_lookup": 1180
+ "rpc_ledger_lookup": 1185
 }

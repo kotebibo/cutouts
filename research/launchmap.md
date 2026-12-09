@@ -12,47 +12,47 @@ Badge rule: "launch pattern confirmed" when at least 25% of a core's first-minut
 
 Confirmed cores: 3, 5, 9, 15, 16, 17, 22, 39, 56. Their first-minute buys pooled: 31,477, median $0.064.
 
-| core | tokens | read from chain | skipped (over 2,000 txs) | median first-minute buyers | median first-minute buy | share of buys under $1 | sub-cent buys | first-minute buyers | seen on 2+ read tokens | share | linking wallets | pool wallets | pool wallets seen at launch | launches the pool was seen on | badge |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 21,770 | 120 | 293 | 8.0 | $30.60 | 10.9% | 2.0% | 1,789 | 156 | 8.7% | 131,082 |  |  |  | not confirmed |
-| 3 | 1,689 | 30 | 0 | 118.5 | $0.055 | 94.7% | 5.6% | 1,452 | 1,077 | 74.2% | 2,043 | 2,043 | 1,327 | 30 | confirmed |
-| 4 | 1,646 | 30 | 15 | 8.0 | $3.48 | 28.1% | 1.7% | 233 | 25 | 10.7% | 3,736 |  |  |  | not confirmed |
-| 5 | 1,505 | 30 | 2 | 128.0 | $0.081 | 94.7% | 4.9% | 1,334 | 852 | 63.9% | 1,956 | 1,956 | 1,201 | 30 | confirmed |
-| 6 | 1,095 | 30 | 31 | 59.0 | $0.044 | 70.4% | 10.1% | 1,394 | 226 | 16.2% | 6,668 |  |  |  | not confirmed |
-| 7 | 723 | 30 | 20 | 13.5 | $7.89 | 21.8% | 0.2% | 617 | 50 | 8.1% | 4,486 |  |  |  | not confirmed |
-| 8 | 700 | 30 | 0 | 53.0 | $173.60 | 14.4% | 8.8% | 577 | 322 | 55.8% | 757 |  |  |  | not confirmed |
-| 9 | 521 | 30 | 61 | 158.0 | $0.049 | 56.1% | 2.3% | 1,871 | 891 | 47.6% | 836 | 836 | 602 | 30 | confirmed |
-| 10 | 505 | 30 | 17 | 7.5 | $1.00 | 50.6% | 6.8% | 205 | 34 | 16.6% | 1,383 |  |  |  | not confirmed |
-| 11 | 495 | 30 | 37 | 147.5 | $5.00 | 47.5% | 2.5% | 1,531 | 648 | 42.3% | 918 |  |  |  | not confirmed |
-| 12 | 493 | 30 | 51 | 0.0 | n/a | nan% | nan% | 0 | 0 | nan% | 333 |  |  |  | not confirmed |
-| 13 | 489 | 30 | 52 | 100.5 | $8.68 | 13.8% | 1.8% | 410 | 235 | 57.3% | 271 |  |  |  | not confirmed |
-| 14 | 487 | 30 | 72 | 84.0 | $7.86 | 16.2% | 1.8% | 431 | 230 | 53.4% | 246 |  |  |  | not confirmed |
-| 15 | 476 | 30 | 47 | 153.0 | $0.049 | 56.4% | 2.3% | 1,787 | 896 | 50.1% | 850 | 850 | 560 | 30 | confirmed |
-| 16 | 417 | 30 | 75 | 107.0 | $0.0055 | 65.4% | 55.6% | 1,710 | 812 | 47.5% | 1,955 | 1,955 | 1,384 | 30 | confirmed |
-| 17 | 409 | 30 | 73 | 133.0 | $0.0051 | 61.6% | 51.1% | 1,779 | 932 | 52.4% | 1,772 | 1,772 | 1,334 | 30 | confirmed |
-| 18 | 375 | 30 | 118 | 37.0 | $0.0046 | 75.2% | 56.7% | 1,194 | 172 | 14.4% | 1,781 |  |  |  | not confirmed |
-| 19 | 371 | 30 | 162 | 56.0 | $21.14 | 8.3% | 2.1% | 1,756 | 378 | 21.5% | 3,276 |  |  |  | not confirmed |
-| 20 | 363 | 30 | 6 | 29.5 | $1.72 | 41.0% | 6.1% | 893 | 148 | 16.6% | 978 |  |  |  | not confirmed |
-| 21 | 356 | 30 | 37 | 85.5 | $2.52 | 29.1% | 1.4% | 378 | 169 | 44.7% | 152 |  |  |  | not confirmed |
-| 22 | 297 | 30 | 88 | 71.5 | $0.45 | 97.5% | 19.3% | 821 | 534 | 65.0% | 827 | 827 | 699 | 29 | confirmed |
-| 23 | 291 | 10 | 33 | 39.0 | $0.021 | 72.8% | 35.0% | 555 | 87 | 15.7% | 756 |  |  |  | not confirmed |
-| 27 | 227 | 3 | 4 | 95.0 | $0.76 | 64.7% | 3.4% | 180 | 32 | 17.8% | 338 |  |  |  | not confirmed |
-| 35 | 190 | 3 | 4 | 70.0 | $18.25 | 26.2% | 0.0% | 144 | 45 | 31.2% | 302 |  |  |  | not confirmed |
-| 39 | 169 | 3 | 8 | 91.0 | $0.57 | 74.5% | 7.2% | 188 | 85 | 45.2% | 218 | 218 | 145 | 3 | confirmed |
-| 40 | 156 | 3 | 2 | 114.0 | $8.31 | 17.0% | 0.0% | 204 | 121 | 59.3% | 260 |  |  |  | not confirmed |
-| 42 | 147 | 3 | 6 | 85.0 | $5.76 | 35.7% | 8.3% | 202 | 52 | 25.7% | 303 |  |  |  | not confirmed |
-| 43 | 145 | 3 | 1 | 135.0 | $8.14 | 20.6% | 1.5% | 238 | 127 | 53.4% | 206 |  |  |  | not confirmed |
-| 48 | 140 | 3 | 1 | 84.0 | $1.83 | 44.2% | 19.7% | 194 | 54 | 27.8% | 227 |  |  |  | not confirmed |
-| 49 | 138 | 3 | 0 | 95.0 | $2.30 | 37.8% | 2.1% | 176 | 31 | 17.6% | 254 |  |  |  | not confirmed |
-| 50 | 135 | 3 | 9 | 97.0 | $3.65 | 21.5% | 0.0% | 165 | 80 | 48.5% | 233 |  |  |  | not confirmed |
-| 51 | 132 | 3 | 2 | 117.0 | $6.78 | 19.1% | 0.0% | 212 | 71 | 33.5% | 224 |  |  |  | not confirmed |
-| 56 | 98 | 3 | 3 | 114.0 | $0.49 | 60.6% | 3.1% | 210 | 72 | 34.3% | 261 | 261 | 176 | 7 | confirmed |
-| 58 | 90 | 2 | 1 | 88.0 | $3.84 | 25.9% | 3.7% | 130 | 46 | 35.4% | 196 |  |  |  | not confirmed |
-| 69 | 64 | 2 | 6 | 9.5 | $1.60 | 15.0% | 0.0% | 19 | 0 | 0.0% | 340 |  |  |  | not confirmed |
-| 72 | 45 | 2 | 1 | 21.0 | $0.50 | 72.3% | 14.9% | 42 | 0 | 0.0% | 224 |  |  |  | not confirmed |
-| 74 | 41 | 2 | 3 | 57.0 | $1.21 | 42.3% | 0.0% | 114 | 0 | 0.0% | 206 |  |  |  | not confirmed |
-| 82 | 23 | 2 | 2 | 5.5 | $35.40 | 18.2% | 0.0% | 11 | 0 | 0.0% | 115 |  |  |  | not confirmed |
-| 83 | 22 | 2 | 0 | 0.0 | n/a | nan% | nan% | 0 | 0 | nan% | 110 |  |  |  | not confirmed |
+| core | tokens | read from chain | skipped (over 2,000 txs) | first-minute buys | median first-minute buyers | median first-minute buy | share of buys under $1 | sub-cent buys | first-minute buyers | seen on 2+ read tokens | share | linking wallets | pool wallets | pool wallets seen at launch | launches the pool was seen on | badge |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 21,770 | 120 | 293 | 2,517 | 8.0 | $30.60 | 10.9% | 2.0% | 1,789 | 156 | 8.7% | 131,082 |  |  |  | not confirmed |
+| 3 | 1,689 | 30 | 0 | 4,256 | 118.5 | $0.055 | 94.7% | 5.6% | 1,452 | 1,077 | 74.2% | 2,043 | 2,043 | 1,327 | 30 | confirmed |
+| 4 | 1,646 | 30 | 15 | 597 | 8.0 | $3.48 | 28.1% | 1.7% | 233 | 25 | 10.7% | 3,736 |  |  |  | not confirmed |
+| 5 | 1,505 | 30 | 2 | 4,834 | 128.0 | $0.081 | 94.7% | 4.9% | 1,334 | 852 | 63.9% | 1,956 | 1,956 | 1,201 | 30 | confirmed |
+| 6 | 1,095 | 30 | 31 | 2,499 | 59.0 | $0.044 | 70.4% | 10.1% | 1,394 | 226 | 16.2% | 6,668 |  |  |  | not confirmed |
+| 7 | 723 | 30 | 20 | 804 | 13.5 | $7.89 | 21.8% | 0.2% | 617 | 50 | 8.1% | 4,486 |  |  |  | not confirmed |
+| 8 | 700 | 30 | 0 | 1,488 | 53.0 | $173.60 | 14.4% | 8.8% | 577 | 322 | 55.8% | 757 |  |  |  | not confirmed |
+| 9 | 521 | 30 | 61 | 4,984 | 158.0 | $0.049 | 56.1% | 2.3% | 1,871 | 891 | 47.6% | 836 | 836 | 602 | 30 | confirmed |
+| 10 | 505 | 30 | 17 | 662 | 7.5 | $1.00 | 50.6% | 6.8% | 205 | 34 | 16.6% | 1,383 |  |  |  | not confirmed |
+| 11 | 495 | 30 | 37 | 4,655 | 147.5 | $5.00 | 47.5% | 2.5% | 1,531 | 648 | 42.3% | 918 |  |  |  | not confirmed |
+| 12 | 493 | 30 | 51 | 0 | 0.0 | n/a | nan% | nan% | 0 | 0 | nan% | 333 |  |  |  | not confirmed |
+| 13 | 489 | 30 | 52 | 3,331 | 100.5 | $8.68 | 13.8% | 1.8% | 410 | 235 | 57.3% | 271 |  |  |  | not confirmed |
+| 14 | 487 | 30 | 72 | 3,010 | 84.0 | $7.86 | 16.2% | 1.8% | 431 | 230 | 53.4% | 246 |  |  |  | not confirmed |
+| 15 | 476 | 30 | 47 | 5,250 | 153.0 | $0.049 | 56.4% | 2.3% | 1,787 | 896 | 50.1% | 850 | 850 | 560 | 30 | confirmed |
+| 16 | 417 | 30 | 75 | 3,981 | 107.0 | $0.0055 | 65.4% | 55.6% | 1,710 | 812 | 47.5% | 1,955 | 1,955 | 1,384 | 30 | confirmed |
+| 17 | 409 | 30 | 73 | 4,979 | 133.0 | $0.0051 | 61.6% | 51.1% | 1,779 | 932 | 52.4% | 1,772 | 1,772 | 1,334 | 30 | confirmed |
+| 18 | 375 | 30 | 118 | 1,651 | 37.0 | $0.0046 | 75.2% | 56.7% | 1,194 | 172 | 14.4% | 1,781 |  |  |  | not confirmed |
+| 19 | 371 | 30 | 162 | 3,485 | 56.0 | $21.14 | 8.3% | 2.1% | 1,756 | 378 | 21.5% | 3,276 |  |  |  | not confirmed |
+| 20 | 363 | 30 | 6 | 1,477 | 29.5 | $1.72 | 41.0% | 6.1% | 893 | 148 | 16.6% | 978 |  |  |  | not confirmed |
+| 21 | 356 | 30 | 37 | 3,810 | 85.5 | $2.52 | 29.1% | 1.4% | 378 | 169 | 44.7% | 152 |  |  |  | not confirmed |
+| 22 | 297 | 30 | 88 | 2,505 | 71.5 | $0.45 | 97.5% | 19.3% | 821 | 534 | 65.0% | 827 | 827 | 699 | 29 | confirmed |
+| 23 | 291 | 10 | 33 | 743 | 39.0 | $0.021 | 72.8% | 35.0% | 555 | 87 | 15.7% | 756 |  |  |  | not confirmed |
+| 27 | 227 | 3 | 4 | 266 | 95.0 | $0.76 | 64.7% | 3.4% | 180 | 32 | 17.8% | 338 |  |  |  | not confirmed |
+| 35 | 190 | 3 | 4 | 229 | 70.0 | $18.25 | 26.2% | 0.0% | 144 | 45 | 31.2% | 302 |  |  |  | not confirmed |
+| 39 | 169 | 3 | 8 | 361 | 91.0 | $0.57 | 74.5% | 7.2% | 188 | 85 | 45.2% | 218 | 218 | 145 | 3 | confirmed |
+| 40 | 156 | 3 | 2 | 405 | 114.0 | $8.31 | 17.0% | 0.0% | 204 | 121 | 59.3% | 260 |  |  |  | not confirmed |
+| 42 | 147 | 3 | 6 | 325 | 85.0 | $5.76 | 35.7% | 8.3% | 202 | 52 | 25.7% | 303 |  |  |  | not confirmed |
+| 43 | 145 | 3 | 1 | 529 | 135.0 | $8.14 | 20.6% | 1.5% | 238 | 127 | 53.4% | 206 |  |  |  | not confirmed |
+| 48 | 140 | 3 | 1 | 319 | 84.0 | $1.83 | 44.2% | 19.7% | 194 | 54 | 27.8% | 227 |  |  |  | not confirmed |
+| 49 | 138 | 3 | 0 | 333 | 95.0 | $2.30 | 37.8% | 2.1% | 176 | 31 | 17.6% | 254 |  |  |  | not confirmed |
+| 50 | 135 | 3 | 9 | 316 | 97.0 | $3.65 | 21.5% | 0.0% | 165 | 80 | 48.5% | 233 |  |  |  | not confirmed |
+| 51 | 132 | 3 | 2 | 387 | 117.0 | $6.78 | 19.1% | 0.0% | 212 | 71 | 33.5% | 224 |  |  |  | not confirmed |
+| 56 | 98 | 3 | 3 | 327 | 114.0 | $0.49 | 60.6% | 3.1% | 210 | 72 | 34.3% | 261 | 261 | 176 | 7 | confirmed |
+| 58 | 90 | 2 | 1 | 301 | 88.0 | $3.84 | 25.9% | 3.7% | 130 | 46 | 35.4% | 196 |  |  |  | not confirmed |
+| 69 | 64 | 2 | 6 | 20 | 9.5 | $1.60 | 15.0% | 0.0% | 19 | 0 | 0.0% | 340 |  |  |  | not confirmed |
+| 72 | 45 | 2 | 1 | 47 | 21.0 | $0.50 | 72.3% | 14.9% | 42 | 0 | 0.0% | 224 |  |  |  | not confirmed |
+| 74 | 41 | 2 | 3 | 123 | 57.0 | $1.21 | 42.3% | 0.0% | 114 | 0 | 0.0% | 206 |  |  |  | not confirmed |
+| 82 | 23 | 2 | 2 | 11 | 5.5 | $35.40 | 18.2% | 0.0% | 11 | 0 | 0.0% | 115 |  |  |  | not confirmed |
+| 83 | 22 | 2 | 0 | 0 | 0.0 | n/a | nan% | nan% | 0 | 0 | nan% | 110 |  |  |  | not confirmed |
 
 Cores not checked (no token read): 97.
 
@@ -122,9 +122,11 @@ Probe: first minute recovered for 44 of 50 pools (88.0%).
 
 Census: pools listed 3,000; read 3,000; first minute recovered 2,682. Launches with 20 or more first-minute buys under one cent: 19 (0.7% of recovered). Of those, with 5 or more first-minute buyers from one known wallet pool: 0 (0.0%).
 
-## Held-out check of the wallet pools
+## Out-of-sample check of the wallet pools (tokens not read before, same cores)
 
 Tokens not read from the chain before. A: tokens whose saved top-trader and top-holder lists hold 5 or more wallets of one pool (seeded random 100 of 5,777). B: tokens whose lists hold no pool wallet, each the nearest in creation time to an A token. First minutes read live from the chain with the token check's reader (analysis/n14_holdout.py).
+
+Group A tokens that belong to the core whose pool they matched: 97 of 100. Their own wallet lists helped define that pool, so this shows that pool wallets in a token's top lists go with pool wallets in its first minute, not that the pools predict tokens from other groups.
 
 |  | A: 5+ pool wallets in top lists | B: no pool wallet in top lists |
 |---|---|---|

@@ -22,8 +22,9 @@ them: researchers, journalists, listing reviewers, and traders doing their own c
 observed for one token, with the evidence one click away.
 
 **What you can do.**
-- Paste a token address. The check returns its first-minute buyers and how many bought under one cent, how many are
-  pool wallets and which pool (with how many launches that pool was seen on), how many of its top traders and holders
+- Paste a token address. The check returns its first-minute buyers, how many of them are pool wallets and which pool
+  (with how many read launches that pool was seen on), the share of its first-minute buys under $1 next to core 1's,
+  how many buys were under one cent, how many of its top traders and holders
   are pool wallets, a name check against CoinGecko's listed coins, liquidity on the SOL, USDC or USDT side next to the
   reported figure, and its last day with $1 or more of trading. A launch timeline shows every first-minute buy, pool
   wallets in colour, next to a typical core 1 launch.
@@ -42,16 +43,19 @@ the 1 Dec daily candle.
 
 **How Solana is used.** CoinGecko's trades cover only the last 24 hours, so launches were read from the chain: every
 transaction of {launch_tokens_read} sampled tokens' mints and pools, the first 60 seconds of each, the creator's first
-sell, and where buyers got their first SOL ({rpc_calls} RPC calls). The live check reads any token's first minute in a
-few calls with an ascending-order RPC method.
+sell, and where buyers got their first SOL ({rpc_calls} RPC calls). With the local server, the live check reads a
+token's first minute in a few calls with an ascending-order RPC method (up to 1,000 successful first-minute
+transactions); the hosted copy answers the dataset's tokens from the 2 Dec snapshot.
 
 **Method and limits.** Tokens are linked when 3 or more of the same wallets appear in both tokens' top-trader or
 top-holder lists, after removing {hubs} hub wallets; cores are groups that stay together in 8 of 10 community-detection
 runs. A core's launch badge reads "launch pattern confirmed" when at least 25% of its first-minute buyers return across
-its read launches and its median first-minute buy is under $1 ({launch_confirmed} cores). A held-out check on tokens
-never read before: tokens whose top lists hold 5 or more pool wallets had a median of {holdout_A_pool_buyers} pool
-wallets among {holdout_A_buyers} first-minute buyers; tokens created at the same time with no pool wallet in their lists
-had {holdout_B_pool_buyers}.{CENSUS_SENTENCE} Limits: the listing returns
+its read launches and its median first-minute buy is under $1 ({launch_confirmed} cores). An out-of-sample check on
+tokens never read before: tokens whose top lists hold 5 or more pool wallets had a median of {holdout_A_pool_buyers}
+pool wallets among {holdout_A_buyers} first-minute buyers; tokens created at the same time with no pool wallet in their
+lists had {holdout_B_pool_buyers}. {holdout_A_same_core} of the 100 tokens in the first group belong to the core whose
+pool they matched, so this shows that pool wallets in top lists go with pool wallets at launch, not that the pools
+predict other groups' tokens.{CENSUS_SENTENCE} Limits: the listing returns
 only pools that traded recently, so long-dead tokens are missing; wallet lists are top lists at the pull, not every
 wallet; launches were read only for tokens with 2,000 or fewer transactions. An out-of-time test found that belonging
 to a group does not predict how a token ends: {oot_matched_share_round} of newer tokens matched an older group and
@@ -64,12 +68,12 @@ VIDEO = """# 3-minute video script
 
 | time | on screen | voice |
 |---|---|---|
-| 0:00-0:15 | Landing page: the check box with three example tokens | "A token shows a thousand buyers in its first minute. Cutouts checks who they were, for any Solana token." |
-| 0:15-0:50 | Click the first example: the result card fills in; the launch timeline with pool wallets in colour; core 1's typical launch beside it | "First minute: who bought, how many under one cent, and how many are pool wallets: wallets seen across many launches of the same group. Here is a typical launch from the general crowd for comparison." |
+| 0:00-0:15 | Landing page: the check box with three example tokens | "A token shows hundreds of buyers in its first minute. Cutouts checks who they were: for the {dataset_tokens} tokens on the map here, and for any Solana token with the local server." |
+| 0:15-0:50 | Click the first example: the result card fills in; the launch timeline with pool wallets in colour; core 1's typical launch beside it | "First minute: who bought, how many are pool wallets, wallets seen together across launches of the same group, and how many buys were under a dollar. Here is a typical launch from the general crowd for comparison." |
 | 0:50-1:10 | Same card: top traders and holders line, name check, sellable liquidity next to the reported figure, last $1 day | "The same pool wallets in its top lists, whether its name belongs to a different listed coin, how much liquidity sits on the SOL side, and when it last traded for a dollar or more." |
-| 1:10-1:40 | Click the pool link: the map zooms to the core; the panel shows the badge and the numbers behind it, core 1's numbers beside them | "This is the evidence: {dataset_tokens} tokens, placed by shared wallets. This core's first-minute buyers return launch after launch with sub-cent buys, so it carries the badge." |
+| 1:10-1:40 | Click the pool link: the map zooms to the core; the panel shows the badge and the numbers behind it, core 1's numbers beside them | "This is the evidence: {dataset_tokens} tokens, placed by shared wallets. In this core at least a quarter of the first-minute buyers return on two or more read launches and the median first-minute buy is under a dollar, so it carries the badge." |
 | 1:40-2:05 | Colour by family; zoom out over the islands; open the downloadable pools file | "{families} families of cores. The pools are a download, with a data dictionary." |
-| 2:05-2:35 | Methods page: the bot check and the 84% sentence | "Does it match holder and buy bots? Here is what matched and what did not. And belonging to a group does not predict how a token ends: {oot_matched_share_round} of newer tokens matched an older group and did not end worse." |
+| 2:05-2:35 | Methods page: the bot check and the 84% sentence | "Does it match holder and buy bots? Here is what matched and what did not. And belonging to a group does not predict how a token ends: {oot_matched_share_round} of newer tokens matched an older group and did not end worse, though among tokens with similar wallet counts they traded less." |
 | 2:35-3:00 | README: CoinGecko endpoints table, Solana section; "Data provided by CoinGecko" | "Built on CoinGecko's on-chain API and the Solana chain. Past patterns, not a prediction or a recommendation." |
 """
 
@@ -77,8 +81,8 @@ POSTS = """# Four short posts (drafts; nothing posted)
 
 ## 1. First look
 I mapped {dataset_tokens} Solana tokens by the wallets that trade and hold them. Tokens sharing wallets sit together,
-and the map breaks into {cores} islands. Some of them launch the same way every time. Cutouts checks any token
-against them. Data provided by CoinGecko.
+and the map breaks into {cores} islands. In some of them the same wallets keep turning up in the first minute of
+launch after launch. Cutouts checks a token against them. Data provided by CoinGecko.
 
 ## 2. The finding that turned out wrong
 Early on: "{related_pairs_raw} pairs of islands share 5 or more token names." It looked like copycat launches. Then
@@ -87,9 +91,10 @@ often ({related_pairs_shuffled} pairs on average). The list now keeps only the {
 99th percentile; about {related_pairs_chance} would pass by chance.
 
 ## 3. The launch pattern
-In {launch_confirmed} islands, the same wallets buy in the first minute launch after launch, mostly in sub-cent buys:
-median first-minute buy {launch_confirmed_median_buy}, against {core1_median_buy} in the general crowd. Those wallets
-form each island's wallet pool. Held out: on tokens never read before whose top lists hold 5 or more pool wallets,
+In {launch_confirmed} islands, at least a quarter of the first-minute buyers return on two or more read launches,
+and the buys are small: median first-minute buy {launch_confirmed_median_buy}, against {core1_median_buy} in the
+general crowd. Those wallets
+form each island's wallet pool. Out of sample (same islands): on tokens never read before whose top lists hold 5 or more pool wallets,
 the median first minute had {holdout_A_pool_buyers} pool wallets among {holdout_A_buyers} buyers; tokens created at the
 same time without them had {holdout_B_pool_buyers}. The check tells you how many pool wallets a token's first minute holds.
 
@@ -132,7 +137,7 @@ def fill(t, missing):
             return FACTS[k]["text"]
         missing.add(k)
         return f"[missing: {k}]"
-    return re.sub(r"(?<!\{)\{([a-z0-9_]+)\}(?!\})", rep, t).replace("{{", "{").replace("}}", "}")
+    return re.sub(r"(?<!\{)\{([A-Za-z0-9_]+)\}(?!\})", rep, t).replace("{{", "{").replace("}}", "}")
 
 
 def main():

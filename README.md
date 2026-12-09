@@ -8,9 +8,10 @@ Pools with no recent trades drop out of the listing, so long-dead tokens are und
 90 days are over-represented.
 
 Cutouts is a check for bought crowds, with the map as its evidence. Paste a
-token address and the check shows what was observed: how many of its first-minute buyers bought under one cent, how
-many of them and of its top traders and holders belong to a known wallet pool, whether its name belongs to a different
-listed coin, how much liquidity sits on the SOL, USDC or USDT side, and its last day with $1 or more of trading.
+token address and the check shows what was observed: how many of its first-minute buyers, and of its top traders and
+holders, belong to a known wallet pool, and which pool; the share of its first-minute buys under $1 next to a typical
+launch, and how many were under one cent; whether its name belongs to a different listed coin; how much liquidity sits
+on the SOL, USDC or USDT side; and its last day with $1 or more of trading.
 
 The map is the evidence behind the pools. Each dot is a token; tokens sit close together when the same wallets trade or
 hold them, so tokens tied together by the same wallets show up as islands ("cores"). For a sample of tokens, the first
