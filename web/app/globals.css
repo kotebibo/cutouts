@@ -14,7 +14,6 @@
   --record-wash: rgba(194, 48, 28, 0.08);
   --channel: #24518f; /* channel blue: core 1, the comparison channel; links; 7.0:1 on paper */
   --channel-wash: rgba(36, 81, 143, 0.08);
-  --ruling: #4f7a5c; /* ruling green */
 
   --font-sans: var(--font-barlow), "Barlow", system-ui, sans-serif;
   --font-display: var(--font-barlow-sc), "Barlow Semi Condensed", var(--font-sans);
@@ -411,7 +410,7 @@ button.link:hover {
 }
 .cl-row.sel {
   background: var(--record-wash);
-  box-shadow: inset 3px 0 0 var(--record);
+  box-shadow: inset 0 0 0 1px rgba(194, 48, 28, 0.45);
 }
 .cl-label {
   overflow: hidden;
@@ -1540,7 +1539,7 @@ button.link.inline {
 }
 .legend li.on {
   background: var(--record-wash);
-  box-shadow: inset 2px 0 0 var(--record);
+  box-shadow: inset 0 0 0 1px rgba(194, 48, 28, 0.45);
 }
 .seg-modes button {
   white-space: nowrap;

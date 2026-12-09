@@ -25,7 +25,7 @@ function usdEdge(log10: number): string {
 }
 
 function barPath(x: number, yTop: number, w: number, yBase: number) {
-  const r = Math.min(4, w / 2, yBase - yTop);
+  const r = 0; // square tops: the record's sheets and cells have no rounded corners
   return `M${x},${yBase}L${x},${yTop + r}Q${x},${yTop} ${x + r},${yTop}L${x + w - r},${yTop}Q${x + w},${yTop} ${x + w},${yTop + r}L${x + w},${yBase}Z`;
 }
 

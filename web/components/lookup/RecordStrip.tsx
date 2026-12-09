@@ -11,13 +11,17 @@ import { tokenRecord, type TokenRecord } from "./static";
 import { Money, intText } from "./fmt";
 import { decodeEntities } from "@/lib/format";
 import { NAME_CHECK_TOP_COINS } from "@/lib/rules";
+import Icon from "@/components/Icon";
 import s from "./record.module.css";
 
 function Field({ label, children, tone }: { label: string; children: React.ReactNode; tone?: "flag" | "dim" }) {
   return (
     <div className={`${s.field} ${tone === "flag" ? s.flag : tone === "dim" ? s.dim : ""}`}>
       <dt>{label}</dt>
-      <dd>{children}</dd>
+      <dd>
+        {tone === "flag" && <Icon name="flag" className={s.flagIcon} />}
+        {children}
+      </dd>
     </div>
   );
 }

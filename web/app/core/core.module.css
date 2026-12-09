@@ -61,7 +61,7 @@
   display: inline-block;
   padding: 10px 16px 9px;
   background: var(--ink, #1b1f1d);
-  color: var(--paper-sheet, #f7f8f5) !important;
+  color: var(--paper-sheet, #f8f9f6) !important;
   text-decoration: none;
   font-weight: 600;
   border-radius: var(--radius-instrument, 2px);
@@ -76,7 +76,7 @@
   outline-offset: 3px;
 }
 .sheet {
-  background: var(--paper-sheet, #f7f8f5);
+  background: var(--paper-sheet, #f8f9f6);
   border: 1px solid var(--rule-strong, #9fb0a4);
   box-shadow: var(--shadow-sheet, none);
   padding: var(--s-5, 24px) var(--s-5, 24px) var(--s-6, 32px);
@@ -108,7 +108,7 @@
 }
 .figures dt {
   font-size: 13px;
-  color: var(--ink-3, #5f6963);
+  color: var(--ink-3, #5c6660);
 }
 .figures dd {
   margin: 4px 0 0;
@@ -123,7 +123,7 @@
   font-size: 13px;
   line-height: 1.45;
   letter-spacing: 0;
-  color: var(--ink-3, #5f6963);
+  color: var(--ink-3, #5c6660);
 }
 .coverage {
   margin: 0 0 var(--s-4, 16px);
@@ -134,7 +134,7 @@
   padding-top: var(--s-4, 16px);
   border-top: 1px solid var(--rule-strong, #9fb0a4);
   font-size: 13px;
-  color: var(--ink-3, #5f6963);
+  color: var(--ink-3, #5c6660);
 }
 .foot a {
   color: var(--channel, #24518f);
@@ -142,7 +142,7 @@
 .tableWrap {
   overflow-x: auto;
   border: 1px solid var(--rule-strong, #9fb0a4);
-  background: var(--paper-sheet, #f7f8f5);
+  background: var(--paper-sheet, #f8f9f6);
   box-shadow: var(--shadow-sheet, none);
 }
 .table {
@@ -168,11 +168,11 @@
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-3, #5f6963);
+  color: var(--ink-3, #5c6660);
   border-bottom: 1.5px solid var(--ink, #1b1f1d);
   position: sticky;
   top: 0;
-  background: var(--paper-sheet, #f7f8f5);
+  background: var(--paper-sheet, #f8f9f6);
 }
 .table th[scope="row"],
 .table th:first-child {
@@ -185,7 +185,7 @@
   font-weight: 600;
 }
 .table tbody tr:hover {
-  background: var(--paper-band, #e3e8e2);
+  background: var(--paper-band, #e4e9e3);
 }
 .confirmed th[scope="row"] a {
   color: var(--record, #c2301c);

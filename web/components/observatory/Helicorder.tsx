@@ -136,7 +136,7 @@ export default function Helicorder() {
     }
   };
 
-  const label = `Helicorder sheet: the first ${LAUNCH_WINDOW_S} seconds of ${fact("regular_top_launches")} launches in which one regular bought, read from the Solana chain; ${fact("hero_buys")} first-minute buys, ${fact("hero_regular_share")} of them by regulars (red).`;
+  const label = `Sheet of first minutes: the first ${LAUNCH_WINDOW_S} seconds of ${fact("regular_top_launches")} launches in which one regular bought, read from the Solana chain; ${fact("hero_buys")} first-minute buys, ${fact("hero_regular_share")} of them by regulars (red).`;
   const ar = active !== null && sheet ? sheet.rows[active] : null;
 
   return (
