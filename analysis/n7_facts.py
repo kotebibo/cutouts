@@ -113,6 +113,13 @@ def _core_liq(c):
     return t[t["stable_core_id"] == c]
 
 
+def _regular_top():
+    lb = pd.read_parquet(D / "launch_buys.parquet")
+    pw = set(pd.read_parquet(D / "wallet_pools.parquet")["wallet"])
+    per = lb.groupby("wallet").agg(launches=("token", "nunique"), med=("usd", "median"))
+    return per[per.index.isin(pw)].sort_values(["launches", "med"], ascending=[False, True]).iloc[0]
+
+
 def oot():
     if "o" not in _c:
         _c["o"] = pd.read_parquet(D / "oot" / "test_tokens.parquet")
@@ -205,6 +212,8 @@ FACTS = {
     "core12_reported_reserve": (lambda: float(_core_liq(12)["reserve_usd"].median()), fusd, "research/launchmap.md", r"^\| 12 \|"),
     "core12_sellable": (lambda: float(_core_liq(12)["quote_liquidity_usd"].fillna(0).median()), fusd, "research/launchmap.md", r"^\| 12 \|"),
     "core12_sellable_under_100": (lambda: float((_core_liq(12)["quote_liquidity_usd"].fillna(0) < 100).mean()), fpct, "research/launchmap.md", r"^\| 12 \|"),
+    "regular_top_launches": (lambda: int(_regular_top()["launches"]), fint, "research/launchmap.md", r"^Regulars"),
+    "regular_top_median_buy": (lambda: float(_regular_top()["med"]), fusd, "research/launchmap.md", r"^Regulars"),
     "launch_cores_read": (lambda: int((launch()["tokens_read"] > 0).sum()), fint, "research/launchmap.md", r"Cores with tokens read"),
     "launch_tokens_read": (lambda: int(launch()["tokens_read"].sum()), fint, "research/launchmap.md", r"Tokens read"),
     "launch_skipped": (lambda: int(launch()["skipped_over_2000"].fillna(0).sum()), fint, "research/launchmap.md", r"skipped"),

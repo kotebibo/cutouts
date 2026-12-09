@@ -15,11 +15,11 @@ often (1,513.9 pairs on average). The list now keeps only the 251 pairs above th
 In 9 islands, at least a quarter of the first-minute buyers return on two or more read launches,
 and the buys are small: median first-minute buy $0.064, against $30.60 in the
 general crowd. Those wallets
-form each island's wallet pool. Out of sample (same islands): on tokens never read before whose top lists hold 5 or more pool wallets,
-the median first minute had 103.0 pool wallets among 124.0 buyers; tokens created at the
-same time without them had 0.0. The check tells you how many pool wallets a token's first minute holds.
+form each island's regulars. Out of sample (same islands): on tokens never read before whose top lists hold 5 or more regulars,
+the median first minute had 103.0 regulars among 124.0 buyers; tokens created at the
+same time without them had 0.0. The check tells you how many regulars a token's first minute holds.
 
 ## 4. Submission day
-Cutouts is in for CoinGecko's Long Tail hackathon: see which wallets bought in a token's first minute, and where else
-they have shown up, on a map of 50,000 Solana tokens. Paste a token, see what was observed. Past patterns, not a prediction or a
+Cutouts is in for CoinGecko's Long Tail hackathon: see who bought a token's first minute, and where they have shown
+up before, on a map of 50,000 Solana tokens. Paste a token, see what was observed. Past patterns, not a prediction or a
 recommendation.

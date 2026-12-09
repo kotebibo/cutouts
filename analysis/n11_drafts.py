@@ -14,7 +14,8 @@ OUT = ROOT / "docs" / "drafts"
 
 SUBMISSION = """# Submission draft: Cutouts
 
-**One sentence.** See which wallets bought in a token's first minute, and where else they have shown up: Cutouts reads
+**One sentence.** The first-minute crowd is the same crowd: one wallet bought {regular_top_median_buy} in the first minute of
+{regular_top_launches} launches. See who bought a token's first minute, and where they have shown up before: Cutouts reads
 a Solana token's first minute and places its buyers on a map of {dataset_tokens} tokens linked by shared wallets.
 
 **Who it is for.** Anyone looking at a new Solana token's holder and buy counts and wanting to know what stands behind
@@ -22,16 +23,16 @@ them: researchers, journalists, listing reviewers, and traders doing their own c
 observed for one token, with the evidence one click away.
 
 **What you can do.**
-- Paste a token address. The check returns its first-minute buyers, how many of them are pool wallets and which pool
+- Paste a token address. The check returns its first-minute buyers, how many of them are regulars and which pool
   (with how many read launches that pool was seen on), the share of its first-minute buys under $1 next to core 1's,
   how many buys were under one cent, how many of its top traders and holders
-  are pool wallets, a name check against CoinGecko's listed coins, liquidity on the SOL, USDC or USDT side next to the
+  are regulars, a name check against CoinGecko's listed coins, liquidity on the SOL, USDC or USDT side next to the
   reported figure, and its last day with $1 or more of trading. A launch timeline shows every first-minute buy, pool
   wallets in colour, next to a typical core 1 launch.
 - Open the map: {cores} cores (groups of tokens tied together by the same wallets) over {dataset_tokens} tokens. Each
   core shows its launch badge ("launch pattern confirmed", "not confirmed", "not checked"), the numbers behind it, its
-  wallet pool and its family.
-- Download the wallet pools ({pool_wallets_distinct} distinct wallets) with a data dictionary.
+  regulars and its family.
+- Download the regulars ({pool_wallets_distinct} distinct wallets) with a data dictionary.
 - Read the methods page: how the map, the pools and the badge were made, and what did and did not hold up.
 
 **How CoinGecko is used.** The pool listing (megafilter) gave the sample of {dataset_tokens} Solana pools; top traders
@@ -51,10 +52,10 @@ transactions); the hosted copy answers the dataset's tokens from the 2 Dec snaps
 top-holder lists, after removing {hubs} hub wallets; cores are groups that stay together in 8 of 10 community-detection
 runs. A core's launch badge reads "launch pattern confirmed" when at least 25% of its first-minute buyers return across
 its read launches and its median first-minute buy is under $1 ({launch_confirmed} cores). An out-of-sample check on
-tokens never read before: tokens whose top lists hold 5 or more pool wallets had a median of {holdout_A_pool_buyers}
-pool wallets among {holdout_A_buyers} first-minute buyers; tokens created at the same time with no pool wallet in their
+tokens never read before: tokens whose top lists hold 5 or more regulars had a median of {holdout_A_pool_buyers}
+regulars among {holdout_A_buyers} first-minute buyers; tokens created at the same time with no regular in their
 lists had {holdout_B_pool_buyers}. {holdout_A_same_core} of the 100 tokens in the first group belong to the core whose
-pool they matched, so this shows that pool wallets in top lists go with pool wallets at launch, not that the pools
+pool they matched, so this shows that regulars in top lists go with regulars at launch, not that the pools
 predict other groups' tokens.{CENSUS_SENTENCE} Limits: the listing returns
 only pools that traded recently, so long-dead tokens are missing; wallet lists are top lists at the pull, not every
 wallet; launches were read only for tokens with 2,000 or fewer transactions. An out-of-time test found that belonging
@@ -69,8 +70,8 @@ VIDEO = """# 3-minute video script
 | time | on screen | voice |
 |---|---|---|
 | 0:00-0:15 | Landing page: the check box with three example tokens | "A token shows hundreds of buyers in its first minute. Cutouts checks who they were: for the {dataset_tokens} tokens on the map here, and for any Solana token with the local server." |
-| 0:15-0:50 | Click the first example: the result card fills in; the launch timeline with pool wallets in colour; core 1's typical launch beside it | "First minute: who bought, how many are pool wallets, wallets seen together across launches of the same group, and how many buys were under a dollar. Here is a typical launch from the general crowd for comparison." |
-| 0:50-1:10 | Same card: top traders and holders line, name check, sellable liquidity next to the reported figure, last $1 day | "The same pool wallets in its top lists, whether its name belongs to a different listed coin, how much liquidity sits on the SOL side, and when it last traded for a dollar or more." |
+| 0:15-0:50 | Click the first example: the result card fills in; the launch timeline with regulars in colour; core 1's typical launch beside it | "First minute: who bought, how many are regulars, wallets seen together across launches of the same group, and how many buys were under a dollar. Here is a typical launch from the general crowd for comparison." |
+| 0:50-1:10 | Same card: top traders and holders line, name check, sellable liquidity next to the reported figure, last $1 day | "The same regulars in its top lists, whether its name belongs to a different listed coin, how much liquidity sits on the SOL side, and when it last traded for a dollar or more." |
 | 1:10-1:40 | Click the pool link: the map zooms to the core; the panel shows the badge and the numbers behind it, core 1's numbers beside them | "This is the evidence: {dataset_tokens} tokens, placed by shared wallets. In this core at least a quarter of the first-minute buyers return on two or more read launches and the median first-minute buy is under a dollar, so it carries the badge." |
 | 1:40-2:05 | Colour by family; zoom out over the islands; open the downloadable pools file | "{families} families of cores. The pools are a download, with a data dictionary." |
 | 2:05-2:35 | Methods page: the bot check and the 84% sentence | "Does it match holder and buy bots? Here is what matched and what did not. And belonging to a group does not predict how a token ends: {oot_matched_share_round} of newer tokens matched an older group and did not end worse, though among tokens with similar wallet counts they traded less." |
@@ -94,13 +95,13 @@ often ({related_pairs_shuffled} pairs on average). The list now keeps only the {
 In {launch_confirmed} islands, at least a quarter of the first-minute buyers return on two or more read launches,
 and the buys are small: median first-minute buy {launch_confirmed_median_buy}, against {core1_median_buy} in the
 general crowd. Those wallets
-form each island's wallet pool. Out of sample (same islands): on tokens never read before whose top lists hold 5 or more pool wallets,
-the median first minute had {holdout_A_pool_buyers} pool wallets among {holdout_A_buyers} buyers; tokens created at the
-same time without them had {holdout_B_pool_buyers}. The check tells you how many pool wallets a token's first minute holds.
+form each island's regulars. Out of sample (same islands): on tokens never read before whose top lists hold 5 or more regulars,
+the median first minute had {holdout_A_pool_buyers} regulars among {holdout_A_buyers} buyers; tokens created at the
+same time without them had {holdout_B_pool_buyers}. The check tells you how many regulars a token's first minute holds.
 
 ## 4. Submission day
-Cutouts is in for CoinGecko's Long Tail hackathon: see which wallets bought in a token's first minute, and where else
-they have shown up, on a map of {dataset_tokens} Solana tokens. Paste a token, see what was observed. Past patterns, not a prediction or a
+Cutouts is in for CoinGecko's Long Tail hackathon: see who bought a token's first minute, and where they have shown
+up before, on a map of {dataset_tokens} Solana tokens. Paste a token, see what was observed. Past patterns, not a prediction or a
 recommendation.
 """
 
@@ -125,7 +126,7 @@ def census_sentence():
     if "census_flagged_share" in FACTS:
         return (" A one-day census of new pools: " + FACTS["census_flagged_share"]["text"] + " of launches whose first minute"
                 " could be read had 20 or more first-minute buys under one cent, and " + FACTS["census_overlap_share"]["text"]
-                + " of those had 5 or more first-minute buyers from one known wallet pool.")
+                + " of those had 5 or more first-minute buyers from one known core's regulars.")
     return ""
 
 

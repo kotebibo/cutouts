@@ -91,6 +91,17 @@ def main():
     n2 = json.loads((C.DER / "n2.json").read_text(encoding="utf-8"))
     w("## Wallet pools")
     w("")
+    lb = pd.read_parquet(C.DER / "launch_buys.parquet")
+    pw = set(pd.read_parquet(C.DER / "wallet_pools.parquet")["wallet"])
+    per = lb.groupby("wallet").agg(launches=("token", "nunique"), med=("usd", "median"))
+    reg = per[per.index.isin(pw)].sort_values(["launches", "med"], ascending=[False, True])
+    top = reg.iloc[0]
+    allw = per.sort_values(["launches", "med"], ascending=[False, True]).iloc[0]
+    w(f"Regulars (pool wallets): the regular seen on the most read launches bought in the first minute of "
+      f"{n(top['launches'])} launches, median first-minute buy {usd(float(top['med']))} ({reg.index[0][:4]}...{reg.index[0][-4:]}). "
+      f"Over all first-minute buyers, including hub wallets (not regulars): {n(allw['launches'])} launches, median "
+      f"{usd(float(allw['med']))} ({per.sort_values(['launches', 'med'], ascending=[False, True]).index[0][:4]}...).")
+    w("")
     w(f"Pool wallets (linking wallets of the confirmed cores, one row per wallet and core): {n(n2['pool_wallets_total'])}; "
       f"distinct wallets: {n(n2['pool_wallets_distinct'])}; distinct pool wallets seen buying in the first minute of a token "
       f"read from the chain: {n(n2['pool_wallets_seen_at_launch'])}. File: data/derived/wallet_pools.csv.")

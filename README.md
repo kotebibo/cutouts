@@ -7,9 +7,9 @@ A map of 50,000 Solana pools created 7 to 90 days before 2 Dec 2026 that CoinGec
 Pools with no recent trades drop out of the listing, so long-dead tokens are under-represented and those aged 80 to
 90 days are over-represented.
 
-See which wallets bought in a token's first minute, and where else they have shown up. Paste a Solana
-token address and the check shows what was observed: how many of its first-minute buyers, and of its top traders and
-holders, belong to a known wallet pool, and which pool; the share of its first-minute buys under $1 next to a typical
+**The first-minute crowd is the same crowd.** One wallet bought $0.0047 in the first minute of 67 launches. See who
+bought a token's first minute, and where they have shown up before. Paste a Solana token address and the check shows what was observed: how many of its first-minute buyers, and of its top traders and
+holders, are regulars of a known core, and which core; the share of its first-minute buys under $1 next to a typical
 launch, and how many were under one cent; whether its name belongs to a different listed coin; how much liquidity sits
 on the SOL, USDC or USDT side; and its last day with $1 or more of trading.
 
@@ -18,24 +18,24 @@ hold them, so tokens tied together by the same wallets show up as islands ("core
 minute after launch was read directly from the Solana chain. Where at least 25% of a core's first-minute buyers return
 on 2 or more of its read launches and its median first-minute buy is under $1, the core gets the badge "launch pattern
 confirmed", and its linking wallets form its
-wallet pool (downloadable as `web/public/data/wallet_pools.csv` with a data dictionary).
+regulars (downloadable as `web/public/data/wallet_pools.csv` with a data dictionary).
 
 Built for the CoinGecko "Long Tail" hackathon (Track 01). Data provided by [CoinGecko](https://www.coingecko.com).
 Past patterns, not a prediction or a recommendation.
 
 ## What you can do
 
-- **Check a token** (landing page and `/lookup`): first-minute buyers and sub-cent buys, pool wallets among them and
+- **Check a token** (landing page and `/lookup`): first-minute buyers and sub-cent buys, regulars among them and
   among its top traders and holders, the pool they belong to and how many launches it was seen on, a name check
   against CoinGecko's listed coins, sellable liquidity next to the reported figure, and its last $1+ trading day. A
-  launch timeline shows each first-minute buy, pool wallets in colour, next to a typical core 1 launch. Three example
+  launch timeline shows each first-minute buy, regulars in colour, next to a typical core 1 launch. Three example
   tokens work on any host; other tokens in the dataset are answered from the snapshot; tokens outside it need the
   local server (live chain and CoinGecko reads).
 - **Explore the map**: zoom from all tokens to one core; colour by core, family, activity or age; default view is
   tokens 30 days old or less (toggle "All ages").
 - **Open a core**: its launch findings from the chain (badge "launch pattern confirmed", "not confirmed" or "not
-  checked", with the numbers behind it and core 1's numbers for comparison), its wallet pool, its family, related cores.
-- **Download the wallet pools**: `wallet_pools.csv` and its data dictionary.
+  checked", with the numbers behind it and core 1's numbers for comparison), its regulars, its family, related cores.
+- **Download the regulars**: `wallet_pools.csv` and its data dictionary.
 - **Methods** (`/methods`): how everything was made, in plain words, and whether the pattern matches holder and buy bots.
 
 **CoinGecko access:** the live lookup calls CoinGecko server side (the key never reaches the browser). Analyst access
