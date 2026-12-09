@@ -5,15 +5,27 @@ Four items from the owner, before any UI work, in this order. Numbers only. Deci
 
 ## 1. Framing
 
-One-line description, now the site's description (web/lib/dataset.ts SITE_DESCRIPTION), the landing lede, the page
-metadata, the default share image and the README's opening line:
+Copy (site: landing headline and subline, lookup label; README; drafts):
+- Headline: "The first-minute crowd is the same crowd."
+- Subline: "One wallet bought $0.0047 in the first minute of 67 launches. See who bought a token's first minute, and
+  where they have shown up before."
+- Lookup label: "Has this crowd been here before?"
+- Recurring wallets are called "regulars" in user-facing copy (internal fields and the file wallet_pools.csv keep
+  their names).
+- Site description (metadata, default share image): "See who bought a token's first minute, and where they have shown
+  up before."
 
-> See which wallets bought in a token's first minute, and where else they have shown up.
+Check of the subline figure (research/launchmap.md line 77; facts regular_top_launches, regular_top_median_buy): the
+regular seen on the most read launches bought in the first minute of 67 launches, median first-minute buy $0.0047
+(not $0.004; the subline uses $0.0047). Over all first-minute buyers including hub wallets, which are not regulars, the
+most launches is 356, median $0.0010; that wallet appears on 7,223 tokens in the saved lists, so the map treats it as
+a hub.
 
 Removed: "a check for bought crowds" (README, landing, drafts), "Holder and buy counts can be bought." (methods page),
-"the map is the evidence" (landing, methods, lookup page, README). Searched the site source, README files, drafts and
-share-image code for "bought crowd", "hired", "fake", "can be bought": 0 occurrences left. The methods page keeps the
-bot-check and census sections unchanged.
+"the map is the evidence" (landing, methods, lookup page, README). Search of the site source, README files, drafts and
+share-image code for "bought crowd", "hired", "fake", "can be bought": 0 occurrences. The methods page keeps the
+bot-check and census sections unchanged and adds one paragraph: the groups are defined by shared wallets, so some
+recurrence within a group is built in; the first-minute read came from the chain separately.
 
 ## 2. Accuracy bugs
 
@@ -43,5 +55,19 @@ How each sample was drawn (the same in both periods):
   more than 1,000 successful transactions is counted as "too large" and left out of the shares.
 - Why not CoinGecko's pool listing: it drops pools with no recent trades, and the before-period launches have had 9 to
   19 days to drop out against 1 to 3 days for the after period.
+
+(results filled when the run ends)
+
+## 5. Who funds the pools
+
+Script: analysis/n16_funding.py; output data/derived/funding.json; raw data data/raw/rpc/funding/.
+
+How it was done: for each of the nine confirmed cores, 50 of its regulars at random (seed 16); baseline, 50 random
+first-minute buyers of core 1's read launches. Funder = sender of the wallet's first incoming SOL (a parsed system
+transfer into the wallet, else the account with the largest lamport decrease when the wallet's lamports rose), searched
+in the wallet's first 25 transactions (one ascending-order call per wallet). Known exchange or hub wallet: a hub of the
+map or an address with a CoinGecko label in the saved trader and holder lists. Creators of a core: corrected creators of
+its read tokens plus developer addresses in saved token info. Creator check: a funder that is a creator; a sampled
+wallet, or a funder, whose first 25 transactions include SOL sent by a creator.
 
 (results filled when the run ends)

@@ -98,6 +98,11 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-09 | Fee study sampled on the chain: random one-minute windows, every creation in a drawn minute, cluster bootstrap for 95% ranges | CoinGecko's pool listing by creation hour | The listing drops pools with no recent trades, and the before-period launches had 9 to 19 days to drop out against 1 to 3 days | |
 | 2026-12-09 | Pump.fun creations found through its mint-authority account; the other launchpad's by scanning its program's transactions | One method for both | The mint-authority account appears only in Pump.fun creations; Meteora DBC has no creation-only account, so its creations are found among all its transactions | |
 | 2026-12-09 | Fee study reads every first minute with the token check's reader, with no 2,000-transaction skip | The night read's union history with the skip | The skip would drop more of the older launches, which have had longer to collect transactions | |
+| 2026-12-09 | Subline figure $0.0047 over 67 launches (the regular seen on the most read launches, its median first-minute buy) | The brief's $0.004 | The data gives $0.0047 for that wallet (research/launchmap.md); the brief said to use the real figure | |
+| 2026-12-09 | The subline's wallet is a regular (67 launches), not the wallet seen on the most launches overall (356, median $0.0010) | The overall maximum | The overall maximum is a hub wallet on 7,223 tokens in the saved lists, which the map leaves out; the copy introduces regulars | The owner preferring the overall figure (both are in the report) |
+| 2026-12-09 | "Regulars" in user-facing copy for the pool wallets; internal fields and wallet_pools.csv keep their names | Renaming files and fields | Copy change only; the audit and scripts keep working | |
+| 2026-12-09 | Auto-push hook disabled; commits stay local | Pushing every commit | The owner will push and deploy after reading the report | |
+| 2026-12-09 | Funding: first incoming SOL within the first 25 transactions of each wallet, read with one ascending call; known exchange or hub = map hub or CoinGecko-labelled address; creator links checked in the first 25 transactions of each wallet and funder | Full wallet histories | One call per wallet keeps 1,000 wallets well inside the 60,000-call budget; the limit is stated in the report | |
 
 ## Log
 
