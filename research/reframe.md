@@ -33,7 +33,28 @@ recurrence within a group is built in; the first-minute read came from the chain
 
 ## 3. Make it tryable
 
-(filled when the site agent and the hosted-route agent report)
+### Hosted live lookup (prepared, not deployed; no keys set)
+Files: web/api/lookup.js and web/api/_lib/ (Vercel Node function, plain JavaScript), web/scripts/assemble-deploy.mjs
+(deploy folder with the static site, the function and data/hosted/ tables), web/scripts/test-hosted-lookup.mjs (local
+harness), docs/hosted-lookup.md (the owner's steps). Owner steps: docs/hosted-lookup.md, sections 1 to 6.
+- Keys only from environment variables (SOLANA_RPC_URL, COINGECKO_API_KEY); 503 "not configured" when one is missing;
+  never logged.
+- 24-hour cache per token: Cache-Control s-maxage=86400 on complete answers; any other query form redirects (308) to
+  the one canonical URL per token; results also kept 24 hours in Upstash Redis when configured (else in memory).
+- Rate limit per visitor: 5 live lookups per 10 minutes per IP. Daily caps: DAILY_RPC_CAP (default 5,000 RPC calls per
+  UTC day, each call reserved before it is sent) and DAILY_CG_CAP (default 1,000); when a cap is reached, tokens outside
+  the dataset get 429 with "The live lookup has reached today's limit; tokens in the dataset are still answered from
+  the snapshot." and dataset tokens still get the snapshot answer.
+- Shared limits need an Upstash store (free, Vercel Marketplace); without one the limits are per instance and the
+  answer header says so.
+- Port check of the chain-reading rules against the Python ones on saved data: 0 mismatches over 19,940 transactions,
+  the creator rule on 125 tokens, 8,013 rounded sizes. Local harness: 37 of 37 checks, 6 live lookups (27 RPC calls,
+  6 CoinGecko calls). Not yet run on Vercel itself (step 6 of the doc checks it there).
+- Site change needed when it goes live: one line in web/components/lookup/LookupBox.tsx (the "through the local
+  server" wording).
+
+### Site parts
+(filled when the site agent reports)
 
 ## 4. Before and after the fee
 

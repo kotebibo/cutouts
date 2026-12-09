@@ -105,6 +105,9 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-09 | Funding: first incoming SOL within the first 25 transactions of each wallet, read with one ascending call; known exchange or hub = map hub or CoinGecko-labelled address; creator links checked in the first 25 transactions of each wallet and funder | Full wallet histories | One call per wallet keeps 1,000 wallets well inside the 60,000-call budget; the limit is stated in the report | |
 | 2026-12-09 | Fee sample: pool all creations of random minutes (at least 3x the count and 100 minutes), then a simple random sample | Every creation of each drawn minute until the count | Pump.fun creates about 34 tokens a minute, so the first run's 300 launches came from 9 minutes; the 95% ranges would rest on 9 clusters | |
 | 2026-12-09 | The two chain studies run one after the other at 3 calls/s | Running both at 4/s at once | Together they drew 60 rate-limit answers and the funding study stopped itself | |
+| 2026-12-09 | Hosted lookup as a plain-JavaScript Vercel function reading static data over HTTP | TypeScript in the Next build; bundling the data | Keeps the static build unchanged and the function bundle at 0.2 MB | A server build of the site |
+| 2026-12-09 | Shared rate limits and caps in Upstash Redis when configured, per-instance memory otherwise (stated in a response header) | Requiring a store | No new account was to be created; the owner can add the free store (steps in docs/hosted-lookup.md) | |
+| 2026-12-09 | Each RPC call reserved against the daily cap before it is sent | Counting after the lookup | The cap cannot be overshot (tested at exactly 1 call) | |
 
 ## Log
 
