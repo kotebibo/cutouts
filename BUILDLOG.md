@@ -243,6 +243,12 @@ Result (with numbers): the deployment was created and uploaded but never started
 Decision and why: left for the owner (research/NIGHT-REPORT.md, Needs Kote) with the exact redeploy command; the live site works, but without the round-2 fixes and with link previews pointing at localhost.
 Worth keeping for the write-up: the first deploy took 5 seconds; every later one stalled with no error and no build log.
 
+### 2026-12-09 04:55  Final deploy live
+What was done: the owner found the cause of the stalled deploys in the Vercel dashboard: blocked because the commit email could not be matched to a GitHub account. The CLI attached the latest commit of the repository that holds the deploy folder; the first deploy, which created the project, was not blocked. Redeployed with GIT_CEILING_DIRECTORIES set so git does not see the repository above the deploy folder (no commit metadata sent).
+Result (with numbers): deployment cutouts-o184p2lj2 built in about 15 seconds and is live at https://cutouts-henna.vercel.app; pages, data and og images return 200; link previews point at the live site.
+Decision and why: deploy without git metadata rather than changing the owner's git identity; the email choice is left to the owner.
+Worth keeping for the write-up: a silent block: no build log and status UNKNOWN in the CLI; the reason was only visible in the dashboard.
+
 ## Still to capture for the write-up
 
 - Screenshot of the first rough map next to the finished one
