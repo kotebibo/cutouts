@@ -39,6 +39,8 @@ def fpct(x, d=1):
 
 
 def fusd(x):
+    if x == 0:
+        return "$0"
     if abs(x) >= 1000:
         return f"${x:,.0f}"
     if abs(x) >= 1:
