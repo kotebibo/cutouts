@@ -190,5 +190,29 @@ Data (analysis/n17_profiles.py; report research/profiles.md; no API or RPC calls
 - Downloads (data/derived/downloads/): groups_per_token.csv (50,000 rows) with notes; the regulars file
   wallet_pools.csv with its data dictionary.
 
-Site side (lookup card fields for every token, profile pages, downloads page, verify coverage): (filled when the site
-agent reports)
+Site side:
+- Every check card now opens with a "Snapshot record" row (web/components/lookup/RecordStrip.tsx):
+  - the group with its size and a link to the core's profile;
+  - reported liquidity next to the sellable side;
+  - the stale 24-hour volume flag with the saved figure;
+  - the borrowed-name flag with the coin it matches.
+
+  It reads web/public/data/lookup_static/ (core sizes in each file's meta; per token "sv" for the stale flag and "v"
+  for the saved 24h volume, from token_flags.parquet and tokens.parquet via analysis/lookup_index.py). So it works for
+  all 50,000 tokens, whether the answer came from the snapshot, the local server or the hosted route. Reported against
+  sellable liquidity is shown for 49,975 tokens; 25 have no reported figure in either source. Tokens outside the
+  dataset show "Not in the dataset", with the live liquidity and name check.
+- Profile pages: /core/<id>/ for all 136 cores, and a /core/ index table. Each shows token count, creation dates,
+  median sellable liquidity, share under $100 sellable, stale 24h volume share, borrowed-name share and the launch
+  badge. For the 39 cores with tokens read from the chain it also shows the first-minute figures with coverage ("read
+  for 30 of its 1,689 tokens"); the other 97 say no token was read and that the launch pattern is not checked.
+- Downloads page /data/: groups_per_token.csv with its notes, and wallet_pools.csv with its dictionary, each with how
+  it was made and its limits.
+- npm run verify, new check 9:
+  - every profile page and its index row against research/profiles.md (136 of 136);
+  - the four served download files byte-identical to data/derived;
+  - the card's record fields against token_flags.parquet: 50,000 tokens, 19,196 flagged stale, core sizes for 136
+    cores, 0 mismatches.
+
+  Result: verify PASS (facts 0, data files 0, launch rows 0, page numbers 0, rendered pages 0, share images 0, drafts 0,
+  random list 0, profiles 0 failing).

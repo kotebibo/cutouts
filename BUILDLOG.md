@@ -113,6 +113,13 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-09 | Rendered-page check: Node captures pages in headless Chrome, Python checks the numbers | An all-Node check | Reuses the facts and rules code already in Python | |
 | 2026-12-09 | Pool-free summary placed against core 1's per-launch spread (120 launches read) | The pooled 10.9% share | A position needs a per-launch distribution | |
 | 2026-12-09 | Map default all ages, confirmed cores outlined with a light disc under each dot | 30-day default; rings over dots | The brief; a disc under the dot hides no other dot | |
+| 2026-12-09 | Redesign world: the observatory record (paper ground, carbon ink, recording-red pen for regulars and confirmed cores, channel-blue pen for core 1) | The dark analyst-tool look; the alternates in research/design-direction.md (punched card, photo-finish) | Impeccable seed roll (10b3e7f5, index 5) with the owner away; it maps the product truth (the same wallets in every first minute) onto a form that draws it | The owner choosing an alternate or the category standard in the morning |
+| 2026-12-09 | Type: Barlow (text), Barlow Semi Condensed (record headings), Martian Mono (figures), self-hosted by next/font | System UI fonts | Instrument-panel grotesk and typed bulletin figures fit the world; tabular mono keeps columns still | A licensing or load-time problem |
+| 2026-12-09 | Map colours re-validated on paper: 8 slots 3:1+ on the atlas sheet, CIE76 dE 26+ normal, 11+ deuteranopia; red kept out of the slots | Reusing the dark-theme slots | The dark slots fail on a light ground; red is reserved for the confirmed cores' outline | A dark atlas |
+| 2026-12-09 | Landing as a long page: headline and check beside the helicorder sheet, the answer full width under it, then three records, the chart and the map | The collapsible intro band over a full-height map | The first viewport has to carry the finding; the map is the evidence, not the opening | Owner feedback that the map must open first |
+| 2026-12-09 | Hero sheet drawn from data (67 launches of the most-seen regular, analysis/n18_hero.py); the default share image draws the same rows | An illustrative pattern | Every mark on the site is data | |
+| 2026-12-09 | Detector findings fixed: side-stripe card borders replaced by a needle-stroke mark and a key square; the map's decorative grid removed | Keeping the left bars and the graticule | Both read as generated-UI tells and the grid had no coordinate meaning | |
+| 2026-12-09 | Verify compares text figures case-blind | Exact match | CSS capitals on the confirmed stamp change the rendered text, not the value | |
 
 ## Log
 
@@ -304,4 +311,18 @@ Worth keeping for the write-up: a silent block: no build log and status UNKNOWN 
 - Item 5: funding study, 913 RPC calls; results in research/reframe.md section 5. Site wording unchanged.
 - Item 6: data/derived/token_flags.parquet and core_profiles.parquet (136 cores), research/profiles.md, /core/ pages and
   /data/ downloads page. Lookup card fields pending.
+- Nothing pushed or deployed.
+
+## 2026-12-09 — Redesign: the observatory record (and item 6 on the site)
+
+- World, type, colour and motion as in the decisions table; direction and alternates in research/design-direction.md,
+  direction contract at the top of web/app/layout.tsx.
+- Built: masthead and colophon; landing (hero with the helicorder sheet, the check, the answer band, three records, the
+  chart, the map); check card as a station report with the item 6 snapshot record; map sidebar and panel on paper with
+  the map colours re-validated; methods as a numbered report with a contents rail; /core/ profiles and index; /data/
+  downloads; /lookup/, /wallet/ and share pages; share images and favicon redrawn.
+- Item 6 on the site: record strip on every card (50,000 tokens), 136 profile pages, downloads page; npm run verify
+  check 9 (profiles, downloads, record fields): PASS.
+- Impeccable detector: 6 findings, all fixed. Finish review: run as a fresh general-purpose agent following the skill's
+  degraded reviewer instructions (the shipped reviewer agent is not installed here).
 - Nothing pushed or deployed.
