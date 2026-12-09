@@ -180,9 +180,9 @@
   "ok": true
  },
  "lookup_index": {
-  "seconds": 11.0,
-  "peak_mb": 608.4,
-  "finished_at": "2026-12-09 00:29:43 UTC",
+  "seconds": 12.2,
+  "peak_mb": 648.2,
+  "finished_at": "2026-12-09 07:37:25 UTC",
   "ok": true
  },
  "n14_holdout": {

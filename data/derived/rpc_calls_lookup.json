@@ -1,1 +1,1 @@
-{"cap":20000,"calls":6232,"retries":179,"rate_limited":141,"by_method":{"getAccountInfo":1562,"getTransactionsForAddress":4664,"getSignaturesForAddress":1,"getTransaction":5},"statuses":{"200":6053,"exc:ConnectTimeout":38,"429":141},"updated_at":"2026-12-09T01:34:31.148694+00:00"}
+{"cap":20000,"calls":6235,"retries":179,"rate_limited":141,"by_method":{"getAccountInfo":1563,"getTransactionsForAddress":4666,"getSignaturesForAddress":1,"getTransaction":5},"statuses":{"200":6056,"exc:ConnectTimeout":38,"429":141},"updated_at":"2026-12-09T12:00:46.184730+00:00"}
