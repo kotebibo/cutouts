@@ -461,3 +461,11 @@ Result (with numbers): deployment cutouts-qju0ift2o, 2,352 files, live at https:
 /core/ -> /groups/, /core/3/ -> /groups/3/, /data/ -> /methods/#downloads. A non-address ?token value goes to Home, by design.
 Worth keeping for the write-up: the submission drafts (docs/drafts) still describe the old site ("core", the old click
 path) and need rewriting before the video is recorded.
+
+### 2026-12-09 18:40  Project report
+What was done: at the owner's request, a report on everything done from 2 to 9 Dec (research/project-report.md): the
+idea search, the map, the fix, proof and night rounds, the reframe round, the two redesigns, the findings, the live
+pages, the checks, mistakes, open decisions and what is left before 15 Dec. Numbers copied from this log and the
+research reports; no new analysis.
+Result (with numbers): 67 commits at the time of writing, all pushed; repository still private.
+Worth keeping for the write-up: the report's "Mistakes" section collects the lessons in one place.
