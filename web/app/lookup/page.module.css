@@ -1,14 +1,13 @@
 .main {
-  max-width: 820px;
+  max-width: 1080px;
 }
 .how {
-  margin-top: 28px;
+  margin-top: var(--s-7);
+  max-width: 72ch;
 }
 .how h2 {
-  font-size: 17px;
-  margin: 0 0 8px;
-  font-weight: 650;
+  margin-top: 0;
 }
 .how ul {
-  font-size: 14px;
+  font-size: 16px;
 }

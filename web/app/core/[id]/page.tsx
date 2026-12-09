@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import { ATTRIBUTION, COINGECKO_URL } from "@/lib/dataset";
 import { LAUNCH_WINDOW_S, SELLABLE_LOW_USD } from "@/lib/rules";
-import { loadProfiles, pDec1, pInt, pPct, pUsd, profileOf } from "@/lib/profiles";
+import { loadProfiles, pDay, pDec1, pInt, pPct, pUsd, profileOf } from "@/lib/profiles";
 import s from "../core.module.css";
 
 // One profile page per stable core (item 6). Figures: public/data/core_profiles.json, the same rows as
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: `Core ${id}`,
     description: p
-      ? `Core ${id}: ${pInt(p.tokens)} tokens created ${p.created_first} to ${p.created_last}; liquidity, stale volume, borrowed names and first-minute figures.`
+      ? `Core ${id}: ${pInt(p.tokens)} tokens created ${pDay(p.created_first)} to ${pDay(p.created_last)}; liquidity, stale volume, borrowed names and first-minute figures.`
       : `Core ${id}`,
   };
 }
@@ -31,7 +31,7 @@ export default async function CorePage({ params }: { params: Promise<{ id: strin
   const read = p.tokens_read > 0;
   return (
     <div className={s.page}>
-      <SiteHeader />
+      <SiteHeader current="cores" />
       <main className={s.main}>
         <header className={s.head}>
           <p className={s.kicker}>
@@ -42,8 +42,7 @@ export default async function CorePage({ params }: { params: Promise<{ id: strin
             {confirmed && <span className={s.stamp}>launch pattern confirmed</span>}
           </h1>
           <p className={s.lede}>
-            <span className="num">{pInt(p.tokens)}</span> tokens created <span className="num">{p.created_first}</span> to{" "}
-            <span className="num">{p.created_last}</span>
+            <span className="num">{pInt(p.tokens)}</span> tokens created {pDay(p.created_first)} to {pDay(p.created_last)}
             {p.family_id !== null && (
               <>
                 {" "}
@@ -71,8 +70,8 @@ export default async function CorePage({ params }: { params: Promise<{ id: strin
             </div>
             <div>
               <dt>Created</dt>
-              <dd className="num">
-                {p.created_first} to {p.created_last}
+              <dd className={s.text}>
+                {pDay(p.created_first)} to {pDay(p.created_last)}
               </dd>
             </div>
             <div>
@@ -124,13 +123,18 @@ export default async function CorePage({ params }: { params: Promise<{ id: strin
                   <dd className={s.def}>share of its first-minute buys (first {LAUNCH_WINDOW_S} seconds)</dd>
                 </div>
                 <div>
-                  <dt>Badge</dt>
-                  <dd>{p.launch_badge}</dd>
+                  <dt>Launch pattern</dt>
+                  <dd className={s.text}>
+                    {confirmed ? <span className={s.stampSmall}>confirmed</span> : p.launch_badge}
+                  </dd>
                 </div>
               </dl>
             </>
           ) : (
-            <p className={s.coverage}>No token of this core was read from the chain: first-minute figures are not available.</p>
+            <p className={s.coverage}>
+              No token of this core was read from the chain, so its launch pattern is {p.launch_badge}: first-minute figures are not
+              available.
+            </p>
           )}
         </section>
 

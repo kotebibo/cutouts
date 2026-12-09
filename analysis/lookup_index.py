@@ -12,7 +12,9 @@ Writes:
   web/public/data/lookup_static/NN.json  the same per token in compact form for the static site, in 64 files by
       FNV-1a(address) mod 64 (lookup.shard_of), plus the first-minute summary and timeline of every token read from the
       chain (launch_tokens.parquet + launch_buys.parquet, via lookup.summarize). Token names are not written (the map's
-      names are masked at build time; these files keep only numbers).
+      names are masked at build time; these files keep only numbers). Item 6: meta.core_sizes (tokens per core) and per token
+      "sv" (1 when the saved 24-hour volume is above zero and the 1 Dec 2026 daily candle has none, 0 otherwise; token_flags)
+      and "v" (the saved 24-hour volume, tokens.parquet vol24_usd, four significant digits).
   web/public/data/lookup_random.json  addresses for the check's random-token button: every dataset token whose first
       minute was read from the chain (launch_tokens.parquet, so the static card always has a first minute) and has
       RANDOM_MIN_BUYERS or more first-minute buyers other than the creator (lookup.summarize, the card's own count), so a
@@ -203,7 +205,11 @@ def main():
 
         # static shards
         lt, fm_of = launch_summaries(pools)
-        meta = {"schema": LK.SCHEMA, "snapshot_date": LK.SNAPSHOT_DATE, "core1": pools.core1,
+        # item 6: every card shows its group's size and the stale-volume flag (analysis/n17_profiles.py token_flags)
+        fl = pd.read_parquet(C.DER / "token_flags.parquet", columns=["token_address", "core_id", "core_size", "stale_vol24"])             .set_index("token_address").reindex(tb["address"])
+        vol = pd.read_parquet(C.DER / "tokens.parquet", columns=["token_address", "vol24_usd"]).set_index("token_address")             .reindex(tb["address"])["vol24_usd"]
+        core_sizes = {str(int(c)): int(n) for c, n in fl.dropna(subset=["core_id"]).groupby("core_id")["core_size"].first().items()}
+        meta = {"schema": LK.SCHEMA, "snapshot_date": LK.SNAPSHOT_DATE, "core1": pools.core1, "core_sizes": core_sizes,
                 "pools": {str(c): {"pool_wallets": m.get("pool_wallets"), "launches_seen": m.get("pool_launches_seen")}
                           for c, m in sorted(pools.meta.items())},
                 "confirmed_cores": sorted(pools.confirmed)}
@@ -229,6 +235,12 @@ def main():
                 rec[k] = [r[f"{kind}_listed"], r[f"{kind}_pool"], r[f"{kind}_pool_core"] or 0, r[f"{kind}_pool_core_n"]]
             if r["token"] in fm_of:
                 rec["f"] = fm_of[r["token"]]
+            sv = fl.at[r["token"], "stale_vol24"]
+            if not pd.isna(sv):
+                rec["sv"] = 1 if bool(sv) else 0
+            v = vol.get(r["token"])
+            if v is not None and not pd.isna(v):
+                rec["v"] = s4(float(v))
             shards[LK.shard_of(r["token"])][r["token"]] = rec
         WEB_STATIC.mkdir(parents=True, exist_ok=True)
         sizes = []
@@ -244,7 +256,9 @@ def main():
                 "confirmed_cores": sorted(pools.confirmed), "pool_wallet_rows": int(sum(len(v) for v in pools.of.values())),
                 "tokens_with_trader_pool_wallets": int((df["traders_pool"] > 0).sum()),
                 "tokens_with_holder_pool_wallets": int((df["holders_pool"] > 0).sum()),
-                "read_tokens_in_static": len(fm_of), "static_files": SHARDS, "static_bytes_total": int(sum(sizes)),
+                "read_tokens_in_static": len(fm_of),
+                "stale_vol24_tokens": int(sum(1 for sh in shards for x in sh.values() if x.get("sv") == 1)),
+                "core_sizes": len(core_sizes), "static_files": SHARDS, "static_bytes_total": int(sum(sizes)),
                 "static_bytes_max": int(max(sizes)), "data_version": LK.data_version()}
         summ.update(write_random(fm_of, set(tb["address"])))
         summ.update(write_core1(fm_of, lt))

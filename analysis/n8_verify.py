@@ -548,7 +548,8 @@ def report_tables():
 
 def same_figure(shown, want):
     def norm(t):
-        t = t.replace("launch pattern confirmed", "confirmed").strip()
+        # case-blind: CSS may set a label in capitals (the confirmed stamp), which the rendered text then carries
+        t = t.lower().replace("launch pattern confirmed", "confirmed").strip()
         t = re.sub(r"(\.\d*?)0+(?=%|$)", r"\1", t)
         return re.sub(r"\.(?=%|$)", "", t)
     return shown == want or norm(shown) == norm(want)
@@ -785,6 +786,98 @@ def check_random(lines):
     return 0 if ok else 1
 
 
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def day_text(iso, short=False):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {MONTHS[m - 1]}" if short else f"{d} {MONTHS[m - 1]} {y}"
+
+
+def check_profiles(lines):
+    """Item 6. (a) Every core profile page (web/out/core/<id>/) and the cores index show their core's row of
+    research/profiles.md exactly (the report's own formats; dates in the site's form). (b) The downloads served from
+    web/out/data/downloads/ are byte-identical to the files analysis/n17_profiles.py wrote. (c) The check card's record
+    fields in web/public/data/lookup_static/ (core sizes, stale 24-hour volume flag) equal data/derived/token_flags.parquet."""
+    import pandas as pd
+    lines += ["## 9. Core profiles, downloads and the card's record fields (item 6)", ""]
+    bad = 0
+    detail = []
+    rep = (ROOT / "research" / "profiles.md").read_text(encoding="utf-8").splitlines()
+    head = next(i for i, l in enumerate(rep) if l.startswith("| core | tokens | created"))
+    cols = [c.strip() for c in rep[head].strip("|").split("|")]
+    rows = {}
+    for l in rep[head + 2:]:
+        if not l.startswith("|"):
+            break
+        cells = [c.strip() for c in l.strip("|").split("|")]
+        rows[int(cells[0])] = dict(zip(cols, cells))
+    out = WEB / "out" / "core"
+    figs = ["tokens", "median sellable", "sellable under $100", "stale 24h volume", "borrowed name", "read from chain"]
+    launch = ["median first-minute buyers", "median first-minute buy", "buys under $1"]
+    index = " ".join(page_text((out / "index.html").read_text(encoding="utf-8")).split()) if (out / "index.html").exists() else ""
+    pages = 0
+    for core, r in sorted(rows.items()):
+        f = out / str(core) / "index.html"
+        if not f.exists():
+            bad += 1
+            detail.append(f"| core {core} | page missing | FAIL |")
+            continue
+        pages += 1
+        text = " ".join(page_text(f.read_text(encoding="utf-8")).split())
+        first, last = (x.strip() for x in r["created"].split(" to "))
+        want = [r[k] for k in figs] + ([r[k] for k in launch if r[k]] if r["read from chain"] != "0" else [])
+        want += [f"{day_text(first)} to {day_text(last)}"]
+        badge = "confirmed" if r["badge"] == "confirmed" else r["badge"]
+        missing = [w for w in want if w not in text]
+        if badge not in text:
+            missing.append(badge)
+        # the index row: same figures, short dates
+        row_ok = f"Core {core} " in index and f"{day_text(first, True)} to {day_text(last, True)}" in index
+        if missing or not row_ok:
+            bad += 1
+            detail.append(f"| core {core} | {'; '.join(missing) or 'index row'} | FAIL |")
+    lines += [f"Profile pages: {pages} built for {len(rows)} report rows (research/profiles.md); figures checked per page: "
+              f"{', '.join(figs)}, creation dates, the badge, and the three first-minute figures where tokens were read.", ""]
+    # (b) downloads
+    pairs = [(WEB / "out" / "data" / "downloads" / "groups_per_token.csv", C.DER / "downloads" / "groups_per_token.csv"),
+             (WEB / "out" / "data" / "downloads" / "groups_per_token_notes.md", C.DER / "downloads" / "groups_per_token_notes.md"),
+             (WEB / "out" / "data" / "downloads" / "wallet_pools.csv", C.DER / "wallet_pools.csv"),
+             (WEB / "out" / "data" / "downloads" / "wallet_pools_dictionary.md", C.DER / "wallet_pools_dictionary.md")]
+    for served, src in pairs:
+        same = served.exists() and src.exists() and filecmp.cmp(served, src, shallow=False)
+        lines.append(f"- {served.relative_to(WEB)} identical to {src.relative_to(ROOT)}: {'ok' if same else 'FAIL'}")
+        bad += 0 if same else 1
+    lines.append("")
+    # (c) record fields
+    fl = pd.read_parquet(C.DER / "token_flags.parquet", columns=["token_address", "core_id", "core_size", "stale_vol24"])
+    stale_of = dict(zip(fl["token_address"], fl["stale_vol24"]))
+    sizes = {str(int(c)): int(n) for c, n in fl.dropna(subset=["core_id"]).groupby("core_id")["core_size"].first().items()}
+    n_tok = n_stale = mism = 0
+    meta_sizes = None
+    for p in sorted((WEB / "public" / "data" / "lookup_static").glob("*.json")):
+        sh = json.loads(p.read_text(encoding="utf-8"))
+        meta_sizes = meta_sizes or sh["meta"].get("core_sizes")
+        if sh["meta"].get("core_sizes") != sizes:
+            mism += 1
+        for t, rec in sh["tokens"].items():
+            n_tok += 1
+            want = stale_of.get(t)
+            got = rec.get("sv")
+            if (want is None or pd.isna(want)) != (got is None) or (got is not None and bool(got) != bool(want)):
+                mism += 1
+            n_stale += got == 1
+    report_stale = re.search(r"Stale 24-hour volume flag: ([\d,]+) tokens", "\n".join(rep))
+    ok_c = mism == 0 and n_tok == len(fl) and report_stale and int(report_stale.group(1).replace(",", "")) == n_stale
+    lines += [f"Card record fields: {n_tok:,} tokens in lookup_static, {n_stale:,} flagged stale (research/profiles.md: "
+              f"{report_stale.group(1) if report_stale else 'not found'}); core sizes for {len(sizes)} cores; mismatches "
+              f"against token_flags: {mism}. {'ok' if ok_c else 'FAIL'}", ""]
+    bad += 0 if ok_c else 1
+    if detail:
+        lines += ["| core | not found on its page | result |", "|---|---|---|"] + detail + [""]
+    return bad
+
+
 def main():
     lines = ["# Numbers audit", "", "Written by analysis/n8_verify.py (`npm run verify` in web/). Every number the site shows, "
              "where it comes from, and whether it recomputes from data/derived.", ""]
@@ -796,9 +889,10 @@ def main():
     b6 = check_share_images(lines)
     b7 = check_drafts(lines)
     b8 = check_random(lines)
-    total = b1 + b2 + b3 + b4 + b5 + b6 + b7 + b8
+    b9 = check_profiles(lines)
+    total = b1 + b2 + b3 + b4 + b5 + b6 + b7 + b8 + b9
     res = (f"facts {b1}, data files {b2}, launch rows {b3}, page numbers {b4}, rendered pages {b5}, share images {b6}, "
-           f"drafts {b7}, random list {b8} failing")
+           f"drafts {b7}, random list {b8}, profiles {b9} failing")
     lines.insert(4, f"Result: {'PASS' if not total else 'FAIL'}: {res}.")
     lines.insert(5, "")
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")

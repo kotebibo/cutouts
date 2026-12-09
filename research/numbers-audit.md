@@ -2,7 +2,7 @@
 
 Written by analysis/n8_verify.py (`npm run verify` in web/). Every number the site shows, where it comes from, and whether it recomputes from data/derived.
 
-Result: PASS: facts 0, data files 0, launch rows 0, page numbers 0, rendered pages 0, share images 0, drafts 0, random list 0 failing.
+Result: PASS: facts 0, data files 0, launch rows 0, page numbers 0, rendered pages 0, share images 0, drafts 0, random list 0, profiles 0 failing.
 
 ## 1. Facts (web/lib/facts.json)
 
@@ -2177,6 +2177,7 @@ Pages generated at build time from a data file (BUILD_TIME_DATA: /core/ and /dat
 | out/core/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/core/index.html | 20.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
 | out/core/index.html | 20.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 2026 | rule constant (web/lib/rules.ts) | ok |
 | out/core/index.html | 204 | value in core_profiles.json (the page is generated from it at build time) | ok |
 | out/core/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
 | out/core/index.html | 21,770 | value in core_profiles.json (the page is generated from it at build time) | ok |
@@ -2410,10 +2411,18 @@ Pages generated at build time from a data file (BUILD_TIME_DATA: /core/ and /dat
 | out/data/index.html | 80 | rule constant (web/lib/rules.ts) | ok |
 | out/data/index.html | 90 | fact links (research/maprefine.md:752) | ok |
 | out/index.html | $0.0047 | fact regular_top_median_buy (research/launchmap.md:77) | ok |
+| out/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
 | out/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
+| out/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
 | out/index.html | 50,000 | fact dataset_tokens (research/mapproof.md:1075) | ok |
 | out/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/index.html | 64.8% | fact hero_regular_share (research/launchmap.md:79) | ok |
 | out/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
+| out/index.html | 7,171 | fact hero_buys (research/launchmap.md:79) | ok |
 | out/lookup/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/lookup/index.html | 0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/lookup/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
@@ -2519,12 +2528,12 @@ Each number must be a fact text (web/lib/facts.json), a rule constant (web/lib/r
 
 | page | numbers | fact | rule constant | date | data file | derived | FAIL | browser errors |
 |---|---|---|---|---|---|---|---|---|
-| landing | 308 | 28 | 40 | 6 | 236 | 3 | 0 | none |
-| lookup-example-1 | 90 | 13 | 17 | 10 | 52 | 6 | 0 | none |
-| lookup-example-2 | 27 | 8 | 10 | 9 | 6 | 2 | 0 | none |
-| lookup-example-3 | 74 | 9 | 17 | 8 | 39 | 9 | 0 | none |
-| core1 | 387 | 30 | 50 | 12 | 291 | 15 | 0 | none |
-| core3 | 342 | 30 | 47 | 13 | 261 | 3 | 0 | none |
+| landing | 310 | 30 | 40 | 8 | 237 | 2 | 0 | none |
+| lookup-example-1 | 93 | 13 | 18 | 11 | 55 | 5 | 0 | none |
+| lookup-example-2 | 29 | 8 | 11 | 10 | 9 | 0 | 0 | none |
+| lookup-example-3 | 75 | 9 | 17 | 9 | 44 | 5 | 0 | none |
+| core1 | 389 | 32 | 50 | 14 | 292 | 14 | 0 | none |
+| core3 | 344 | 32 | 47 | 15 | 262 | 2 | 0 | none |
 | methods | 90 | 65 | 25 | 7 | 0 | 0 | 0 | none |
 | wallet | 48 | 7 | 10 | 4 | 28 | 0 | 0 | none |
 
@@ -2589,7 +2598,7 @@ Every element marked data-fig (core 1's and the confirmed cores' launch figures 
 | core3 | tokens | 1 | 21,770 | line 17: 21,770 | ok |
 | core3 | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
 | core3 | tokens | 3 | 1,689 | line 18: 1,689 | ok |
-| core3 | launch_badge | 3 | launch pattern confirmed | line 18: confirmed | ok |
+| core3 | launch_badge | 3 | LAUNCH PATTERN CONFIRMED | line 18: confirmed | ok |
 | core3 | share_buyers_recurring | 3 | 74.2% | line 18: 74.2% | ok |
 | core3 | share_buyers_recurring | 1 | 8.7% | line 17: 8.7% | ok |
 | core3 | median_first_minute_buyers | 3 | 118.5 | line 18: 118.5 | ok |
@@ -2923,4 +2932,15 @@ Files: 4; placeholders found: 0.
 ## 8. Random-token button (web/public/data/lookup_random.json)
 
 Tokens with a saved first minute: 775; with at least one buyer besides the creator: 712; in the list: 712; missing from the list: 0; in the list without a saved first minute with buyers: 0. ok
+
+## 9. Core profiles, downloads and the card's record fields (item 6)
+
+Profile pages: 136 built for 136 report rows (research/profiles.md); figures checked per page: tokens, median sellable, sellable under $100, stale 24h volume, borrowed name, read from chain, creation dates, the badge, and the three first-minute figures where tokens were read.
+
+- out\data\downloads\groups_per_token.csv identical to data\derived\downloads\groups_per_token.csv: ok
+- out\data\downloads\groups_per_token_notes.md identical to data\derived\downloads\groups_per_token_notes.md: ok
+- out\data\downloads\wallet_pools.csv identical to data\derived\wallet_pools.csv: ok
+- out\data\downloads\wallet_pools_dictionary.md identical to data\derived\wallet_pools_dictionary.md: ok
+
+Card record fields: 50,000 tokens in lookup_static, 19,196 flagged stale (research/profiles.md: 19,196); core sizes for 136 cores; mismatches against token_flags: 0. ok
 

@@ -18,13 +18,29 @@
  "tokens_with_trader_pool_wallets": 11984,
  "tokens_with_holder_pool_wallets": 6054,
  "read_tokens_in_static": 775,
+ "stale_vol24_tokens": 19196,
+ "core_sizes": 136,
  "static_files": 64,
- "static_bytes_total": 8248665,
- "static_bytes_max": 143245,
- "data_version": "1796772013-1796772013-1796772013-1796772013-1796776182-1796774042",
+ "static_bytes_total": 9116931,
+ "static_bytes_max": 157429,
+ "data_version": "1796772013-1796772013-1796772013-1796772013-1796801842-1796774042",
  "random_read_tokens": 775,
  "random_written": 712,
  "random_left_out_no_buyers": 63,
  "random_with_saved_first_minute": 712,
- "random_bytes": 33620
+ "random_bytes": 33620,
+ "core1_launches": 120,
+ "core1_with_buys": 102,
+ "core1_buyers": {
+  "n": 120,
+  "median": 8.0,
+  "p25": 2.0,
+  "p75": 26.5
+ },
+ "core1_share_under_1usd": {
+  "n": 102,
+  "median": 0.07895,
+  "p25": 0.0,
+  "p75": 0.24432500000000001
+ }
 }

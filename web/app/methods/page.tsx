@@ -130,7 +130,7 @@ export default function Methods() {
   return (
     <div className="page page-doc">
       <SiteHeader current="methods" />
-      <main className="doc">
+      <main className="doc doc-report">
         <h1>Methods</h1>
         <p className="doc-lede">
           Cutouts shows who bought a token&apos;s first minute, and where they have shown up before: among a core&apos;s

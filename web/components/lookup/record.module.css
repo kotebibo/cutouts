@@ -1,0 +1,110 @@
+/* Item 6 record strip: the token's snapshot record as a row of ruled cells, like the header block of a station report. */
+.strip {
+  margin: 0 0 var(--s-5);
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.head {
+  margin: 0;
+  padding: var(--s-2) 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.field {
+  min-width: 0;
+  padding: var(--s-2) var(--s-4) var(--s-3) 0;
+}
+.field + .field {
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--rule);
+}
+.field dt {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-bottom: 3px;
+}
+.field dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.field dd a {
+  color: var(--ink);
+  text-decoration-color: var(--rule-strong);
+}
+.field dd a:hover {
+  color: var(--record);
+}
+.sub {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.num {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.86em;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.strong {
+  color: var(--ink);
+}
+.sep {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.flag dd {
+  color: var(--amber);
+}
+.flag dd::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  vertical-align: 2px;
+  background: var(--amber);
+  transform: rotate(45deg);
+}
+.dim dd {
+  color: var(--ink-3);
+}
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .field:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .field:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+}
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .field + .field {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+}

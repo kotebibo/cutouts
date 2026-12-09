@@ -5,11 +5,11 @@ import type { Hist, LaunchDoc } from "@/lib/launch";
 import { int, pct, usdPow10 } from "@/lib/format";
 import { BADGE_MEDIAN_BUY_MAX_USD } from "@/lib/rules";
 
-// Categorical slots 1 and 2 of the map palette (lib/colors.ts SLOTS, the dataviz reference palette's dark steps):
-// the largest core keeps slot 1, the colour it has on the map in core mode; the confirmed cores take slot 2.
-// Validated as a pair on the #1a1a19 surface (CVD dE 26.8, normal-vision dE 31.8, both >= 3:1).
-const C_REF = "#3987e5";
-const C_CONF = "#d95926";
+// The record's two pens (DESIGN.md): core 1 in channel blue (its colour on the map), the confirmed cores in recording
+// red. On the sheet #f8f9f6: blue 7.6:1, red 5.2:1; the pair stays apart under deuteranopia and protanopia (blue-yellow
+// axis kept), and the legend names both series.
+const C_REF = "#24518f";
+const C_CONF = "#c2301c";
 
 const H = 158;
 const M = { top: 22, right: 10, bottom: 24, left: 38 };

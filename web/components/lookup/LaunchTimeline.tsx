@@ -1,16 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SLOTS } from "@/lib/colors";
 import type { TimelineBuy } from "./types";
 import { intText, moneyText, secText } from "./fmt";
 import s from "./lookup.module.css";
 
-// Categorical slots 1 and 2 of the map palette (lib/colors.ts SLOTS, dataviz reference palette, dark steps), the same
-// pair the landing's launch chart uses: other wallets keep slot 1, pool wallets of confirmed cores take slot 2.
-// Validated as a pair on the card surface #222220: CVD dE 26.8, normal-vision dE 31.8, both >= 3:1.
-const C_OTHER = SLOTS[0];
-const C_POOL = SLOTS[1];
+// The helicorder's inks (DESIGN.md): other wallets in graphite, regulars of confirmed cores in recording red. On the
+// card sheet #f8f9f6 graphite is 3.4:1 and red 5.2:1; they also differ in lightness (1.8:1), so they stay apart in
+// colour-blind vision.
+const C_OTHER = "#7f8881";
+const C_POOL = "#c2301c";
 
 const H = 104;
 const M = { top: 16, right: 14, bottom: 22, left: 14 };

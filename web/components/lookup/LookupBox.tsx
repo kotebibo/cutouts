@@ -76,14 +76,20 @@ function chipName(e: ExampleToken): string {
  * Paste any Solana token address and see what was observed: first-minute buyers and regulars, top lists, the name,
  * sellable liquidity and the last trading day. `compact` (for the landing) tightens spacing and leaves the URL alone.
  * `previewSlot` (the landing): an element elsewhere on the page that shows the first example's summary while no result
- * is open, so a visitor sees a result before any click; its button opens the full card here.
+ * is open, so a visitor sees a result before any click; its button opens the full card.
+ * `resultSlot` (the landing): where the answer opens (full width under the hero) instead of under the form; the page
+ * scrolls to it. On the landing the check also answers the `cutouts:check` event (a click on a helicorder row).
  */
+export const CHECK_EVENT = "cutouts:check";
+
 export default function LookupBox({
   compact = false,
   previewSlot = null,
+  resultSlot = null,
 }: {
   compact?: boolean;
   previewSlot?: HTMLElement | null;
+  resultSlot?: HTMLElement | null;
 }) {
   const inputId = useId();
   const errId = useId();
@@ -208,6 +214,31 @@ export default function LookupBox({
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
+  // landing: a helicorder row asks for its token
+  useEffect(() => {
+    if (!compact) return;
+    const onCheck = (e: Event) => {
+      const t = (e as CustomEvent<string>).detail;
+      if (typeof t !== "string") return;
+      setInput(t);
+      void run(t);
+    };
+    window.addEventListener(CHECK_EVENT, onCheck);
+    return () => window.removeEventListener(CHECK_EVENT, onCheck);
+  }, [compact, run]);
+
+  // landing: bring the answer into view when it opens below the fold (a lookup started, or its result arrived)
+  const viewKey = view.kind === "result" ? `r:${view.result.token}` : view.kind === "loading" ? `l:${view.token}` : view.kind;
+  useEffect(() => {
+    if (!resultSlot || view.kind === "idle") return;
+    const top = resultSlot.getBoundingClientRect().top;
+    if (top > window.innerHeight * 0.72 || top < 0) {
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      resultSlot.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [viewKey, resultSlot]);
+
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     void run(input);
@@ -321,7 +352,9 @@ export default function LookupBox({
           previewSlot,
         )}
 
-      <div aria-live="polite" aria-busy={loading}>
+      {(() => {
+        const answer = (
+      <div aria-live="polite" aria-busy={loading} className={resultSlot ? s.answer : undefined}>
         {view.kind === "loading" && (
           <div className={s.skeleton}>
             <p>
@@ -358,6 +391,9 @@ export default function LookupBox({
           </div>
         )}
       </div>
+        );
+        return resultSlot ? createPortal(answer, resultSlot) : answer;
+      })()}
     </div>
   );
 }

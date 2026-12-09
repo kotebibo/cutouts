@@ -6,9 +6,10 @@
 import { useEffect, useRef, useState } from "react";
 import { fact } from "@/lib/facts";
 import { SITE_NAME, SITE_DESCRIPTION } from "@/lib/dataset";
+import { HEADLINE } from "@/lib/copy";
 import { checkPage } from "./evidence";
 import { maskedName, shareData } from "./ShareCard";
-import { canvasBlob, drawShareImage, drawSiteImage, shareAlt } from "./shareImage";
+import { canvasBlob, drawShareImage, drawSiteImage, shareAlt, shareFontsReady, type SheetRow } from "./shareImage";
 import type { ExamplesFile } from "./types";
 import x from "./extras.module.css";
 import s from "./lookup.module.css";
@@ -22,6 +23,7 @@ declare global {
 
 export const SITE_IMAGE_TEXT = {
   title: SITE_NAME,
+  headline: HEADLINE,
   lede: SITE_DESCRIPTION,
   sub: `A map of ${fact("dataset_tokens")} Solana tokens placed by shared wallets.`,
 };
@@ -32,9 +34,17 @@ export default function ShareView({ token }: { token: string }) {
   useEffect(() => {
     let cancelled = false;
     let made: string | null = null;
+    // the default image draws the landing's helicorder sheet from its data file
+    let sheetRows: SheetRow[] = [];
+    const sheetLoaded = fetch("/data/hero_helicorder.json")
+      .then((r) => (r.ok ? (r.json() as Promise<{ rows: SheetRow[] }>) : null))
+      .then((h) => {
+        if (h?.rows) sheetRows = h.rows;
+      })
+      .catch(() => undefined);
     window.__cutoutsSiteImage = () => {
       const c = document.createElement("canvas");
-      drawSiteImage(c, SITE_IMAGE_TEXT);
+      drawSiteImage(c, SITE_IMAGE_TEXT, sheetRows);
       return c.toDataURL("image/png");
     };
     fetch("/data/lookup_examples.json")
@@ -45,6 +55,8 @@ export default function ShareView({ token }: { token: string }) {
         const r = { ...e.result, origin: "example" as const };
         const data = shareData(r, await maskedName(r));
         if (!data) throw new Error("This example's first minute was not read.");
+        await shareFontsReady();
+        await sheetLoaded; // the og script draws the default image once this page's image is ready
         const c = document.createElement("canvas");
         drawShareImage(c, data);
         canvas.current = c;

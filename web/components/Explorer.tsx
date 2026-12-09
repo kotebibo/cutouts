@@ -442,7 +442,7 @@ export default function Explorer() {
           </>
         )}
       </aside>
-      <main className="map-wrap" ref={mapRef}>
+      <div className="map-wrap" ref={mapRef} role="region" aria-label="Map of the tokens">
         {ds && coloring && view && initialView && (
           <MapView
             ds={ds}
@@ -491,7 +491,7 @@ export default function Explorer() {
             onClose={closeAll}
           />
         )}
-      </main>
+      </div>
     </div>
   );
 }

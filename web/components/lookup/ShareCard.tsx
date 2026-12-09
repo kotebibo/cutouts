@@ -8,7 +8,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { decodeEntities } from "@/lib/format";
 import { checkPage, readTokenName } from "./evidence";
-import { canvasBlob, drawShareImage, shareAlt, type ShareData } from "./shareImage";
+import { canvasBlob, drawShareImage, shareAlt, shareFontsReady, type ShareData } from "./shareImage";
 import type { LookupResult, NameCheck } from "./types";
 import x from "./extras.module.css";
 
@@ -102,6 +102,8 @@ export default function ShareCard({ result }: { result: LookupResult }) {
       .then(async (nm) => {
         const d = shareData(result, nm);
         if (!d || cancelled) return;
+        await shareFontsReady();
+        if (cancelled) return;
         const c = canvasRef.current ?? document.createElement("canvas");
         canvasRef.current = c;
         drawShareImage(c, d);

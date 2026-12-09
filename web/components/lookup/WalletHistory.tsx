@@ -9,13 +9,12 @@ import { fact } from "@/lib/facts";
 import { mapCore, solscanAccount, solscanTx, walletPage, type BuyerRow } from "./evidence";
 import { useEvidence, type BuyerFilter } from "./EvidenceLink";
 import { Int, Money, intText } from "./fmt";
-import { SLOTS } from "@/lib/colors";
 import { SUB_CENT_USD } from "@/lib/rules";
 import x from "./extras.module.css";
 
 const FIRST_ROWS = 20;
 const SUB = `$${SUB_CENT_USD}`;
-const C_POOL = SLOTS[1]; // the timeline's pool-wallet colour (LaunchTimeline.tsx)
+const C_POOL = "#c2301c"; // recording red, the timeline's colour for regulars (LaunchTimeline.tsx)
 
 const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 

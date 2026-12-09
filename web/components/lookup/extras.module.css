@@ -1,15 +1,16 @@
 /* Extras on the token card and the wallet page: evidence links, the buyer list, the replay controls and the share image.
-   Colours come from the site tokens in app/globals.css (dark theme), like ./lookup.module.css. */
+   Colours come from the site tokens in app/globals.css (observatory record), like ./lookup.module.css. */
 .num {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .mono {
-  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  font-size: 12.5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.01em;
 }
 .small {
-  font-size: 12px;
+  font-size: 13px;
 }
 .dim {
   color: var(--dim);
@@ -30,13 +31,12 @@
 .ev,
 .ev:visited {
   color: inherit;
-  text-decoration: underline dotted var(--link);
+  text-decoration: underline dotted var(--channel);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
-  border-radius: 3px;
 }
 .ev:hover {
-  color: var(--link);
+  color: var(--channel);
   text-decoration-style: solid;
 }
 .ev:focus-visible,
@@ -48,7 +48,7 @@
 .replayBtn:focus-visible,
 .range:focus-visible,
 .panel a:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--record);
   outline-offset: 2px;
 }
 .section:focus:not(:focus-visible) {
@@ -59,8 +59,8 @@
 }
 .evAlt {
   margin-left: 4px;
-  font-size: 11px;
-  color: var(--link);
+  font-size: 11.5px;
+  color: var(--channel);
   vertical-align: super;
 }
 .unbacked {
@@ -68,26 +68,26 @@
 }
 .ned {
   display: block;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 400;
   line-height: 1.35;
-  color: var(--dim);
+  color: var(--ink-3);
   white-space: normal;
 }
 .nedLine {
-  margin: 0 0 8px;
-  font-size: 13px;
-  color: var(--text-2);
-  border-left: 2px solid var(--line);
-  padding-left: 8px;
+  margin: 0 0 var(--s-2);
+  font-size: 14px;
+  color: var(--ink-2);
+  border-left: 2px solid var(--rule-strong);
+  padding-left: var(--s-3);
 }
 
 /* ---------- buyer list */
 .section {
-  padding: 14px 16px 12px;
-  border-bottom: 1px solid var(--line);
-  font-size: 13.5px;
-  scroll-margin-top: 12px;
+  padding: var(--s-5) var(--s-5) var(--s-4);
+  border-bottom: 1px solid var(--rule);
+  font-size: 14.5px;
+  scroll-margin-top: 72px;
 }
 .lineHead {
   display: flex;
@@ -99,21 +99,22 @@
 }
 .lineHead h3 {
   margin: 0;
-  font-size: 12px;
-  font-weight: 650;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text);
+  letter-spacing: 0.14em;
+  color: var(--ink);
 }
 .source {
-  font-size: 12px;
-  color: var(--dim);
+  font-size: 13px;
+  color: var(--ink-3);
 }
 .lead {
-  margin: 0 0 8px;
-  color: var(--text-2);
-  font-size: 13px;
-  max-width: 80ch;
+  margin: 0 0 var(--s-3);
+  color: var(--ink-2);
+  font-size: 14.5px;
+  max-width: 78ch;
 }
 .chips {
   display: flex;
@@ -125,25 +126,26 @@
 .btn {
   min-height: 36px;
   padding: 4px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--panel-2);
-  color: var(--text);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-instrument);
+  background: transparent;
+  color: var(--ink);
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
-  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+  transition: background-color 140ms var(--ease-pen), border-color 140ms var(--ease-pen);
 }
 .btn {
-  border-radius: 6px;
-  margin-top: 8px;
+  margin-top: var(--s-2);
 }
 .chip:hover,
 .btn:hover {
-  background: var(--line);
+  border-color: var(--ink);
 }
 .chip[aria-pressed="true"] {
-  border-color: var(--accent);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper-sheet);
 }
 .tableWrap {
   /* scrolls inside the card on narrow screens; width 0 + min-width 100% keeps the table's width out of the grid above */
@@ -155,28 +157,37 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 14px;
 }
 .table th,
 .table td {
-  padding: 5px 8px;
-  border-bottom: 1px solid var(--line);
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--rule);
   text-align: left;
   vertical-align: baseline;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .table thead th {
-  font-weight: 500;
-  color: var(--dim);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
   font-size: 12px;
   white-space: nowrap;
+  border-bottom: 1.5px solid var(--ink);
 }
 .table tbody th {
   font-weight: 400;
 }
 .table td {
-  color: var(--text);
+  color: var(--ink);
+}
+.table td.right {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: -0.01em;
 }
 .table .right {
   text-align: right;
@@ -188,10 +199,10 @@
   display: inline-block;
   margin-left: 6px;
   padding: 0 6px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 11px;
-  color: var(--text-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-instrument);
+  font-size: 12px;
+  color: var(--ink-2);
 }
 .table td.poolTd {
   white-space: normal; /* a wallet can sit in several pools: the list wraps */
@@ -205,8 +216,7 @@
 .skRow {
   height: 14px;
   margin: 8px 0;
-  border-radius: 4px;
-  background: var(--panel-2);
+  background: var(--paper-band);
 }
 @media (prefers-reduced-motion: no-preference) {
   .skRow {
@@ -226,8 +236,8 @@
   align-items: center;
   gap: 8px 12px;
   margin: 2px 0 8px;
-  font-size: 13px;
-  color: var(--text-2);
+  font-size: 14px;
+  color: var(--ink-2);
 }
 .replayBtn {
   display: inline-flex;
@@ -236,17 +246,19 @@
   gap: 6px;
   min-height: 40px;
   min-width: 40px;
-  padding: 4px 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--panel-2);
-  color: var(--text);
+  padding: 4px 14px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-instrument);
+  background: var(--ink);
+  color: var(--paper-sheet);
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 }
 .replayBtn:hover:not(:disabled) {
-  background: var(--line);
+  background: var(--record-deep);
+  border-color: var(--record-deep);
 }
 .replayBtn:disabled {
   opacity: 0.5;
@@ -260,27 +272,28 @@
   min-height: 40px;
 }
 .clock {
-  min-width: 4.5ch;
-  font-weight: 600;
-  color: var(--text);
+  min-width: 5ch;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--record);
 }
 .counts {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 14px;
   margin: 0 0 6px;
-  font-size: 12.5px;
-  color: var(--text-2);
+  font-size: 13.5px;
+  color: var(--ink-2);
 }
 .counts strong {
-  color: var(--text);
+  color: var(--ink);
   font-weight: 600;
 }
 
 /* ---------- share image */
 .panel {
-  padding: 14px 16px 12px;
-  border-bottom: 1px solid var(--line);
+  padding: var(--s-5) var(--s-5) var(--s-4);
+  border-bottom: 1px solid var(--rule);
 }
 .shareRow {
   display: flex;
@@ -294,19 +307,19 @@
   max-width: 600px;
   height: auto;
   margin: 10px 0 6px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  box-shadow: var(--shadow-sheet);
 }
 .status {
-  font-size: 12.5px;
-  color: var(--dim);
+  font-size: 13px;
+  color: var(--ink-3);
   margin: 4px 0 0;
 }
 /* the copied link, selectable as text where the clipboard is blocked; long, so it may break anywhere */
 .linkText {
-  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--text-2);
+  color: var(--ink-2);
   background: none;
   padding: 0;
   word-break: break-all;

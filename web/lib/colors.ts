@@ -3,11 +3,14 @@ import { groupName, type GroupKind } from "./groups";
 import { ACTIVITY_COLOR, ACTIVITY_LABEL, ACTIVITY_LABEL_1USD, ACTIVITY_ORDER, activityBucket, activityColumn } from "./activity";
 import { familyColumn, familyList } from "./launch";
 
-// Same surface and categorical slots as analysis/s5_render.py, so the explorer matches the research PNGs.
-export const SURFACE = "#1a1a19";
-export const SLOTS = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#0ca30c", "#9085e9", "#e66767"];
-export const NONE = "#5a5954";
-export const IN_CORE_NO_SUB = "#6e6d67";
+// Atlas on paper (redesign 9 Dec 2026, DESIGN.md). Slots checked on the atlas sheet #f3f5f1: every slot 3:1 or more,
+// pairwise CIE76 dE 26 or more in normal vision, 11 or more under deuteranopia (Machado 2009); one pair (slots 3 and 8)
+// is close under protanopia, so the map labels and the legend name every coloured core. Slot 1 is channel blue, the
+// site's colour for core 1. Recording red is kept out of the slots: it marks the confirmed cores.
+export const SURFACE = "#f3f5f1";
+export const SLOTS = ["#24518f", "#c87a14", "#1e6b4c", "#c0608f", "#6f6200", "#3a95a8", "#3b2f86", "#8f5a46"];
+export const NONE = "#b9c1ba";
+export const IN_CORE_NO_SUB = "#8e978f";
 
 export type RGBA = [number, number, number, number];
 export type ColorMode = "core" | "family" | "sub" | "hub" | "activity";
@@ -29,7 +32,7 @@ export const css = (c: RGBA) => `rgb(${c[0]},${c[1]},${c[2]})`;
 export function groupColor(rank: number): RGBA {
   if (rank < 0) return hex(NONE);
   if (rank < SLOTS.length) return hex(SLOTS[rank]);
-  return hsl((rank * 137.508) % 360, 0.32, 0.6, 240);
+  return hsl((rank * 137.508) % 360, 0.3, 0.46, 235);
 }
 
 export function rankMap(groups: GroupRow[]): Map<number, number> {
@@ -137,7 +140,7 @@ export function computeColoring(ds: Dataset, mode: ColorMode, keep: Uint8Array |
   if (mode === "sub" && ds.sub) return groupColoring(ds, "sub", keep);
   if (mode === "hub" && ds.hub) {
     const hub = ds.hub;
-    const byId = (id: number) => (id > 0 && id <= SLOTS.length ? hex(SLOTS[id - 1]) : id > 0 ? hex("#8a8983") : hex(NONE));
+    const byId = (id: number) => (id > 0 && id <= SLOTS.length ? hex(SLOTS[id - 1]) : id > 0 ? hex("#7d867f") : hex(NONE));
     const cache = Array.from({ length: SLOTS.length + 2 }, (_, k) => byId(k));
     const colorOf = (i: number) => (hub[i] <= SLOTS.length ? cache[Math.max(0, hub[i])] : cache[SLOTS.length + 1]);
     const counts = new Map<number, number>();
@@ -154,7 +157,7 @@ export function computeColoring(ds: Dataset, mode: ColorMode, keep: Uint8Array |
 function activityColoring(ds: Dataset, keep: Uint8Array | null): Coloring {
   const col = activityColumn((c) => ds.has(c)) ?? "activity_status";
   const words = col === "activity_status_1usd" ? ACTIVITY_LABEL_1USD : ACTIVITY_LABEL;
-  const spare = ["#9085e9", "#d55181", "#3987e5", "#e66767", "#0ca30c"];
+  const spare = ["#3b2f86", "#c0608f", "#24518f", "#8f5a46", "#1e6b4c"];
   const byText = new Map<string, { color: RGBA; bucket: number; label: string; count: number }>();
   let spareUsed = 0;
   const entryFor = (raw: string | null) => {

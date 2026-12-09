@@ -20,6 +20,7 @@ import { EvAccount, EvBuyers, EvCore, EvPool, EvTx, EvidenceProvider, useEvidenc
 import type { Core1Typical, FirstMinute, LookupResult, NameCheck, PoolRef, TopList } from "./types";
 import { Int, Money, Share, dayText, intText, secText } from "./fmt";
 import Core1Range, { type Core1Launches } from "./Core1Range";
+import RecordStrip from "./RecordStrip";
 import s from "./lookup.module.css";
 
 /** The under-$1 share's cut: the same $1 as the badge's median-buy rule (lib/rules.ts). */
@@ -972,6 +973,7 @@ export default function LookupCard({
             {r.origin && <span className={`${s.chip} ${s.chipDim}`}>{ORIGIN[r.origin] ?? r.origin}</span>}
           </div>
         </header>
+        <RecordStrip r={r} />
         <Core1Range r={r} dist={core1} />
         <Summary r={r} />
         <TimelineLead r={r} typical={typical} />

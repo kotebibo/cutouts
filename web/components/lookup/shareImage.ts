@@ -1,7 +1,6 @@
 // X4: the share image, drawn on a canvas at X's large-card size (1200 x 675). Used by ./ShareCard.tsx (copy / download)
 // and by web/app/share/[token]/ (the static og images, web/scripts/og-images.mjs). Names passed in are already masked
 // (scripts/mask-names.mjs at build time, or the local server for live reads); this file never sees an unmasked name.
-import { SLOTS } from "@/lib/colors";
 import { ATTRIBUTION, SITE_NAME } from "@/lib/dataset";
 import { usdPow10 } from "@/lib/format";
 import { BADGE_MEDIAN_BUY_MAX_USD, LAUNCH_WINDOW_S } from "@/lib/rules";
@@ -53,21 +52,85 @@ export function shareAlt(d: ShareData | null): string {
   return "Share image: the token's name, its first-minute buyers, regulars of confirmed cores among them, the share of buys under one dollar, and the first minute as dots.";
 }
 
-// site tokens (app/globals.css); the dots use the timeline's two categorical slots (LaunchTimeline.tsx)
+// The observatory record's tokens (app/globals.css, DESIGN.md): paper, carbon ink, the recording-red pen for regulars,
+// graphite for other wallets (the timeline's inks, LaunchTimeline.tsx).
 const C = {
-  surface: "#1a1a19",
-  panel: "#222220",
-  line: "#3a3a37",
-  text: "#f0efec",
-  text2: "#c3c2b7",
-  dim: "#a09f96",
-  accent: "#f5d76e",
-  grid: "#2c2c2a",
-  pool: SLOTS[1],
-  other: SLOTS[0],
+  surface: "#eef1ec",
+  panel: "#f8f9f6",
+  line: "#9fb0a4",
+  rule: "#cfd8d0",
+  text: "#1b1f1d",
+  text2: "#47504b",
+  dim: "#5c6660",
+  accent: "#c2301c",
+  grid: "#cfd8d0",
+  pool: "#c2301c",
+  other: "#7f8881",
 };
-const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-const MONO = 'ui-monospace, "Cascadia Mono", Consolas, monospace';
+// the site's faces (next/font family names, read from the root's custom properties when drawing in the page)
+let SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+let DISPLAY = SANS;
+let MONO = 'ui-monospace, "Cascadia Mono", Consolas, monospace';
+function setFaces() {
+  if (typeof document === "undefined") return;
+  const css = getComputedStyle(document.documentElement);
+  const f = (v: string) => css.getPropertyValue(v).trim();
+  if (f("--font-barlow")) SANS = `${f("--font-barlow")}, system-ui, sans-serif`;
+  if (f("--font-barlow-sc")) DISPLAY = `${f("--font-barlow-sc")}, ${SANS}`;
+  if (f("--font-martian")) MONO = `${f("--font-martian")}, ui-monospace, monospace`;
+}
+/** Resolves when the faces the images use are loaded (canvas text does not wait for web fonts by itself). */
+export async function shareFontsReady(): Promise<void> {
+  if (typeof document === "undefined" || !document.fonts) return;
+  setFaces();
+  const want = [`500 21px ${SANS}`, `400 18px ${SANS}`, `600 56px ${DISPLAY}`, `700 30px ${DISPLAY}`, `400 56px ${MONO}`];
+  await Promise.all(want.map((w) => document.fonts.load(w).catch(() => null)));
+  await document.fonts.ready;
+}
+
+/** The record's mark (SiteHeader.tsx): four needle strokes on a base line, the third in red. */
+function drawMark(ctx: CanvasRenderingContext2D, x: number, y: number, k: number) {
+  ctx.strokeStyle = C.text;
+  ctx.globalAlpha = 0.55;
+  ctx.lineWidth = 0.8 * k;
+  ctx.beginPath();
+  ctx.moveTo(x, y + 8 * k);
+  ctx.lineTo(x + 22 * k, y + 8 * k);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+  for (const [sx, y0, y1, red] of [
+    [4, 4.5, 11.5, false],
+    [8.5, 6, 10, false],
+    [13, 1, 15, true],
+    [17.5, 5.5, 10.5, false],
+  ] as const) {
+    ctx.strokeStyle = red ? C.accent : C.text;
+    ctx.lineWidth = (red ? 1.9 : 1.6) * k;
+    ctx.beginPath();
+    ctx.moveTo(x + sx * k, y + y0 * k);
+    ctx.lineTo(x + sx * k, y + y1 * k);
+    ctx.stroke();
+  }
+}
+function drawWordmark(ctx: CanvasRenderingContext2D, x: number, baseline: number) {
+  drawMark(ctx, x, baseline - 23, 1.5);
+  ctx.fillStyle = C.text;
+  ctx.font = `700 27px ${DISPLAY}`;
+  ctx.textAlign = "left";
+  (ctx as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = "4px";
+  ctx.fillText(SITE_NAME.toUpperCase(), x + 46, baseline);
+  (ctx as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = "0px";
+}
+/** A sheet laid on the page: paper fill, a rule round it, an ink rule on top. */
+function sheet(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
+  ctx.fillStyle = C.panel;
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = C.line;
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  ctx.fillStyle = C.text;
+  ctx.fillRect(x, y, w, 3);
+}
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
@@ -89,16 +152,6 @@ function fit(ctx: CanvasRenderingContext2D, text: string, max: number): string {
   return `${t}…`;
 }
 
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-}
-
 function utcDay(epoch: number | null): string | null {
   if (!epoch) return null;
   const d = new Date(epoch * 1000);
@@ -115,24 +168,25 @@ function drawTiles(ctx: CanvasRenderingContext2D, P: number, tiles: Tile[]) {
   ctx.textAlign = "left";
   tiles.forEach((t, i) => {
     const x = P + i * (tw + gap);
-    ctx.fillStyle = C.panel;
-    roundRect(ctx, x, ty, tw, th, 12);
-    ctx.fill();
-    ctx.fillStyle = C.text2;
-    ctx.font = `500 21px ${SANS}`;
-    ctx.fillText(fit(ctx, t.label, tw - 48), x + 24, ty + 40);
     ctx.fillStyle = C.text;
-    ctx.font = `700 60px ${SANS}`;
-    ctx.fillText(fit(ctx, t.value, tw - 48), x + 24, ty + 104);
+    ctx.fillRect(x, ty, tw, 2);
+    ctx.fillStyle = C.rule;
+    ctx.fillRect(x, ty + th, tw, 1);
+    ctx.fillStyle = C.dim;
+    ctx.font = `500 21px ${SANS}`;
+    ctx.fillText(fit(ctx, t.label, tw - 8), x, ty + 38);
+    ctx.fillStyle = C.text;
+    ctx.font = `400 54px ${MONO}`;
+    ctx.fillText(fit(ctx, t.value, tw - 8), x, ty + 104);
     if (t.of) {
       const vw = ctx.measureText(t.value).width;
       ctx.fillStyle = C.text2;
       ctx.font = `400 24px ${SANS}`;
-      ctx.fillText(t.of, x + 24 + vw + 12, ty + 104);
+      ctx.fillText(t.of, x + vw + 12, ty + 104);
     }
-    ctx.fillStyle = C.dim;
+    ctx.fillStyle = C.text2;
     ctx.font = `400 18px ${SANS}`;
-    ctx.fillText(fit(ctx, t.note, tw - 48), x + 24, ty + 134);
+    ctx.fillText(fit(ctx, t.note, tw - 8), x, ty + 134);
   });
 }
 
@@ -160,9 +214,7 @@ function drawLiquidity(ctx: CanvasRenderingContext2D, P: number, d: ShareData) {
   const sy = 400;
   const sw = SHARE_W - 2 * P;
   const sh = 150;
-  ctx.fillStyle = C.panel;
-  roundRect(ctx, sx, sy, sw, sh, 12);
-  ctx.fill();
+  sheet(ctx, sx, sy, sw, sh);
   const ml = 250;
   const mr = 150;
   const x0 = sx + ml;
@@ -188,7 +240,7 @@ function drawLiquidity(ctx: CanvasRenderingContext2D, P: number, d: ShareData) {
   ctx.textAlign = "left";
   ctx.fillText("log scale", sx + 24, base + 24);
   const rows: { label: string; v: number | null; color: string }[] = [
-    { label: "Reported", v: rep, color: C.text2 },
+    { label: "Reported", v: rep, color: C.other },
     { label: `Sellable (${side})`, v: q, color: C.accent },
   ];
   rows.forEach((row, i) => {
@@ -200,11 +252,10 @@ function drawLiquidity(ctx: CanvasRenderingContext2D, P: number, d: ShareData) {
     const end = row.v && row.v > 0 ? xAt(row.v) : x0;
     if (end > x0) {
       ctx.fillStyle = row.color;
-      roundRect(ctx, x0, cy - 10, end - x0, 20, 4);
-      ctx.fill();
+      ctx.fillRect(x0, cy - 10, end - x0, 20);
     }
     ctx.fillStyle = C.text;
-    ctx.font = `700 20px ${SANS}`;
+    ctx.font = `400 19px ${MONO}`;
     ctx.fillText(moneyText(row.v).text, end + 12, cy + 7);
   });
 
@@ -224,16 +275,14 @@ export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const P = 64;
+  setFaces();
   const liqImage = isLiquidityImage(d);
   ctx.fillStyle = C.surface;
   ctx.fillRect(0, 0, SHARE_W, SHARE_H);
   ctx.textBaseline = "alphabetic";
 
-  // header: site name, what the image shows
-  ctx.fillStyle = C.accent;
-  ctx.font = `700 30px ${SANS}`;
-  ctx.textAlign = "left";
-  ctx.fillText(SITE_NAME, P, 76);
+  // header: the mark and name, what the image shows
+  drawWordmark(ctx, P, 76);
   ctx.fillStyle = C.dim;
   ctx.font = `400 21px ${SANS}`;
   ctx.textAlign = "right";
@@ -248,10 +297,10 @@ export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
   // token
   ctx.textAlign = "left";
   ctx.fillStyle = C.text;
-  ctx.font = `700 52px ${SANS}`;
-  ctx.fillText(fit(ctx, d.name ?? `Token ${short(d.token)}`, SHARE_W - 2 * P), P, 150);
+  ctx.font = `600 56px ${DISPLAY}`;
+  ctx.fillText(fit(ctx, d.name ?? `Token ${short(d.token)}`, SHARE_W - 2 * P), P, 152);
   ctx.fillStyle = C.text2;
-  ctx.font = `400 21px ${MONO}`;
+  ctx.font = `400 19px ${MONO}`;
   const sub = [d.symbol && d.name && d.symbol !== d.name ? d.symbol : null, short(d.token), d.core ? `core ${d.core}` : null]
     .filter(Boolean)
     .join("  ·  ");
@@ -284,9 +333,7 @@ export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
   const sy = 400;
   const sw = SHARE_W - 2 * P;
   const sh = 150;
-  ctx.fillStyle = C.panel;
-  roundRect(ctx, sx, sy, sw, sh, 12);
-  ctx.fill();
+  sheet(ctx, sx, sy, sw, sh);
   const ml = 22;
   const mr = 22;
   const base = sy + sh - 34;
@@ -297,7 +344,7 @@ export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
   ctx.strokeStyle = C.grid;
   ctx.lineWidth = 1;
   ctx.fillStyle = C.dim;
-  ctx.font = `400 16px ${SANS}`;
+  ctx.font = `400 14px ${MONO}`;
   for (let t = 0; t <= LAUNCH_WINDOW_S; t += 10) {
     ctx.beginPath();
     ctx.moveTo(xAt(t), top);
@@ -383,52 +430,110 @@ function drawFooter(ctx: CanvasRenderingContext2D, P: number, d: ShareData) {
   }
 }
 
-/** The site's default social image: name, what it is, attribution. */
-export function drawSiteImage(canvas: HTMLCanvasElement, lines: { title: string; lede: string; sub: string }) {
+/** One launch on the landing's helicorder sheet (/data/hero_helicorder.json, analysis/n18_hero.py): each first-minute
+ *  buy as [second, USD, kind], kind 2 = the one wallet, 1 = another regular, 0 = other wallets. */
+export type SheetRow = { buys: [number, number, number][] };
+
+/** The site's default social image: the mark and name, the headline, what it is; on the right the landing's helicorder
+ *  sheet drawn from its data (one row per launch, regulars in red, the one wallet's buy capped). */
+export function drawSiteImage(
+  canvas: HTMLCanvasElement,
+  lines: { title: string; lede: string; sub: string; headline?: string },
+  sheetRows: SheetRow[] = [],
+) {
   canvas.width = SHARE_W;
   canvas.height = SHARE_H;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  const P = 80;
+  setFaces();
+  const P = 72;
   ctx.fillStyle = C.surface;
   ctx.fillRect(0, 0, SHARE_W, SHARE_H);
-  // a field of dots in the two timeline colours, deterministic
-  for (let i = 0; i < 520; i++) {
-    const x = 700 + hash01(i, 11) * 470;
-    const y = 40 + hash01(i, 12) * 600;
-    const near = Math.hypot(x - 935, y - 330) < 170 + 50 * hash01(i, 13);
-    ctx.globalAlpha = near ? 0.85 : 0.35;
-    ctx.fillStyle = near ? C.pool : C.other;
+
+  // the sheet (right): ruled rows, needle strokes
+  const sx = 676;
+  const sy = 64;
+  const sw = SHARE_W - sx - 48;
+  const sh = SHARE_H - sy - 64;
+  sheet(ctx, sx, sy, sw, sh);
+  const left = sx + 26;
+  const right = sx + sw - 18;
+  ctx.strokeStyle = C.grid;
+  ctx.lineWidth = 1;
+  for (let k = 0; k <= 6; k++) {
+    const x = left + ((right - left) * k) / 6;
     ctx.beginPath();
-    ctx.arc(x, y, 2.5 + hash01(i, 14) * 4, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.moveTo(x + 0.5, sy + 18);
+    ctx.lineTo(x + 0.5, sy + sh - 12);
+    ctx.stroke();
   }
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = C.accent;
-  ctx.font = `700 84px ${SANS}`;
-  ctx.textAlign = "left";
-  ctx.fillText(lines.title, P, 250);
-  const wrap = (text: string, y: number, size: number, color: string, max: number) => {
+  ctx.strokeStyle = C.accent;
+  ctx.beginPath();
+  ctx.moveTo(left + 0.5, sy + 18);
+  ctx.lineTo(left + 0.5, sy + sh - 12);
+  ctx.stroke();
+  // the sheet's rows, as the landing draws them (components/observatory/Helicorder.tsx): x = second, stroke height = buy
+  // size on a log scale ($0.0001 a stub, $1,000 the full swing), alternating up and down
+  const rows = sheetRows.length;
+  const pitch = rows ? (sh - 44) / rows : 0;
+  const ampMax = Math.min(5.5, pitch * 0.48);
+  const amp = (usd: number) => Math.min(1, Math.max(0.12, (Math.log10(Math.max(usd, 1e-4)) + 4) / 7)) * ampMax;
+  const xs = (sec: number) => left + (Math.min(Math.max(sec, 0), LAUNCH_WINDOW_S) / LAUNCH_WINDOW_S) * (right - left);
+  sheetRows.forEach((row, r) => {
+    const y = sy + 30 + r * pitch;
+    ctx.strokeStyle = C.dim;
+    ctx.globalAlpha = 0.35;
+    ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(right, y);
+    ctx.stroke();
+    row.buys.forEach(([sec, usd, kind], j) => {
+      const a = amp(usd) * (j % 2 === 0 ? -1 : 1);
+      ctx.strokeStyle = kind ? C.pool : C.text;
+      ctx.globalAlpha = kind ? 1 : 0.55;
+      ctx.lineWidth = kind ? 1.1 : 0.9;
+      ctx.beginPath();
+      ctx.moveTo(xs(sec), y);
+      ctx.lineTo(xs(sec), y + a);
+      ctx.stroke();
+      if (kind === 2) {
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = C.pool;
+        ctx.beginPath();
+        ctx.arc(xs(sec), y - ampMax - 1.6, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+    ctx.globalAlpha = 1;
+  });
+
+  // the record (left): mark and name, headline, lede
+  drawWordmark(ctx, P, 112);
+  const wrap = (text: string, y: number, size: number, color: string, max: number, font: string, lead = 1.3) => {
     ctx.fillStyle = color;
-    ctx.font = `400 ${size}px ${SANS}`;
+    ctx.font = font;
+    ctx.textAlign = "left";
     const words = text.split(" ");
     let line = "";
     for (const w of words) {
       const t = line ? `${line} ${w}` : w;
       if (ctx.measureText(t).width > max && line) {
         ctx.fillText(line, P, y);
-        y += size * 1.3;
+        y += size * lead;
         line = w;
       } else line = t;
     }
     if (line) ctx.fillText(line, P, y);
-    return y + size * 1.3;
+    return y + size * lead;
   };
-  const y = wrap(lines.lede, 330, 34, C.text, 560);
-  wrap(lines.sub, y + 10, 22, C.text2, 560);
+  const head = lines.headline ?? lines.title;
+  let y = wrap(head, 232, 66, C.text, 548, `600 66px ${DISPLAY}`, 1.0);
+  y = wrap(lines.lede, y + 24, 27, C.text2, 540, `400 27px ${SANS}`, 1.35);
+  wrap(lines.sub, y + 4, 21, C.dim, 540, `400 21px ${SANS}`, 1.35);
   ctx.fillStyle = C.dim;
-  ctx.font = `400 20px ${SANS}`;
-  ctx.fillText(ATTRIBUTION, P, 610);
+  ctx.font = `400 19px ${SANS}`;
+  ctx.fillText(ATTRIBUTION, P, SHARE_H - 64);
 }
 
 export function canvasBlob(canvas: HTMLCanvasElement): Promise<Blob> {

@@ -52,3 +52,10 @@ export function pUsd(x: number | null | undefined): string {
 export function pDec1(x: number | null | undefined): string {
   return x === null || x === undefined ? "n/a" : x.toFixed(1);
 }
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "2026-09-03" -> "3 Sep 2026" (the site's date form); short: "3 Sep". */
+export function pDay(iso: string, short = false): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return short ? `${d} ${MONTHS[m - 1]}` : `${d} ${MONTHS[m - 1]} ${y}`;
+}

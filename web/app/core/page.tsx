@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import { ATTRIBUTION, COINGECKO_URL } from "@/lib/dataset";
-import { loadProfiles, pDec1, pInt, pPct, pUsd } from "@/lib/profiles";
+import { loadProfiles, pDay, pDec1, pInt, pPct, pUsd } from "@/lib/profiles";
 import s from "./core.module.css";
 
 export const metadata: Metadata = {
@@ -14,8 +14,8 @@ export default function CoresIndex() {
   const f = loadProfiles();
   return (
     <div className={s.page}>
-      <SiteHeader />
-      <main className={s.main}>
+      <SiteHeader current="cores" />
+      <main className={`${s.main} ${s.wide}`}>
         <header className={s.head}>
           <p className={s.kicker}>Core profiles</p>
           <h1 className={s.title}>{pInt(f.cores.length)} cores</h1>
@@ -31,14 +31,14 @@ export default function CoresIndex() {
               <tr>
                 <th scope="col">Core</th>
                 <th scope="col">Tokens</th>
-                <th scope="col">Created</th>
+                <th scope="col">Created (2026)</th>
                 <th scope="col">Median sellable</th>
                 <th scope="col">Stale 24h volume</th>
                 <th scope="col">Borrowed name</th>
                 <th scope="col">Read from chain</th>
                 <th scope="col">Median first-minute buyers</th>
                 <th scope="col">Median first-minute buy</th>
-                <th scope="col">Badge</th>
+                <th scope="col">Launch pattern</th>
               </tr>
             </thead>
             <tbody>
@@ -48,8 +48,8 @@ export default function CoresIndex() {
                     <a href={`/core/${c.core_id}/`}>Core {c.core_id}</a>
                   </th>
                   <td>{pInt(c.tokens)}</td>
-                  <td>
-                    {c.created_first} to {c.created_last}
+                  <td className={s.textCell}>
+                    {pDay(c.created_first, true)} to {pDay(c.created_last, true)}
                   </td>
                   <td>{pUsd(c.median_sellable_usd)}</td>
                   <td>{pPct(c.share_stale_vol24)}</td>
@@ -57,7 +57,9 @@ export default function CoresIndex() {
                   <td>{pInt(c.tokens_read)}</td>
                   <td>{c.tokens_read ? pDec1(c.median_first_minute_buyers) : ""}</td>
                   <td>{c.tokens_read ? pUsd(c.median_buy_usd) : ""}</td>
-                  <td>{c.launch_badge}</td>
+                  <td className={s.textCell}>
+                    {c.launch_badge === "confirmed" ? <span className={s.stampSmall}>confirmed</span> : c.launch_badge}
+                  </td>
                 </tr>
               ))}
             </tbody>

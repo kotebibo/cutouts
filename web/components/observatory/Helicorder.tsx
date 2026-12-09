@@ -6,9 +6,10 @@
 // regulars' strokes are in recording red, the one wallet's stroke carries a red cap. Rows draw in on load like a pen.
 // Numbers in the caption come from facts.json; the sheet itself is the data file drawn as is.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { fact } from "@/lib/facts";
 import { LAUNCH_WINDOW_S } from "@/lib/rules";
+import { CHECK_EVENT } from "@/components/lookup/LookupBox";
 import s from "./Helicorder.module.css";
 
 type Buy = [second: number, usd: number, kind: 0 | 1 | 2];
@@ -16,17 +17,19 @@ type Row = { token: string; core: number; t0: number; buys: Buy[] };
 type Sheet = { wallet: string; launches: number; buys: number; rows: Row[] };
 
 const W = 760; // drawing width in user units
-const LEFT = 92; // label gutter
+const LEFT = 46; // month gutter
 const RIGHT = 14;
 const TOP = 34; // axis band
-const PITCH = 9.6; // row spacing
-const AMP = 4.4; // max stroke half-height
+const PITCH = 8.2; // row spacing
+const AMP = 3.9; // max stroke half-height
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "8 Sep 2026", the site's date form (UTC). */
 function day(t0: number): string {
   const d = new Date(t0 * 1000);
-  return `${String(d.getUTCDate()).padStart(2, "0")} ${MONTHS[d.getUTCMonth()]}`;
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
+const monthOf = (t0: number) => new Date(t0 * 1000).getUTCMonth();
 
 /** Stroke height for a buy in USD: $0.0001 (or less) a stub, $1,000 (or more) the full swing. */
 function amp(usd: number): number {
@@ -35,11 +38,16 @@ function amp(usd: number): number {
   return f * AMP;
 }
 
-export default function Helicorder({ onPick }: { onPick?: (token: string) => void }) {
+/** Ask the landing's check for a token (LookupBox listens); elsewhere, open the check page. */
+function pick(token: string) {
+  if (document.getElementById("lookup-slot")) window.dispatchEvent(new CustomEvent(CHECK_EVENT, { detail: token }));
+  else window.location.assign(new URL(`/lookup/?token=${encodeURIComponent(token)}`, window.location.origin).href);
+}
+
+export default function Helicorder() {
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const [failed, setFailed] = useState(false);
   const [hover, setHover] = useState<number | null>(null);
-  const ref = useRef<SVGSVGElement | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -72,7 +80,19 @@ export default function Helicorder({ onPick }: { onPick?: (token: string) => voi
     });
   }, [sheet]);
 
-  const height = sheet ? TOP + 8 + sheet.rows.length * PITCH + 10 : 520;
+  const height = (sheet ? TOP + 8 + sheet.rows.length * PITCH : TOP + 8 + 67 * PITCH) + 10;
+  // margin: each month's name beside its first row, like the hour marks on a drum sheet
+  const months = useMemo(() => {
+    if (!sheet) return [];
+    const out: { y: number; label: string; to: number }[] = [];
+    sheet.rows.forEach((r, i) => {
+      const m = monthOf(r.t0);
+      if (!out.length || monthOf(sheet.rows[i - 1].t0) !== m) out.push({ y: TOP + 8 + i * PITCH, label: MONTHS[m], to: i });
+    });
+    return out.map((m, k) => ({ ...m, end: k + 1 < out.length ? out[k + 1].y - PITCH : TOP + 8 + (sheet.rows.length - 1) * PITCH }));
+  }, [sheet]);
+  const first = sheet?.rows[0];
+  const last = sheet?.rows[sheet.rows.length - 1];
   const span = W - LEFT - RIGHT;
   const ticks = [0, 10, 20, 30, 40, 50, 60];
 
@@ -83,7 +103,6 @@ export default function Helicorder({ onPick }: { onPick?: (token: string) => voi
       <div className={s.paper}>
         {failed && <p className={s.note}>The sheet could not be loaded.</p>}
         <svg
-          ref={ref}
           className={s.svg}
           viewBox={`0 0 ${W} ${height}`}
           role="img"
@@ -106,10 +125,20 @@ export default function Helicorder({ onPick }: { onPick?: (token: string) => voi
           <g className={s.axis} aria-hidden="true">
             {ticks.map((sec) => (
               <text key={sec} x={LEFT + (sec / LAUNCH_WINDOW_S) * span} y={TOP - 12} textAnchor={sec === 0 ? "start" : sec === 60 ? "end" : "middle"}>
-                {sec === 0 ? "0 s · first transaction" : sec === 60 ? `${LAUNCH_WINDOW_S} s` : `${sec}`}
+                {sec === 0 ? "0 s" : sec === 60 ? `${LAUNCH_WINDOW_S} s` : `${sec}`}
               </text>
             ))}
             <line x1={LEFT} x2={LEFT} y1={TOP - 6} y2={height - 6} className={s.zero} />
+          </g>
+          <g className={s.months} aria-hidden="true">
+            {months.map((m) => (
+              <g key={m.label}>
+                <line x1={6} x2={6} y1={m.y - 3} y2={m.end + 3} className={s.monthRule} />
+                <text x={12} y={m.y + 3}>
+                  {m.label}
+                </text>
+              </g>
+            ))}
           </g>
           {drawn?.map((d) => (
             <g
@@ -117,12 +146,9 @@ export default function Helicorder({ onPick }: { onPick?: (token: string) => voi
               className={`${s.row} ${hover === d.i ? s.rowOn : ""}`}
               style={{ ["--i" as string]: d.i }}
               onMouseEnter={() => setHover(d.i)}
-              onClick={() => onPick?.(d.row.token)}
+              onClick={() => pick(d.row.token)}
             >
-              <rect x={0} y={d.y - PITCH / 2} width={W} height={PITCH} className={s.hit} />
-              <text x={LEFT - 10} y={d.y + 3} textAnchor="end" className={s.rowLabel}>
-                {day(d.row.t0)} <tspan className={s.rowCore}>c{d.row.core}</tspan>
-              </text>
+              <rect x={LEFT - 4} y={d.y - PITCH / 2} width={W - LEFT + 4} height={PITCH} className={s.hit} />
               <line x1={LEFT} x2={W - RIGHT} y1={d.y} y2={d.y} className={s.base} />
               {d.ink && <path d={d.ink} className={s.ink} />}
               {d.red && <path d={d.red} className={s.red} />}
@@ -135,20 +161,36 @@ export default function Helicorder({ onPick }: { onPick?: (token: string) => voi
       </div>
       <figcaption className={s.caption}>
         <span className={s.key}>
-          <i className={s.keyRed} aria-hidden="true" /> regulars
-          <i className={s.keyInk} aria-hidden="true" /> other first-minute buyers
-          <i className={s.keyCap} aria-hidden="true" /> the one wallet
+          <span>
+            <i className={s.keyRed} aria-hidden="true" />
+            regulars
+          </span>
+          <span>
+            <i className={s.keyInk} aria-hidden="true" />
+            other first-minute buyers
+          </span>
+          <span>
+            <i className={s.keyCap} aria-hidden="true" />
+            the one wallet
+          </span>
         </span>
         <span>
-          {fact("regular_top_launches")} launches read from the Solana chain, one row each, first {LAUNCH_WINDOW_S} seconds.{" "}
-          {fact("hero_buys")} first-minute buys; {fact("hero_regular_share")} were made by regulars.
+          The {fact("regular_top_launches")} launches in which one regular bought
+          {first && last ? (
+            <>
+              , <span className={s.nowrap}>{day(first.t0)}</span> to <span className={s.nowrap}>{day(last.t0)}</span>
+            </>
+          ) : null}
+          , one row each, the first {LAUNCH_WINDOW_S} seconds read from the Solana chain. {fact("hero_buys")} first-minute buys;{" "}
+          {fact("hero_regular_share")} were made by regulars.
         </span>
-        {hover !== null && sheet && (
-          <span className={s.readout} aria-live="polite">
-            {day(sheet.rows[hover].t0)} · core {sheet.rows[hover].core} · {sheet.rows[hover].buys.length} buys,{" "}
-            {sheet.rows[hover].buys.filter((b) => b[2] > 0).length} by regulars · click to check this token
-          </span>
-        )}
+        <span className={s.readout} aria-live="polite">
+          {hover !== null && sheet
+            ? `${day(sheet.rows[hover].t0)} · core ${sheet.rows[hover].core} · ${sheet.rows[hover].buys.length} first-minute buys, ${
+                sheet.rows[hover].buys.filter((b) => b[2] > 0).length
+              } by regulars · select to check this token`
+            : "Point at a row to read it; select it to check that token."}
+        </span>
       </figcaption>
     </figure>
   );

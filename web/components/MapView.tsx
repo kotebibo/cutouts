@@ -47,15 +47,22 @@ const VIEW = new OrthographicView({ id: "ortho", flipY: false });
 // two filter values per point: linked (0/1) and in the 30-day age view (0/1)
 const FILTER2 = new DataFilterExtension({ filterSize: 2 });
 const COLLIDE = new CollisionFilterExtension();
-const TEXT1: [number, number, number, number] = [240, 239, 236, 255];
-const LABEL_BG: [number, number, number, number] = [26, 26, 25, 200];
+// atlas on paper (DESIGN.md): ink labels on paper slips; recording red marks the confirmed cores
+const TEXT1: [number, number, number, number] = [27, 31, 29, 255];
+const TEXT2: [number, number, number, number] = [71, 80, 75, 255];
+const INK: [number, number, number, number] = [27, 31, 29, 255];
+const LABEL_BG: [number, number, number, number] = [248, 249, 246, 230];
 const POINT_RADIUS = 0.7; // layout units; scales with zoom, clamped in pixels below
 const DIM = 0.22; // share of its own colour a point outside the highlighted group keeps (the rest is background)
 const BG = hex(SURFACE);
-// outline of the confirmed cores' points: a light disc drawn under each point, a little larger than it
-const CONF_RING: [number, number, number, number] = [240, 239, 236, 190];
-const CONF_RING_DIM: [number, number, number, number] = [240, 239, 236, 70];
-const CONF_LABEL_BORDER: [number, number, number, number] = [240, 239, 236, 255];
+// outline of the confirmed cores' points: a recording-red disc drawn under each point, a little larger than it
+const CONF_RING: [number, number, number, number] = [194, 48, 28, 170];
+const CONF_RING_DIM: [number, number, number, number] = [194, 48, 28, 55];
+const CONF_LABEL_BORDER: [number, number, number, number] = [194, 48, 28, 255];
+/** The site's text face for map labels (next/font's family name, read from the root's custom property). */
+const labelFont = () =>
+  (typeof window !== "undefined" && getComputedStyle(document.documentElement).getPropertyValue("--font-barlow").trim()) ||
+  "system-ui, sans-serif";
 
 /** Labels shown: the `base` largest at the fit zoom, 4x more per zoom level in, then the collision filter thins overlaps. */
 function labelCount(zoom: number, fitZoom: number, total: number, base: number) {
@@ -211,7 +218,7 @@ export default function MapView(p: Props) {
         stroked: false,
         pickable: true,
         autoHighlight: true,
-        highlightColor: [255, 255, 255, 255],
+        highlightColor: INK,
         extensions: [FILTER2],
         filterRange,
       } as never),
@@ -239,10 +246,10 @@ export default function MapView(p: Props) {
           getPosition: (d: { p: [number, number] }) => d.p,
           getText: (d: { t: string }) => d.t,
           getSize: 11,
-          getColor: [195, 194, 183, 255],
+          getColor: TEXT2,
           getTextAnchor: "start",
           getAlignmentBaseline: "bottom",
-          fontFamily: "system-ui, sans-serif",
+          fontFamily: labelFont(),
         }),
       );
     }
@@ -254,13 +261,13 @@ export default function MapView(p: Props) {
           getPosition: below,
           getText: (d: GroupRow) => groupName(d, "sub"),
           getSize: 10,
-          getColor: [220, 219, 212, 255],
+          getColor: TEXT2,
           updateTriggers: { getPosition: zoomQ },
           background: true,
           getBackgroundColor: LABEL_BG,
           backgroundPadding: [3, 1],
           collisionTestProps: { sizeScale: 2 },
-          fontFamily: "system-ui, sans-serif",
+          fontFamily: labelFont(),
           characterSet: "auto",
           extensions: [COLLIDE],
           collisionGroup: "subs",
@@ -285,7 +292,7 @@ export default function MapView(p: Props) {
           getBorderWidth: (d: GroupRow) => (confirmed.has(d.id) ? 1.5 : 0),
           backgroundPadding: [4, 2],
           collisionTestProps: { sizeScale: 2 },
-          fontFamily: "system-ui, sans-serif",
+          fontFamily: labelFont(),
           fontWeight: 600,
           characterSet: "auto",
           extensions: [COLLIDE],
@@ -302,12 +309,12 @@ export default function MapView(p: Props) {
           getPosition: (d: GroupRow) => [d.cx, d.cy],
           getText: (d: GroupRow) => groupName(d, ds.subById.get(d.id) === d ? "sub" : "core"),
           getSize: 13,
-          getColor: [26, 26, 25, 255],
+          getColor: [248, 249, 246, 255],
           getPixelOffset: [0, -14],
           background: true,
-          getBackgroundColor: [245, 215, 110, 240],
+          getBackgroundColor: [27, 31, 29, 240],
           backgroundPadding: [5, 3],
-          fontFamily: "system-ui, sans-serif",
+          fontFamily: labelFont(),
           fontWeight: 700,
           characterSet: "auto",
         }),
@@ -323,7 +330,7 @@ export default function MapView(p: Props) {
           getRadius: 9,
           filled: false,
           stroked: true,
-          getLineColor: [255, 255, 255, 255],
+          getLineColor: INK,
           lineWidthUnits: "pixels",
           getLineWidth: 2,
           updateTriggers: { getPosition: selectedToken },

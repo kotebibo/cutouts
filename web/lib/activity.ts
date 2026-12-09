@@ -6,12 +6,12 @@ export type ActivityBucket = "d7" | "d30" | "older" | "none" | "other" | "nodata
 export const ACTIVITY_ORDER: ActivityBucket[] = ["d7", "d30", "older", "none", "other", "nodata"];
 
 export const ACTIVITY_COLOR: Record<ActivityBucket, string> = {
-  d7: "#35c98a",
-  d30: "#c98500",
-  older: "#7d7c75",
-  none: "#8a4f49",
-  other: "#9085e9",
-  nodata: "#3f3e3a",
+  d7: "#1e7a52",
+  d30: "#c87a14",
+  older: "#8e978f",
+  none: "#9a4a3c",
+  other: "#3b2f86",
+  nodata: "#c9d0ca",
 };
 
 export const ACTIVITY_LABEL: Record<ActivityBucket, string> = {

@@ -26,6 +26,7 @@ type Meta = {
   core1: LookupResult["core1"];
   pools: Record<string, PoolMeta>;
   confirmed_cores: number[];
+  core_sizes?: Record<string, number>;
 };
 type StaticFm = {
   t0_epoch: number;
@@ -52,6 +53,10 @@ type StaticRec = {
   t: [number, number, number, number];
   h: [number, number, number, number];
   f?: StaticFm;
+  /** 1 when the saved 24-hour volume is above zero and the 1 Dec 2026 daily candle has none */
+  sv?: 0 | 1;
+  /** saved 24-hour volume, USD */
+  v?: number;
 };
 type Shard = { meta: Meta; tokens: Record<string, StaticRec> };
 
@@ -156,5 +161,20 @@ export async function staticLookup(address: string): Promise<LookupResult | null
       flag: rec.lf ?? null,
     },
     last_day: { status: rec.d ? "ok" : "no_day", source: "snapshot", as_of: "2026-12-01", day: rec.d ?? null },
+  };
+}
+
+/** Item 6: the snapshot record every card shows (group size, stale 24-hour volume), read from the same shard whatever
+ *  answered the lookup. Null when the token is not in the dataset or the files are missing. */
+export type TokenRecord = { coreSize: number | null; stale: boolean | null; vol24: number | null };
+export async function tokenRecord(address: string): Promise<TokenRecord | null> {
+  if (!isAddress(address)) return null;
+  const shard = await loadShard(shardOf(address));
+  const rec = shard?.tokens[address];
+  if (!shard || !rec) return null;
+  return {
+    coreSize: rec.c !== undefined ? (shard.meta.core_sizes?.[String(rec.c)] ?? null) : null,
+    stale: rec.sv === undefined ? null : rec.sv === 1,
+    vol24: rec.v ?? null,
   };
 }
