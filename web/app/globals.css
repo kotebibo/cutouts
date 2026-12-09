@@ -360,7 +360,9 @@ select:focus-visible,
   display: none;
 }
 .fold > summary:hover {
-  color: var(--amber);
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .fold-chev {
   flex: none;
@@ -1053,7 +1055,7 @@ select:focus-visible,
   .map-controls button,
   .seg button,
   .search input {
-    min-height: 40px;
+    min-height: 44px;
   }
   .close {
     width: 40px;

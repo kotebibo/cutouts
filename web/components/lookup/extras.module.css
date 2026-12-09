@@ -125,7 +125,7 @@
 }
 .chip,
 .btn {
-  min-height: 36px;
+  min-height: 44px;
   padding: 4px 12px;
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius-instrument);

@@ -146,6 +146,8 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-09 | Home headline kept as written ('Who bought in the first minute?') | Rewording to avoid 'bought' | The owner gave the headline verbatim; the 'never bought' rule is applied everywhere else | Owner rewording the headline |
 | 2026-12-09 | Verify opens every folded row before reading a page, and derives the histogram table's and snapshot tokens' figures | Leaving folded detail unaudited | Detail moved into folds must stay checked | |
 | 2026-12-09 | Dots on the 67-launch chart (How it works) instead of needle strokes | Needle strokes | The brief's rule needs solid vs hollow, which a stroke cannot show | Dots unreadable at phone width |
+| 2026-12-09 | DESIGN.md replaced for the Cutouts brand (written from the built code) | Merging with the observatory DESIGN.md | The owner's brief replaced the whole look; a merge fits only if old visual decisions survived | |
+| 2026-12-09 | Fix the documenter's defects before handing over: 44px targets (Copy, group chip, buyer-list buttons, table toggle, map legend rows, Fit), no amber on fold/card hover or invalid input, card detail headings in sentence case, figures in Space Grotesk, no blue square on the group 1 block, map panel text 15px | Recording them as known defects | They break the brief's quality list (44px, amber means regulars, body 15 to 19px) | |
 
 ## Log
 
@@ -439,3 +441,12 @@ Result (with numbers): npm run verify PASS (facts 0, data files 0, launch rows 0
 images 0, drafts 0, random list 0, profiles 0 failing) over 11 rendered pages incl. a token answered through the shell;
 no page scrolls sideways at 390 px; 290 static pages built. No number, analysis or data file changed. Not pushed or deployed.
 Screenshots: research/screens/redesign-cutouts/ (desktop and phone per page).
+
+### 2026-12-09 17:05  DESIGN.md for the Cutouts brand; last fixes; screenshots
+What was done: web/DESIGN.md and web/.impeccable/design.json rewritten from the built code (documenter on the skill's
+degraded instructions): 53 base tokens and 19 component entries, 16 named rules. Its defects that break the brief were
+fixed (touch targets, amber misuse, old detail styling, map panel text size); remaining notes kept in DESIGN.md.
+Result (with numbers): npm run verify PASS; screenshots retaken for all 8 pages at 1440 and 390 px
+(research/screens/redesign-cutouts/, 16 files). One live read happened during capture on the local preview server
+(3 RPC calls, ledger data/derived/rpc_calls_lookup.json); its cache file was removed so no data file changed.
+Not pushed or deployed.
