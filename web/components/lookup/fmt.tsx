@@ -1,7 +1,7 @@
 // Number display for the lookup card (number-formatting skill): null/NaN -> "--", no scientific notation, sub-$0.001
 // values as zero-subscript with the full decimal in aria-label/title, $100K+ abbreviated, otherwise lib/format usdP
 // ($1,234 / $1.50 / $0.055 / $0.0050). Raw values go into `title` so hovering or copying gives full precision.
-import { usdP } from "@/lib/format";
+import { shareStat, usdP } from "@/lib/format";
 import s from "./lookup.module.css";
 
 const SUB = "₀₁₂₃₄₅₆₇₈₉";
@@ -44,13 +44,10 @@ export function moneyText(v: number | null | undefined): { text: string; label: 
   return { text: t, label: t };
 }
 
+/** Share 0-1 with one decimal (lib/format shareStat): "<0.1%" / ">99.9%" only where one decimal would round to 0 or 100. */
 export function shareText(v: number | null | undefined): string {
   if (!ok(v)) return "--";
-  if (v === 0) return "0%";
-  if (v > 0 && v < 0.001) return "<0.1%";
-  if (v === 1) return "100%";
-  if (v < 1 && v > 0.999) return ">99.9%"; // never a false "100.0%"
-  return `${(v * 100).toFixed(1)}%`;
+  return shareStat(v);
 }
 
 export function intText(v: number | null | undefined): string {

@@ -46,7 +46,7 @@ function hash01(i: number, salt: number): number {
 }
 
 function dotLabel(b: TimelineBuy): string {
-  const who = b[2] ? `pool wallet (core ${b[2]})` : "other wallet";
+  const who = b[2] ? `regular of core ${b[2]}` : "other wallet";
   const m = moneyText(b[1]);
   return `second ${b[0]}: ${b[1] === null ? "size not known" : m.label}, ${who}`;
 }
@@ -54,7 +54,7 @@ function dotLabel(b: TimelineBuy): string {
 function summary(strip: Strip): string {
   const n = strip.timeline.length;
   const pool = strip.timeline.filter((b) => b[2] !== 0).length;
-  return `${strip.title}: ${intText(n)} first-minute buys, ${intText(pool)} by pool wallets, placed by second 0 to 60, dot size by buy amount.`;
+  return `${strip.title}: ${intText(n)} first-minute buys, ${intText(pool)} by regulars of confirmed cores, placed by second 0 to 60, dot size by buy amount.`;
 }
 
 const Y_TOP = M.top + R_MAX;
@@ -180,7 +180,7 @@ export default function LaunchTimeline({ strips, upTo = null }: { strips: Strip[
           <svg width="12" height="12" aria-hidden="true">
             <circle cx="6" cy="6" r="5" fill={C_POOL} />
           </svg>
-          pool wallets
+          regulars of confirmed cores
         </span>
         <span className={s.legendItem}>
           <svg width="12" height="12" aria-hidden="true">
@@ -221,7 +221,7 @@ export default function LaunchTimeline({ strips, upTo = null }: { strips: Strip[
               <tr>
                 <th scope="col">Seconds</th>
                 <th scope="col">Buys</th>
-                <th scope="col">By pool wallets</th>
+                <th scope="col">By regulars</th>
                 <th scope="col">Median buy</th>
               </tr>
             </thead>

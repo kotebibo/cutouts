@@ -32,6 +32,7 @@ import {
   LINK_WEIGHT_FORMULA,
   LOUVAIN_RUNS,
   NOV25_DATE_TEXT,
+  NO_SIDE_SELLABLE_USD,
   POOL_LAUNCH_MIN_WALLETS,
   CENSUS_HOURS,
   CENSUS_MIN_SUB_CENT_BUYS,
@@ -54,7 +55,7 @@ import {
 export const metadata: Metadata = {
   title: "Methods",
   description:
-    "How Cutouts is built: what a dot is, how links, hubs, cores, the launch badge, wallet pools and families are made, the out-of-sample check, reported and sellable liquidity, and the limits of the sample.",
+    "How Cutouts is built: what a dot is, how links, hubs, cores, the launch badge, regulars and families are made, the out-of-sample check, reported and sellable liquidity, and the limits of the sample.",
 };
 
 /** Fact text, or a placeholder when the fact is not in this build (rows whose verdict is missing are left out). */
@@ -106,7 +107,7 @@ const SECTIONS: [string, string][] = [
   ["vol24", `The stale ${VOL_WINDOW_HOURS}-hour volume field`],
   ["liquidity", "Reported and sellable liquidity"],
   ["badge", "How the launch badge is decided"],
-  ["pools", "Wallet pools, launches seen and sub-cent buys"],
+  ["pools", "Regulars, launches seen and sub-cent buys"],
   ["holdout", "Out-of-sample check (tokens not read before, same cores)"],
   ["census", "One-day census of new pools"],
   ["families", "How families are made"],
@@ -132,10 +133,9 @@ export default function Methods() {
       <main className="doc">
         <h1>Methods</h1>
         <p className="doc-lede">
-          Cutouts shows which wallets bought in a token&apos;s first minute, and where else they have shown up: in wallet
-          pools, wallets seen together across launches of the same core (both terms are defined below), and on the map.
-          This
-          page explains how, in plain words. Numbers measured from the data come from the analysis files; rules and dates are given as they were applied.
+          Cutouts shows who bought a token&apos;s first minute, and where they have shown up before: among a core&apos;s
+          regulars, the wallets seen together across launches of the same core (defined below), and on the map. This page
+          explains how, in plain words. Numbers measured from the data come from the analysis files; rules and dates are given as they were applied.
         </p>
         <nav aria-label="On this page" className="toc">
           <ol>
@@ -288,7 +288,8 @@ export default function Methods() {
             CoinGecko reports each pool&apos;s liquidity, its <dfn>reported reserve</dfn>, in USD over both sides of the pool:
             the token itself and what it trades against. A seller of the token is paid out of the other side only. The
             check and the core panels therefore show <dfn>sellable liquidity</dfn>: the SOL, USDC or USDT side of the
-            token&apos;s pools, from CoinGecko&apos;s pool composition; a token without such a side counts as $0.
+            token&apos;s pools, from CoinGecko&apos;s pool composition; a token without such a side counts as $
+            {NO_SIDE_SELLABLE_USD}.
           </p>
           <p>
             The two can be far apart. Core {fact("borrowed_core")}, the core of borrowed names, has a median reported reserve
@@ -313,6 +314,11 @@ export default function Methods() {
           <p>
             A core&apos;s panel shows both numbers against the rule, next to the same numbers for the largest core.
           </p>
+          <p>
+            The groups are defined by shared wallets, so some recurrence of the same wallets within a group is built in: a
+            wallet that trades or holds several of a group&apos;s tokens is what ties them together. The first-minute read is
+            separate: it came from the Solana chain, not from the wallet lists the groups were built from.
+          </p>
         </section>
 
         <section>
@@ -321,14 +327,14 @@ export default function Methods() {
             A core&apos;s <dfn>linking wallets</dfn> are the wallets that appear in the top-trader or top-holder lists of{" "}
             {POOL_MIN_TOKENS} or more of its tokens, hubs and flagged addresses left out: the wallets that tie the core
             together on the map. For a core with the &quot;{BADGE_LABEL.confirmed}&quot; badge, these wallets are its{" "}
-            <dfn>wallet pool</dfn>, and each of them is a <dfn>pool wallet</dfn>. Other cores show their linking wallets, not a
-            pool.
+            <dfn>regulars</dfn> (the data files call the set its wallet pool). Other cores show their linking wallets, not
+            regulars.
           </p>
           <p>
-            A pool wallet was <dfn>seen buying at launch</dfn> when it is among the first-minute buyers of at least one token
-            read from the chain, in any core. Only a sample of launches was read, so a wallet not seen there may still have
-            bought at other launches. A pool&apos;s <dfn>launches seen</dfn> counts the tokens read from the chain that had{" "}
-            {POOL_LAUNCH_MIN_WALLETS} or more of its wallets among their first-minute buyers.
+            A regular was <dfn>seen buying at launch</dfn> when it is among the first-minute buyers of at least one token read
+            from the chain, in any core. Only a sample of launches was read, so a wallet not seen there may still have bought at
+            other launches. A core&apos;s <dfn>launches seen</dfn> counts the tokens read from the chain that had{" "}
+            {POOL_LAUNCH_MIN_WALLETS} or more of its regulars among their first-minute buyers.
           </p>
           <p>
             <dfn>Sub-cent buys</dfn> are first-minute buys under ${SUB_CENT_USD}; each read core&apos;s panel shows their share
@@ -336,8 +342,9 @@ export default function Methods() {
           </p>
           {factText("pool_wallets_total") && (
             <p>
-              Across the {fact("launch_confirmed")} confirmed cores there are {factText("pool_wallets_total")} pool wallets (
-              {factText("pool_wallets_distinct") ?? "n/a"} distinct wallets, as a wallet can sit in more than one pool);{" "}
+              Across the {fact("launch_confirmed")} confirmed cores there are {factText("pool_wallets_total")} regulars (
+              {factText("pool_wallets_distinct") ?? "n/a"} distinct wallets, as a wallet can be a regular of more than one
+              core);{" "}
               {factText("pool_wallets_seen_at_launch") ?? "n/a"} of the distinct wallets were seen buying at launch.
             </p>
           )}
@@ -348,7 +355,7 @@ export default function Methods() {
           {hasPools() && (
             <p>
               <a href={POOLS_CSV} download>
-                Download wallet pools (CSV)
+                Download the regulars (CSV)
               </a>
               {hasDict() && (
                 <>
@@ -365,10 +372,10 @@ export default function Methods() {
         <section>
           <H id="holdout" />
           <p>
-            The pools come from the top lists of their own cores&apos; tokens and were confirmed on launches read from the
+            The regulars come from the top lists of their own cores&apos; tokens and were confirmed on launches read from the
             chain. This check uses tokens whose first minute had never been read. <dfn>Group A</dfn>: tokens whose saved
-            top-trader and top-holder lists hold {TOP_LIST_POOL_MIN_WALLETS} or more wallets of one pool, picked at random.{" "}
-            <dfn>Group B</dfn>: tokens whose lists hold no pool wallet, each the one nearest in creation time to an A token.
+            top-trader and top-holder lists hold {TOP_LIST_POOL_MIN_WALLETS} or more regulars of one core, picked at random.{" "}
+            <dfn>Group B</dfn>: tokens whose lists hold no regular, each the one nearest in creation time to an A token.
             The first minute of every token was then read live from the chain, with the token check&apos;s reader.
           </p>
           <div className="doc-table-wrap">
@@ -377,8 +384,8 @@ export default function Methods() {
               <thead>
                 <tr>
                   <th scope="col" />
-                  <th scope="col">A: {TOP_LIST_POOL_MIN_WALLETS}+ pool wallets in top lists</th>
-                  <th scope="col">B: no pool wallet in top lists</th>
+                  <th scope="col">A: {TOP_LIST_POOL_MIN_WALLETS}+ regulars in top lists</th>
+                  <th scope="col">B: no regular in top lists</th>
                 </tr>
               </thead>
               <tbody>
@@ -393,17 +400,17 @@ export default function Methods() {
                   <td>{ft("holdout_B_buyers")}</td>
                 </tr>
                 <tr>
-                  <th scope="row">median pool wallets among first-minute buyers</th>
+                  <th scope="row">median regulars among first-minute buyers</th>
                   <td>{ft("holdout_A_pool_buyers")}</td>
                   <td>{ft("holdout_B_pool_buyers")}</td>
                 </tr>
                 <tr>
-                  <th scope="row">tokens with {POOL_LAUNCH_MIN_WALLETS}+ pool wallets among first-minute buyers</th>
+                  <th scope="row">tokens with {POOL_LAUNCH_MIN_WALLETS}+ regulars among first-minute buyers</th>
                   <td>{ft("holdout_A_5plus")}</td>
                   <td>{ft("holdout_B_5plus")}</td>
                 </tr>
                 <tr>
-                  <th scope="row">median share of first-minute buyers that are pool wallets</th>
+                  <th scope="row">median share of first-minute buyers that are regulars</th>
                   <td>{ft("holdout_A_pool_share")}</td>
                   <td>{ft("holdout_B_pool_share")}</td>
                 </tr>
@@ -412,9 +419,9 @@ export default function Methods() {
           </div>
           {factText("holdout_A_same_core") && factText("holdout_read_A") && (
             <p>
-              Of the {ft("holdout_read_A")} tokens in group A, {ft("holdout_A_same_core")} belong to the core whose pool they
-              matched, so their own wallet lists helped define that pool; the check shows that pool wallets in a
-              token&apos;s top lists go with pool wallets in its first minute, not that the pools predict tokens from other
+              Of the {ft("holdout_read_A")} tokens in group A, {ft("holdout_A_same_core")} belong to the core whose regulars
+              they matched, so their own wallet lists helped define those regulars; the check shows that regulars in a
+              token&apos;s top lists go with regulars in its first minute, not that the regulars predict tokens from other
               groups.
             </p>
           )}

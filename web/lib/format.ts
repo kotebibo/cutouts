@@ -2,11 +2,29 @@ import {
   ACTIVE_MIN_USD,
   ACTIVE_WINDOW_LONG_DAYS,
   ACTIVE_WINDOW_SHORT_DAYS,
+  NO_SIDE_SELLABLE_USD,
   PULL_DATE_TEXT,
   SELLABLE_LOW_USD,
   TOP_DEVS_COUNTED,
   TOP_LINKING_WALLETS_CHECKED,
 } from "./rules";
+
+/**
+ * v with d decimals, rounded as the analysis reports round (Python's format, analysis/n7_facts.py): the exact binary
+ * value to the nearest, and an exact half to the even digit. JS toFixed sends an exact half up (18.25 -> "18.3", where the
+ * report says 18.2); every other value comes out the same.
+ */
+export function fixedPy(v: number, d: number): string {
+  const t = v.toFixed(d);
+  if (!Number.isFinite(v) || d > 60) return t;
+  const long = Math.abs(v).toFixed(d + 30); // the exact digits of the binary value, far past the cut
+  const dot = long.indexOf(".");
+  const cut = d === 0 ? dot : dot + 1 + d;
+  if (!/^50*$/.test(long.slice(d === 0 ? dot + 1 : cut))) return t;
+  const trunc = long.slice(0, cut);
+  if (Number(trunc[trunc.length - 1]) % 2 === 1) return t; // the half went up to an even digit: same as toFixed
+  return (v < 0 && Number(trunc) !== 0 ? "-" : "") + trunc;
+}
 
 export function usd(v: number | null | undefined): string {
   if (v === null || v === undefined || Number.isNaN(v)) return "n/a";
@@ -26,10 +44,10 @@ export function usdP(v: number | null | undefined): string {
   const a = Math.abs(v);
   if (a === 0) return "$0";
   const sign = v < 0 ? "-" : "";
-  if (a >= 1000) return `${sign}$${Math.round(a).toLocaleString("en-US")}`;
-  if (a >= 1) return `${sign}$${a.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  if (a >= 1000) return `${sign}$${group(fixedPy(a, 0))}`;
+  if (a >= 1) return `${sign}$${group(fixedPy(a, 2))}`;
   const d = Math.max(2, -Math.floor(Math.log10(a)) + 1);
-  return `${sign}$${a.toFixed(d)}`;
+  return `${sign}$${fixedPy(a, d)}`;
 }
 
 /** Axis label for a power of ten in USD: $0.001, $0.01, $1, $100, $1K, $10K. */
@@ -42,7 +60,14 @@ export function usdPow10(k: number): string {
 
 export function pct(v: number | null | undefined, digits = 1): string {
   if (v === null || v === undefined || Number.isNaN(v)) return "n/a";
-  return `${(v * 100).toFixed(digits)}%`;
+  return `${fixedPy(v * 100, digits)}%`;
+}
+
+/** Thousands separators on a plain decimal string ("1234567.5" -> "1,234,567.5"). */
+function group(s: string): string {
+  const [i, f] = s.split(".");
+  const g = i.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return f === undefined ? g : `${g}.${f}`;
 }
 
 export function int(v: number | null | undefined): string {
@@ -98,19 +123,23 @@ export function usdStat(v: number): { text: string; full: string } {
   return { text: `${sign}$0.0${sub}${d}`, full: `${sign}$0.${"0".repeat(z)}${d}` };
 }
 
-/** Share 0-1 as a percent with one decimal; a non-zero share under 0.1% as "<0.1%", never a false "0.0%". */
+/**
+ * Share 0-1 as a percent with one decimal, as the reports print it (99.94% -> "99.9%"); only a share that would round to
+ * "0.0%" or "100.0%" without being 0 or 1 shows as "<0.1%" / ">99.9%", never a false "0.0%" or "100.0%".
+ */
 export function shareStat(v: number): string {
   if (v === 0) return "0%";
   if (v === 1) return "100%";
-  if (v > 0 && v < 0.001) return "<0.1%";
-  if (v < 1 && v > 0.999) return ">99.9%"; // never a false "100.0%"
-  return `${(v * 100).toFixed(1)}%`;
+  const t = fixedPy(v * 100, 1);
+  if (v > 0 && t === "0.0") return "<0.1%";
+  if (v < 1 && t === "100.0") return ">99.9%";
+  return `${t}%`;
 }
 
 /** Days with one decimal at most: "21 days", "28.7 days", "1 day". */
 export function daysStat(v: number): string {
-  const r = Math.round(v * 10) / 10;
-  return `${r.toLocaleString("en-US")} ${r === 1 ? "day" : "days"}`;
+  const t = fixedPy(v, 1).replace(/\.0$/, "");
+  return `${group(t)} ${t === "1" ? "day" : "days"}`;
 }
 
 export function minutes(v: number | null | undefined): string {
@@ -172,9 +201,9 @@ const STATS: Record<string, StatSpec> = {
   // sellable liquidity with the site's rule (web/scripts/build_data.py): a token without a SOL, USDC or USDT side counts
   // as $0. The stats file's median leaves such tokens out, so it is labelled that way and shown only where it differs
   // (STAT_TWINS); its share mixes the two rules (sided tokens under the cut, over all tokens), so it is not shown.
-  median_sellable_usd: { label: "median sellable liquidity (SOL, USDC or USDT side; $0 when none)", type: "usd" },
+  median_sellable_usd: { label: `median sellable liquidity (SOL, USDC or USDT side; $${NO_SIDE_SELLABLE_USD} when none)`, type: "usd" },
   share_sellable_lt_100usd: {
-    label: `share with sellable liquidity under $${SELLABLE_LOW_USD} (SOL, USDC or USDT side; $0 when none)`,
+    label: `share with sellable liquidity under $${SELLABLE_LOW_USD} (SOL, USDC or USDT side; $${NO_SIDE_SELLABLE_USD} when none)`,
     type: "share",
   },
   median_quote_liquidity_usd: { label: "median sellable liquidity, among tokens with a SOL, USDC or USDT side", type: "usd" },

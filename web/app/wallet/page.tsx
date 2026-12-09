@@ -8,7 +8,7 @@ import s from "./page.module.css";
 export const metadata: Metadata = {
   title: "Wallet",
   description:
-    "Paste a Solana wallet address: how many dataset tokens list it among their saved top traders or holders, its wallet pools, and its first-minute buys in the launches read from the chain.",
+    "Paste a Solana wallet address: how many dataset tokens list it among their saved top traders or holders, which confirmed cores it is a regular of, and its first-minute buys in the launches read from the chain.",
 };
 
 export default function WalletPage() {
@@ -19,8 +19,8 @@ export default function WalletPage() {
         <h1>Wallet</h1>
         <p className="doc-lede">
           Paste a Solana wallet address to see how many dataset tokens list it among their saved top traders or holders,
-          which wallet pool it belongs to, and where it bought in the first minute of a launch read from the chain. Every
-          wallet links to Solscan, every pool to its core on the map.
+          which confirmed core it is a regular of, and where it bought in the first minute of a launch read from the chain.
+          Every wallet links to Solscan, every core to the map.
         </p>
         <WalletView />
         <section className={s.how} aria-labelledby="how">
@@ -31,7 +31,7 @@ export default function WalletPage() {
               (CoinGecko, pulled on {PULL_DATE_TEXT}) hold the wallet.
             </li>
             <li>
-              A <strong>wallet pool</strong> is the set of wallets tying a confirmed core together; see the{" "}
+              A confirmed core&apos;s <strong>regulars</strong> are the wallets tying it together; see the{" "}
               <a href="/methods/">methods</a>.
             </li>
             <li>

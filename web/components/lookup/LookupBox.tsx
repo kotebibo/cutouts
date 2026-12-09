@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 
 import { createPortal } from "react-dom";
 import LookupCard from "./LookupCard";
 import ExamplePreview from "./ExamplePreview";
+import { CORE1_LAUNCHES, type Core1Launches } from "./Core1Range";
 import { isAddress, staticLookup } from "./static";
 import type { ExampleToken, ExamplesFile, LookupError, LookupResult, RandomFile } from "./types";
 import { fact } from "@/lib/facts";
@@ -72,7 +73,7 @@ function chipName(e: ExampleToken): string {
 }
 
 /**
- * Paste any Solana token address and see what was observed: first-minute buyers and pool wallets, top lists, the name,
+ * Paste any Solana token address and see what was observed: first-minute buyers and regulars, top lists, the name,
  * sellable liquidity and the last trading day. `compact` (for the landing) tightens spacing and leaves the URL alone.
  * `previewSlot` (the landing): an element elsewhere on the page that shows the first example's summary while no result
  * is open, so a visitor sees a result before any click; its button opens the full card here.
@@ -92,6 +93,7 @@ export default function LookupBox({
   const [examples, setExamples] = useState<ExamplesFile | null>(null);
   const [examplesDone, setExamplesDone] = useState(false);
   const [randomList, setRandomList] = useState<string[] | null>(null);
+  const [core1, setCore1] = useState<Core1Launches | null>(null);
   const [view, setView] = useState<View>({ kind: "idle" });
   // seconds since the running lookup started (tagged with its start time, so a new lookup starts from 0)
   const [elapsed, setElapsed] = useState({ started: 0, s: 0 });
@@ -115,6 +117,10 @@ export default function LookupBox({
       .then((d) => setExamples(d && Array.isArray(d.examples) ? d : null))
       .catch(() => undefined)
       .finally(() => setExamplesDone(true));
+    fetch(CORE1_LAUNCHES, { signal: ctl.signal })
+      .then((r) => (r.ok ? (r.json() as Promise<Core1Launches>) : null))
+      .then((d) => setCore1(d && Array.isArray(d.tokens) && d.tokens.length ? d : null))
+      .catch(() => undefined);
     fetch(RANDOM, { signal: ctl.signal })
       .then((r) => (r.ok ? (r.json() as Promise<RandomFile>) : null))
       .then((d) => setRandomList(d && Array.isArray(d.tokens) && d.tokens.length ? d.tokens : null))
@@ -246,7 +252,7 @@ export default function LookupBox({
         <p className={s.status}>
           {live === "checking" && "Checking for the live lookup…"}
           {live === "available" &&
-            "Live lookup is on: any token is read from the Solana chain and CoinGecko through the local server."}
+            "Live lookup is on: any token is read from the Solana chain and CoinGecko."}
           {live === "missing" && STATIC_STATUS}
         </p>
       </form>
@@ -267,7 +273,9 @@ export default function LookupBox({
                 void run(e.token);
               }}
             >
-              <span className={s.exampleName}>{chipName(e)}</span>
+              <span className={s.exampleName} data-name="">
+                {chipName(e)}
+              </span>
               <span className={s.exampleTag}>{e.tag ?? e.label}</span>
             </button>
           ))}
@@ -301,6 +309,7 @@ export default function LookupBox({
           <ExamplePreview
             ex={examples.examples[0]}
             name={chipName(examples.examples[0])}
+            core1={core1}
             onOpen={() => {
               const t = examples.examples[0].token;
               // the preview goes away with its button: keyboard focus moves to the example's chip, next to the card
@@ -345,7 +354,7 @@ export default function LookupBox({
         {view.kind === "result" && (
           <div className={s.form}>
             {view.notice && <p className={s.notice}>{view.notice}</p>}
-            <LookupCard result={view.result} typical={typical} />
+            <LookupCard result={view.result} typical={typical} core1={core1} />
           </div>
         )}
       </div>

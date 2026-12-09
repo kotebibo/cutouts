@@ -349,6 +349,45 @@ a.chip:hover {
   font-weight: 650;
 }
 
+/* first minute against core 1 launches (Core1Range.tsx): no pools, first thing on the card */
+.range {
+  padding: 12px 16px 12px 13px;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid var(--text-2);
+}
+.rangeHead {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+.range p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+  max-width: 78ch;
+  text-wrap: pretty;
+}
+.range p + p {
+  margin-top: 4px;
+}
+.range p.muted {
+  font-size: 13px;
+  color: var(--dim);
+}
+.range strong {
+  font-weight: 650;
+}
+.preview .range p {
+  font-size: 14.5px;
+}
+.preview .range p.muted {
+  font-size: 13px;
+}
+
 /* the landing's first example before any click (ExamplePreview.tsx): the card's summary in a small frame */
 .preview {
   border: 1px solid var(--line);

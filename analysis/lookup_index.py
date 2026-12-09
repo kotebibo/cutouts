@@ -17,6 +17,12 @@ Writes:
       minute was read from the chain (launch_tokens.parquet, so the static card always has a first minute) and has
       RANDOM_MIN_BUYERS or more first-minute buyers other than the creator (lookup.summarize, the card's own count), so a
       pick never opens on an empty timeline. The site leaves out the example tokens itself. Addresses only, no names.
+  web/public/data/core1_launches.json  core 1's launches read from the chain, for the card's pool-free summary
+      (web/components/lookup/Core1Range.tsx): per read core 1 token (launch_tokens.parquet core_id 1) its first-minute
+      buyers and its share of first-minute buys under $1 (launch_buys.parquet through lookup.summarize, the card's own
+      numbers, four significant digits as in lookup_static; null for a launch with no first-minute buy), sorted, no
+      addresses; plus the count, the median and the middle half (numpy percentiles 25 and 75, linear) of each, the
+      median buyers checked against launch_cores.median_first_minute_buyers.
   data/derived/lookup_index.json      counts and checks.
 """
 import json
@@ -36,6 +42,8 @@ SHARDS = 64
 RANDOM_OUT = C.ROOT / "web" / "public" / "data" / "lookup_random.json"
 RANDOM_MIN_BUYERS = 1      # first-minute buyers other than the creator
 RANDOM_MAX_BYTES = 100_000
+CORE1_OUT = C.ROOT / "web" / "public" / "data" / "core1_launches.json"
+UNDER_USD = 1      # web/lib/rules.ts BADGE_MEDIAN_BUY_MAX_USD: the share of buys under $1
 
 
 def s4(x):
@@ -87,6 +95,64 @@ def write_random(fm_of, dataset):
             "random_bytes": RANDOM_OUT.stat().st_size}
 
 
+def launch_summaries(pools):
+    """launch_tokens.parquet and, per read token, its first-minute summary as the static card shows it (lookup.summarize
+    on the saved buys; median buy and share under $1 at four significant digits)."""
+    lt = pd.read_parquet(C.DER / "launch_tokens.parquet")
+    lb = pd.read_parquet(C.DER / "launch_buys.parquet")
+    buys_of = {t: g for t, g in lb.groupby("token")}
+    fm_of = {}
+    for row in lt.to_dict("records"):
+        g = buys_of.get(row["token"])
+        buys = [] if g is None else [{"wallet": w, "t": int(o), "usd": LK.fnum(u), "sol": LK.fnum(s)}
+                                     for w, o, u, s in zip(g["wallet"], g["t_offset_s"], g["usd"], g["sol"])]
+        raw = LK.raw_from_saved(row, buys)
+        own = int(row["core_id"]) if pd.notna(row.get("core_id")) else None
+        b = LK.summarize(raw["buys"], raw["creator"], raw["t0"], raw["source"], pools, own, raw["extra"])
+        fm_of[row["token"]] = {k: b[k] for k in ("t0_epoch", "buyers", "buys", "sub_cent_buyers", "sub_cent_buys",
+                                                   "median_buy_usd", "share_buys_under_1usd", "pool_wallets",
+                                                   "creator_sell_s", "timeline")}
+        fm_of[row["token"]]["median_buy_usd"] = s4(b["median_buy_usd"])
+        fm_of[row["token"]]["share_buys_under_1usd"] = s4(b["share_buys_under_1usd"])
+        if b["pool"]:
+            fm_of[row["token"]]["pool"] = [b["pool"]["core_id"], b["pool"]["wallets"]]
+    return lt, fm_of
+
+
+def write_core1(fm_of, lt):
+    """Core 1's read launches -> core1_launches.json (first-minute buyers and share of buys under $1 per launch)."""
+    toks = sorted(lt.loc[lt["core_id"] == 1, "token"])
+    pairs = []
+    for t in toks:
+        f = fm_of[t]
+        assert f["buyers"] == int(lt.loc[lt["token"] == t, "first_minute_buyers"].iloc[0]), t
+        sh = f["share_buys_under_1usd"]
+        pairs.append([int(f["buyers"]), None if sh is None else float(sh)])
+    pairs.sort(key=lambda p: (p[0], -1 if p[1] is None else p[1]))
+    b = np.array([p[0] for p in pairs], dtype=float)
+    s = np.array([p[1] for p in pairs if p[1] is not None], dtype=float)
+    lc = pd.read_parquet(C.DER / "launch_cores.parquet").set_index("core_id")
+    want = float(lc.at[1, "median_first_minute_buyers"])
+    if float(np.median(b)) != want or len(toks) != int(lc.at[1, "tokens_read"]):
+        raise SystemExit(f"core 1 launches: median buyers {np.median(b)} / {len(toks)} read, launch_cores says {want} / "
+                         f"{lc.at[1, 'tokens_read']}")
+
+    def q(a):
+        return {"n": int(len(a)), "median": float(np.median(a)) if len(a) else None,
+                "p25": float(np.percentile(a, 25)) if len(a) else None, "p75": float(np.percentile(a, 75)) if len(a) else None}
+
+    doc = {"schema": 1, "core_id": 1,
+           "rule": f"core 1 tokens read from the chain: first-minute buyers (creator left out) and the share of "
+                   f"first-minute buys under ${UNDER_USD} (null without a first-minute buy); median and middle half "
+                   f"(25th to 75th percentile, linear)",
+           "launches": len(toks), "buyers": q(b), "share_under_1usd": q(s), "tokens": pairs}
+    tmp = CORE1_OUT.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(doc, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    os.replace(tmp, CORE1_OUT)
+    return {"core1_launches": len(toks), "core1_with_buys": int(len(s)), "core1_buyers": doc["buyers"],
+            "core1_share_under_1usd": doc["share_under_1usd"]}
+
+
 def main():
     with C.Step("lookup_index"):
         pools = LK.Pools()
@@ -136,24 +202,7 @@ def main():
         os.replace(tmp, C.DER / "lookup_tokens.parquet")
 
         # static shards
-        lt = pd.read_parquet(C.DER / "launch_tokens.parquet")
-        lb = pd.read_parquet(C.DER / "launch_buys.parquet")
-        buys_of = {t: g for t, g in lb.groupby("token")}
-        fm_of = {}
-        for row in lt.to_dict("records"):
-            g = buys_of.get(row["token"])
-            buys = [] if g is None else [{"wallet": w, "t": int(o), "usd": LK.fnum(u), "sol": LK.fnum(s)}
-                                         for w, o, u, s in zip(g["wallet"], g["t_offset_s"], g["usd"], g["sol"])]
-            raw = LK.raw_from_saved(row, buys)
-            own = int(row["core_id"]) if pd.notna(row.get("core_id")) else None
-            b = LK.summarize(raw["buys"], raw["creator"], raw["t0"], raw["source"], pools, own, raw["extra"])
-            fm_of[row["token"]] = {k: b[k] for k in ("t0_epoch", "buyers", "buys", "sub_cent_buyers", "sub_cent_buys",
-                                                       "median_buy_usd", "share_buys_under_1usd", "pool_wallets",
-                                                       "creator_sell_s", "timeline")}
-            fm_of[row["token"]]["median_buy_usd"] = s4(b["median_buy_usd"])
-            fm_of[row["token"]]["share_buys_under_1usd"] = s4(b["share_buys_under_1usd"])
-            if b["pool"]:
-                fm_of[row["token"]]["pool"] = [b["pool"]["core_id"], b["pool"]["wallets"]]
+        lt, fm_of = launch_summaries(pools)
         meta = {"schema": LK.SCHEMA, "snapshot_date": LK.SNAPSHOT_DATE, "core1": pools.core1,
                 "pools": {str(c): {"pool_wallets": m.get("pool_wallets"), "launches_seen": m.get("pool_launches_seen")}
                           for c, m in sorted(pools.meta.items())},
@@ -198,9 +247,15 @@ def main():
                 "read_tokens_in_static": len(fm_of), "static_files": SHARDS, "static_bytes_total": int(sum(sizes)),
                 "static_bytes_max": int(max(sizes)), "data_version": LK.data_version()}
         summ.update(write_random(fm_of, set(tb["address"])))
+        summ.update(write_core1(fm_of, lt))
         C.save_json("lookup_index.json", summ)
         print(json.dumps(summ, indent=1))
 
 
 if __name__ == "__main__":
-    main()
+    if "--core1-only" in sys.argv:
+        # only web/public/data/core1_launches.json; the other outputs and data/derived are left as they are
+        lt_, fm_ = launch_summaries(LK.Pools())
+        print(json.dumps(write_core1(fm_, lt_), indent=1))
+    else:
+        main()

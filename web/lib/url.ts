@@ -1,7 +1,7 @@
 // View state kept in the URL hash so a link reopens the same view:
 // #x=12.3&y=-4.5&z=2.10&t=<token address>&c=<core id>&s=<sub-core id>&m=<colour mode>&u=1 (unlinked shown)&age=all
 // A link with only c=<core id> (the landing's start-here links) opens that core; Explorer also applies hash changes.
-// (age=all: every age; without it the map shows tokens 30 days old or less at the pull)
+// (age=recent: tokens 30 days old or less at the pull; without it, or with age=all, the map shows every age)
 import type { AgeMode } from "./age";
 import type { ColorMode } from "./colors";
 
@@ -54,7 +54,7 @@ export function writeUrl(s: UrlState) {
   if (s.sub) p.set("s", String(s.sub));
   if (s.mode && s.mode !== "core") p.set("m", s.mode);
   if (s.unlinked) p.set("u", "1");
-  if (s.age === "all") p.set("age", "all");
+  if (s.age === "recent") p.set("age", "recent");
   const hash = p.toString();
   const url = `${window.location.pathname}${window.location.search}${hash ? `#${hash}` : ""}`;
   if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {

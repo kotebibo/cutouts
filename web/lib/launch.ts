@@ -100,6 +100,18 @@ export function referenceCore(ds: Dataset): GroupRow | null {
   return r;
 }
 
+const confCache = new WeakMap<Dataset, Set<number>>();
+
+/** Ids of the cores with the "launch pattern confirmed" badge (not merged), from cores.json. */
+export function confirmedCoreIds(ds: Dataset): Set<number> {
+  let s = confCache.get(ds);
+  if (!s) {
+    s = new Set(ds.cores.filter((c) => (c.merged_into === null || c.merged_into === undefined) && badgeOf(c) === "confirmed").map((c) => c.id));
+    confCache.set(ds, s);
+  }
+  return s;
+}
+
 export function hasLaunch(ds: Dataset): boolean {
   return ds.cores.some((c) => launchOf(c) !== null);
 }

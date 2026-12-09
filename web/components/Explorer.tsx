@@ -13,7 +13,8 @@ import { readUrl, writeUrl, type UrlState } from "@/lib/url";
 import { mergedInto, resolveCoreId } from "@/lib/groups";
 import { recentInGroup, viewCounts, type AgeMode } from "@/lib/age";
 import { DATASET_CAVEAT, DATASET_DESC } from "@/lib/dataset";
-import { familyColumn } from "@/lib/launch";
+import { BADGE_LABEL, confirmedCoreIds, familyColumn } from "@/lib/launch";
+import { fact } from "@/lib/facts";
 import {
   COLOUR_SLOTS,
   CORE_MIN_RUNS,
@@ -65,8 +66,8 @@ export default function Explorer() {
   const [sv, setSv] = useState(0);
   const [mode, setMode] = useState<ColorMode>(url0.mode ?? "core");
   const [showUnlinked, setShowUnlinked] = useState(url0.unlinked ?? false);
-  // default view: tokens 30 days old or less at the pull; "all" shows every age (URL: age=all)
-  const [age, setAge] = useState<AgeMode>(url0.age ?? "recent");
+  // default view: every age (owner, 9 Dec); "recent" shows tokens 30 days old or less at the pull (URL: age=recent)
+  const [age, setAge] = useState<AgeMode>(url0.age ?? "all");
   const [selToken, setSelToken] = useState<number | null>(null);
   const [selCore, setSelCore] = useState<number | null>(null);
   const [selSub, setSelSub] = useState<number | null>(null);
@@ -102,7 +103,7 @@ export default function Explorer() {
       if (u.core) u.core = resolveCoreId(d, u.core) ?? undefined; // old links to a merged / absorbed core
       if (u.core && d.coreById.has(u.core)) setSelCore(u.core);
       // a link to a group with no token in the 30-day view switches to all ages so its tokens are shown (as for tokens)
-      if (!u.age && !u.token) {
+      if (u.age === "recent" && !u.token) {
         const n = u.sub ? recentInGroup(d, d.sub, u.sub) : u.core ? recentInGroup(d, d.core, u.core) : null;
         if (n === 0) setAge("all");
       }
@@ -157,6 +158,8 @@ export default function Explorer() {
   }, []);
 
   const effMode: ColorMode = ds && !modeAvailable(ds, mode) ? "core" : mode;
+  // cores with the "launch pattern confirmed" badge: outlined on the map in every colour mode
+  const confirmed = useMemo(() => (ds ? confirmedCoreIds(ds) : new Set<number>()), [ds]);
   // age filter as a row mask (1 = in view); null when showing all ages or the data has no creation_time
   const ageKeep = ds && ds.recent && age === "recent" ? ds.recent : null;
   const coloring = useMemo(() => (ds ? computeColoring(ds, effMode, ageKeep) : null), [ds, effMode, ageKeep]);
@@ -385,11 +388,11 @@ export default function Explorer() {
               <div className="section">
                 <div className="section-title">Age at the pull ({PULL_DATE_TEXT})</div>
                 <div className="seg" role="group" aria-label="Token age">
-                  <button className={age === "recent" ? "on" : ""} aria-pressed={age === "recent"} onClick={() => setAge("recent")}>
-                    {RECENT_DAYS} days or less
-                  </button>
                   <button className={age === "all" ? "on" : ""} aria-pressed={age === "all"} onClick={() => setAge("all")}>
                     All ages
+                  </button>
+                  <button className={age === "recent" ? "on" : ""} aria-pressed={age === "recent"} onClick={() => setAge("recent")}>
+                    {RECENT_DAYS} days or less
                   </button>
                 </div>
                 <p className="help">
@@ -414,6 +417,16 @@ export default function Explorer() {
                 onPick={effMode === "core" ? selectCore : effMode === "sub" ? selectSub : effMode === "family" ? toggleFamily : undefined}
                 active={effMode === "family" ? selFamily : null}
               />
+              {confirmed.size > 0 && (
+                <ul className="legend legend-confirmed">
+                  <li>
+                    <span className="swatch swatch-ring" aria-hidden="true" />
+                    <span>
+                      {BADGE_LABEL.confirmed} ({fact("launch_confirmed")} cores): outlined, label framed
+                    </span>
+                  </li>
+                </ul>
+              )}
               <label className="toggle">
                 <input type="checkbox" checked={showUnlinked} onChange={(e) => setShowUnlinked(e.target.checked)} />
                 Show unlinked tokens ({int(view.unlinkedInAge)}) in the strip below the map
@@ -442,6 +455,7 @@ export default function Explorer() {
             highlight={highlight}
             highlightGroup={highlightGroup}
             selectedToken={selToken}
+            confirmed={confirmed}
             initialViewState={initialView}
             fitZoom={fitZoom}
             width={size.w}

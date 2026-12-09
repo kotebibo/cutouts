@@ -71,7 +71,19 @@ export const POOL_MIN_TOKENS = 2;
 /** A launch counts as "seen" for a pool when at least this many of the pool's wallets are among its first-minute buyers. */
 export const POOL_LAUNCH_MIN_WALLETS = 5;
 
+// ---- the token check (analysis/lookup.py)
+/** A first minute with more successful transactions than this is not read (analysis/lookup.py MAX_TXS). */
+export const LOOKUP_MAX_TXS = 1000;
+/** Saved list lengths: top traders and top holders per token (CoinGecko). */
+export const TOP_TRADERS_LISTED = 50;
+export const TOP_HOLDERS_LISTED = 40;
+/** The name check compares with CoinGecko's top coins by market cap, this many, saved on NAME_CHECK_DATE_TEXT. */
+export const NAME_CHECK_TOP_COINS = 1000;
+export const NAME_CHECK_DATE_TEXT = "4 Dec 2026";
+
 // ---- sellable liquidity and the out-of-sample check
+/** A token without a SOL, USDC or USDT side counts as this many USD of sellable liquidity. */
+export const NO_SIDE_SELLABLE_USD = 0;
 /** Sellable liquidity counts as low under this many USD on the SOL, USDC or USDT side, a token without such a side
  *  counting as zero dollars (share_sellable_lt_100usd, web/scripts/build_data.py SELLABLE_LOW_USD). */
 export const SELLABLE_LOW_USD = 100;

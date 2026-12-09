@@ -1,7 +1,7 @@
 "use client";
 
 import type { Dataset, GroupRow } from "@/lib/data";
-import { int, pct, usdP } from "@/lib/format";
+import { fixedPy, int, pct, usdP } from "@/lib/format";
 import { groupName } from "@/lib/groups";
 import { BADGE_LABEL, badgeOf, badgeTests, launchOf, linkingWallets, POOLS_CSV, POOLS_DICT, referenceCore } from "@/lib/launch";
 import {
@@ -27,14 +27,14 @@ function Rule({ ok, text }: { ok: boolean | null; text: string }) {
   );
 }
 
-/** Links to the wallet-pool CSV and its column guide, when build-data copied them into the site data. */
+/** Links to the regulars' CSV (wallet_pools.csv) and its column guide, when build-data copied them into the site data. */
 export function PoolDownloads({ ds }: { ds: Dataset }) {
   const dl = ds.manifest.downloads ?? {};
   if (!dl.csv) return null;
   return (
     <p className="pool-dl small">
       <a href={POOLS_CSV} download>
-        Download wallet pools (CSV)
+        Download the regulars (CSV)
       </a>
       {dl.dictionary && (
         <>
@@ -49,9 +49,14 @@ export function PoolDownloads({ ds }: { ds: Dataset }) {
 }
 
 /**
- * Launch findings of one core: badge, the two numbers behind it against the rule and the largest core, the wallet pool
- * (confirmed cores) or linking wallets (other cores), and the rest. Wording states what was observed.
+ * Launch findings of one core: badge, the two numbers behind it against the rule and the largest core, the core's
+ * regulars (confirmed cores: its linking wallets, the "wallet pool" of the data files) or linking wallets (other cores),
+ * and the rest. Wording states what was observed. Every launch figure carries data-fig (its launch_cores column) and
+ * data-core, so `npm run verify` can compare it with the core's row in research/launchmap.md.
  */
+/** A median of whole counts, with one decimal as the reports print it (8.0, 118.5). */
+const med1 = (v: number | null) => (v === null ? "n/a" : fixedPy(v, 1));
+
 export default function LaunchSection({ ds, g, onSelectCore }: { ds: Dataset; g: GroupRow; onSelectCore: (id: number) => void }) {
   const l = launchOf(g);
   const badge = badgeOf(g);
@@ -83,7 +88,9 @@ export default function LaunchSection({ ds, g, onSelectCore }: { ds: Dataset; g:
     <div className="launch-block">
       <div className="sub-title">Launch: first {LAUNCH_WINDOW_S} seconds</div>
       <div className="lb-line">
-        <LaunchBadge badge={badge} />
+        <span data-fig="launch_badge" data-core={g.id}>
+          <LaunchBadge badge={badge} />
+        </span>
         {badge === "not checked" && <span className="dim small">No token of this core has been read from the chain yet.</span>}
       </div>
       {badge !== "not checked" && (
@@ -91,22 +98,34 @@ export default function LaunchSection({ ds, g, onSelectCore }: { ds: Dataset; g:
           <div className="lt-test">
             <div className="lt-label">First-minute buyers seen on {RECUR_MIN_TOKENS}+ read tokens of the core</div>
             <div className="lt-val">
-              <b>{pct(num(l.share_buyers_recurring))}</b> <Rule ok={tests.recur} text={recurText} />
+              <b data-fig="share_buyers_recurring" data-core={g.id}>
+                {pct(num(l.share_buyers_recurring))}
+              </b>{" "}
+              <Rule ok={tests.recur} text={recurText} />
             </div>
             {refL && (
               <div className="lt-ref">
-                {refLink} <b>{pct(num(refL.share_buyers_recurring))}</b>
+                {refLink}{" "}
+                <b data-fig="share_buyers_recurring" data-core={ref?.id}>
+                  {pct(num(refL.share_buyers_recurring))}
+                </b>
               </div>
             )}
           </div>
           <div className="lt-test">
             <div className="lt-label">Median first-minute buy</div>
             <div className="lt-val">
-              <b>{usdP(num(l.median_buy_usd))}</b> <Rule ok={tests.buy} text={buyText} />
+              <b data-fig="median_buy_usd" data-core={g.id}>
+                {usdP(num(l.median_buy_usd))}
+              </b>{" "}
+              <Rule ok={tests.buy} text={buyText} />
             </div>
             {refL && (
               <div className="lt-ref">
-                {refLink} <b>{usdP(num(refL.median_buy_usd))}</b>
+                {refLink}{" "}
+                <b data-fig="median_buy_usd" data-core={ref?.id}>
+                  {usdP(num(refL.median_buy_usd))}
+                </b>
               </div>
             )}
           </div>
@@ -120,34 +139,40 @@ export default function LaunchSection({ ds, g, onSelectCore }: { ds: Dataset; g:
 
       {poolN !== null && (
         <div className="pool">
-          <div className="sub-title">Wallet pool</div>
+          <div className="sub-title">The core&apos;s regulars</div>
           <div className="big-stats pool-stats">
             <div>
-              <b>{int(poolN)}</b>
-              <span>pool wallets</span>
+              <b data-fig="pool_wallets" data-core={g.id}>
+                {int(poolN)}
+              </b>
+              <span>regulars</span>
             </div>
             {seen !== null && (
               <div>
-                <b>{int(seen)}</b>
+                <b data-fig="pool_wallets_seen_at_launch" data-core={g.id}>
+                  {int(seen)}
+                </b>
                 <span>seen buying at launch</span>
               </div>
             )}
             {launches !== null && (
               <div>
-                <b>{int(launches)}</b>
+                <b data-fig="pool_launches_seen" data-core={g.id}>
+                  {int(launches)}
+                </b>
                 <span>launches seen</span>
               </div>
             )}
           </div>
           <p className="small pool-text">
-            The wallets tying this core together: {int(poolN)} wallets on {POOL_MIN_TOKENS} or more of its tokens&apos; top-trader
-            or top-holder lists, hubs and flagged addresses left out.
+            The wallets tying this core together, its regulars: {int(poolN)} wallets on {POOL_MIN_TOKENS} or more of its
+            tokens&apos; top-trader or top-holder lists, hubs and flagged addresses left out.
             {seen !== null && <> {int(seen)} of them were seen buying in the first minute of a token read from the chain.</>}
             {launches !== null && (
               <>
                 {" "}
-                {int(launches)} tokens read from the chain had {POOL_LAUNCH_MIN_WALLETS} or more of these wallets among their
-                first-minute buyers.
+                {int(launches)} tokens read from the chain had {POOL_LAUNCH_MIN_WALLETS} or more of the core&apos;s regulars
+                among their first-minute buyers.
               </>
             )}
           </p>
@@ -161,12 +186,16 @@ export default function LaunchSection({ ds, g, onSelectCore }: { ds: Dataset; g:
             <>
               <tr>
                 <th>median first-minute buyers per token</th>
-                <td className="num">{num(l.median_first_minute_buyers) === null ? "n/a" : +num(l.median_first_minute_buyers)!.toFixed(1)}</td>
+                <td className="num" data-fig="median_first_minute_buyers" data-core={g.id}>
+                  {med1(num(l.median_first_minute_buyers))}
+                </td>
               </tr>
               <tr>
                 <th>median first-minute buy</th>
                 <td className="num">
-                  {usdP(num(l.median_buy_usd))}
+                  <span data-fig="median_buy_usd" data-core={g.id}>
+                    {usdP(num(l.median_buy_usd))}
+                  </span>
                   {p25 !== null && p75 !== null && (
                     <div className="dim small">
                       middle half {usdP(p25)} to {usdP(p75)}
@@ -176,21 +205,34 @@ export default function LaunchSection({ ds, g, onSelectCore }: { ds: Dataset; g:
               </tr>
               <tr>
                 <th>share of first-minute buys under ${BADGE_MEDIAN_BUY_MAX_USD}</th>
-                <td className="num">{pct(num(l.share_buys_under_1usd))}</td>
+                <td className="num" data-fig="share_buys_under_1usd" data-core={g.id}>
+                  {pct(num(l.share_buys_under_1usd))}
+                </td>
               </tr>
               {"share_sub_cent_buys" in l && (
                 <tr>
                   <th>sub-cent buys (under ${SUB_CENT_USD})</th>
-                  <td className="num">{pct(subCent)}</td>
+                  <td className="num" data-fig="share_sub_cent_buys" data-core={g.id}>
+                    {pct(subCent)}
+                  </td>
                 </tr>
               )}
               <tr>
                 <th>first-minute buyers seen on {RECUR_MIN_TOKENS}+ read tokens of the core</th>
                 <td className="num">
-                  {pct(num(l.share_buyers_recurring))}
+                  <span data-fig="share_buyers_recurring" data-core={g.id}>
+                    {pct(num(l.share_buyers_recurring))}
+                  </span>
                   {buyers !== null && recurring !== null && (
                     <div className="dim small">
-                      {int(recurring)} of {int(buyers)} buyers
+                      <span data-fig="buyers_recurring" data-core={g.id}>
+                        {int(recurring)}
+                      </span>{" "}
+                      of{" "}
+                      <span data-fig="first_minute_buyers" data-core={g.id}>
+                        {int(buyers)}
+                      </span>{" "}
+                      buyers
                     </div>
                   )}
                 </td>
@@ -201,7 +243,9 @@ export default function LaunchSection({ ds, g, onSelectCore }: { ds: Dataset; g:
             <tr>
               <th>linking wallets</th>
               <td className="num">
-                {linking === null ? "n/a" : int(linking)}
+                <span data-fig="linking_wallets" data-core={g.id}>
+                  {linking === null ? "n/a" : int(linking)}
+                </span>
                 <div className="dim small">on {POOL_MIN_TOKENS}+ of the core&apos;s tokens</div>
               </td>
             </tr>
@@ -209,10 +253,15 @@ export default function LaunchSection({ ds, g, onSelectCore }: { ds: Dataset; g:
           <tr>
             <th>tokens read from the chain</th>
             <td className="num">
-              {int(read)}
+              <span data-fig="tokens_read" data-core={g.id}>
+                {int(read)}
+              </span>
               {skipped !== null && (
                 <div className="dim small">
-                  {int(skipped)} skipped: over {int(LAUNCH_MAX_TXS)} transactions
+                  <span data-fig="skipped_over_2000" data-core={g.id}>
+                    {int(skipped)}
+                  </span>{" "}
+                  skipped: over {int(LAUNCH_MAX_TXS)} transactions
                 </div>
               )}
             </td>
@@ -222,9 +271,9 @@ export default function LaunchSection({ ds, g, onSelectCore }: { ds: Dataset; g:
       <p className="dim small launch-help">
         A first-minute buyer is a wallet (not the token&apos;s creator) that bought in the first {LAUNCH_WINDOW_S} seconds after the
         token&apos;s first transaction. Linking wallets are the wallets on {POOL_MIN_TOKENS} or more of the core&apos;s tokens&apos;
-        top-trader or top-holder lists, without hubs and flagged addresses; for a core with the badge they form its wallet pool.
+        top-trader or top-holder lists, without hubs and flagged addresses; for a core with the badge they are its regulars.
         The badge needs both: at least {BADGE_RECURRING_MIN_PCT}% of first-minute buyers seen on {RECUR_MIN_TOKENS} or more read
-        tokens, and a median first-minute buy under ${BADGE_MEDIAN_BUY_MAX_USD}. <a href="/methods/#pools">About wallet pools</a>
+        tokens, and a median first-minute buy under ${BADGE_MEDIAN_BUY_MAX_USD}. <a href="/methods/#pools">About regulars</a>
       </p>
     </div>
   );

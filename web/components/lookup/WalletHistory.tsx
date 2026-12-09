@@ -21,7 +21,7 @@ const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 
 const FILTERS: { f: BuyerFilter; label: string; keep: (b: BuyerRow) => boolean }[] = [
   { f: "all", label: "All", keep: () => true },
-  { f: "pool", label: "Pool wallets", keep: (b) => b.pools.length > 0 },
+  { f: "pool", label: "Regulars", keep: (b) => b.pools.length > 0 },
   { f: "subcent", label: `Bought under ${SUB}`, keep: (b) => b.subCentBuys > 0 },
 ];
 
@@ -76,7 +76,7 @@ export default function WalletHistory() {
   const head = (
     <div className={x.lineHead}>
       <h3 id={`${ctx.listId}-h`}>First-minute buyers and their other tokens</h3>
-      <span className={x.source}>Saved top-trader and top-holder lists · wallet pools of confirmed cores</span>
+      <span className={x.source}>Saved top-trader and top-holder lists · regulars of confirmed cores</span>
     </div>
   );
   if (ctx.loading) {
@@ -143,7 +143,7 @@ export default function WalletHistory() {
                 <th scope="col" className={x.right}>
                   Other dataset tokens
                 </th>
-                <th scope="col">Wallet pool</th>
+                <th scope="col">Regular of</th>
                 <th scope="col" className={x.right}>
                   First buy
                 </th>
@@ -163,7 +163,11 @@ export default function WalletHistory() {
                     <a href={walletPage(b.wallet)} className={x.small} title="This wallet's saved history on this site">
                       history
                     </a>
-                    {b.label && <span className={x.tag}>{b.label}</span>}
+                    {b.label && (
+                      <span className={x.tag} data-name="">
+                        {b.label}
+                      </span>
+                    )}
                   </th>
                   <td className={x.right}>
                     <OtherCell b={b} />

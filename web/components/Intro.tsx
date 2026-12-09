@@ -7,13 +7,16 @@ import LaunchBadge from "./LaunchBadge";
 import { fact, factValue } from "@/lib/facts";
 import { int, usdP } from "@/lib/format";
 import { DISCLAIMER, SITE_DESCRIPTION } from "@/lib/dataset";
+import { CHECK_HEADING } from "@/lib/copy";
 import { BADGE_LABEL, POOLS_CSV, POOLS_DICT, type LaunchDoc } from "@/lib/launch";
 import { BADGE_MEDIAN_BUY_MAX_USD, LAUNCH_WINDOW_S, SELLABLE_LOW_USD } from "@/lib/rules";
 
 const KEY = "tokenmap.intro";
 
-const LEDE_1 = SITE_DESCRIPTION;
-const LEDE_2 = `Each dot on the map is one of ${fact("dataset_tokens")} Solana tokens, and tokens sit close together when the same wallets trade or hold them; wallets seen together across launches of the same core form its wallet pool.`;
+/** The landing's headline and subline (owner, 9 Dec); the numbers are fact texts (lib/facts.json). */
+export const HEADLINE = "The first-minute crowd is the same crowd.";
+const SUBLINE = `One wallet bought ${fact("regular_top_median_buy")} in the first minute of ${fact("regular_top_launches")} launches. ${SITE_DESCRIPTION}`;
+const LEDE = `Each dot on the map is one of ${fact("dataset_tokens")} Solana tokens, and tokens sit close together when the same wallets trade or hold them; wallets seen together across launches of the same core are its regulars.`;
 
 type Load = { state: "loading" } | { state: "ready"; doc: LaunchDoc } | { state: "error"; message: string };
 
@@ -70,7 +73,7 @@ export default function Intro() {
   const lookup = (
     <section id="lookup-slot" className="lookup-slot" aria-labelledby="lookup-h">
       <h2 id="lookup-h" className="lookup-h">
-        Check a token
+        {CHECK_HEADING}
       </h2>
       <LookupBox compact previewSlot={previewSlot} />
     </section>
@@ -78,7 +81,7 @@ export default function Intro() {
   const lookupClosed = (
     <section id="lookup-slot" className="lookup-slot" aria-labelledby="lookup-h">
       <h2 id="lookup-h" className="lookup-h">
-        Check a token
+        {CHECK_HEADING}
       </h2>
       <a href="/lookup/" className="lookup-link">
         Open the token check
@@ -89,6 +92,7 @@ export default function Intro() {
   if (!open) {
     return (
       <section className="intro intro-closed" aria-label="Token check and introduction">
+        <h1 className="sr-only">{HEADLINE}</h1>
         {lookupClosed}
         <button className="intro-toggle" onClick={toggle} aria-expanded={false}>
           Show intro
@@ -106,19 +110,22 @@ export default function Intro() {
 
   return (
     <section className="intro" aria-label="Token check and introduction">
-      {/* the check, the text, the chart and the start links are grid areas of .intro: a check result widens the check */}
+      {/* the headline, the check, the text, the chart and the start links are grid areas of .intro: a check result widens
+          the check */}
+      <div className="intro-head">
+        <h1 className="intro-headline">{HEADLINE}</h1>
+        <p className="intro-subline">{SUBLINE}</p>
+      </div>
       {lookup}
       <div id="intro-body" className="intro-body">
-        <p className="intro-lede">
-          {LEDE_1} {LEDE_2}
-        </p>
+        <p className="intro-lede">{LEDE}</p>
         <p className="intro-note">{DISCLAIMER}</p>
         <p className="intro-more">
           <a href="/methods/">How the map is made</a>
           {dl?.csv && (
             <span>
               <a href={POOLS_CSV} download>
-                Download wallet pools (CSV)
+                Download the regulars (CSV)
               </a>
               {dl.dictionary && (
                 <>
@@ -168,9 +175,36 @@ export default function Intro() {
                 <li>
                   <a href={`#c=${pick.id}`}>Core {pick.id}</a> <LaunchBadge badge="confirmed" />
                   <span className="start-sub">
-                    {typeof pick.pool_wallets === "number"
-                      ? `${int(pick.pool_wallets)} pool wallets${typeof pick.pool_wallets_seen_at_launch === "number" ? `, ${int(pick.pool_wallets_seen_at_launch)} of them seen buying at launch` : ""}; median first-minute buy ${usdP(pick.median_buy_usd)}.`
-                      : `Wallets that repeatedly buy at launch; median first-minute buy ${usdP(pick.median_buy_usd)}.`}
+                    {typeof pick.pool_wallets === "number" ? (
+                      <>
+                        <span data-fig="pool_wallets" data-core={pick.id}>
+                          {int(pick.pool_wallets)}
+                        </span>{" "}
+                        regulars
+                        {typeof pick.pool_wallets_seen_at_launch === "number" && (
+                          <>
+                            ,{" "}
+                            <span data-fig="pool_wallets_seen_at_launch" data-core={pick.id}>
+                              {int(pick.pool_wallets_seen_at_launch)}
+                            </span>{" "}
+                            of them seen buying at launch
+                          </>
+                        )}
+                        ; median first-minute buy{" "}
+                        <span data-fig="median_buy_usd" data-core={pick.id}>
+                          {usdP(pick.median_buy_usd)}
+                        </span>
+                        .
+                      </>
+                    ) : (
+                      <>
+                        Wallets that repeatedly buy at launch; median first-minute buy{" "}
+                        <span data-fig="median_buy_usd" data-core={pick.id}>
+                          {usdP(pick.median_buy_usd)}
+                        </span>
+                        .
+                      </>
+                    )}
                   </span>
                 </li>
               ) : (
@@ -189,7 +223,13 @@ export default function Intro() {
                 <li>
                   <a href={`#c=${ref.id}`}>Core {ref.id}</a> <span className="start-tag">the general crowd, for contrast</span>
                   <span className="start-sub">
-                    {int(ref.tokens)} tokens; median first-minute buy {usdP(ref.median_buy_usd)}
+                    <span data-fig="tokens" data-core={ref.id}>
+                      {int(ref.tokens)}
+                    </span>{" "}
+                    tokens; median first-minute buy{" "}
+                    <span data-fig="median_buy_usd" data-core={ref.id}>
+                      {usdP(ref.median_buy_usd)}
+                    </span>
                     {ref.launch_badge && ref.launch_badge !== "confirmed" ? `; ${ref.launch_badge}` : ""}.
                   </span>
                 </li>

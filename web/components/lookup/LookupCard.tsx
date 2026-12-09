@@ -2,8 +2,16 @@
 
 import { useState, type ReactNode } from "react";
 import { ATTRIBUTION, COINGECKO_URL } from "@/lib/dataset";
-import { decodeEntities, utc } from "@/lib/format";
-import { BADGE_MEDIAN_BUY_MAX_USD, LAUNCH_WINDOW_S, SUB_CENT_USD } from "@/lib/rules";
+import { decodeEntities, fixedPy, utc } from "@/lib/format";
+import {
+  BADGE_MEDIAN_BUY_MAX_USD,
+  LAUNCH_WINDOW_S,
+  NAME_CHECK_DATE_TEXT,
+  NAME_CHECK_TOP_COINS,
+  SUB_CENT_USD,
+  TOP_HOLDERS_LISTED,
+  TOP_TRADERS_LISTED,
+} from "@/lib/rules";
 import { type Strip } from "./LaunchTimeline";
 import ReplayTimeline from "./ReplayTimeline";
 import WalletHistory from "./WalletHistory";
@@ -11,12 +19,15 @@ import ShareCard from "./ShareCard";
 import { EvAccount, EvBuyers, EvCore, EvPool, EvTx, EvidenceProvider, useEvidence } from "./EvidenceLink";
 import type { Core1Typical, FirstMinute, LookupResult, NameCheck, PoolRef, TopList } from "./types";
 import { Int, Money, Share, dayText, intText, secText } from "./fmt";
+import Core1Range, { type Core1Launches } from "./Core1Range";
 import s from "./lookup.module.css";
 
 /** The under-$1 share's cut: the same $1 as the badge's median-buy rule (lib/rules.ts). */
 const UNDER_USD = BADGE_MEDIAN_BUY_MAX_USD;
 
 const plural = (n: number | null | undefined, one: string, many: string) => (n === 1 ? one : many);
+/** A median of whole counts with one decimal, as the reports print it (core 1: 8.0 first-minute buyers). */
+const med1 = (v: number | null | undefined) => (typeof v === "number" && Number.isFinite(v) ? fixedPy(v, 1) : "--");
 const decoded = (v: string | null | undefined) => (v ? decodeEntities(v) : v);
 
 /** Map link for a core (web/lib/url.ts: c = core id; age=all so the core shows at every token age). */
@@ -61,8 +72,8 @@ function OwnCoreNote({ pool }: { pool: PoolRef | null | undefined }) {
   if (!pool?.own_core) return null;
   return (
     <p className={s.note}>
-      This token is in core {pool.core_id}, so its own saved trader and holder lists are part of that pool&apos;s
-      evidence.
+      This token is in core {pool.core_id}, so its own saved trader and holder lists are part of the evidence for that
+      core&apos;s regulars.
     </p>
   );
 }
@@ -79,23 +90,27 @@ function PoolSentence({ pool, what }: { pool: PoolRef; what: string }) {
           <Int v={pool.wallets} />
         </EvPool>
       )}{" "}
-      of the {what} {pool.wallets === 1 ? "is" : "are"} in{" "}
-      <CoreLink core={pool.core_id}>core {pool.core_id}&apos;s wallet pool</CoreLink>
+      of the {what} {pool.wallets === 1 ? "is a regular" : "are regulars"} of{" "}
+      <CoreLink core={pool.core_id}>core {pool.core_id}</CoreLink>
       {pool.pool_size ? (
         <>
           {" "}
-          (
+          (of its{" "}
           <EvCore core={pool.core_id}>
-            <Int v={pool.pool_size} />
+            <span data-fig="pool_wallets" data-core={pool.core_id}>
+              <Int v={pool.pool_size} />
+            </span>
           </EvCore>{" "}
-          wallets)
+          regulars)
         </>
       ) : null}
       {pool.launches_seen ? (
         <>
-          ; wallets of that pool were seen buying in the first minute of{" "}
+          ; core {pool.core_id}&apos;s regulars were seen buying in the first minute of{" "}
           <EvCore core={pool.core_id}>
-            <Int v={pool.launches_seen} />
+            <span data-fig="pool_launches_seen" data-core={pool.core_id}>
+              <Int v={pool.launches_seen} />
+            </span>
           </EvCore>{" "}
           read launches
         </>
@@ -140,8 +155,9 @@ function topPool(r: LookupResult): PoolRef | null {
 }
 
 /**
- * One sentence on the saved top lists: "41 of 50 top traders and 1 of 28 top holders are pool wallets.", "None of its 50
- * top traders and 13 top holders is a pool wallet.", or one list with a plain clause for the other.
+ * One sentence on the saved top lists: "41 of 50 top traders and 1 of 28 top holders are regulars of a confirmed core.",
+ * "None of its 50 top traders and 13 top holders is a regular of a confirmed core.", or one list with a plain clause for
+ * the other.
  */
 function TopListsSentence({ traders, holders }: { traders?: TopList; holders?: TopList }) {
   const t = listed(traders) ? traders : null;
@@ -153,7 +169,7 @@ function TopListsSentence({ traders, holders }: { traders?: TopList; holders?: T
       <>
         None of its {t && <><Int v={t.listed} /> top {plural(t.listed, "trader", "traders")}</>}
         {t && h && " and "}
-        {h && <><Int v={h.listed} /> top {plural(h.listed, "holder", "holders")}</>} is a pool wallet
+        {h && <><Int v={h.listed} /> top {plural(h.listed, "holder", "holders")}</>} is a regular of a confirmed core
         {!t && `; ${missing(traders, "trader")}`}
         {!h && `; ${missing(holders, "holder")}`}.
       </>
@@ -162,14 +178,14 @@ function TopListsSentence({ traders, holders }: { traders?: TopList; holders?: T
   if (t && h) {
     return (
       <>
-        {listPart(t, "traders")} and {listPart(h, "holders")} are pool wallets.
+        {listPart(t, "traders")} and {listPart(h, "holders")} are regulars of a confirmed core.
       </>
     );
   }
   const one = (t ?? h)!;
   return (
     <>
-      {listPart(one, t ? "traders" : "holders")} are pool wallets; {t ? missing(holders, "holder") : missing(traders, "trader")}.
+      {listPart(one, t ? "traders" : "holders")} are regulars of a confirmed core; {t ? missing(holders, "holder") : missing(traders, "trader")}.
     </>
   );
 }
@@ -181,8 +197,8 @@ function borrowedClause(nc: NameCheck | null): ReactNode {
   const what = nc.field === "both" ? "name and symbol" : nc.field === "symbol" ? "symbol" : "name";
   return (
     <>
-      uses the {what} of <strong>{decoded(c.name) ?? c.id ?? "a listed coin"}</strong>
-      {c.symbol ? ` (${decoded(c.symbol)})` : ""}, a coin listed on CoinGecko{" "}
+      uses the {what} of <strong data-name="">{decoded(c.name) ?? c.id ?? "a listed coin"}</strong>
+      <span data-name="">{c.symbol ? ` (${decoded(c.symbol)})` : ""}</span>, a coin listed on CoinGecko{" "}
       {c.solana_address ? "at a different Solana address" : "with no Solana address on record"}
     </>
   );
@@ -220,8 +236,9 @@ function liquidityClause(r: LookupResult): ReactNode {
 }
 
 /**
- * What was observed, in plain numbers, above everything else on the card: the first minute (pool wallets among the
- * buyers, the share of buys under $1 against core 1's), or the top lists when the first minute was not read, plus the
+ * What was observed, in plain numbers, under the pool-free range (./Core1Range.tsx): the first minute (regulars of
+ * confirmed cores among the buyers, the share of buys under $1 against core 1's), or the top lists when the first minute
+ * was not read, plus the
  * name and liquidity when the token uses a listed coin's name. Describes what was seen, not who controls a wallet.
  * Also shown alone on the landing, before any click (./ExamplePreview.tsx), with its own heading id.
  */
@@ -251,21 +268,21 @@ export function Summary({ r, headingId = "lk-sum" }: { r: LookupResult; headingI
                 </EvBuyers>{" "}
                 first-minute buyers
               </strong>{" "}
-              {p.wallets === 1 ? "is a wallet" : "are wallets"} of{" "}
+              {p.wallets === 1 ? "is a regular" : "are regulars"} of{" "}
               {p.own_core ? (
                 <>
-                  its own core&apos;s pool (<CoreLink core={p.core_id} />)
+                  its own core (<CoreLink core={p.core_id} />)
                 </>
               ) : (
-                <>
-                  the <CoreLink core={p.core_id}>core {p.core_id} pool</CoreLink>
-                </>
+                <CoreLink core={p.core_id}>core {p.core_id}</CoreLink>
               )}
               {p.launches_seen ? (
                 <>
-                  , a pool seen on{" "}
+                  , whose regulars were seen on{" "}
                   <EvCore core={p.core_id}>
-                    <Int v={p.launches_seen} />
+                    <span data-fig="pool_launches_seen" data-core={p.core_id}>
+                      <Int v={p.launches_seen} />
+                    </span>
                   </EvCore>{" "}
                   read {plural(p.launches_seen, "launch", "launches")}
                 </>
@@ -277,7 +294,7 @@ export function Summary({ r, headingId = "lk-sum" }: { r: LookupResult; headingI
                   <EvBuyers filter="pool">
                     <Int v={total - p.wallets} />
                   </EvBuyers>{" "}
-                  in other pools)
+                  {plural(total - p.wallets, "regular", "regulars")} of other cores)
                 </>
               ) : null}
             </>
@@ -287,7 +304,7 @@ export function Summary({ r, headingId = "lk-sum" }: { r: LookupResult; headingI
               <EvBuyers>
                 <Int v={n} />
               </EvBuyers>{" "}
-              first-minute {plural(n, "buyer", "buyers")} is a pool wallet of a confirmed core
+              first-minute {plural(n, "buyer", "buyers")} is a regular of a confirmed core
             </>
           )}
           {share !== null && share !== undefined ? (
@@ -304,7 +321,9 @@ export function Summary({ r, headingId = "lk-sum" }: { r: LookupResult; headingI
                   {" "}
                   (core 1 launches:{" "}
                   <EvCore core={1}>
-                    <Share v={c1share} />
+                    <span data-fig="share_buys_under_1usd" data-core={1}>
+                      <Share v={c1share} />
+                    </span>
                   </EvCore>
                   )
                 </>
@@ -332,21 +351,21 @@ export function Summary({ r, headingId = "lk-sum" }: { r: LookupResult; headingI
           {tp && (
             <>
               {" "}
-              Most of them are in{" "}
+              Most of them are regulars of{" "}
               {tp.own_core ? (
                 <>
-                  its own core&apos;s pool (<CoreLink core={tp.core_id} />)
+                  its own core (<CoreLink core={tp.core_id} />)
                 </>
               ) : (
-                <>
-                  the <CoreLink core={tp.core_id}>core {tp.core_id} pool</CoreLink>
-                </>
+                <CoreLink core={tp.core_id}>core {tp.core_id}</CoreLink>
               )}
               {tp.launches_seen ? (
                 <>
                   , seen on{" "}
                   <EvCore core={tp.core_id}>
-                    <Int v={tp.launches_seen} />
+                    <span data-fig="pool_launches_seen" data-core={tp.core_id}>
+                      <Int v={tp.launches_seen} />
+                    </span>
                   </EvCore>{" "}
                   read {plural(tp.launches_seen, "launch", "launches")}
                 </>
@@ -510,14 +529,18 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
           </div>
         </dl>
         <p className={s.muted}>
-          No wallet other than the creator bought in the first {LAUNCH_WINDOW_S} seconds, so pool wallets and buy sizes do
-          not apply. Core 1 launches for comparison: a median of{" "}
+          No wallet other than the creator bought in the first {LAUNCH_WINDOW_S} seconds, so regulars and buy sizes do not
+          apply. Core 1 launches for comparison: a median of{" "}
           <EvCore core={1}>
-            <Int v={c1?.median_first_minute_buyers} />
+            <span data-fig="median_first_minute_buyers" data-core={1}>
+              {med1(c1?.median_first_minute_buyers)}
+            </span>
           </EvCore>{" "}
           first-minute buyers,{" "}
           <EvCore core={1}>
-            <Share v={c1?.share_buys_under_1usd} />
+            <span data-fig="share_buys_under_1usd" data-core={1}>
+              <Share v={c1?.share_buys_under_1usd} />
+            </span>
           </EvCore>{" "}
           of buys under ${UNDER_USD}.
         </p>
@@ -543,7 +566,7 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
           </dd>
         </div>
         <div className={s.stat}>
-          <dt>Pool wallets</dt>
+          <dt>Regulars</dt>
           <dd className={s.big}>
             <EvBuyers filter="pool">
               <Int v={fm.pool_wallets} />
@@ -553,10 +576,10 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
           <dd className={s.statSub}>
             {fm.pool ? (
               <>
-                most in <CoreLink core={fm.pool.core_id} />
+                most of <CoreLink core={fm.pool.core_id} />
               </>
             ) : (
-              "in no confirmed core's pool"
+              "of no confirmed core"
             )}
           </dd>
         </div>
@@ -570,7 +593,9 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
           <dd className={s.statSub}>
             core 1 launches:{" "}
             <EvCore core={1}>
-              <Share v={c1?.share_buys_under_1usd} />
+              <span data-fig="share_buys_under_1usd" data-core={1}>
+                <Share v={c1?.share_buys_under_1usd} />
+              </span>
             </EvCore>
           </dd>
         </div>
@@ -592,7 +617,9 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
             </EvBuyers>
             ; core 1:{" "}
             <EvCore core={1}>
-              <Share v={c1?.share_sub_cent_buys} />
+              <span data-fig="share_sub_cent_buys" data-core={1}>
+                <Share v={c1?.share_sub_cent_buys} />
+              </span>
             </EvCore>
             )
           </dd>
@@ -604,7 +631,7 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
           {others.length > 0 && (
             <>
               {" "}
-              Also in the pools of{" "}
+              Also regulars of{" "}
               {others.map((p, i) => (
                 <span key={p.core_id}>
                   {i > 0 && ", "}
@@ -629,7 +656,13 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
               <th scope="col" />
               <th scope="col">This token</th>
               <th scope="col">
-                Core 1 (<EvCore core={1}>{intText(c1.tokens_read)}</EvCore> launches read)
+                Core 1 (
+                <EvCore core={1}>
+                  <span data-fig="tokens_read" data-core={1}>
+                    {intText(c1.tokens_read)}
+                  </span>
+                </EvCore>{" "}
+                launches read)
               </th>
             </tr>
           </thead>
@@ -641,7 +674,9 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
               </td>
               <td>
                 <EvCore core={1}>
-                  <Money v={c1.median_buy_usd} />
+                  <span data-fig="median_buy_usd" data-core={1}>
+                    <Money v={c1.median_buy_usd} />
+                  </span>
                 </EvCore>
               </td>
             </tr>
@@ -654,7 +689,9 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
               </td>
               <td>
                 <EvCore core={1}>
-                  <Share v={c1.share_buys_under_1usd} />
+                  <span data-fig="share_buys_under_1usd" data-core={1}>
+                    <Share v={c1.share_buys_under_1usd} />
+                  </span>
                 </EvCore>
               </td>
             </tr>
@@ -667,7 +704,9 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
               </td>
               <td>
                 <EvCore core={1}>
-                  <Share v={c1.share_sub_cent_buys} />
+                  <span data-fig="share_sub_cent_buys" data-core={1}>
+                    <Share v={c1.share_sub_cent_buys} />
+                  </span>
                 </EvCore>
               </td>
             </tr>
@@ -680,7 +719,9 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
               </td>
               <td>
                 <EvCore core={1}>
-                  <Int v={c1.median_first_minute_buyers} />
+                  <span data-fig="median_first_minute_buyers" data-core={1}>
+                    {med1(c1.median_first_minute_buyers)}
+                  </span>
                 </EvCore>{" "}
                 <span className={s.dimInline}>median per launch</span>
               </td>
@@ -696,7 +737,7 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
 
 function TopListsLine({ r }: { r: LookupResult }) {
   const tl = r.top_lists;
-  const src = cgSource(tl?.source, tl?.as_of, "top 50 traders, top 40 holders");
+  const src = cgSource(tl?.source, tl?.as_of, `top ${TOP_TRADERS_LISTED} traders, top ${TOP_HOLDERS_LISTED} holders`);
   if (!tl || tl.status !== "ok") {
     return (
       <Line id="lk-top" title="Top traders and holders" source={src}>
@@ -728,7 +769,7 @@ function TopListsLine({ r }: { r: LookupResult }) {
 
 function NameLine({ r }: { r: LookupResult }) {
   const nc = r.name_check;
-  const src = "CoinGecko top 1,000 coins, saved 4 Dec 2026";
+  const src = `CoinGecko top ${NAME_CHECK_TOP_COINS.toLocaleString("en-US")} coins, saved ${NAME_CHECK_DATE_TEXT}`;
   if (!nc || nc.status !== "ok") {
     return (
       <Line id="lk-name" title="Name" source={src}>
@@ -743,14 +784,14 @@ function NameLine({ r }: { r: LookupResult }) {
     const what = nc.field === "both" ? "name and symbol" : nc.field === "symbol" ? "symbol" : "name";
     text = (
       <>
-        Uses the {what} of <strong>{coin}</strong>,{" "}
+        Uses the {what} of <strong data-name="">{coin}</strong>,{" "}
         {c.solana_address ? "whose listed Solana address is different." : "which lists no Solana address."}
       </>
     );
   } else if (nc.result === "same_address" && c) {
     text = (
       <>
-        Is the listed coin <strong>{coin}</strong> (same Solana address).
+        Is the listed coin <strong data-name="">{coin}</strong> (same Solana address).
       </>
     );
   }
@@ -870,10 +911,10 @@ function Title({ r }: { r: LookupResult }) {
   const sym = ti.name && ti.symbol && ti.symbol !== ti.name ? decoded(ti.symbol) : null;
   if (name) {
     return (
-      <>
+      <span data-name="">
         {name}
         {sym && <span className={s.symbol}> {sym}</span>}
-      </>
+      </span>
     );
   }
   if (ti.name_masked) return <>Name hidden</>;
@@ -885,7 +926,16 @@ function Title({ r }: { r: LookupResult }) {
  * One token's lookup result: a summary of what was observed, the first-minute timeline against a typical core 1
  * launch, then the five detail lines, each with its source.
  */
-export default function LookupCard({ result: r, typical }: { result: LookupResult; typical: Core1Typical | null }) {
+export default function LookupCard({
+  result: r,
+  typical,
+  core1,
+}: {
+  result: LookupResult;
+  typical: Core1Typical | null;
+  /** core 1's launches read (web/public/data/core1_launches.json); null while loading or when the file is missing */
+  core1: Core1Launches | null;
+}) {
   const ds = r.dataset;
   const chain = r.first_minute.source === "chain" || r.first_minute.source === "saved_chain_read";
   // with no first-minute buyers the card leads with what there is to see: reported against sellable liquidity
@@ -922,6 +972,7 @@ export default function LookupCard({ result: r, typical }: { result: LookupResul
             {r.origin && <span className={`${s.chip} ${s.chipDim}`}>{ORIGIN[r.origin] ?? r.origin}</span>}
           </div>
         </header>
+        <Core1Range r={r} dist={core1} />
         <Summary r={r} />
         <TimelineLead r={r} typical={typical} />
         {noBuyers && <LiquidityLine r={r} />}

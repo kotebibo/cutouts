@@ -2,7 +2,7 @@
 
 Written by analysis/n8_verify.py (`npm run verify` in web/). Every number the site shows, where it comes from, and whether it recomputes from data/derived.
 
-Result: PASS: facts 0, data files 0, launch rows 0, page numbers 0 failing.
+Result: PASS: facts 0, data files 0, launch rows 0, page numbers 0, rendered pages 0, share images 0, drafts 0, random list 0 failing.
 
 ## 1. Facts (web/lib/facts.json)
 
@@ -36,41 +36,46 @@ Result: PASS: facts 0, data files 0, launch rows 0, page numbers 0 failing.
 | nov25_chain_wallets | 86 | research/mapproof.md:240 | 86 | ok |
 | nov25_chain_trades | 390 | research/mapproof.md:240 | 390 | ok |
 | age_80_90_tokens | 14,610 | research/review-2026-12-05-fix-round.md:10 | 14,610 | ok |
-| pool_wallets_total | 10,718 | research/launchmap.md:77 | 10,718 | ok |
-| pool_wallets_distinct | 10,450 | research/launchmap.md:77 | 10,450 | ok |
-| pool_wallets_seen_at_launch | 7,386 | research/launchmap.md:77 | 7,386 | ok |
+| pool_wallets_total | 10,718 | research/launchmap.md:81 | 10,718 | ok |
+| pool_wallets_distinct | 10,450 | research/launchmap.md:81 | 10,450 | ok |
+| pool_wallets_seen_at_launch | 7,386 | research/launchmap.md:81 | 7,386 | ok |
 | related_pairs_raw | 835 | research/mapproof.md:474 | 835 | ok |
 | related_pairs_shuffled | 1,513.9 | research/mapproof.md:474 | 1,513.9 | ok |
-| bots_top5_share | 5.5% | research/launchmap.md:87 | 5.5% | ok |
-| bots_core1_top5_share | 3.6% | research/launchmap.md:87 | 3.6% | ok |
-| bots_median_sol | 0.00062 SOL | research/launchmap.md:88 | 0.00062 SOL | ok |
-| bots_core1_median_sol | 0.350 SOL | research/launchmap.md:88 | 0.350 SOL | ok |
-| bots_under_0001_sol | 58.4% | research/launchmap.md:89 | 58.4% | ok |
-| bots_core1_under_0001_sol | 3.5% | research/launchmap.md:89 | 3.5% | ok |
-| bots_age_median | 37.9 days | research/launchmap.md:91 | 37.9 days | ok |
-| bots_core1_age_median | 34.1 days | research/launchmap.md:91 | 34.1 days | ok |
-| bots_age_p25 | 23.2 | research/launchmap.md:92 | 23.2 | ok |
-| bots_age_p75 | 53.6 days | research/launchmap.md:92 | 53.6 days | ok |
-| bots_age_under_1d | 1.2% | research/launchmap.md:93 | 1.2% | ok |
-| bots_sold_share | 49.1% | research/launchmap.md:95 | 49.1% | ok |
-| bots_core1_sold_share | 97.8% | research/launchmap.md:95 | 97.8% | ok |
-| bots_match_amounts | did not match | research/launchmap.md:87 | did not match | ok |
-| bots_match_fresh | did not match | research/launchmap.md:91 | did not match | ok |
-| bots_match_sells | did not match | research/launchmap.md:95 | did not match | ok |
-| holdout_A_same_core | 97 | research/launchmap.md:129 | 97 | ok |
-| holdout_read_A | 100 | research/launchmap.md:133 | 100 | ok |
-| holdout_read_B | 97 | research/launchmap.md:133 | 97 | ok |
-| holdout_A_buyers | 124.0 | research/launchmap.md:134 | 124.0 | ok |
-| holdout_B_buyers | 7.0 | research/launchmap.md:134 | 7.0 | ok |
-| holdout_A_pool_buyers | 103.0 | research/launchmap.md:135 | 103.0 | ok |
-| holdout_B_pool_buyers | 0.0 | research/launchmap.md:135 | 0.0 | ok |
-| holdout_A_5plus | 97.0% | research/launchmap.md:136 | 97.0% | ok |
-| holdout_B_5plus | 0.0% | research/launchmap.md:136 | 0.0% | ok |
-| holdout_A_pool_share | 84.7% | research/launchmap.md:137 | 84.7% | ok |
-| holdout_B_pool_share | 0.0% | research/launchmap.md:137 | 0.0% | ok |
-| core12_reported_reserve | $114,299,012 | research/launchmap.md:114 | $114,299,012 | ok |
-| core12_sellable | $10.40 | research/launchmap.md:114 | $10.40 | ok |
-| core12_sellable_under_100 | 92.9% | research/launchmap.md:114 | 92.9% | ok |
+| bots_top5_share | 5.5% | research/launchmap.md:91 | 5.5% | ok |
+| bots_core1_top5_share | 3.6% | research/launchmap.md:91 | 3.6% | ok |
+| bots_median_sol | 0.00062 SOL | research/launchmap.md:92 | 0.00062 SOL | ok |
+| bots_core1_median_sol | 0.350 SOL | research/launchmap.md:92 | 0.350 SOL | ok |
+| bots_under_0001_sol | 58.4% | research/launchmap.md:93 | 58.4% | ok |
+| bots_core1_under_0001_sol | 3.5% | research/launchmap.md:93 | 3.5% | ok |
+| bots_age_median | 37.9 days | research/launchmap.md:95 | 37.9 days | ok |
+| bots_core1_age_median | 34.1 days | research/launchmap.md:95 | 34.1 days | ok |
+| bots_age_p25 | 23.2 | research/launchmap.md:96 | 23.2 | ok |
+| bots_age_p75 | 53.6 days | research/launchmap.md:96 | 53.6 days | ok |
+| bots_age_under_1d | 1.2% | research/launchmap.md:97 | 1.2% | ok |
+| bots_sold_share | 49.1% | research/launchmap.md:99 | 49.1% | ok |
+| bots_core1_sold_share | 97.8% | research/launchmap.md:99 | 97.8% | ok |
+| bots_match_amounts | did not match | research/launchmap.md:91 | did not match | ok |
+| bots_match_fresh | did not match | research/launchmap.md:95 | did not match | ok |
+| bots_match_sells | did not match | research/launchmap.md:99 | did not match | ok |
+| holdout_A_same_core | 97 | research/launchmap.md:133 | 97 | ok |
+| holdout_read_A | 100 | research/launchmap.md:137 | 100 | ok |
+| holdout_read_B | 97 | research/launchmap.md:137 | 97 | ok |
+| holdout_A_buyers | 124.0 | research/launchmap.md:138 | 124.0 | ok |
+| holdout_B_buyers | 7.0 | research/launchmap.md:138 | 7.0 | ok |
+| holdout_A_pool_buyers | 103.0 | research/launchmap.md:139 | 103.0 | ok |
+| holdout_B_pool_buyers | 0.0 | research/launchmap.md:139 | 0.0 | ok |
+| holdout_A_5plus | 97.0% | research/launchmap.md:140 | 97.0% | ok |
+| holdout_B_5plus | 0.0% | research/launchmap.md:140 | 0.0% | ok |
+| holdout_A_pool_share | 84.7% | research/launchmap.md:141 | 84.7% | ok |
+| holdout_B_pool_share | 0.0% | research/launchmap.md:141 | 0.0% | ok |
+| core12_reported_reserve | $114,299,012 | research/launchmap.md:118 | $114,299,012 | ok |
+| core12_sellable | $10.40 | research/launchmap.md:118 | $10.40 | ok |
+| core12_sellable_under_100 | 92.9% | research/launchmap.md:118 | 92.9% | ok |
+| regular_top_launches | 67 | research/launchmap.md:77 | 67 | ok |
+| regular_top_median_buy | $0.0047 | research/launchmap.md:77 | $0.0047 | ok |
+| hero_buys | 7,171 | research/launchmap.md:79 | 7,171 | ok |
+| hero_regular_share | 64.8% | research/launchmap.md:79 | 64.8% | ok |
+| hero_wallet_second | 21 | research/launchmap.md:79 | 21 | ok |
 | launch_cores_read | 39 | research/launchmap.md:9 | 39 | ok |
 | launch_tokens_read | 775 | research/launchmap.md:9 | 775 | ok |
 | launch_skipped | 1,343 | research/launchmap.md:9 | 1,343 | ok |
@@ -86,18 +91,18 @@ Result: PASS: facts 0, data files 0, launch rows 0, page numbers 0 failing.
 | families | 5 | research/launchmap.md:65 | 5 | ok |
 | families_cores | 64 | research/launchmap.md:65 | 64 | ok |
 | families_tokens | 35,022 | research/launchmap.md:65 | 35,022 | ok |
-| census_probe_pools | 50 | research/launchmap.md:121 | 50 | ok |
-| census_probe_recovered | 44 | research/launchmap.md:121 | 44 | ok |
-| census_probe_share | 88.0% | research/launchmap.md:121 | 88.0% | ok |
-| census_recovered | 2,682 | research/launchmap.md:123 | 2,682 | ok |
-| census_flagged | 19 | research/launchmap.md:123 | 19 | ok |
-| census_flagged_share | 0.7% | research/launchmap.md:123 | 0.7% | ok |
-| census_overlap | 0 | research/launchmap.md:123 | 0 | ok |
-| census_overlap_share | 0.0% | research/launchmap.md:123 | 0.0% | ok |
+| census_probe_pools | 50 | research/launchmap.md:125 | 50 | ok |
+| census_probe_recovered | 44 | research/launchmap.md:125 | 44 | ok |
+| census_probe_share | 88.0% | research/launchmap.md:125 | 88.0% | ok |
+| census_recovered | 2,682 | research/launchmap.md:127 | 2,682 | ok |
+| census_flagged | 19 | research/launchmap.md:127 | 19 | ok |
+| census_flagged_share | 0.7% | research/launchmap.md:127 | 0.7% | ok |
+| census_overlap | 0 | research/launchmap.md:127 | 0 | ok |
+| census_overlap_share | 0.0% | research/launchmap.md:127 | 0.0% | ok |
 
 ## 2. Site data rebuilt from data/derived
 
-Files in web/public/data not made by build_data.py (made by their own scripts, e.g. the lookup's analysis/lookup_examples.py): lookup_examples.json, lookup_random.json.
+Files in web/public/data not made by build_data.py (made by their own scripts, e.g. the lookup's analysis/lookup_examples.py): core1_launches.json, core_profiles.json, hero_helicorder.json, lookup_examples.json, lookup_random.json.
 
 | file | result |
 |---|---|
@@ -157,59 +162,2305 @@ Files in web/public/data not made by build_data.py (made by their own scripts, e
 
 ## 4. Numbers in page text (web/out/*.html)
 
+Pages generated at build time from a data file (BUILD_TIME_DATA: /core/ and /data/ from public/data/core_profiles.json, /share/<token>/ from public/data/lookup_examples.json) may also show that file's values in the site's formats, as section 5 allows for the files a page loads. Dates are taken out before numbers are read.
+
 | page | number | source | result |
 |---|---|---|---|
+| out/core/1/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/1/index.html | $0.69 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/1/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/1/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/1/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/1/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/1/index.html | 10.9% | fact core1_share_under_1usd (research/launchmap.md:17) | ok |
+| out/core/1/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/1/index.html | 120 | fact core1_tokens_read (research/launchmap.md:17) | ok |
+| out/core/1/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/1/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/1/index.html | 21,770 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/1/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/1/index.html | 5.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/1/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/1/index.html | 7.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/1/index.html | 70.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/1/index.html | 8.0 | fact census_probe_share (research/launchmap.md:125) | ok |
+| out/core/10/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/10/index.html | $0.56 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/10/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/10/index.html | $1.00 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/10/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/10/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/core/10/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/10/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/10/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/10/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/10/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/10/index.html | 50.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/10/index.html | 505 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/10/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/10/index.html | 7.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/10/index.html | 8.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/10/index.html | 87.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/10/index.html | 99.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/100/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/100/index.html | $0.0025 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/100/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/100/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/100/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/core/100/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/100/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/100/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/100/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/101/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/101/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/101/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/101/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/101/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/101/index.html | 101 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/101/index.html | 11.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/101/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/101/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/101/index.html | 9 | fact links (research/maprefine.md:752) | ok |
+| out/core/102/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/102/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/102/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/102/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/102/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/102/index.html | 102 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/102/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/102/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/102/index.html | 9 | fact links (research/maprefine.md:752) | ok |
+| out/core/103/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/103/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/103/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/103/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/103/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/103/index.html | 103 | fact holdout_A_pool_buyers (research/launchmap.md:139) | ok |
+| out/core/103/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/103/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/103/index.html | 9 | fact links (research/maprefine.md:752) | ok |
+| out/core/104/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/104/index.html | $0.0000025 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/104/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/104/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/104/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/104/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/104/index.html | 104 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/104/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/104/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/104/index.html | 9 | fact links (research/maprefine.md:752) | ok |
+| out/core/105/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/105/index.html | $0.000000068 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/105/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/105/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/105/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/105/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/105/index.html | 105 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/105/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/105/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/105/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/106/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/106/index.html | $286.83 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/106/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/106/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/106/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/106/index.html | 106 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/106/index.html | 12.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/106/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/106/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/106/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/107/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/107/index.html | $516.77 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/107/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/107/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/107/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/107/index.html | 107 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/107/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/107/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/107/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/108/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/108/index.html | $18.47 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/108/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/108/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/108/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/108/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/108/index.html | 108 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/108/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/108/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/108/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/109/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/109/index.html | $62.56 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/109/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/109/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/109/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/109/index.html | 109 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/109/index.html | 12.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/109/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/109/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/109/index.html | 25.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/109/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/11/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/11/index.html | $0.010 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/11/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/11/index.html | $5.00 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/11/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/11/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/11/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/11/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/11/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/11/index.html | 147.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/11/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/11/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/11/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/11/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/11/index.html | 47.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/11/index.html | 495 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/11/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/11/index.html | 9.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
+| out/core/11/index.html | 99.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/110/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/110/index.html | $0.0017 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/110/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/110/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/110/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/110/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/110/index.html | 110 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/110/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/110/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/110/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/110/index.html | 87.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/111/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/111/index.html | $1.68 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/111/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/111/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/111/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/111/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/111/index.html | 111 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/111/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/111/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/111/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/112/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/112/index.html | $1.66 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/112/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/112/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/112/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/112/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/112/index.html | 112 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/112/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/112/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/112/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/113/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/113/index.html | $553.97 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/113/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/113/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/113/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/113/index.html | 113 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/113/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/113/index.html | 14.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/113/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/113/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/core/114/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/114/index.html | $0.000018 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/114/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/114/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/114/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/114/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/114/index.html | 114 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/114/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/114/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/114/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/115/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/115/index.html | $0.028 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/115/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/115/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/115/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/115/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/115/index.html | 115 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/115/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/115/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/115/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/116/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/116/index.html | $260.89 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/116/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/116/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/116/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/116/index.html | 116 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/116/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/116/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/116/index.html | 33.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/116/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/117/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/117/index.html | $68.89 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/117/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/117/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/117/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/117/index.html | 117 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/117/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/117/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/117/index.html | 50.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/117/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/118/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/118/index.html | $121.76 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/118/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/118/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/118/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/118/index.html | 118 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/118/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/118/index.html | 16.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/118/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/118/index.html | 33.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/118/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/119/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/119/index.html | $0.0019 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/119/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/119/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/119/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/119/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/119/index.html | 119 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/119/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/119/index.html | 16.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/119/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/119/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/12/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/12/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/12/index.html | $10.40 | fact core12_sellable (research/launchmap.md:118) | ok |
+| out/core/12/index.html | 0.0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/12/index.html | 0.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/12/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/12/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/12/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
+| out/core/12/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/12/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/12/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/12/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/12/index.html | 493 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/12/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/12/index.html | 84.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/12/index.html | 92.9% | fact core12_sellable_under_100 (research/launchmap.md:118) | ok |
+| out/core/120/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/120/index.html | $181.31 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/120/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/120/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/120/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/120/index.html | 120 | fact core1_tokens_read (research/launchmap.md:17) | ok |
+| out/core/120/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/120/index.html | 16.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/120/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/120/index.html | 33.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/120/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/121/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/121/index.html | $0.0028 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/121/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/121/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/121/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/121/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/121/index.html | 121 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/121/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/121/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/121/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/121/index.html | 83.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/122/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/122/index.html | $2.09 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/122/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/122/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/122/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/122/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/122/index.html | 122 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/122/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/122/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/122/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/123/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/123/index.html | $2.78 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/123/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/123/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/123/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/123/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/123/index.html | 123 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/123/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/123/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/123/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/124/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/124/index.html | $7.89 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/124/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/124/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/124/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/124/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/124/index.html | 124 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/124/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/124/index.html | 20.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/124/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/124/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/125/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/125/index.html | $111.98 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/125/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/125/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/125/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/125/index.html | 125 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/125/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/125/index.html | 20.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/125/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/125/index.html | 40.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/125/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/126/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/126/index.html | $53.07 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/126/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/126/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/126/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/126/index.html | 126 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/126/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/126/index.html | 20.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/126/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/126/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/126/index.html | 60.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/127/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/127/index.html | $71.62 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/127/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/127/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/127/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/127/index.html | 127 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/127/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/127/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/127/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/127/index.html | 80.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/128/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/128/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/128/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/128/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/128/index.html | 128 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/128/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/128/index.html | 20.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/128/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/128/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/128/index.html | 80.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/129/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/129/index.html | $0.0027 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/129/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/129/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/129/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/129/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/129/index.html | 129 | fact rpc_calls (research/launchmap.md:5) | ok |
+| out/core/129/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/129/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/129/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/13/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/13/index.html | $0.22 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/13/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/13/index.html | $8.68 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/13/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/13/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/13/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/13/index.html | 100.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/13/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/13/index.html | 13.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/13/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/13/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/13/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/13/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/13/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/13/index.html | 489 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/13/index.html | 6.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/13/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/13/index.html | 87.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/130/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/130/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/130/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/130/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/130/index.html | 130 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/130/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/130/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/130/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/130/index.html | 80.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/131/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/131/index.html | $4.14 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/131/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/131/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/131/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/131/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/131/index.html | 131 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/131/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/131/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/131/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/132/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/132/index.html | $0.028 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/132/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/132/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/132/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/132/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/132/index.html | 132 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/132/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/132/index.html | 20.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/132/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/132/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/133/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/133/index.html | $0.86 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/133/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/133/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/133/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/133/index.html | 133 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/133/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/133/index.html | 20.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/133/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/133/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/134/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/134/index.html | $0.55 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/134/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/134/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/134/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/134/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/134/index.html | 134 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/134/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/134/index.html | 20.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/134/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/134/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/135/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/135/index.html | $4.73 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/135/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/135/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/135/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/135/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/135/index.html | 135 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/135/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/135/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/135/index.html | 40.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/135/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/136/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/136/index.html | $3,034 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/136/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/136/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/136/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/136/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/136/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/136/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/136/index.html | 60.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/137/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/137/index.html | $2.40 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/137/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/137/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/137/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/137/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/137/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/137/index.html | 137 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/137/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/137/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/14/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/14/index.html | $0.22 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/14/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/14/index.html | $7.86 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/14/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/14/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/14/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/14/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/14/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/core/14/index.html | 15.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/14/index.html | 16.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/14/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/14/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/14/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/14/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/14/index.html | 487 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/14/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/14/index.html | 84.0 | fact oot_matched_share (research/mapproof.md:776) | ok |
+| out/core/14/index.html | 93.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/15/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/15/index.html | $0.016 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/15/index.html | $0.049 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/15/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/15/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/15/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/15/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/15/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/15/index.html | 15 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/15/index.html | 153.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/15/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/15/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/15/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/15/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/15/index.html | 476 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/15/index.html | 56.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/15/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/15/index.html | 9.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/15/index.html | 99.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/16/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/16/index.html | $0.0038 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/16/index.html | $0.0055 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/16/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/16/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/16/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/16/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/16/index.html | 107.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/16/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/16/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/16/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/16/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/16/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/16/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/16/index.html | 417 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/core/16/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/16/index.html | 65.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/16/index.html | 8.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/16/index.html | 99.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/17/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/17/index.html | $0.0051 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/17/index.html | $0.028 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/17/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/17/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/17/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/17/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/17/index.html | 133.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/17/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/17/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/core/17/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/17/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/17/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/17/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/17/index.html | 409 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/17/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/17/index.html | 61.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/17/index.html | 7.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/17/index.html | 99.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/18/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/18/index.html | $0.0046 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/18/index.html | $0.0098 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/18/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/18/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/18/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/18/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/18/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/18/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
+| out/core/18/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/18/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/18/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/18/index.html | 37.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/18/index.html | 375 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/18/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/18/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/18/index.html | 75.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/18/index.html | 8.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/18/index.html | 99.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/19/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/19/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/19/index.html | $169.48 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/19/index.html | $21.14 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/19/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/19/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/19/index.html | 12.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/19/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/19/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
+| out/core/19/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/19/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/19/index.html | 24.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/19/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/19/index.html | 371 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/19/index.html | 4.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/19/index.html | 56.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/19/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/19/index.html | 8.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/20/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/20/index.html | $0.32 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/20/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/20/index.html | $1.72 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/20/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/20/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/20/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/20/index.html | 11.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/20/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/20/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/20/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
+| out/core/20/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/20/index.html | 29.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/20/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/20/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/20/index.html | 363 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/20/index.html | 41.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/20/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/20/index.html | 86.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/21/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/21/index.html | $0.32 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/21/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/21/index.html | $2.52 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/21/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/21/index.html | 10.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/21/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/21/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/21/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/21/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/21/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
+| out/core/21/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/21/index.html | 29.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/21/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/21/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/21/index.html | 356 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/21/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/21/index.html | 85.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/21/index.html | 93.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/22/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/22/index.html | $0.0026 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/22/index.html | $0.45 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/22/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/22/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/22/index.html | 10.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/22/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/22/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/22/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/22/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/22/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/22/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/22/index.html | 297 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/core/22/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/22/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/22/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/22/index.html | 71.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/22/index.html | 97.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/22/index.html | 97.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/23/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/23/index.html | $0.020 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/23/index.html | $0.021 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/23/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/23/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/23/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/core/23/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/23/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/23/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/23/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/23/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/23/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
+| out/core/23/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/23/index.html | 291 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/23/index.html | 39.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/23/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/23/index.html | 7.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/23/index.html | 72.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/23/index.html | 99.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/24/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/24/index.html | $0.015 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/24/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/24/index.html | 10.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/24/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/24/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/24/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/24/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/24/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/24/index.html | 262 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/24/index.html | 99.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/25/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/25/index.html | $0.0095 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/25/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/25/index.html | 10.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/25/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/25/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/25/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/25/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/25/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/25/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/core/25/index.html | 257 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/25/index.html | 99.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/26/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/26/index.html | $0.0076 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/26/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/26/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/26/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/26/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/26/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/26/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/26/index.html | 242 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/26/index.html | 26 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/26/index.html | 9.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
+| out/core/26/index.html | 99.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/27/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/27/index.html | $0.28 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/27/index.html | $0.76 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/27/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/27/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/27/index.html | 10.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/27/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/27/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/27/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/27/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/27/index.html | 227 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/27/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/27/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
+| out/core/27/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/27/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/27/index.html | 64.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/27/index.html | 84.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/27/index.html | 95.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/28/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/28/index.html | $0.028 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/28/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/28/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/28/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/28/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/28/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/28/index.html | 226 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/28/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/28/index.html | 28 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/28/index.html | 8.4% | fact bots_under_0001_sol (research/launchmap.md:93) | ok |
+| out/core/28/index.html | 98.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/29/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/29/index.html | $0.25 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/29/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/29/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/29/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/29/index.html | 225 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/29/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/29/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/core/29/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/29/index.html | 6.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/29/index.html | 98.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/29/index.html | 99.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/3/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/3/index.html | $0.055 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/3/index.html | $0.26 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/3/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/3/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/3/index.html | 1,689 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/3/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/3/index.html | 118.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/3/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/3/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/3/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/3/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/3/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/3/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/3/index.html | 8.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/3/index.html | 94.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/3/index.html | 99.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/3/index.html | 99.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/30/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/30/index.html | $0.025 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/30/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/30/index.html | 10.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/30/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/30/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/30/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/30/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/30/index.html | 225 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/30/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/30/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/31/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/31/index.html | $0.011 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/31/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/31/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/31/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/31/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/31/index.html | 222 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/31/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/31/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
+| out/core/31/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/31/index.html | 5.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/31/index.html | 97.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/32/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/32/index.html | $0.020 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/32/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/32/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/32/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/32/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/32/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/32/index.html | 218 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/32/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/32/index.html | 32 | fact links (research/maprefine.md:752) | ok |
+| out/core/32/index.html | 7.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/32/index.html | 99.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/33/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/33/index.html | $0.018 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/33/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/33/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/33/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/33/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/33/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/33/index.html | 215 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/33/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/33/index.html | 33 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/33/index.html | 5.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/33/index.html | 96.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/34/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/34/index.html | $0.0095 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/34/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/34/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/34/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/34/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/34/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/34/index.html | 204 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/34/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/34/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/core/34/index.html | 9.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/34/index.html | 99.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/35/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/35/index.html | $0.33 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/35/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/35/index.html | $18.25 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/35/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/35/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/35/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/35/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/35/index.html | 190 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/35/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/35/index.html | 2.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/35/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/35/index.html | 26.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/35/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/35/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
+| out/core/35/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/35/index.html | 70.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/35/index.html | 96.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/36/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/36/index.html | $0.0061 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/36/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/36/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/36/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/36/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/36/index.html | 186 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/36/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/36/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/36/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/36/index.html | 7.0% | fact holdout_A_5plus (research/launchmap.md:140) | ok |
+| out/core/36/index.html | 97.8% | fact bots_core1_sold_share (research/launchmap.md:99) | ok |
+| out/core/37/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/37/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/37/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/37/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/37/index.html | 184 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/37/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/37/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
+| out/core/37/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/37/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/core/37/index.html | 82.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/37/index.html | 9.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/38/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/38/index.html | $0.023 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/38/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/38/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/38/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/38/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/38/index.html | 176 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/38/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/38/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/38/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
+| out/core/38/index.html | 6.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/39/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/39/index.html | $0.33 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/39/index.html | $0.57 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/39/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/39/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/39/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/39/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/39/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/39/index.html | 169 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/39/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/39/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/39/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/39/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
+| out/core/39/index.html | 4.7% | fact holdout_A_pool_share (research/launchmap.md:141) | ok |
+| out/core/39/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/39/index.html | 74.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/39/index.html | 89.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/39/index.html | 91.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/4/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/4/index.html | $0.59 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/4/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/4/index.html | $3.48 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/4/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/4/index.html | 1,646 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/4/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/4/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/4/index.html | 18.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/4/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/4/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/4/index.html | 28.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/4/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/4/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/4/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/4/index.html | 7.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/4/index.html | 8.0 | fact census_probe_share (research/launchmap.md:125) | ok |
+| out/core/4/index.html | 97.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/40/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/40/index.html | $0.23 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/40/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/40/index.html | $8.31 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/40/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/40/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/40/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/40/index.html | 114.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/40/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/40/index.html | 156 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/40/index.html | 17.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/40/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/40/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/40/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/40/index.html | 3.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/40/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/40/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/40/index.html | 84.0% | fact oot_matched_share (research/mapproof.md:776) | ok |
+| out/core/41/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/41/index.html | $0.0087 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/41/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/41/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/41/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/41/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/41/index.html | 152 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/41/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/41/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/41/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/core/41/index.html | 6.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/41/index.html | 98.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/42/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/42/index.html | $0.48 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/42/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/42/index.html | $5.76 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/42/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/42/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/42/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/42/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/42/index.html | 14.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/42/index.html | 147 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/42/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/42/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/42/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/42/index.html | 35.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/42/index.html | 42 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/42/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/42/index.html | 85.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/42/index.html | 93.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/43/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/43/index.html | $0.33 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/43/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/43/index.html | $8.14 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/43/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/43/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/43/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/43/index.html | 135.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/43/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/43/index.html | 145 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/43/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/43/index.html | 20.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/43/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/43/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/43/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/core/43/index.html | 5.5% | fact bots_top5_share (research/launchmap.md:91) | ok |
+| out/core/43/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/43/index.html | 91.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/44/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/44/index.html | $0.025 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/44/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/44/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/44/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/44/index.html | 11.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/44/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/44/index.html | 144 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/44/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/44/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/44/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
+| out/core/44/index.html | 99.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/45/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/45/index.html | $0.028 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/45/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/45/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/45/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/45/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/45/index.html | 143 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/45/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/45/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/45/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
+| out/core/45/index.html | 6.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/45/index.html | 99.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/46/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/46/index.html | $0.022 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/46/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/46/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/46/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/46/index.html | 142 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/46/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/46/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/46/index.html | 46 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/46/index.html | 6.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/46/index.html | 88.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/46/index.html | 99.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/47/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/47/index.html | $98.57 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/47/index.html | 0.7% | fact census_flagged_share (research/launchmap.md:127) | ok |
+| out/core/47/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/47/index.html | 1.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/47/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/47/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/47/index.html | 142 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/47/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/47/index.html | 47 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/core/47/index.html | 50.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/48/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/48/index.html | $0.34 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/48/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/48/index.html | $1.83 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/48/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/48/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/48/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/48/index.html | 11.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/48/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/48/index.html | 140 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/48/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/48/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/48/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/48/index.html | 44.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/48/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/48/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/48/index.html | 84.0 | fact oot_matched_share (research/mapproof.md:776) | ok |
+| out/core/48/index.html | 90.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/49/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/49/index.html | $0.33 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/49/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/49/index.html | $2.30 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/49/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/49/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/49/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/49/index.html | 11.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/49/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/49/index.html | 138 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/49/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/49/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/49/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/49/index.html | 37.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/49/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/core/49/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/49/index.html | 94.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/49/index.html | 95.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/5/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/5/index.html | $0.081 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/5/index.html | $0.22 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/5/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/5/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/5/index.html | 1,505 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/5/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/5/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/5/index.html | 128.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/5/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/5/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/5/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/5/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/5/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/5/index.html | 5.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/5/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/5/index.html | 94.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/5/index.html | 99.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/50/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/50/index.html | $0.39 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/50/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/50/index.html | $3.65 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/50/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/50/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/50/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/50/index.html | 135 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/50/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/50/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/50/index.html | 21.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/50/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/50/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/50/index.html | 5.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/50/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/50/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/50/index.html | 88.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/50/index.html | 97.0 | fact holdout_A_5plus (research/launchmap.md:140) | ok |
+| out/core/51/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/51/index.html | $0.24 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/51/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/51/index.html | $6.78 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/51/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/51/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/51/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/51/index.html | 117.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/51/index.html | 132 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/51/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/51/index.html | 19.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/51/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/51/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/51/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/51/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
+| out/core/51/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/51/index.html | 87.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/51/index.html | 9.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
+| out/core/52/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/52/index.html | $0.00068 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/52/index.html | 0.9% | fact core1_share_under_1usd (research/launchmap.md:17) | ok |
+| out/core/52/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/52/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/52/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/52/index.html | 114 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/52/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/52/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/52/index.html | 52 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/53/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/53/index.html | $0.0045 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/53/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/53/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/53/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/53/index.html | 111 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/53/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/53/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/53/index.html | 53 | fact bots_age_p75 (research/launchmap.md:96) | ok |
+| out/core/53/index.html | 8.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/53/index.html | 99.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/54/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/54/index.html | $109.59 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/54/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/54/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/54/index.html | 103 | fact holdout_A_pool_buyers (research/launchmap.md:139) | ok |
+| out/core/54/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/54/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/54/index.html | 47.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/54/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/54/index.html | 54 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/54/index.html | 6.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/54/index.html | 7.8% | fact bots_core1_sold_share (research/launchmap.md:99) | ok |
+| out/core/55/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/55/index.html | $0.028 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/55/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/55/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/55/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/55/index.html | 101 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/55/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/55/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/55/index.html | 32.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/55/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/55/index.html | 55 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/56/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/56/index.html | $0.33 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/56/index.html | $0.49 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/56/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/56/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/56/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/56/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/56/index.html | 114.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/56/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/56/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/56/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/56/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/56/index.html | 56 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/56/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/56/index.html | 60.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/56/index.html | 7.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/56/index.html | 91.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/56/index.html | 98 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/57/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/57/index.html | $0.0028 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/57/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/57/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/57/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/57/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/57/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/57/index.html | 5.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/57/index.html | 57 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/57/index.html | 90.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/57/index.html | 96 | fact vol24_stale (research/mapfix.md:53) | ok |
+| out/core/57/index.html | 99.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/58/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/58/index.html | $0.32 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/58/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/58/index.html | $3.84 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/58/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/58/index.html | 10.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/58/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/58/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/58/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/58/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/58/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/58/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/58/index.html | 25.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/58/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/58/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
+| out/core/58/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/58/index.html | 88.0 | fact census_probe_share (research/launchmap.md:125) | ok |
+| out/core/58/index.html | 90 | fact links (research/maprefine.md:752) | ok |
+| out/core/58/index.html | 90.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/59/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/59/index.html | $0.028 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/59/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/59/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/59/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/59/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/59/index.html | 18.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/59/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/59/index.html | 59 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/59/index.html | 89 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/59/index.html | 98.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/6/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/6/index.html | $0.022 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/6/index.html | $0.044 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/6/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/6/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/6/index.html | 1,095 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/6/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/6/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/6/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/6/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/6/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/6/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/6/index.html | 59.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/6/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/6/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/6/index.html | 70.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/6/index.html | 9.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/6/index.html | 94.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/6/index.html | 97.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/60/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/60/index.html | $0.020 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/60/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/60/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/60/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/60/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/60/index.html | 20.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/60/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/60/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/60/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/60/index.html | 88 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/61/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/61/index.html | $0.0014 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/61/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/61/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/61/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/61/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/61/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/61/index.html | 3.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/61/index.html | 61 | fact hubs (research/maprefine.md:38) | ok |
+| out/core/61/index.html | 87 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/core/61/index.html | 97.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/62/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/62/index.html | $0.00000095 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/62/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/62/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/62/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/62/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/62/index.html | 19.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/62/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/62/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/62/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
+| out/core/62/index.html | 86 | fact vol24_positive (research/mapfix.md:52) | ok |
+| out/core/62/index.html | 98.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/63/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/63/index.html | $61.90 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/63/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/63/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/63/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/63/index.html | 2.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/63/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/63/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/63/index.html | 60.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/63/index.html | 63 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/63/index.html | 7.0% | fact holdout_A_5plus (research/launchmap.md:140) | ok |
+| out/core/63/index.html | 86 | fact vol24_positive (research/mapfix.md:52) | ok |
+| out/core/64/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/64/index.html | $0.000041 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/64/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/64/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/64/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/64/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/64/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/64/index.html | 30.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/64/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/64/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/core/64/index.html | 79 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/64/index.html | 98.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/65/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/65/index.html | $0.0066 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/65/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/65/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/65/index.html | 1.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/65/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/65/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/65/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/65/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/65/index.html | 65 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/65/index.html | 7.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/65/index.html | 79 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/66/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/66/index.html | $0.028 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/66/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/66/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/66/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/66/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/66/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/66/index.html | 25.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/66/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/66/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/66/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
+| out/core/67/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/67/index.html | $0.61 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/67/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/67/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/67/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/67/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/67/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/67/index.html | 18.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/67/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/67/index.html | 6.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/67/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
+| out/core/67/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
+| out/core/68/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/68/index.html | $1.85 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/68/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/68/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/68/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/68/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/68/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/68/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/68/index.html | 5.5% | fact bots_top5_share (research/launchmap.md:91) | ok |
+| out/core/68/index.html | 68 | fact census_recovered (research/launchmap.md:127) | ok |
+| out/core/68/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/core/68/index.html | 8.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/69/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/69/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/69/index.html | $1.60 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/69/index.html | $269.09 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/69/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/69/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/69/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/69/index.html | 15.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/69/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/69/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/69/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/69/index.html | 29.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/69/index.html | 3.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/69/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/69/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/69/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/core/69/index.html | 69 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
+| out/core/69/index.html | 9.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/7/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/7/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/7/index.html | $26.59 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/7/index.html | $7.89 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/7/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/7/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/7/index.html | 13.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/7/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/7/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/7/index.html | 21.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/7/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/7/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/7/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/7/index.html | 5.5% | fact bots_top5_share (research/launchmap.md:91) | ok |
+| out/core/7/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/7/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/core/7/index.html | 723 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/7/index.html | 86.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/70/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/70/index.html | $161.96 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/70/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/70/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/70/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/70/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/70/index.html | 2.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/70/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/70/index.html | 29.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/70/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/70/index.html | 70 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/71/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/71/index.html | $5.87 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/71/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/71/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/71/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/71/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/71/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/71/index.html | 46 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/71/index.html | 71 | fact pool_wallets_total (research/launchmap.md:81) | ok |
+| out/core/71/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/core/71/index.html | 91.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/72/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/72/index.html | $0.33 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/72/index.html | $0.50 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/72/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/72/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/72/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/72/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/72/index.html | 13.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/72/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/72/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/72/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/72/index.html | 21.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/72/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/72/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/72/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
+| out/core/72/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/72/index.html | 72 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/72/index.html | 72.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/72/index.html | 93.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/73/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/73/index.html | $0.0017 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/73/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/73/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/73/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/73/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/73/index.html | 2.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/73/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/73/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/73/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/core/73/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/core/74/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/74/index.html | $0.33 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/74/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/74/index.html | $1.21 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/74/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/74/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/74/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/74/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/74/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/74/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/74/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/74/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/74/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/core/74/index.html | 42.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/74/index.html | 57.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/74/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/74/index.html | 7.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/74/index.html | 74 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/74/index.html | 92.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/75/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/75/index.html | $123.71 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/75/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/75/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/75/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/75/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/75/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/75/index.html | 33.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/75/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/75/index.html | 5.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/75/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
+| out/core/76/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/76/index.html | $24.62 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/76/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/76/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/76/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/76/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/76/index.html | 29.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/76/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/core/76/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/76/index.html | 76 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/76/index.html | 8.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/76/index.html | 94.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/77/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/77/index.html | $98.58 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/77/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/77/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/77/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/77/index.html | 12.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/77/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/77/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/77/index.html | 32 | fact links (research/maprefine.md:752) | ok |
+| out/core/77/index.html | 50.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/77/index.html | 77 | fact launch_tokens_read (research/launchmap.md:9) | ok |
+| out/core/78/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/78/index.html | $0.41 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/78/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/78/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/78/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/78/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/78/index.html | 15.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/78/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/78/index.html | 32 | fact links (research/maprefine.md:752) | ok |
+| out/core/78/index.html | 46.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/78/index.html | 78 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/79/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/79/index.html | $326.55 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/79/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/79/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/79/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/79/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/79/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/79/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/core/79/index.html | 3.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/79/index.html | 79 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/8/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/8/index.html | $0.017 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/8/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/8/index.html | $173.60 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/8/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/8/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/8/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/8/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/8/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/8/index.html | 14.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/8/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/8/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/8/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/8/index.html | 53.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/8/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/8/index.html | 700 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/8/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/8/index.html | 99.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/80/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/80/index.html | $4.68 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/80/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/80/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/80/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/80/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/80/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/core/80/index.html | 6.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/80/index.html | 72.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/80/index.html | 80 | rule constant (web/lib/rules.ts) | ok |
+| out/core/81/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/81/index.html | $0.000065 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/81/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/81/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/81/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/81/index.html | 13.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/81/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/81/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
+| out/core/81/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/81/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/81/index.html | 81 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/81/index.html | 95.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/82/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/82/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/82/index.html | $35.40 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/82/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/82/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/82/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/82/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/82/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/82/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/82/index.html | 18.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/82/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/82/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/82/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
+| out/core/82/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/82/index.html | 30.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/82/index.html | 5.5 | fact bots_top5_share (research/launchmap.md:91) | ok |
+| out/core/82/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/82/index.html | 82 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
+| out/core/83/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/83/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/83/index.html | $180.36 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/83/index.html | 0.0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/83/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/83/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/83/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/83/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/83/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/83/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/83/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/83/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/83/index.html | 31.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/83/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/83/index.html | 83 | fact related_pairs_raw (research/mapproof.md:474) | ok |
+| out/core/83/index.html | 95.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/84/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/84/index.html | $0.028 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/84/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/84/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/84/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/84/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/84/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/84/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/84/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
+| out/core/84/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/84/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/85/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/85/index.html | $27.39 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/85/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/85/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/85/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/85/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/core/85/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/85/index.html | 5.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/85/index.html | 82.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/85/index.html | 85 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
+| out/core/86/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/86/index.html | $7.23 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/86/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/86/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/86/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/86/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/86/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/86/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/86/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/86/index.html | 86 | fact vol24_positive (research/mapfix.md:52) | ok |
+| out/core/87/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/87/index.html | $0.000011 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/87/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/87/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/87/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/87/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/87/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/87/index.html | 15 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/87/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/87/index.html | 87 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/core/88/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/88/index.html | $0.35 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/88/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/88/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/88/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/88/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/88/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/88/index.html | 15 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/88/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/88/index.html | 26.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/88/index.html | 88 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/89/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/89/index.html | $233.15 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/89/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/89/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/89/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/89/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/core/89/index.html | 14.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/89/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/89/index.html | 7.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/89/index.html | 89 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/9/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/9/index.html | $0.0073 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/9/index.html | $0.049 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/9/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/9/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/9/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/9/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/9/index.html | 11.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/9/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/9/index.html | 158.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/9/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/9/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/9/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/9/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/9/index.html | 521 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/9/index.html | 56.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/9/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/9/index.html | 9 | fact links (research/maprefine.md:752) | ok |
+| out/core/9/index.html | 99.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/90/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/90/index.html | $0.32 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/90/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/90/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/90/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/90/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/90/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/90/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/core/90/index.html | 14.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/90/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/90/index.html | 90 | fact links (research/maprefine.md:752) | ok |
+| out/core/91/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/91/index.html | $0.028 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/91/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/91/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/91/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/91/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/91/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/91/index.html | 23.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/91/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/91/index.html | 91 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/92/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/92/index.html | $223.90 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/92/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/92/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/92/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/92/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
+| out/core/92/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/92/index.html | 16.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/92/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/92/index.html | 41.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/92/index.html | 92 | fact core12_sellable_under_100 (research/launchmap.md:118) | ok |
+| out/core/93/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/93/index.html | $0.00000020 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/93/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/93/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/93/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/93/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/93/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/93/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/93/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/93/index.html | 93 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/94/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/94/index.html | $270.29 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/94/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/94/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/94/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/94/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/94/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/94/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/94/index.html | 9.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
+| out/core/94/index.html | 94 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/95/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/95/index.html | $0.0020 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/95/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/95/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/95/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/95/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/95/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/95/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/95/index.html | 9.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
+| out/core/95/index.html | 95 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/96/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/96/index.html | $0.0024 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/96/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/96/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/96/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/96/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/96/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/96/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/96/index.html | 9.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
+| out/core/96/index.html | 96 | fact vol24_stale (research/mapfix.md:53) | ok |
+| out/core/97/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/97/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/97/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/97/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/core/97/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/97/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/97/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/97/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/97/index.html | 97 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/core/98/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/98/index.html | $3.24 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/98/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/98/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/98/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/core/98/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/98/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/98/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/98/index.html | 60.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/98/index.html | 98 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/99/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/99/index.html | $0.0034 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/99/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
+| out/core/99/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/core/99/index.html | 10.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/99/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/99/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/99/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/99/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/99/index.html | 70.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/99/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/core/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/index.html | $0.000000068 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.00000020 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.00000095 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0000025 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.000011 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.000018 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.000041 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.000065 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.00068 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0014 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0017 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0019 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0020 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0024 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0025 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0026 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0027 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0028 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0034 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0038 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0045 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0046 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0051 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0055 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0061 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0066 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0073 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0076 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0087 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0095 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.0098 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.010 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.011 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.015 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.016 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.017 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.018 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.020 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.021 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.022 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.023 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.025 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.028 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.044 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.049 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.055 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.081 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.22 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.23 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.24 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.25 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.26 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.28 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.32 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.33 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.34 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.35 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.39 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.41 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.45 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.48 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.49 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.50 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.55 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.56 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.57 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.59 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.61 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.69 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.76 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $0.86 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $1.00 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $1.21 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $1.60 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $1.66 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $1.68 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $1.72 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $1.83 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $1.85 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $10.40 | fact core12_sellable (research/launchmap.md:118) | ok |
+| out/core/index.html | $109.59 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $111.98 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $121.76 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $123.71 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $161.96 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $169.48 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $173.60 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $18.25 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $18.47 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $180.36 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $181.31 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $2.09 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $2.30 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $2.40 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $2.52 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $2.78 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $21.14 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $223.90 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $233.15 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $24.62 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $26.59 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $260.89 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $269.09 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $27.39 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $270.29 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $286.83 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $3,034 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $3.24 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $3.48 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $3.65 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $3.84 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/index.html | $326.55 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $35.40 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $4.14 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $4.68 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $4.73 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $5.00 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $5.76 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $5.87 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $516.77 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $53.07 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $553.97 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $6.78 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $61.90 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $62.56 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $68.89 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $7.23 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $7.86 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $7.89 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $71.62 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $8.14 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $8.31 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $8.68 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $98.57 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | $98.58 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/index.html | 0.0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/core/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/core/index.html | 0.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 0.7% | fact census_flagged_share (research/launchmap.md:127) | ok |
+| out/core/index.html | 0.9% | fact core1_share_under_1usd (research/launchmap.md:17) | ok |
+| out/core/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/index.html | 1,095 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 1,505 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 1,646 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 1,689 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 1.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 1.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/core/index.html | 10.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 10.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 10.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 10.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 10.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 10.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/core/index.html | 100.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 100.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 101 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 102 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 103 | fact holdout_A_pool_buyers (research/launchmap.md:139) | ok |
+| out/core/index.html | 104 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 105 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 106 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 107 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 107.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 108 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 109 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/index.html | 11.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 11.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 11.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 11.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 110 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 111 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 112 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 113 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 114 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/core/index.html | 114.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 115 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 116 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 117 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 117.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 118 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 118.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 119 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
+| out/core/index.html | 12.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 12.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 120 | fact core1_tokens_read (research/launchmap.md:17) | ok |
+| out/core/index.html | 121 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 122 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 123 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 124 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/index.html | 125 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 126 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 127 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 128 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 128.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 129 | fact rpc_calls (research/launchmap.md:5) | ok |
+| out/core/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/index.html | 13.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 13.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 13.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 130 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 131 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 132 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 133 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 133.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 134 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 135 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 135.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/index.html | 137 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 138 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/core/index.html | 14.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 140 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 142 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 143 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 144 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 145 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 147 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 147.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 15 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 15.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 15.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 152 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 153.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 156 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 158.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/index.html | 16.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 169 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/core/index.html | 176 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
+| out/core/index.html | 18.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 18.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 184 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 186 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
+| out/core/index.html | 19.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 190 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/index.html | 2.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 2.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 2.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 2.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
+| out/core/index.html | 20.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 20.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 204 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
+| out/core/index.html | 21,770 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 21.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 215 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 218 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/index.html | 222 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 225 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 226 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 227 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
+| out/core/index.html | 23.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/core/index.html | 242 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/core/index.html | 25.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 25.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 257 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 26 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 26.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 262 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
+| out/core/index.html | 28 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/core/index.html | 29.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 29.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 291 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 297 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/core/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/index.html | 3.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 3.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 3.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/core/index.html | 30.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
+| out/core/index.html | 32 | fact links (research/maprefine.md:752) | ok |
+| out/core/index.html | 32.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 33 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/core/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
+| out/core/index.html | 356 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
+| out/core/index.html | 363 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
+| out/core/index.html | 37.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 371 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 375 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
+| out/core/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
+| out/core/index.html | 39.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/index.html | 4.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 4.7% | fact holdout_A_pool_share (research/launchmap.md:141) | ok |
+| out/core/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/core/index.html | 40.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 409 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/core/index.html | 417 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/core/index.html | 42 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/core/index.html | 43,149 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
+| out/core/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
+| out/core/index.html | 46 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 46.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 47 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/core/index.html | 476 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/index.html | 487 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 489 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/core/index.html | 493 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 495 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/index.html | 5.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 5.5 | fact bots_top5_share (research/launchmap.md:91) | ok |
+| out/core/index.html | 5.5% | fact bots_top5_share (research/launchmap.md:91) | ok |
+| out/core/index.html | 5.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 5.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 5.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/index.html | 50,000 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/core/index.html | 505 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
+| out/core/index.html | 52 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 521 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 53 | fact bots_age_p75 (research/launchmap.md:96) | ok |
+| out/core/index.html | 53.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 54 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 55 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 56 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 56.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 57 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 57.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
+| out/core/index.html | 59 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 59.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/index.html | 6.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 6.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 6.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 6.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 6.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 6.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/core/index.html | 60.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 61 | fact hubs (research/maprefine.md:38) | ok |
+| out/core/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
+| out/core/index.html | 63 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/core/index.html | 65 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/core/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
+| out/core/index.html | 68 | fact census_recovered (research/launchmap.md:127) | ok |
+| out/core/index.html | 69 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
+| out/core/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/core/index.html | 7.0% | fact holdout_A_5plus (research/launchmap.md:140) | ok |
+| out/core/index.html | 7.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 7.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 7.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 7.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 7.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 7.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 7.8% | fact bots_core1_sold_share (research/launchmap.md:99) | ok |
+| out/core/index.html | 70 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 70.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 70.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 700 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 71 | fact pool_wallets_total (research/launchmap.md:81) | ok |
+| out/core/index.html | 71.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 72 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 723 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/core/index.html | 74 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
+| out/core/index.html | 76 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 77 | fact launch_tokens_read (research/launchmap.md:9) | ok |
+| out/core/index.html | 78 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 79 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/index.html | 8.0 | fact census_probe_share (research/launchmap.md:125) | ok |
+| out/core/index.html | 8.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 8.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 8.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 8.4% | fact bots_under_0001_sol (research/launchmap.md:93) | ok |
+| out/core/index.html | 8.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/core/index.html | 8.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 80 | rule constant (web/lib/rules.ts) | ok |
+| out/core/index.html | 81 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 82 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
+| out/core/index.html | 83 | fact related_pairs_raw (research/mapproof.md:474) | ok |
+| out/core/index.html | 83.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/index.html | 84.0 | fact oot_matched_share (research/mapproof.md:776) | ok |
+| out/core/index.html | 84.0% | fact oot_matched_share (research/mapproof.md:776) | ok |
+| out/core/index.html | 84.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 85 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
+| out/core/index.html | 85.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 85.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 86 | fact vol24_positive (research/mapfix.md:52) | ok |
+| out/core/index.html | 86.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 87 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/core/index.html | 87.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 87.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 87.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 88 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/core/index.html | 88.0 | fact census_probe_share (research/launchmap.md:125) | ok |
+| out/core/index.html | 88.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 88.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 89 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 89.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 9 | fact links (research/maprefine.md:752) | ok |
+| out/core/index.html | 9.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
+| out/core/index.html | 9.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 9.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 9.5 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 9.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 90 | fact links (research/maprefine.md:752) | ok |
+| out/core/index.html | 90.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 90.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 91 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 91.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 91.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 91.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 92 | fact core12_sellable_under_100 (research/launchmap.md:118) | ok |
+| out/core/index.html | 92.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 93 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 93.0% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 93.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 93.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 94 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 94.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 94.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 95 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 95.0 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 95.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 95.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 96 | fact vol24_stale (research/mapfix.md:53) | ok |
+| out/core/index.html | 96.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 96.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 97 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/core/index.html | 97.0 | fact holdout_A_5plus (research/launchmap.md:140) | ok |
+| out/core/index.html | 97.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 97.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 97.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 97.8% | fact bots_core1_sold_share (research/launchmap.md:99) | ok |
+| out/core/index.html | 98 | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 98.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 98.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 98.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 98.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/core/index.html | 99.1% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 99.2% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 99.3% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 99.4% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 99.5% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 99.6% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 99.7% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 99.8% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/core/index.html | 99.9% | value in core_profiles.json (the page is generated from it at build time) | ok |
+| out/data/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/data/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
+| out/data/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/data/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/data/index.html | 50,000 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/data/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/data/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/data/index.html | 80 | rule constant (web/lib/rules.ts) | ok |
+| out/data/index.html | 90 | fact links (research/maprefine.md:752) | ok |
+| out/index.html | $0.0047 | fact regular_top_median_buy (research/launchmap.md:77) | ok |
 | out/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/index.html | 50,000 | fact dataset_tokens (research/mapproof.md:1075) | ok |
 | out/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/lookup/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
-| out/lookup/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:114) | ok |
+| out/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
+| out/lookup/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/lookup/index.html | 0.01 | rule constant (web/lib/rules.ts) | ok |
+| out/lookup/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/lookup/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/lookup/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/lookup/index.html | 2026, | rule constant (web/lib/rules.ts) | ok |
 | out/lookup/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/methods/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
 | out/methods/index.html | $0.03 | fact nov25_median_usd (research/mapfix.md:45) | ok |
-| out/methods/index.html | $10.40 | fact core12_sellable (research/launchmap.md:114) | ok |
-| out/methods/index.html | $114,299,012 | fact core12_reported_reserve (research/launchmap.md:114) | ok |
+| out/methods/index.html | $10.40 | fact core12_sellable (research/launchmap.md:118) | ok |
+| out/methods/index.html | $114,299,012 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/methods/index.html | +1.39 | fact oot_band_days (research/mapproof.md:1005) | ok |
 | out/methods/index.html | -$31,851 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
 | out/methods/index.html | -$82,690 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
+| out/methods/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
 | out/methods/index.html | 0.0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
-| out/methods/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:136) | ok |
-| out/methods/index.html | 0.00062 | fact bots_median_sol (research/launchmap.md:88) | ok |
+| out/methods/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/methods/index.html | 0.00062 | fact bots_median_sol (research/launchmap.md:92) | ok |
 | out/methods/index.html | 0.001 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 0.01 | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 0.350 | fact bots_core1_median_sol (research/launchmap.md:88) | ok |
-| out/methods/index.html | 0.7% | fact census_flagged_share (research/launchmap.md:123) | ok |
+| out/methods/index.html | 0.350 | fact bots_core1_median_sol (research/launchmap.md:92) | ok |
+| out/methods/index.html | 0.7% | fact census_flagged_share (research/launchmap.md:127) | ok |
 | out/methods/index.html | 0.8734 | fact ari_500_1000 (research/maprefine.md:764) | ok |
 | out/methods/index.html | 0.8848 | fact ari_500_250 (research/maprefine.md:763) | ok |
 | out/methods/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/methods/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 1,343 | fact launch_skipped (research/launchmap.md:9) | ok |
-| out/methods/index.html | 1.2% | fact bots_age_under_1d (research/launchmap.md:93) | ok |
+| out/methods/index.html | 1.2% | fact bots_age_under_1d (research/launchmap.md:97) | ok |
 | out/methods/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/methods/index.html | 10,450 | fact pool_wallets_distinct (research/launchmap.md:77) | ok |
-| out/methods/index.html | 10,718 | fact pool_wallets_total (research/launchmap.md:77) | ok |
-| out/methods/index.html | 100 | fact holdout_read_A (research/launchmap.md:133) | ok |
-| out/methods/index.html | 103.0 | fact holdout_A_pool_buyers (research/launchmap.md:135) | ok |
+| out/methods/index.html | 10,450 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
+| out/methods/index.html | 10,718 | fact pool_wallets_total (research/launchmap.md:81) | ok |
+| out/methods/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/methods/index.html | 103.0 | fact holdout_A_pool_buyers (research/launchmap.md:139) | ok |
 | out/methods/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
-| out/methods/index.html | 124.0 | fact holdout_A_buyers (research/launchmap.md:134) | ok |
+| out/methods/index.html | 124.0 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
 | out/methods/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
 | out/methods/index.html | 14,610 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/methods/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
 | out/methods/index.html | 19,196 | fact vol24_stale (research/mapfix.md:53) | ok |
 | out/methods/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/methods/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 2,682 | fact census_recovered (research/launchmap.md:123) | ok |
+| out/methods/index.html | 2,682 | fact census_recovered (research/launchmap.md:127) | ok |
 | out/methods/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/methods/index.html | 20.2 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/methods/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 2026 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 22,166 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/methods/index.html | 22,499 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/methods/index.html | 23.2 | fact bots_age_p25 (research/launchmap.md:92) | ok |
-| out/methods/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:134) | ok |
+| out/methods/index.html | 23.2 | fact bots_age_p25 (research/launchmap.md:96) | ok |
+| out/methods/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
 | out/methods/index.html | 25 | fact links (research/maprefine.md:752) | ok |
 | out/methods/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 250 | rule constant (web/lib/rules.ts) | ok |
@@ -217,46 +2468,459 @@ Files in web/public/data not made by build_data.py (made by their own scripts, e
 | out/methods/index.html | 27,586 | fact vol24_positive (research/mapfix.md:52) | ok |
 | out/methods/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
 | out/methods/index.html | 3,901,325 | fact links (research/maprefine.md:752) | ok |
-| out/methods/index.html | 3.5% | fact bots_core1_under_0001_sol (research/launchmap.md:89) | ok |
-| out/methods/index.html | 3.6% | fact bots_core1_top5_share (research/launchmap.md:87) | ok |
+| out/methods/index.html | 3.5% | fact bots_core1_under_0001_sol (research/launchmap.md:93) | ok |
+| out/methods/index.html | 3.6% | fact bots_core1_top5_share (research/launchmap.md:91) | ok |
 | out/methods/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/methods/index.html | 34.1 | fact bots_core1_age_median (research/launchmap.md:91) | ok |
+| out/methods/index.html | 34.1 | fact bots_core1_age_median (research/launchmap.md:95) | ok |
 | out/methods/index.html | 35,022 | fact families_tokens (research/launchmap.md:65) | ok |
 | out/methods/index.html | 361 | fact hubs (research/maprefine.md:38) | ok |
-| out/methods/index.html | 37.9 | fact bots_age_median (research/launchmap.md:91) | ok |
+| out/methods/index.html | 37.9 | fact bots_age_median (research/launchmap.md:95) | ok |
 | out/methods/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
 | out/methods/index.html | 390 | fact nov25_chain_trades (research/mapproof.md:240) | ok |
 | out/methods/index.html | 417 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/methods/index.html | 44 | fact census_probe_recovered (research/launchmap.md:121) | ok |
-| out/methods/index.html | 49.1% | fact bots_sold_share (research/launchmap.md:95) | ok |
+| out/methods/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
+| out/methods/index.html | 49.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
 | out/methods/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/methods/index.html | 5.5% | fact bots_top5_share (research/launchmap.md:87) | ok |
+| out/methods/index.html | 5.5% | fact bots_top5_share (research/launchmap.md:91) | ok |
 | out/methods/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
 | out/methods/index.html | 50% | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 50,000 | fact dataset_tokens (research/mapproof.md:1075) | ok |
 | out/methods/index.html | 500 | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 53.6 | fact bots_age_p75 (research/launchmap.md:92) | ok |
-| out/methods/index.html | 58.4% | fact bots_under_0001_sol (research/launchmap.md:89) | ok |
+| out/methods/index.html | 53.6 | fact bots_age_p75 (research/launchmap.md:96) | ok |
+| out/methods/index.html | 58.4% | fact bots_under_0001_sol (research/launchmap.md:93) | ok |
 | out/methods/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
 | out/methods/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
 | out/methods/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/methods/index.html | 7,386 | fact pool_wallets_seen_at_launch (research/launchmap.md:77) | ok |
-| out/methods/index.html | 7.0 | fact holdout_B_buyers (research/launchmap.md:134) | ok |
+| out/methods/index.html | 7,386 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
+| out/methods/index.html | 7.0 | fact holdout_B_buyers (research/launchmap.md:138) | ok |
 | out/methods/index.html | 73,129 | fact rpc_calls (research/launchmap.md:5) | ok |
 | out/methods/index.html | 775 | fact launch_tokens_read (research/launchmap.md:9) | ok |
 | out/methods/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
 | out/methods/index.html | 80 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 84% | fact oot_matched_share_round (research/mapproof.md:776) | ok |
-| out/methods/index.html | 84.7% | fact holdout_A_pool_share (research/launchmap.md:137) | ok |
+| out/methods/index.html | 84.7% | fact holdout_A_pool_share (research/launchmap.md:141) | ok |
 | out/methods/index.html | 86 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/methods/index.html | 88.0% | fact census_probe_share (research/launchmap.md:121) | ok |
+| out/methods/index.html | 88.0% | fact census_probe_share (research/launchmap.md:125) | ok |
 | out/methods/index.html | 9 | fact links (research/maprefine.md:752) | ok |
 | out/methods/index.html | 90 | fact links (research/maprefine.md:752) | ok |
-| out/methods/index.html | 92.9% | fact core12_sellable_under_100 (research/launchmap.md:114) | ok |
+| out/methods/index.html | 92.9% | fact core12_sellable_under_100 (research/launchmap.md:118) | ok |
 | out/methods/index.html | 97 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/methods/index.html | 97.0% | fact holdout_A_5plus (research/launchmap.md:136) | ok |
-| out/methods/index.html | 97.8% | fact bots_core1_sold_share (research/launchmap.md:95) | ok |
+| out/methods/index.html | 97.0% | fact holdout_A_5plus (research/launchmap.md:140) | ok |
+| out/methods/index.html | 97.8% | fact bots_core1_sold_share (research/launchmap.md:99) | ok |
 | out/methods/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/wallet/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/wallet/index.html | 2026 | rule constant (web/lib/rules.ts) | ok |
+
+## 5. Rendered pages (headless Chrome, web/out served on a free local port)
+
+Chrome: `C:/Program Files/Google/Chrome/Application/chrome.exe`. Pages are opened one at a time, each in a fresh headless Chrome, with every request outside the local server blocked. Visible text only: names, symbols, coin labels and addresses are left out (elements marked data-name, code); chart text is read apart as axis marks.
+
+### 5a. Numbers in the rendered text
+
+Each number must be a fact text (web/lib/facts.json), a rule constant (web/lib/rules.ts), a date, a value in a data file the page loaded (cores.json, launch.json, lookup_examples.json, core1_launches.json, token_static / wallet_static shards, ...) in one of the site's formats, or derived from those files the way the page derives it (map legend and view counts from points.bin, the card's sub-cent and sellable shares, regulars of other cores, buyer-list filter counts, the pool-free summary's places among core 1's launches, the wallet page's launch counts; recomputed here).
+
+| page | numbers | fact | rule constant | date | data file | derived | FAIL | browser errors |
+|---|---|---|---|---|---|---|---|---|
+| landing | 308 | 28 | 40 | 6 | 236 | 3 | 0 | none |
+| lookup-example-1 | 90 | 13 | 17 | 10 | 52 | 6 | 0 | none |
+| lookup-example-2 | 27 | 8 | 10 | 9 | 6 | 2 | 0 | none |
+| lookup-example-3 | 74 | 9 | 17 | 8 | 39 | 9 | 0 | none |
+| core1 | 387 | 30 | 50 | 12 | 291 | 15 | 0 | none |
+| core3 | 342 | 30 | 47 | 13 | 261 | 3 | 0 | none |
+| methods | 90 | 65 | 25 | 7 | 0 | 0 | 0 | none |
+| wallet | 48 | 7 | 10 | 4 | 28 | 0 | 0 | none |
+
+### 5b. Launch figures against research/launchmap.md
+
+Every element marked data-fig (core 1's and the confirmed cores' launch figures on the panels, the start-here list, the token cards and the wallet page) against that core's row; the core panels must show each figure listed for them.
+
+| page | figure | core | shown | research/launchmap.md | result |
+|---|---|---|---|---|---|
+| landing | tokens_read | 1 | 120 | line 17: 120 | ok |
+| landing | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
+| landing | pool_launches_seen | 3 | 30 | line 18: 30 | ok |
+| landing | share_buys_under_1usd | 1 | 10.9% | line 17: 10.9% | ok |
+| landing | pool_wallets | 3 | 2,043 | line 18: 2,043 | ok |
+| landing | pool_wallets_seen_at_launch | 3 | 1,327 | line 18: 1,327 | ok |
+| landing | median_buy_usd | 3 | $0.055 | line 18: $0.055 | ok |
+| landing | tokens | 1 | 21,770 | line 17: 21,770 | ok |
+| landing | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
+| lookup-example-1 | tokens_read | 1 | 120 | line 17: 120 | ok |
+| lookup-example-1 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
+| lookup-example-1 | pool_launches_seen | 3 | 30 | line 18: 30 | ok |
+| lookup-example-1 | share_buys_under_1usd | 1 | 10.9% | line 17: 10.9% | ok |
+| lookup-example-1 | share_sub_cent_buys | 1 | 2.0% | line 17: 2.0% | ok |
+| lookup-example-1 | pool_wallets | 3 | 2,043 | line 18: 2,043 | ok |
+| lookup-example-1 | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
+| lookup-example-2 | tokens_read | 1 | 120 | line 17: 120 | ok |
+| lookup-example-2 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
+| lookup-example-2 | share_buys_under_1usd | 1 | 10.9% | line 17: 10.9% | ok |
+| lookup-example-2 | pool_wallets | 3 | 2,043 | line 18: 2,043 | ok |
+| lookup-example-2 | pool_launches_seen | 3 | 30 | line 18: 30 | ok |
+| lookup-example-3 | tokens_read | 1 | 120 | line 17: 120 | ok |
+| lookup-example-3 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
+| lookup-example-3 | share_buys_under_1usd | 1 | 10.9% | line 17: 10.9% | ok |
+| lookup-example-3 | share_sub_cent_buys | 1 | 2.0% | line 17: 2.0% | ok |
+| lookup-example-3 | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
+| core1 | tokens_read | 1 | 120 | line 17: 120 | ok |
+| core1 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
+| core1 | pool_launches_seen | 3 | 30 | line 18: 30 | ok |
+| core1 | share_buys_under_1usd | 1 | 10.9% | line 17: 10.9% | ok |
+| core1 | pool_wallets | 3 | 2,043 | line 18: 2,043 | ok |
+| core1 | pool_wallets_seen_at_launch | 3 | 1,327 | line 18: 1,327 | ok |
+| core1 | median_buy_usd | 3 | $0.055 | line 18: $0.055 | ok |
+| core1 | tokens | 1 | 21,770 | line 17: 21,770 | ok |
+| core1 | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
+| core1 | launch_badge | 1 | not confirmed | line 17: not confirmed | ok |
+| core1 | share_buyers_recurring | 1 | 8.7% | line 17: 8.7% | ok |
+| core1 | share_sub_cent_buys | 1 | 2.0% | line 17: 2.0% | ok |
+| core1 | buyers_recurring | 1 | 156 | line 17: 156 | ok |
+| core1 | first_minute_buyers | 1 | 1,789 | line 17: 1,789 | ok |
+| core1 | linking_wallets | 1 | 131,082 | line 17: 131,082 | ok |
+| core1 | skipped_over_2000 | 1 | 293 | line 17: 293 | ok |
+| core1 | median_reported_reserve | 1 | $1,734 | line 119: $1,734 | ok |
+| core1 | median_sellable | 1 | $0.69 | line 119: $0.69 | ok |
+| core1 | share_sellable_under_100 | 1 | 70.3% | line 119: 70.3% | ok |
+| core3 | tokens_read | 1 | 120 | line 17: 120 | ok |
+| core3 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
+| core3 | pool_launches_seen | 3 | 30 | line 18: 30 | ok |
+| core3 | share_buys_under_1usd | 1 | 10.9% | line 17: 10.9% | ok |
+| core3 | pool_wallets | 3 | 2,043 | line 18: 2,043 | ok |
+| core3 | pool_wallets_seen_at_launch | 3 | 1,327 | line 18: 1,327 | ok |
+| core3 | median_buy_usd | 3 | $0.055 | line 18: $0.055 | ok |
+| core3 | tokens | 1 | 21,770 | line 17: 21,770 | ok |
+| core3 | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
+| core3 | tokens | 3 | 1,689 | line 18: 1,689 | ok |
+| core3 | launch_badge | 3 | launch pattern confirmed | line 18: confirmed | ok |
+| core3 | share_buyers_recurring | 3 | 74.2% | line 18: 74.2% | ok |
+| core3 | share_buyers_recurring | 1 | 8.7% | line 17: 8.7% | ok |
+| core3 | median_first_minute_buyers | 3 | 118.5 | line 18: 118.5 | ok |
+| core3 | share_buys_under_1usd | 3 | 94.7% | line 18: 94.7% | ok |
+| core3 | share_sub_cent_buys | 3 | 5.6% | line 18: 5.6% | ok |
+| core3 | buyers_recurring | 3 | 1,077 | line 18: 1,077 | ok |
+| core3 | first_minute_buyers | 3 | 1,452 | line 18: 1,452 | ok |
+| core3 | tokens_read | 3 | 30 | line 18: 30 | ok |
+| core3 | skipped_over_2000 | 3 | 0 | line 18: 0 | ok |
+| core3 | median_reported_reserve | 3 | $0.0000015 | line 109: $0.0000015 | ok |
+| core3 | median_sellable | 3 | $0.26 | line 109: $0.26 | ok |
+| core3 | share_sellable_under_100 | 3 | 99.9% | line 109: 99.9% | ok |
+| wallet | pool_wallets | 3 | 2,043 | line 18: 2,043 | ok |
+| wallet | pool_wallets | 5 | 1,956 | line 20: 1,956 | ok |
+| wallet | pool_wallets | 9 | 836 | line 24: 836 | ok |
+| wallet | pool_wallets | 16 | 1,955 | line 31: 1,955 | ok |
+| wallet | pool_wallets | 17 | 1,772 | line 32: 1,772 | ok |
+| wallet | pool_wallets | 22 | 827 | line 37: 827 | ok |
+
+## 6. Share-image URLs in the built pages (web/out)
+
+Hosts: https://cutouts-henna.vercel.app.
+
+| page | image | result |
+|---|---|---|
+| out/404/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/404/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/404.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/404.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/_not-found/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/_not-found/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/1/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/1/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/10/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/10/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/100/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/100/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/101/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/101/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/102/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/102/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/103/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/103/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/104/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/104/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/105/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/105/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/106/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/106/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/107/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/107/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/108/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/108/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/109/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/109/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/11/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/11/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/110/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/110/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/111/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/111/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/112/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/112/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/113/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/113/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/114/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/114/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/115/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/115/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/116/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/116/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/117/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/117/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/118/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/118/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/119/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/119/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/12/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/12/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/120/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/120/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/121/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/121/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/122/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/122/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/123/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/123/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/124/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/124/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/125/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/125/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/126/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/126/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/127/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/127/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/128/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/128/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/129/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/129/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/13/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/13/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/130/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/130/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/131/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/131/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/132/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/132/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/133/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/133/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/134/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/134/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/135/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/135/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/136/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/136/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/137/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/137/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/14/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/14/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/15/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/15/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/16/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/16/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/17/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/17/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/18/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/18/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/19/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/19/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/20/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/20/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/21/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/21/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/22/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/22/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/23/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/23/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/24/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/24/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/25/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/25/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/26/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/26/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/27/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/27/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/28/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/28/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/29/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/29/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/3/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/3/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/30/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/30/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/31/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/31/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/32/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/32/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/33/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/33/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/34/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/34/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/35/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/35/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/36/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/36/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/37/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/37/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/38/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/38/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/39/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/39/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/4/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/4/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/40/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/40/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/41/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/41/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/42/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/42/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/43/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/43/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/44/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/44/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/45/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/45/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/46/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/46/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/47/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/47/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/48/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/48/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/49/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/49/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/5/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/5/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/50/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/50/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/51/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/51/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/52/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/52/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/53/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/53/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/54/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/54/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/55/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/55/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/56/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/56/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/57/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/57/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/58/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/58/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/59/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/59/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/6/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/6/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/60/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/60/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/61/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/61/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/62/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/62/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/63/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/63/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/64/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/64/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/65/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/65/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/66/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/66/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/67/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/67/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/68/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/68/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/69/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/69/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/7/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/7/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/70/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/70/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/71/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/71/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/72/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/72/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/73/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/73/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/74/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/74/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/75/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/75/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/76/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/76/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/77/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/77/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/78/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/78/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/79/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/79/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/8/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/8/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/80/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/80/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/81/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/81/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/82/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/82/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/83/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/83/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/84/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/84/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/85/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/85/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/86/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/86/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/87/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/87/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/88/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/88/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/89/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/89/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/9/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/9/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/90/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/90/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/91/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/91/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/92/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/92/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/93/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/93/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/94/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/94/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/95/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/95/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/96/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/96/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/97/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/97/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/98/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/98/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/99/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/99/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/core/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/data/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/data/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/lookup/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/lookup/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/methods/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/methods/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/share/22xagf1TAoyHSiQ32qGK6NC7LeYhtMYZPLTfMAcAgRUX/index.html | og:image: https://cutouts-henna.vercel.app/og/22xagf1TAoyHSiQ32qGK6NC7LeYhtMYZPLTfMAcAgRUX.png | ok |
+| out/share/22xagf1TAoyHSiQ32qGK6NC7LeYhtMYZPLTfMAcAgRUX/index.html | twitter:image: https://cutouts-henna.vercel.app/og/22xagf1TAoyHSiQ32qGK6NC7LeYhtMYZPLTfMAcAgRUX.png | ok |
+| out/share/4h5LwnV248hPw1Z9qUxnyxxKfHQkfheyocx1JLWxpump/index.html | og:image: https://cutouts-henna.vercel.app/og/4h5LwnV248hPw1Z9qUxnyxxKfHQkfheyocx1JLWxpump.png | ok |
+| out/share/4h5LwnV248hPw1Z9qUxnyxxKfHQkfheyocx1JLWxpump/index.html | twitter:image: https://cutouts-henna.vercel.app/og/4h5LwnV248hPw1Z9qUxnyxxKfHQkfheyocx1JLWxpump.png | ok |
+| out/share/EQH5VbPHY83gG6Y1ZY9A5cQh8CFrjrHywj3ZCeDr7J1N/index.html | og:image: https://cutouts-henna.vercel.app/og/EQH5VbPHY83gG6Y1ZY9A5cQh8CFrjrHywj3ZCeDr7J1N.png | ok |
+| out/share/EQH5VbPHY83gG6Y1ZY9A5cQh8CFrjrHywj3ZCeDr7J1N/index.html | twitter:image: https://cutouts-henna.vercel.app/og/EQH5VbPHY83gG6Y1ZY9A5cQh8CFrjrHywj3ZCeDr7J1N.png | ok |
+| out/wallet/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+| out/wallet/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
+
+## 7. Drafts (docs/drafts/*.md): no unfilled placeholder
+
+Files: 4; placeholders found: 0.
+
+| line | text | result |
+|---|---|---|
+| docs/drafts/note-to-coingecko.md:7 | `{pool}` | ok: a URL path template |
+
+## 8. Random-token button (web/public/data/lookup_random.json)
+
+Tokens with a saved first minute: 775; with at least one buyer besides the creator: 712; in the list: 712; missing from the list: 0; in the list without a saved first minute with buyers: 0. ok
 

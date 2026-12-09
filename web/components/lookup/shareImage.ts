@@ -50,7 +50,7 @@ export function shareAlt(d: ShareData | null): string {
   if (d && isLiquidityImage(d)) {
     return "Share image: the token's name, its main pool's reported liquidity against the part on the SOL, USDC or USDT side, and its first-minute buyers (none besides the creator).";
   }
-  return "Share image: the token's name, its first-minute buyers, pool wallets among them, the share of buys under one dollar, and the first minute as dots.";
+  return "Share image: the token's name, its first-minute buyers, regulars of confirmed cores among them, the share of buys under one dollar, and the first minute as dots.";
 }
 
 // site tokens (app/globals.css); the dots use the timeline's two categorical slots (LaunchTimeline.tsx)
@@ -267,10 +267,10 @@ export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
   drawTiles(ctx, P, [
     { label: "First-minute buyers", value: intText(d.buyers), note: `${intText(d.buys)} buys, creator left out` },
     {
-      label: "Pool wallets among them",
+      label: "Regulars among them",
       value: intText(d.poolWallets),
       of: `of ${intText(d.buyers)}`,
-      note: "wallets of confirmed cores' pools",
+      note: "regulars of confirmed cores",
     },
     {
       label: `First-minute buys under $${BADGE_MEDIAN_BUY_MAX_USD}`,
@@ -353,7 +353,7 @@ export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
   let lx = P;
   const ly = 584;
   for (const [color, label] of [
-    [C.pool, "pool wallets"],
+    [C.pool, "regulars"],
     [C.other, "other wallets"],
   ] as const) {
     ctx.fillStyle = color;

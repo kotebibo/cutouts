@@ -127,6 +127,7 @@ function CoreList({ ds, selected, onSelect, ageOn, view }: Props) {
                 {(sub || confirmed) && (
                   <span className="cl-desc">
                     {confirmed && <LaunchBadge badge="confirmed" compact />}
+                    {confirmed && sub ? " " : null}
                     {sub}
                   </span>
                 )}

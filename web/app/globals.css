@@ -136,6 +136,20 @@ button {
   height: 10px;
   border-radius: 50%;
 }
+/* the confirmed cores' outline on the map (MapView confirmed-outline layer) */
+.swatch-ring {
+  background: var(--surface);
+  box-shadow: 0 0 0 2px rgb(240 239 236 / 0.75);
+  width: 8px;
+  height: 8px;
+  margin: 1px;
+}
+.legend-confirmed {
+  margin-top: 4px;
+}
+.legend-confirmed li {
+  grid-template-columns: 12px 1fr;
+}
 
 .toggle {
   display: flex;
@@ -761,6 +775,7 @@ button.link.inline {
   display: grid;
   grid-template-columns: minmax(280px, 1.05fr) minmax(380px, 1.5fr) minmax(220px, 0.85fr);
   grid-template-areas:
+    "head head head"
     "check chart start"
     "body chart start";
   align-items: start;
@@ -788,8 +803,30 @@ button.link.inline {
 /* a check result (or its loading and error states) needs room: the check takes two columns and the chart moves under it */
 .intro:has(.lookup-slot [aria-live]:not(:empty)) {
   grid-template-areas:
+    "head head head"
     "check check start"
     "body chart start";
+}
+.intro-head {
+  grid-area: head;
+  min-width: 0;
+}
+.intro-headline {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.intro-subline {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-2);
+  max-width: 90ch;
+  text-wrap: pretty;
 }
 .intro-closed {
   display: flex;
@@ -1368,12 +1405,14 @@ button.link.inline {
   .intro {
     grid-template-columns: minmax(260px, 1fr) minmax(340px, 1.25fr);
     grid-template-areas:
+      "head head"
       "check chart"
       "body chart"
       "start start";
   }
   .intro:has(.lookup-slot [aria-live]:not(:empty)) {
     grid-template-areas:
+      "head head"
       "check check"
       "body chart"
       "start start";
@@ -1426,6 +1465,7 @@ button.link.inline {
   .intro:has(.lookup-slot [aria-live]:not(:empty)) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
+      "head"
       "check"
       "body"
       "chart"
@@ -1433,6 +1473,9 @@ button.link.inline {
   }
   .start-list {
     grid-template-columns: 1fr;
+  }
+  .intro-headline {
+    font-size: 20px;
   }
   .intro-closed,
   .intro-closed .lookup-slot {

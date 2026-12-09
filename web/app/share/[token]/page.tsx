@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
       : "First minute of an example token";
   const description = liq
     ? "Its main pool's reported liquidity against the part on the SOL, USDC or USDT side; no wallet other than the creator bought in its first minute."
-    : "First-minute buyers, pool wallets among them and the share of buys under one dollar, read from the Solana chain.";
+    : "First-minute buyers, regulars of confirmed cores among them and the share of buys under one dollar, read from the Solana chain.";
   return {
     title: "Share image",
     description,

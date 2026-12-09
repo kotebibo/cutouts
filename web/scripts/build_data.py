@@ -468,6 +468,14 @@ def r(v, d=4):
     return None if v is None or (isinstance(v, float) and not math.isfinite(v)) else round(float(v), d)
 
 
+def sig_or_dec(v):
+    """A USD median: four decimals from $1 up, six significant digits below (so a sub-cent median is not rounded to 0)."""
+    v = float(v)
+    if not math.isfinite(v):
+        return None
+    return round(v, 4) if abs(v) >= 1 else float(f"{v:.6g}")
+
+
 # Sellable liquidity per group, with the rule the site states (methods, research/launchmap.md): the SOL, USDC or USDT
 # side of the token's main pool in USD, and $0 for a token without such a side (quote_liquidity_usd is null).
 SELLABLE_LOW_USD = 100   # web/lib/rules.ts SELLABLE_LOW_USD
@@ -503,7 +511,9 @@ def group_rows(ids, x, y, linked, vol, reserve, created, dex_codes, dex_values, 
             row["vol24_usd_sum"] = r(np.nansum(v), 2) if known.any() else None
         if reserve is not None:
             rv = reserve[chunk]
-            row["median_reserve_usd_calc"] = r(np.nanmedian(rv), 4) if (~np.isnan(rv)).any() else None
+            # under $1: six significant digits, not four decimals (core 3's $0.0000015 in research/launchmap.md showed as $0
+            # next to the stats file's value); $1 and up: four decimals, as before
+            row["median_reserve_usd_calc"] = sig_or_dec(np.nanmedian(rv)) if (~np.isnan(rv)).any() else None
         if sellable is not None:
             sv = np.nan_to_num(sellable[chunk], nan=0.0)   # no SOL/USDC/USDT side counts as $0
             # full precision: equal to the stats file's median (tokens with such a side) when every token has a side,

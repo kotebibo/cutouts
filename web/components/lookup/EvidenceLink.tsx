@@ -130,7 +130,7 @@ export function EvBuyers({ filter = "all", children }: { filter?: BuyerFilter; c
   if (!ctx.loading && !ctx.ev?.buyers) {
     return <Unbacked why={ctx.ev?.buyersWhy ?? "no buyer list for this read"}>{children}</Unbacked>;
   }
-  const what = filter === "pool" ? "pool wallets" : filter === "subcent" ? "sub-cent buyers" : "first-minute buyers";
+  const what = filter === "pool" ? "regulars" : filter === "subcent" ? "sub-cent buyers" : "first-minute buyers";
   return (
     <a
       className={x.ev}

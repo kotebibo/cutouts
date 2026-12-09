@@ -34,6 +34,8 @@ type Props = {
   highlight: number[] | null;
   highlightGroup: GroupRow | null;
   selectedToken: number | null;
+  /** cores with the "launch pattern confirmed" badge: their points get an outline and their labels a frame */
+  confirmed: Set<number>;
   initialViewState: MapViewState;
   fitZoom: number;
   width: number;
@@ -50,6 +52,10 @@ const LABEL_BG: [number, number, number, number] = [26, 26, 25, 200];
 const POINT_RADIUS = 0.7; // layout units; scales with zoom, clamped in pixels below
 const DIM = 0.22; // share of its own colour a point outside the highlighted group keeps (the rest is background)
 const BG = hex(SURFACE);
+// outline of the confirmed cores' points: a light disc drawn under each point, a little larger than it
+const CONF_RING: [number, number, number, number] = [240, 239, 236, 190];
+const CONF_RING_DIM: [number, number, number, number] = [240, 239, 236, 70];
+const CONF_LABEL_BORDER: [number, number, number, number] = [240, 239, 236, 255];
 
 /** Labels shown: the `base` largest at the fit zoom, 4x more per zoom level in, then the collision filter thins overlaps. */
 function labelCount(zoom: number, fitZoom: number, total: number, base: number) {
@@ -61,7 +67,7 @@ function priority(rank: number, count: number) {
 }
 
 export default function MapView(p: Props) {
-  const { ds, coloring, showUnlinked, ageKeep, view, highlight, selectedToken } = p;
+  const { ds, coloring, showUnlinked, ageKeep, view, highlight, selectedToken, confirmed } = p;
   const [hover, setHover] = useState<{ i: number; x: number; y: number } | null>(null);
   const [zoomQ, setZoomQ] = useState(() => Math.round(Number(p.initialViewState.zoom ?? 0) * 2) / 2);
 
@@ -91,6 +97,23 @@ export default function MapView(p: Props) {
     }
     return f;
   }, [ds]);
+
+  // the confirmed cores' points, with the same two filter values as the map's points (linked, 30-day view)
+  const confData = useMemo(() => {
+    if (!ds.core || !confirmed.size) return null;
+    const rows: number[] = [];
+    for (let i = 0; i < ds.n; i++) if (confirmed.has(ds.core[i])) rows.push(i);
+    if (!rows.length) return null;
+    const pos = new Float32Array(rows.length * 2);
+    const filt = new Float32Array(rows.length * 2);
+    rows.forEach((i, k) => {
+      pos[2 * k] = ds.positions[2 * i];
+      pos[2 * k + 1] = ds.positions[2 * i + 1];
+      filt[2 * k] = ds.linked[i];
+      filt[2 * k + 1] = ds.recent ? ds.recent[i] : 1;
+    });
+    return { length: rows.length, attributes: { getPosition: { value: pos, size: 2 }, getFilterValue: { value: filt, size: 2 } } };
+  }, [ds, confirmed]);
 
   const hlData = useMemo(() => {
     if (!highlight || !highlight.length) return null;
@@ -133,13 +156,15 @@ export default function MapView(p: Props) {
     [ds, fillColors, filterVals],
   );
 
-  // labels only for groups with tokens in the current view, largest (in view) first
+  // labels only for groups with tokens in the current view: the confirmed cores first (always labelled, framed), then the
+  // largest (in view)
   const coreLabels = useMemo(() => {
     const n = (c: GroupRow) => view.core.get(c.id) ?? 0;
+    const conf = (c: GroupRow) => (confirmed.has(c.id) ? 1 : 0);
     return [...ds.cores]
       .filter((c) => Number.isFinite(c.cx) && Number.isFinite(c.cy) && n(c) > 0 && mergedInto(c) === null)
-      .sort((a, b) => n(b) - n(a) || a.id - b.id);
-  }, [ds, view]);
+      .sort((a, b) => conf(b) - conf(a) || n(b) - n(a) || a.id - b.id);
+  }, [ds, view, confirmed]);
   const subLabels = useMemo(() => {
     const n = (c: GroupRow) => view.sub.get(c.id) ?? 0;
     return [...ds.subcores]
@@ -151,7 +176,31 @@ export default function MapView(p: Props) {
     const px = 1 / Math.pow(2, zoomQ); // layout units per screen pixel at this zoom step
     const above = (d: GroupRow): [number, number] => [d.cx, d.cy + 13 * px];
     const below = (d: GroupRow): [number, number] => [d.cx, d.cy - 12 * px];
-    const out: unknown[] = [
+    const filterRange = [
+      [showUnlinked ? 0 : 1, 1],
+      [ageKeep ? 1 : 0, 1],
+    ];
+    const out: unknown[] = [];
+    if (confData) {
+      // drawn first, so each confirmed point sits on a slightly larger light disc: an outline that hides no other dot
+      out.push(
+        new ScatterplotLayer({
+          id: "confirmed-outline",
+          data: confData,
+          radiusUnits: "common",
+          getRadius: POINT_RADIUS * 1.9,
+          radiusMinPixels: 2.6,
+          radiusMaxPixels: 11,
+          stroked: false,
+          getFillColor: hlData ? CONF_RING_DIM : CONF_RING,
+          updateTriggers: { getFillColor: !!hlData },
+          pickable: false,
+          extensions: [FILTER2],
+          filterRange,
+        } as never),
+      );
+    }
+    out.push(
       new ScatterplotLayer({
         id: "points",
         data: pointsData,
@@ -164,12 +213,9 @@ export default function MapView(p: Props) {
         autoHighlight: true,
         highlightColor: [255, 255, 255, 255],
         extensions: [FILTER2],
-        filterRange: [
-          [showUnlinked ? 0 : 1, 1],
-          [ageKeep ? 1 : 0, 1],
-        ],
+        filterRange,
       } as never),
-    ];
+    );
     if (hlData) {
       out.push(
         new ScatterplotLayer({
@@ -231,9 +277,12 @@ export default function MapView(p: Props) {
           getText: (d: GroupRow) => coreLabel(d, p.mode),
           getSize: 12,
           getColor: TEXT1,
-          updateTriggers: { getPosition: zoomQ, getText: p.mode },
+          updateTriggers: { getPosition: zoomQ, getText: p.mode, getBorderWidth: confirmed },
           background: true,
           getBackgroundColor: LABEL_BG,
+          // a confirmed core's label is framed (the legend's "launch pattern confirmed" line)
+          getBorderColor: CONF_LABEL_BORDER,
+          getBorderWidth: (d: GroupRow) => (confirmed.has(d.id) ? 1.5 : 0),
           backgroundPadding: [4, 2],
           collisionTestProps: { sizeScale: 2 },
           fontFamily: "system-ui, sans-serif",
@@ -282,7 +331,7 @@ export default function MapView(p: Props) {
       );
     }
     return out;
-  }, [ds, pointsData, hlData, showUnlinked, ageKeep, view, coreLabels, subLabels, p.mode, p.fitZoom, p.highlightGroup, zoomQ, selectedToken, labelsOn]);
+  }, [ds, pointsData, hlData, confData, confirmed, showUnlinked, ageKeep, view, coreLabels, subLabels, p.mode, p.fitZoom, p.highlightGroup, zoomQ, selectedToken, labelsOn]);
 
   const onHover = useCallback((info: PickingInfo) => {
     setHover(info.layer?.id === "points" && info.index >= 0 ? { i: info.index, x: info.x, y: info.y } : null);

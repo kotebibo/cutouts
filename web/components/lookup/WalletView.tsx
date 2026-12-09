@@ -65,7 +65,7 @@ function Result({ address, rec }: { address: string; rec: WalletRecord }) {
           <p className={x.lead}>
             <strong>Not among the saved wallets</strong>: this wallet is on fewer than {intText(rec.minK)} dataset tokens, or not in
             the saved lists. The site ships the wallets that {intText(rec.minK)} or more of the {fact("dataset_tokens")} tokens list
-            among their saved top traders or holders, every wallet in a wallet pool, and every first-minute buyer of a launch
+            among their saved top traders or holders, every regular of a confirmed core, and every first-minute buyer of a launch
             read from the chain.
           </p>
         </section>
@@ -83,15 +83,19 @@ function Result({ address, rec }: { address: string; rec: WalletRecord }) {
             ) : (
               <p>Not in any saved top-trader or top-holder list; it is here as a first-minute buyer of a read launch.</p>
             )}
-            {rec.label && <p className={x.lead}>CoinGecko labels this address: {rec.label}.</p>}
+            {rec.label && (
+              <p className={x.lead}>
+                CoinGecko labels this address: <span data-name="">{rec.label}</span>.
+              </p>
+            )}
           </section>
           <section className={x.section} aria-labelledby="wl-pools">
             <div className={x.lineHead}>
-              <h3 id="wl-pools">Wallet pools</h3>
+              <h3 id="wl-pools">Regular of</h3>
               <span className={x.source}>Linking wallets of confirmed cores</span>
             </div>
             {rec.pools.length === 0 ? (
-              <p className={x.dim}>In no confirmed core&apos;s wallet pool.</p>
+              <p className={x.dim}>Not a regular of any confirmed core.</p>
             ) : (
               <>
                 <ul className={x.lead}>
@@ -101,11 +105,15 @@ function Result({ address, rec }: { address: string; rec: WalletRecord }) {
                     const inCore = rec.launchBuys.filter((b) => b.core === p.core).length;
                     return (
                       <li key={p.core}>
-                        In <a href={mapCore(p.core)}>core {p.core}&apos;s wallet pool</a>
+                        A regular of <a href={mapCore(p.core)}>core {p.core}</a>
                         {p.poolSize ? (
                           <>
                             {" "}
-                            (<Int v={p.poolSize} /> wallets)
+                            (one of its{" "}
+                            <span data-fig="pool_wallets" data-core={p.core}>
+                              <Int v={p.poolSize} />
+                            </span>{" "}
+                            regulars)
                           </>
                         ) : null}
                         : listed on <Int v={p.coreTokensListed} /> of the core&apos;s tokens;{" "}
@@ -153,9 +161,14 @@ function Result({ address, rec }: { address: string; rec: WalletRecord }) {
                       <tr key={b.token}>
                         <th scope="row">
                           <a href={checkPage(b.token)} title={`Check ${b.token}`}>
-                            {b.name ?? <span className={x.mono}>{short(b.token)}</span>}
+                            {b.name ? <span data-name="">{b.name}</span> : <span className={x.mono}>{short(b.token)}</span>}
                           </a>
-                          {b.symbol && b.name && <span className={x.dim}> {b.symbol}</span>}
+                          {b.symbol && b.name && (
+                            <span className={x.dim} data-name="">
+                              {" "}
+                              {b.symbol}
+                            </span>
+                          )}
                         </th>
                         <td>
                           <a href={mapCore(b.core)}>core {b.core}</a>

@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { DATASET_CAVEAT, DATASET_DESC, SITE_NAME, SITE_DESCRIPTION } from "@/lib/dataset";
 
-// Social previews: og images must be absolute URLs, so set SITE_URL (e.g. https://example.org) when building for a host.
+// Social previews: og images must be absolute URLs. A production build stops without SITE_URL (next.config.ts, which
+// also passes it here); `npm run verify` checks every built page's og:image and twitter:image.
 // The default image is web/public/og/default.png; the three landing examples have their own (scripts/og-images.mjs).
 const SITE_URL = process.env.SITE_URL;
 

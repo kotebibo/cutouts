@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Dataset, GroupRow } from "@/lib/data";
 import { ageDaysAtPull, type ViewCounts } from "@/lib/age";
-import { STAT_TWINS, humanize, int, pct, statDisplay, statSpec, usd, utc } from "@/lib/format";
+import { STAT_TWINS, fixedPy, humanize, int, pct, statDisplay, statSpec, usd, utc } from "@/lib/format";
 import { fact, factValue } from "@/lib/facts";
 import {
   CONFIDENCE_HELP,
@@ -64,14 +64,25 @@ const GROUP_SKIP = new Set([
   "absorbed_core_ids", "former_core_id", "launch", "family",
 ]);
 
+/**
+ * Core stats that research/launchmap.md states per core ("Reported and sellable liquidity"), marked with data-fig so
+ * `npm run verify` compares the panel with the report's row.
+ */
+const REPORT_FIG: Record<string, string> = {
+  median_reserve_usd: "median_reported_reserve",
+  median_sellable_usd_calc: "median_sellable",
+  share_sellable_lt_100usd_calc: "share_sellable_under_100",
+};
+
 /** One stat row: the label from lib/format (raw name for a column it does not know) and the value typed by column. */
-function StatRow({ k, v }: { k: string; v: unknown }) {
+function StatRow({ k, v, core }: { k: string; v: unknown; core?: number }) {
   const d = statDisplay(k, v);
   const sub = d.full !== undefined && /[₀-₉]/.test(d.text);
+  const fig = core !== undefined ? REPORT_FIG[k] : undefined;
   return (
     <tr>
       <th>{humanize(k)}</th>
-      <td className="sv" title={d.full}>
+      <td className="sv" title={d.full} data-fig={fig} data-core={fig ? core : undefined} data-full={fig && sub ? d.full : undefined}>
         <span aria-label={sub ? d.full : undefined}>{d.text}</span>
       </td>
     </tr>
@@ -245,7 +256,12 @@ function TokenSection({ ds, token: i, onSelectCore, onSelectSub }: Props & { tok
     <section>
       <div className="kicker">Token</div>
       <h2>
-        {name || "…"} {sym && sym !== name && !masked ? <span className="dim">({sym})</span> : null}
+        <span data-name="">{name || "…"}</span>{" "}
+        {sym && sym !== name && !masked ? (
+          <span className="dim" data-name="">
+            ({sym})
+          </span>
+        ) : null}
       </h2>
       {masked && <p className="dim small">Name or symbol hidden: it contains a slur or explicit term. The address is unchanged.</p>}
       <div className="addr">
@@ -442,7 +458,11 @@ function GroupSection({
   const known = entries.filter(([k]) => statSpec(k) !== null);
   const other = entries.filter(([k]) => statSpec(k) === null);
   const fromFile = known.filter(([k]) => fileSet.has(k));
-  const computed = known.filter(([k]) => !fileSet.has(k));
+  // a stat computed from the points that reads exactly like one from the stats file (same label, same shown value) is
+  // the same figure twice: shown once. Where the two differ, both stay.
+  const shownFromFile = new Set(fromFile.map(([k, v]) => `${humanize(k)}|${statDisplay(k, v).text}`));
+  const computed = known.filter(([k, v]) => !fileSet.has(k) && !shownFromFile.has(`${humanize(k)}|${statDisplay(k, v).text}`));
+  const figCore = kind === "core" ? g.id : undefined;
   const borrowedCore = kind === "core" && g.id === factValue("borrowed_core");
   const desc = groupDesc(g);
   const merged = mergedInto(g);
@@ -531,7 +551,9 @@ function GroupSection({
       </div>
       <div className="big-stats">
         <div>
-          <b>{int(g.tokens)}</b>
+          <b data-fig={kind === "core" ? "tokens" : undefined} data-core={figCore}>
+            {int(g.tokens)}
+          </b>
           <span>tokens</span>
         </div>
         {active !== null && (
@@ -595,7 +617,7 @@ function GroupSection({
                             className="num dim"
                             title={r.shuffledP99 !== null ? `99th percentile of the 200 shuffles: ${+r.shuffledP99.toFixed(1)}` : undefined}
                           >
-                            {r.shuffledMean !== null ? r.shuffledMean.toFixed(1) : "n/a"}
+                            {r.shuffledMean !== null ? fixedPy(r.shuffledMean, 1) : "n/a"}
                           </td>
                         )}
                         <td className="num">{int(r.sharedDevs)}</td>
@@ -616,7 +638,7 @@ function GroupSection({
         <table className="kv">
           <tbody>
             {fromFile.map(([k, v]) => (
-              <StatRow key={k} k={k} v={v} />
+              <StatRow key={k} k={k} v={v} core={figCore} />
             ))}
           </tbody>
         </table>
@@ -628,7 +650,7 @@ function GroupSection({
       <table className="kv">
         <tbody>
           {computed.map(([k, v]) => (
-            <StatRow key={k} k={k} v={v} />
+            <StatRow key={k} k={k} v={v} core={figCore} />
           ))}
         </tbody>
       </table>
@@ -668,7 +690,7 @@ function GroupSection({
       <ul className="mini-list">
         {top.map((i) => (
           <li key={i}>
-            <button className="link" onClick={() => onSelectToken(i)}>
+            <button className="link" onClick={() => onSelectToken(i)} data-name="">
               {ds.name(i) || "…"}
             </button>
             <span className="dim">{usd(ds.num("vol24_usd", i))}</span>
