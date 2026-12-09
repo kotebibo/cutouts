@@ -15,7 +15,8 @@
   "median_pool_share_of_buyers": 0.8468468468468469,
   "median_share_buys_under_1usd": 0.9306930693069307,
   "median_share_sub_cent": 0.04954954954954955,
-  "not_read": {}
+  "not_read": {},
+  "same_core_as_pool": 97
  },
  "B": {
   "tokens": 100,
@@ -31,6 +32,6 @@
    "too_large": 3
   }
  },
- "rpc_ledger_lookup": 1180
+ "rpc_ledger_lookup": 1185
 }
-[n14_holdout] done in 307.7 s, peak 581.1 MB
+[n14_holdout] done in 2.9 s, peak 575.0 MB

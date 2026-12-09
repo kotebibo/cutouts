@@ -349,6 +349,69 @@ a.chip:hover {
   font-weight: 650;
 }
 
+/* the landing's first example before any click (ExamplePreview.tsx): the card's summary in a small frame */
+.preview {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.previewHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.previewHead h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+.previewTag {
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-2);
+}
+.preview .summary {
+  border-bottom: 0;
+}
+.preview .summary p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.preview .summary strong {
+  color: var(--text);
+  font-weight: 650;
+}
+.preview a {
+  color: var(--link);
+}
+.preview a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.previewFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--line);
+}
+
 .line {
   padding: 14px 16px 10px;
   border-bottom: 1px solid var(--line);

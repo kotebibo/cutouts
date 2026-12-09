@@ -8,7 +8,7 @@ import { fact } from "@/lib/facts";
 import { SITE_NAME } from "@/lib/dataset";
 import { checkPage } from "./evidence";
 import { maskedName, shareData } from "./ShareCard";
-import { canvasBlob, drawShareImage, drawSiteImage } from "./shareImage";
+import { canvasBlob, drawShareImage, drawSiteImage, shareAlt } from "./shareImage";
 import type { ExamplesFile } from "./types";
 import x from "./extras.module.css";
 import s from "./lookup.module.css";
@@ -28,7 +28,7 @@ export const SITE_IMAGE_TEXT = {
 
 export default function ShareView({ token }: { token: string }) {
   const canvas = useRef<HTMLCanvasElement | null>(null);
-  const [state, setState] = useState<{ url: string } | { error: string } | null>(null);
+  const [state, setState] = useState<{ url: string; alt: string } | { error: string } | null>(null);
   useEffect(() => {
     let cancelled = false;
     let made: string | null = null;
@@ -50,7 +50,7 @@ export default function ShareView({ token }: { token: string }) {
         canvas.current = c;
         window.__cutoutsShareImage = () => canvas.current?.toDataURL("image/png") ?? null;
         made = URL.createObjectURL(await canvasBlob(c));
-        if (!cancelled) setState({ url: made });
+        if (!cancelled) setState({ url: made, alt: shareAlt(data) });
       })
       .catch((err: Error) => !cancelled && setState({ error: err.message || "The image could not be made." }));
     return () => {
@@ -74,7 +74,7 @@ export default function ShareView({ token }: { token: string }) {
           src={state.url}
           width={1200}
           height={675}
-          alt="Share image: the token's name, its first-minute buyers, pool wallets among them, the share of buys under one dollar, and the first minute as dots."
+          alt={state.alt}
         />
       )}
       <p>

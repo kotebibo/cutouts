@@ -19,6 +19,29 @@ type View =
 
 const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 
+type FoundWallet = Extract<WalletRecord, { found: true }>;
+
+/**
+ * The wallet's launch count over every read launch (any core, with or without the badge): wallet_pools.csv
+ * launches_seen_any, the same on each of the wallet's pool rows, so it is said once, not per pool.
+ */
+function WalletLaunchTotal({ rec }: { rec: FoundWallet }) {
+  const n = rec.pools.find((p) => p.launchesSeenAny !== null)?.launchesSeenAny ?? rec.launchBuys.length;
+  if (!n) {
+    return (
+      <p className={x.dim}>
+        Not seen buying in the first minute of any read launch (only a sample of launches was read).
+      </p>
+    );
+  }
+  return (
+    <p className={x.lead}>
+      In all, this wallet bought in the first minute of <Int v={n} /> read {n === 1 ? "launch" : "launches"}, in any core
+      (listed below).
+    </p>
+  );
+}
+
 function Result({ address, rec }: { address: string; rec: WalletRecord }) {
   return (
     <article className={s.card} aria-labelledby="wl-title">
@@ -70,28 +93,36 @@ function Result({ address, rec }: { address: string; rec: WalletRecord }) {
             {rec.pools.length === 0 ? (
               <p className={x.dim}>In no confirmed core&apos;s wallet pool.</p>
             ) : (
-              <ul className={x.lead}>
-                {rec.pools.map((p) => (
-                  <li key={p.core}>
-                    In <a href={mapCore(p.core)}>core {p.core}&apos;s wallet pool</a>
-                    {p.poolSize ? (
-                      <>
-                        {" "}
-                        (<Int v={p.poolSize} /> wallets)
-                      </>
-                    ) : null}
-                    : listed on <Int v={p.coreTokensListed} /> of the core&apos;s tokens;{" "}
-                    {p.seenAtLaunch ? (
-                      <>
-                        seen buying in the first minute of <Int v={p.launchesSeenAny} /> read{" "}
-                        {p.launchesSeenAny === 1 ? "launch" : "launches"}.
-                      </>
-                    ) : (
-                      "not seen buying in the first minute of a read launch (only a sample of launches was read)."
-                    )}
-                  </li>
-                ))}
-              </ul>
+              <>
+                <ul className={x.lead}>
+                  {rec.pools.map((p) => {
+                    // per pool: launches of this core only (the wallet's rows below; equal to wallet_pools.csv
+                    // launches_seen_this_core). The count over every read launch is the wallet's, said once below.
+                    const inCore = rec.launchBuys.filter((b) => b.core === p.core).length;
+                    return (
+                      <li key={p.core}>
+                        In <a href={mapCore(p.core)}>core {p.core}&apos;s wallet pool</a>
+                        {p.poolSize ? (
+                          <>
+                            {" "}
+                            (<Int v={p.poolSize} /> wallets)
+                          </>
+                        ) : null}
+                        : listed on <Int v={p.coreTokensListed} /> of the core&apos;s tokens;{" "}
+                        {inCore > 0 ? (
+                          <>
+                            bought in the first minute of <Int v={inCore} /> of the core&apos;s read{" "}
+                            {inCore === 1 ? "launch" : "launches"}.
+                          </>
+                        ) : (
+                          "not seen in the first minute of the core's read launches."
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+                <WalletLaunchTotal rec={rec} />
+              </>
             )}
           </section>
           <section className={x.section} aria-labelledby="wl-buys">

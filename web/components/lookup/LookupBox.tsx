@@ -1,12 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import LookupCard from "./LookupCard";
+import ExamplePreview from "./ExamplePreview";
 import { isAddress, staticLookup } from "./static";
 import type { ExampleToken, ExamplesFile, LookupError, LookupResult, RandomFile } from "./types";
 import { fact } from "@/lib/facts";
 import { decodeEntities } from "@/lib/format";
-import { PULL_DATE_TEXT, TOP_LIST_POOL_MIN_WALLETS } from "@/lib/rules";
+import { PULL_DATE_TEXT } from "@/lib/rules";
 import s from "./lookup.module.css";
 
 // Token lookup box: address input, three precomputed example chips, and the result card.
@@ -18,9 +20,10 @@ const ROUTE = "/api/lookup";
 // ({live: false}), so a static host answers it too, without a 404 in every visitor's console.
 const STATUS_ROUTE = "/api/lookup/status.json";
 const EXAMPLES = "/data/lookup_examples.json";
-// dataset tokens whose saved top lists hold TOP_LIST_POOL_MIN_WALLETS+ wallets of one pool (analysis/lookup_index.py)
+// dataset tokens whose first minute was read from the chain, with at least one buyer other than the creator
+// (analysis/lookup_index.py), so every pick shows a first minute
 const RANDOM = "/data/lookup_random.json";
-const RANDOM_NOTE = `Random pick: a dataset token whose saved top lists hold ${TOP_LIST_POOL_MIN_WALLETS} or more wallets of one pool.`;
+const RANDOM_NOTE = "Random pick: a dataset token whose first minute was read from the chain.";
 const CLIENT_TIMEOUT_MS = 45_000;
 // Visitors of a static copy (no live route) read these; how to run the live route is in the README and /lookup/.
 const STATIC_STATUS = `This copy of the site answers the ${fact("dataset_tokens")} tokens in the dataset from the snapshot of ${PULL_DATE_TEXT}; it has no live read for other tokens.`;
@@ -71,8 +74,16 @@ function chipName(e: ExampleToken): string {
 /**
  * Paste any Solana token address and see what was observed: first-minute buyers and pool wallets, top lists, the name,
  * sellable liquidity and the last trading day. `compact` (for the landing) tightens spacing and leaves the URL alone.
+ * `previewSlot` (the landing): an element elsewhere on the page that shows the first example's summary while no result
+ * is open, so a visitor sees a result before any click; its button opens the full card here.
  */
-export default function LookupBox({ compact = false }: { compact?: boolean }) {
+export default function LookupBox({
+  compact = false,
+  previewSlot = null,
+}: {
+  compact?: boolean;
+  previewSlot?: HTMLElement | null;
+}) {
   const inputId = useId();
   const errId = useId();
   const [input, setInput] = useState("");
@@ -85,6 +96,7 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
   // seconds since the running lookup started (tagged with its start time, so a new lookup starts from 0)
   const [elapsed, setElapsed] = useState({ started: 0, s: 0 });
   const abortRef = useRef<AbortController | null>(null);
+  const firstChipRef = useRef<HTMLButtonElement | null>(null);
   const liveRef = useRef<Live>("checking");
   const autoRan = useRef(false);
 
@@ -242,9 +254,10 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
       {examples && examples.examples.length > 0 && (
         <div className={s.examples} role="group" aria-label="Example tokens">
           <span className={s.exampleLabel}>Examples:</span>
-          {examples.examples.map((e) => (
+          {examples.examples.map((e, i) => (
             <button
               key={e.token}
+              ref={i === 0 ? firstChipRef : undefined}
               type="button"
               className={s.exampleChip}
               aria-pressed={activeToken === e.token}
@@ -267,21 +280,37 @@ export default function LookupBox({ compact = false }: { compact?: boolean }) {
             className={s.randomBtn}
             disabled={loading}
             onClick={() => {
-              const others = randomList.filter((t) => t !== activeToken);
+              const skip = new Set([activeToken, ...(examples?.examples.map((e) => e.token) ?? [])]);
+              const others = randomList.filter((t) => !skip.has(t));
               const t = others[Math.floor(Math.random() * others.length)];
               if (!t) return;
               setInput(t);
               void run(t, RANDOM_NOTE);
             }}
           >
-            Try a random dataset token with pool wallets
+            Try a random token read from the chain
           </button>
           <span className={s.randomNote}>
-            Picks a token whose saved top lists hold {TOP_LIST_POOL_MIN_WALLETS} or more wallets of one pool, so the result is
-            not one of the examples.
+            Picks a dataset token whose first minute was read from the chain and had buyers besides the creator, other than
+            the examples.
           </span>
         </div>
       )}
+      {previewSlot && view.kind === "idle" && examples?.examples[0] &&
+        createPortal(
+          <ExamplePreview
+            ex={examples.examples[0]}
+            name={chipName(examples.examples[0])}
+            onOpen={() => {
+              const t = examples.examples[0].token;
+              // the preview goes away with its button: keyboard focus moves to the example's chip, next to the card
+              firstChipRef.current?.focus({ preventScroll: true });
+              setInput(t);
+              void run(t);
+            }}
+          />,
+          previewSlot,
+        )}
 
       <div aria-live="polite" aria-busy={loading}>
         {view.kind === "loading" && (

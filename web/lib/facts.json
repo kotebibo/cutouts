@@ -244,55 +244,60 @@
   "text": "did not match",
   "source": "research/launchmap.md:95"
  },
+ "holdout_A_same_core": {
+  "value": 97,
+  "text": "97",
+  "source": "research/launchmap.md:129"
+ },
  "holdout_read_A": {
   "value": 100,
   "text": "100",
-  "source": "research/launchmap.md:131"
+  "source": "research/launchmap.md:133"
  },
  "holdout_read_B": {
   "value": 97,
   "text": "97",
-  "source": "research/launchmap.md:131"
+  "source": "research/launchmap.md:133"
  },
  "holdout_A_buyers": {
   "value": 124.0,
   "text": "124.0",
-  "source": "research/launchmap.md:132"
+  "source": "research/launchmap.md:134"
  },
  "holdout_B_buyers": {
   "value": 7.0,
   "text": "7.0",
-  "source": "research/launchmap.md:132"
+  "source": "research/launchmap.md:134"
  },
  "holdout_A_pool_buyers": {
   "value": 103.0,
   "text": "103.0",
-  "source": "research/launchmap.md:133"
+  "source": "research/launchmap.md:135"
  },
  "holdout_B_pool_buyers": {
   "value": 0.0,
   "text": "0.0",
-  "source": "research/launchmap.md:133"
+  "source": "research/launchmap.md:135"
  },
  "holdout_A_5plus": {
   "value": 0.97,
   "text": "97.0%",
-  "source": "research/launchmap.md:134"
+  "source": "research/launchmap.md:136"
  },
  "holdout_B_5plus": {
   "value": 0.0,
   "text": "0.0%",
-  "source": "research/launchmap.md:134"
+  "source": "research/launchmap.md:136"
  },
  "holdout_A_pool_share": {
   "value": 0.8468468468468469,
   "text": "84.7%",
-  "source": "research/launchmap.md:135"
+  "source": "research/launchmap.md:137"
  },
  "holdout_B_pool_share": {
   "value": 0.0,
   "text": "0.0%",
-  "source": "research/launchmap.md:135"
+  "source": "research/launchmap.md:137"
  },
  "core12_reported_reserve": {
   "value": 114299011.9816,

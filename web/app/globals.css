@@ -932,6 +932,11 @@ button.link.inline {
 .intro-chart {
   min-width: 0;
 }
+/* the first example's summary under the chart, until a result opens in the check (components/lookup/ExamplePreview.tsx) */
+.intro-preview:not(:empty) {
+  margin-top: 14px;
+  max-width: 720px;
+}
 .intro-sub {
   margin: 0 0 6px;
   color: var(--text-2);
@@ -1274,7 +1279,7 @@ button.link.inline {
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
-/* methods: small comparison tables (the held-out check) */
+/* methods: small comparison tables (the out-of-sample check) */
 .doc-table-wrap {
   overflow-x: auto;
   margin: 0 0 12px;

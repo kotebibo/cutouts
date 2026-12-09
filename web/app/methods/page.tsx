@@ -54,7 +54,7 @@ import {
 export const metadata: Metadata = {
   title: "Methods",
   description:
-    "How Cutouts is built: what a dot is, how links, hubs, cores, the launch badge, wallet pools and families are made, the held-out check, reported and sellable liquidity, and the limits of the sample.",
+    "How Cutouts is built: what a dot is, how links, hubs, cores, the launch badge, wallet pools and families are made, the out-of-sample check, reported and sellable liquidity, and the limits of the sample.",
 };
 
 /** Fact text, or a placeholder when the fact is not in this build (rows whose verdict is missing are left out). */
@@ -107,7 +107,7 @@ const SECTIONS: [string, string][] = [
   ["liquidity", "Reported and sellable liquidity"],
   ["badge", "How the launch badge is decided"],
   ["pools", "Wallet pools, launches seen and sub-cent buys"],
-  ["holdout", "Held-out check"],
+  ["holdout", "Out-of-sample check (tokens not read before, same cores)"],
   ["census", "One-day census of new pools"],
   ["families", "How families are made"],
   ["bots", "Does the pattern match holder and buy bots?"],
@@ -373,7 +373,7 @@ export default function Methods() {
           </p>
           <div className="doc-table-wrap">
             <table className="doc-table">
-              <caption>Held-out tokens: first minutes read live from the chain</caption>
+              <caption>Tokens not read before: first minutes read live from the chain</caption>
               <thead>
                 <tr>
                   <th scope="col" />
@@ -410,6 +410,14 @@ export default function Methods() {
               </tbody>
             </table>
           </div>
+          {factText("holdout_A_same_core") && factText("holdout_read_A") && (
+            <p>
+              Of the {ft("holdout_read_A")} tokens in group A, {ft("holdout_A_same_core")} belong to the core whose pool they
+              matched, so their own wallet lists helped define that pool; the check shows that pool wallets in a
+              token&apos;s top lists go with pool wallets in its first minute, not that the pools predict tokens from other
+              groups.
+            </p>
+          )}
           <p>
             The check compares wallets on a token&apos;s saved top lists with the wallets that bought in its first minute. It
             does not say who controls them.
@@ -428,9 +436,10 @@ export default function Methods() {
             {factText("census_recovered") && (
               <p>
                 Of {ft("census_recovered")} launches whose first minute was recovered, {ft("census_flagged")} (
-                {ft("census_flagged_share")}) had {CENSUS_MIN_SUB_CENT_BUYS} or more first-minute buys under one cent, and {ft("census_overlap")} of
-                those had {POOL_LAUNCH_MIN_WALLETS} or more first-minute buyers from one known wallet pool. The pools found in older launches did not
-                show up in these new ones.
+                {ft("census_flagged_share")}) had {CENSUS_MIN_SUB_CENT_BUYS} or more first-minute buys under one cent. Pool
+                wallets were counted only in those {ft("census_flagged")}:{" "}
+                {factText("census_overlap") === "0" ? "none of them" : `${ft("census_overlap")} of them`} had{" "}
+                {POOL_LAUNCH_MIN_WALLETS} or more first-minute buyers from one known wallet pool.
               </p>
             )}
           </section>

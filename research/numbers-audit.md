@@ -57,16 +57,17 @@ Result: PASS: facts 0, data files 0, launch rows 0, page numbers 0 failing.
 | bots_match_amounts | did not match | research/launchmap.md:87 | did not match | ok |
 | bots_match_fresh | did not match | research/launchmap.md:91 | did not match | ok |
 | bots_match_sells | did not match | research/launchmap.md:95 | did not match | ok |
-| holdout_read_A | 100 | research/launchmap.md:131 | 100 | ok |
-| holdout_read_B | 97 | research/launchmap.md:131 | 97 | ok |
-| holdout_A_buyers | 124.0 | research/launchmap.md:132 | 124.0 | ok |
-| holdout_B_buyers | 7.0 | research/launchmap.md:132 | 7.0 | ok |
-| holdout_A_pool_buyers | 103.0 | research/launchmap.md:133 | 103.0 | ok |
-| holdout_B_pool_buyers | 0.0 | research/launchmap.md:133 | 0.0 | ok |
-| holdout_A_5plus | 97.0% | research/launchmap.md:134 | 97.0% | ok |
-| holdout_B_5plus | 0.0% | research/launchmap.md:134 | 0.0% | ok |
-| holdout_A_pool_share | 84.7% | research/launchmap.md:135 | 84.7% | ok |
-| holdout_B_pool_share | 0.0% | research/launchmap.md:135 | 0.0% | ok |
+| holdout_A_same_core | 97 | research/launchmap.md:129 | 97 | ok |
+| holdout_read_A | 100 | research/launchmap.md:133 | 100 | ok |
+| holdout_read_B | 97 | research/launchmap.md:133 | 97 | ok |
+| holdout_A_buyers | 124.0 | research/launchmap.md:134 | 124.0 | ok |
+| holdout_B_buyers | 7.0 | research/launchmap.md:134 | 7.0 | ok |
+| holdout_A_pool_buyers | 103.0 | research/launchmap.md:135 | 103.0 | ok |
+| holdout_B_pool_buyers | 0.0 | research/launchmap.md:135 | 0.0 | ok |
+| holdout_A_5plus | 97.0% | research/launchmap.md:136 | 97.0% | ok |
+| holdout_B_5plus | 0.0% | research/launchmap.md:136 | 0.0% | ok |
+| holdout_A_pool_share | 84.7% | research/launchmap.md:137 | 84.7% | ok |
+| holdout_B_pool_share | 0.0% | research/launchmap.md:137 | 0.0% | ok |
 | core12_reported_reserve | $114,299,012 | research/launchmap.md:114 | $114,299,012 | ok |
 | core12_sellable | $10.40 | research/launchmap.md:114 | $10.40 | ok |
 | core12_sellable_under_100 | 92.9% | research/launchmap.md:114 | 92.9% | ok |
@@ -174,9 +175,8 @@ Files in web/public/data not made by build_data.py (made by their own scripts, e
 | out/methods/index.html | +1.39 | fact oot_band_days (research/mapproof.md:1005) | ok |
 | out/methods/index.html | -$31,851 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
 | out/methods/index.html | -$82,690 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/methods/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
 | out/methods/index.html | 0.0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
-| out/methods/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:134) | ok |
+| out/methods/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:136) | ok |
 | out/methods/index.html | 0.00062 | fact bots_median_sol (research/launchmap.md:88) | ok |
 | out/methods/index.html | 0.001 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 0.01 | rule constant (web/lib/rules.ts) | ok |
@@ -191,10 +191,10 @@ Files in web/public/data not made by build_data.py (made by their own scripts, e
 | out/methods/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/methods/index.html | 10,450 | fact pool_wallets_distinct (research/launchmap.md:77) | ok |
 | out/methods/index.html | 10,718 | fact pool_wallets_total (research/launchmap.md:77) | ok |
-| out/methods/index.html | 100 | fact holdout_read_A (research/launchmap.md:131) | ok |
-| out/methods/index.html | 103.0 | fact holdout_A_pool_buyers (research/launchmap.md:133) | ok |
+| out/methods/index.html | 100 | fact holdout_read_A (research/launchmap.md:133) | ok |
+| out/methods/index.html | 103.0 | fact holdout_A_pool_buyers (research/launchmap.md:135) | ok |
 | out/methods/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
-| out/methods/index.html | 124.0 | fact holdout_A_buyers (research/launchmap.md:132) | ok |
+| out/methods/index.html | 124.0 | fact holdout_A_buyers (research/launchmap.md:134) | ok |
 | out/methods/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
 | out/methods/index.html | 14,610 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/methods/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
@@ -209,7 +209,7 @@ Files in web/public/data not made by build_data.py (made by their own scripts, e
 | out/methods/index.html | 22,166 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/methods/index.html | 22,499 | fact nov25_tokens (research/mapfix.md:43) | ok |
 | out/methods/index.html | 23.2 | fact bots_age_p25 (research/launchmap.md:92) | ok |
-| out/methods/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:132) | ok |
+| out/methods/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:134) | ok |
 | out/methods/index.html | 25 | fact links (research/maprefine.md:752) | ok |
 | out/methods/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 250 | rule constant (web/lib/rules.ts) | ok |
@@ -241,20 +241,20 @@ Files in web/public/data not made by build_data.py (made by their own scripts, e
 | out/methods/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
 | out/methods/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
 | out/methods/index.html | 7,386 | fact pool_wallets_seen_at_launch (research/launchmap.md:77) | ok |
-| out/methods/index.html | 7.0 | fact holdout_B_buyers (research/launchmap.md:132) | ok |
+| out/methods/index.html | 7.0 | fact holdout_B_buyers (research/launchmap.md:134) | ok |
 | out/methods/index.html | 73,129 | fact rpc_calls (research/launchmap.md:5) | ok |
 | out/methods/index.html | 775 | fact launch_tokens_read (research/launchmap.md:9) | ok |
 | out/methods/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
 | out/methods/index.html | 80 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 84% | fact oot_matched_share_round (research/mapproof.md:776) | ok |
-| out/methods/index.html | 84.7% | fact holdout_A_pool_share (research/launchmap.md:135) | ok |
+| out/methods/index.html | 84.7% | fact holdout_A_pool_share (research/launchmap.md:137) | ok |
 | out/methods/index.html | 86 | fact vol24_positive (research/mapfix.md:52) | ok |
 | out/methods/index.html | 88.0% | fact census_probe_share (research/launchmap.md:121) | ok |
 | out/methods/index.html | 9 | fact links (research/maprefine.md:752) | ok |
 | out/methods/index.html | 90 | fact links (research/maprefine.md:752) | ok |
 | out/methods/index.html | 92.9% | fact core12_sellable_under_100 (research/launchmap.md:114) | ok |
 | out/methods/index.html | 97 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/methods/index.html | 97.0% | fact holdout_A_5plus (research/launchmap.md:134) | ok |
+| out/methods/index.html | 97.0% | fact holdout_A_5plus (research/launchmap.md:136) | ok |
 | out/methods/index.html | 97.8% | fact bots_core1_sold_share (research/launchmap.md:95) | ok |
 | out/methods/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
 | out/wallet/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |

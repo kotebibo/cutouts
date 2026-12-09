@@ -21,9 +21,10 @@
  "static_files": 64,
  "static_bytes_total": 8248665,
  "static_bytes_max": 143245,
- "data_version": "1796772013-1796772013-1796772013-1796772013-1796774061-1796774042",
- "random_eligible": 5996,
- "random_written": 1000,
- "random_with_saved_first_minute": 45,
- "random_bytes": 47126
+ "data_version": "1796772013-1796772013-1796772013-1796772013-1796776182-1796774042",
+ "random_read_tokens": 775,
+ "random_written": 712,
+ "random_left_out_no_buyers": 63,
+ "random_with_saved_first_minute": 712,
+ "random_bytes": 33620
 }

@@ -78,10 +78,13 @@ function StatRow({ k, v }: { k: string; v: unknown }) {
   );
 }
 
-/** The same stat stored under a second name with the same value (left out). */
+/** The same stat stored under a second name with the same value (left out; numbers equal up to float rounding). */
 const isTwin = (g: GroupRow, k: string, v: unknown) => {
   const t = STAT_TWINS[k.replace(/_calc$/, "")];
-  return t !== undefined && t in g && g[t] === v;
+  if (t === undefined || !(t in g)) return false;
+  const w = g[t];
+  if (typeof v === "number" && typeof w === "number") return Math.abs(v - w) <= 1e-9 * Math.max(Math.abs(v), Math.abs(w), 1e-12);
+  return w === v;
 };
 
 /**

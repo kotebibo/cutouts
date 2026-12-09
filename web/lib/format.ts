@@ -169,8 +169,16 @@ const STATS: Record<string, StatSpec> = {
   median_life_minutes: { label: "median life", type: "minutes" },
   median_active_days_1usd: { label: `median days with ${D1} of trading`, type: "days" },
   median_vol_lifetime_usd: { label: "median lifetime volume", type: "usd" },
-  median_quote_liquidity_usd: { label: "median sellable liquidity (SOL, USDC or USDT side)", type: "usd" },
-  share_quote_liquidity_lt_100usd: { label: `share with sellable liquidity under $${SELLABLE_LOW_USD}`, type: "share" },
+  // sellable liquidity with the site's rule (web/scripts/build_data.py): a token without a SOL, USDC or USDT side counts
+  // as $0. The stats file's median leaves such tokens out, so it is labelled that way and shown only where it differs
+  // (STAT_TWINS); its share mixes the two rules (sided tokens under the cut, over all tokens), so it is not shown.
+  median_sellable_usd: { label: "median sellable liquidity (SOL, USDC or USDT side; $0 when none)", type: "usd" },
+  share_sellable_lt_100usd: {
+    label: `share with sellable liquidity under $${SELLABLE_LOW_USD} (SOL, USDC or USDT side; $0 when none)`,
+    type: "share",
+  },
+  median_quote_liquidity_usd: { label: "median sellable liquidity, among tokens with a SOL, USDC or USDT side", type: "usd" },
+  share_quote_liquidity_lt_100usd: { label: "", type: "hidden" },
   borrowed_name_count: { label: "borrowed names", type: "count" },
   share_borrowed_name: { label: "share with a borrowed name", type: "share" },
   launch_sample_tokens: { label: "tokens sampled for the launch-day span", type: "count" },
@@ -192,6 +200,8 @@ export const STAT_TWINS: Record<string, string> = {
   share_name_reused: "share_name_repeated",
   top_dex_name: "top_dex",
   top_dex_share_now: "top_dex_share",
+  // the same median when every token of the group has a SOL, USDC or USDT side
+  median_quote_liquidity_usd: "median_sellable_usd_calc",
 };
 
 const base = (key: string) => key.replace(/_calc$/, "");

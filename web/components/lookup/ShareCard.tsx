@@ -1,13 +1,15 @@
 "use client";
 
-// X4 on the token card: a share image (1200 x 675, ./shareImage.ts) with the masked name, the three headline numbers
-// and the timeline strip. "Copy image" writes a PNG to the clipboard (Clipboard API); where the browser cannot, the PNG is
-// downloaded instead. Only for a first minute that was read (the numbers are the first minute's).
+// X4 on the token card: "Copy link" (a link to this check, /lookup/?token=<address>) for every result, and a share image
+// (1200 x 675, ./shareImage.ts) for a first minute that was read: the masked name, the three headline numbers and the
+// timeline strip, or, when no wallet other than the creator bought in the first minute, the card's liquidity line
+// (reported against sellable). "Copy image" writes a PNG to the clipboard (Clipboard API); where the browser cannot, the
+// PNG is downloaded instead.
 import { useEffect, useId, useRef, useState } from "react";
 import { decodeEntities } from "@/lib/format";
-import { readTokenName } from "./evidence";
-import { canvasBlob, drawShareImage, type ShareData } from "./shareImage";
-import type { LookupResult } from "./types";
+import { checkPage, readTokenName } from "./evidence";
+import { canvasBlob, drawShareImage, shareAlt, type ShareData } from "./shareImage";
+import type { LookupResult, NameCheck } from "./types";
 import x from "./extras.module.css";
 
 /** The masked name for a result: the result's own (masked by the build or the local server), else the saved files'. */
@@ -18,9 +20,19 @@ export async function maskedName(r: LookupResult): Promise<{ name: string | null
   return (await readTokenName(r.token)) ?? { name: null, symbol: null };
 }
 
+/** The card's name line as plain text, for a borrowed name (same wording as the card's summary). */
+function nameLine(nc: NameCheck | null): string | null {
+  if (!nc || nc.status !== "ok" || nc.result !== "borrowed" || !nc.coin) return null;
+  const c = nc.coin;
+  const what = nc.field === "both" ? "name and symbol" : nc.field === "symbol" ? "symbol" : "name";
+  const coin = `${c.name ? decodeEntities(c.name) : (c.id ?? "a listed coin")}${c.symbol ? ` (${decodeEntities(c.symbol)})` : ""}`;
+  return `Uses the ${what} of ${coin}, a coin listed on CoinGecko ${c.solana_address ? "at a different Solana address" : "with no Solana address on record"}.`;
+}
+
 export function shareData(r: LookupResult, name: { name: string | null; symbol: string | null }): ShareData | null {
   const fm = r.first_minute;
   if (fm.status !== "ok") return null;
+  const lq = r.liquidity;
   return {
     name: name.name ?? name.symbol,
     symbol: name.symbol,
@@ -33,6 +45,17 @@ export function shareData(r: LookupResult, name: { name: string | null; symbol: 
     core1ShareUnder1: r.core1?.share_buys_under_1usd ?? null,
     timeline: fm.timeline ?? [],
     t0Epoch: fm.t0_epoch ?? null,
+    liquidity:
+      lq && lq.status === "ok"
+        ? {
+            quote: lq.quote_usd ?? null,
+            quoteToken: lq.quote_token ?? null,
+            reported: lq.reported_usd ?? null,
+            noSide: lq.flag === "no SOL/USDC/USDT side",
+            asOf: lq.as_of ?? null,
+          }
+        : null,
+    nameLine: nameLine(r.name_check),
   };
 }
 
@@ -52,13 +75,27 @@ function download(blob: Blob, name: string) {
 export default function ShareCard({ result }: { result: LookupResult }) {
   const panelId = useId();
   const [open, setOpen] = useState(false);
-  const [img, setImg] = useState<{ token: string; url: string; blob: Blob } | null>(null);
+  const [img, setImg] = useState<{ token: string; url: string; blob: Blob; alt: string } | null>(null);
   const [status, setStatus] = useState("");
+  // "Copy link": the full address of this check; where the clipboard is blocked, the link is shown to copy by hand
+  const [link, setLink] = useState<{ token: string; ok: boolean; url: string } | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const token = result.token;
+  const canImage = result.first_minute.status === "ok";
+  const linkShown = link && link.token === token ? link : null;
+
+  const copyLink = () => {
+    const url = `${window.location.origin}${checkPage(token)}`;
+    const done = (ok: boolean) => setLink({ token, ok, url });
+    if (!navigator.clipboard?.writeText) return done(false);
+    navigator.clipboard.writeText(url).then(
+      () => done(true),
+      () => done(false),
+    );
+  };
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || !canImage) return;
     let cancelled = false;
     let made: string | null = null;
     maskedName(result)
@@ -71,16 +108,15 @@ export default function ShareCard({ result }: { result: LookupResult }) {
         const blob = await canvasBlob(c);
         if (cancelled) return;
         made = URL.createObjectURL(blob);
-        setImg({ token, url: made, blob });
+        setImg({ token, url: made, blob, alt: shareAlt(d) });
       })
       .catch(() => !cancelled && setStatus("The image could not be made in this browser."));
     return () => {
       cancelled = true;
       if (made) URL.revokeObjectURL(made);
     };
-  }, [open, result, token]);
+  }, [open, canImage, result, token]);
 
-  if (result.first_minute.status !== "ok") return null;
   const ready = img && img.token === token ? img : null;
 
   const copy = async () => {
@@ -98,49 +134,69 @@ export default function ShareCard({ result }: { result: LookupResult }) {
   return (
     <section className={x.panel} data-share="" aria-labelledby={`${panelId}-h`}>
       <div className={x.lineHead}>
-        <h3 id={`${panelId}-h`}>Share image</h3>
-        <span className={x.source}>Sized for X · the numbers above, as a picture</span>
+        <h3 id={`${panelId}-h`}>Share</h3>
+        <span className={x.source}>
+          {canImage ? "A link to this check, or the numbers above as a picture sized for X" : "A link to this check"}
+        </span>
       </div>
       <div className={x.shareRow}>
-        <button
-          type="button"
-          className={x.replayBtn}
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={() => {
-            setOpen((o) => !o);
-            setStatus("");
-          }}
-        >
-          {open ? "Hide the image" : "Make a share image"}
+        <button type="button" className={x.replayBtn} onClick={copyLink}>
+          Copy link
         </button>
-        {open && (
+        {canImage && (
+          <button
+            type="button"
+            className={x.replayBtn}
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => {
+              setOpen((o) => !o);
+              setStatus("");
+            }}
+          >
+            {open ? "Hide the image" : "Make a share image"}
+          </button>
+        )}
+        {canImage && open && (
           <>
             <button type="button" className={x.replayBtn} onClick={() => void copy()} disabled={!ready}>
               Copy image
             </button>
-            <button type="button" className={x.replayBtn} onClick={() => ready && download(ready.blob, fileName(token))} disabled={!ready}>
+            <button
+              type="button"
+              className={x.replayBtn}
+              onClick={() => ready && download(ready.blob, fileName(token))}
+              disabled={!ready}
+            >
               Download PNG
             </button>
           </>
         )}
       </div>
-      <div id={panelId} hidden={!open}>
-        {open && !ready && !status && <div className={x.skRow} style={{ height: 120 }} />}
-        {ready && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            className={x.preview}
-            src={ready.url}
-            width={1200}
-            height={675}
-            alt="Share image: the token's name, its first-minute buyers, pool wallets among them, the share of buys under one dollar, and the first minute as dots."
-          />
+      <p className={x.status} role="status">
+        {linkShown?.ok && (
+          <>
+            Link copied: <code className={x.linkText}>{linkShown.url}</code>
+          </>
         )}
-        <p className={x.status} role="status">
-          {status}
-        </p>
-      </div>
+        {linkShown && !linkShown.ok && (
+          <>
+            This browser blocked the clipboard. Copy the link by hand: <code className={x.linkText}>{linkShown.url}</code>
+          </>
+        )}
+      </p>
+      {canImage && (
+        <div id={panelId} hidden={!open}>
+          {open && !ready && !status && <div className={x.skRow} style={{ height: 120 }} />}
+          {ready && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className={x.preview} src={ready.url} width={1200} height={675} alt={ready.alt} />
+          )}
+          <p className={x.status} role="status">
+            {status}
+          </p>
+        </div>
+      )}
     </section>
   );
 }

@@ -1,6 +1,6 @@
 {
- "version": "c92e73e7e338",
- "generated_utc": "2026-12-08T23:55:30+00:00",
+ "version": "4b59dea51b22",
+ "generated_utc": "2026-12-09T00:34:31+00:00",
  "rows": 50000,
  "snapshot_note": "vol24_usd and reserve_usd come from pool records fetched 2026-12-02; reserve_usd is the liquidity the pool reports, not verified.",
  "masking": {
@@ -1163,7 +1163,7 @@
  "outputs": {
   "cores.json": {
    "rows": 136,
-   "bytes": 419122
+   "bytes": 430339
   },
   "wallet_pools.csv": {
    "rows": 10719,
@@ -1179,7 +1179,7 @@
   },
   "subcores.json": {
    "rows": 354,
-   "bytes": 616895
+   "bytes": 645914
   },
   "strings.bin": {
    "bytes": 3638925,

@@ -223,8 +223,9 @@ function liquidityClause(r: LookupResult): ReactNode {
  * What was observed, in plain numbers, above everything else on the card: the first minute (pool wallets among the
  * buyers, the share of buys under $1 against core 1's), or the top lists when the first minute was not read, plus the
  * name and liquidity when the token uses a listed coin's name. Describes what was seen, not who controls a wallet.
+ * Also shown alone on the landing, before any click (./ExamplePreview.tsx), with its own heading id.
  */
-function Summary({ r }: { r: LookupResult }) {
+export function Summary({ r, headingId = "lk-sum" }: { r: LookupResult; headingId?: string }) {
   const fm = r.first_minute;
   const c1share = r.core1?.share_buys_under_1usd;
   const sentences: ReactNode[] = [];
@@ -369,8 +370,8 @@ function Summary({ r }: { r: LookupResult }) {
   }
   if (fm.status !== "ok") sentences.push(<>The lines below give its name, sellable liquidity and last trading day.</>);
   return (
-    <section className={s.summary} aria-labelledby="lk-sum">
-      <h3 id="lk-sum" className={s.visuallyHidden}>
+    <section className={s.summary} aria-labelledby={headingId}>
+      <h3 id={headingId} className={s.visuallyHidden}>
         Summary
       </h3>
       <p>
@@ -385,10 +386,25 @@ function Summary({ r }: { r: LookupResult }) {
   );
 }
 
-/** First-minute strips (this token, and a typical core 1 launch) right under the summary. */
+/** No first-minute buys by other wallets: nothing to replay. */
+const hasNoBuyers = (r: LookupResult) => r.first_minute.status === "ok" && (r.first_minute.buyers ?? 0) === 0;
+
+/**
+ * First-minute strips (this token, and a typical core 1 launch) right under the summary. A token with no first-minute
+ * buyers gets one plain line instead of an empty strip and a replay that plays nothing.
+ */
 function TimelineLead({ r, typical }: { r: LookupResult; typical: Core1Typical | null }) {
   const fm = r.first_minute;
   if (fm.status !== "ok") return null;
+  if (hasNoBuyers(r)) {
+    return (
+      <Line id="lk-tl" title="First minute, second by second" source={fmSource(fm)}>
+        <p className={s.muted}>
+          Nothing to replay: no wallet other than the creator bought in the first {LAUNCH_WINDOW_S} seconds.
+        </p>
+      </Line>
+    );
+  }
   const strips: Strip[] = [
     {
       key: "token",
@@ -872,6 +888,8 @@ function Title({ r }: { r: LookupResult }) {
 export default function LookupCard({ result: r, typical }: { result: LookupResult; typical: Core1Typical | null }) {
   const ds = r.dataset;
   const chain = r.first_minute.source === "chain" || r.first_minute.source === "saved_chain_read";
+  // with no first-minute buyers the card leads with what there is to see: reported against sellable liquidity
+  const noBuyers = hasNoBuyers(r);
   return (
     <EvidenceProvider result={r}>
       <article className={s.card} aria-labelledby="lk-title">
@@ -906,11 +924,12 @@ export default function LookupCard({ result: r, typical }: { result: LookupResul
         </header>
         <Summary r={r} />
         <TimelineLead r={r} typical={typical} />
+        {noBuyers && <LiquidityLine r={r} />}
         <FirstMinuteLine r={r} />
         {r.first_minute.status === "ok" && (r.first_minute.buyers ?? 0) > 0 && <WalletHistory />}
         <TopListsLine r={r} />
         <NameLine r={r} />
-        <LiquidityLine r={r} />
+        {!noBuyers && <LiquidityLine r={r} />}
         <LastDayLine r={r} />
         <ShareCard result={r} />
         <footer className={s.cardFoot}>

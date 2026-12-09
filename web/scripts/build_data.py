@@ -468,7 +468,13 @@ def r(v, d=4):
     return None if v is None or (isinstance(v, float) and not math.isfinite(v)) else round(float(v), d)
 
 
-def group_rows(ids, x, y, linked, vol, reserve, created, dex_codes, dex_values, parent=None, borrowed=None):
+# Sellable liquidity per group, with the rule the site states (methods, research/launchmap.md): the SOL, USDC or USDT
+# side of the token's main pool in USD, and $0 for a token without such a side (quote_liquidity_usd is null).
+SELLABLE_LOW_USD = 100   # web/lib/rules.ts SELLABLE_LOW_USD
+
+
+def group_rows(ids, x, y, linked, vol, reserve, created, dex_codes, dex_values, parent=None, borrowed=None,
+               sellable=None):
     """Computed stats per group id (ids: int64 array, <=0 or sentinel = none)."""
     out = {}
     valid = ids > 0
@@ -498,6 +504,12 @@ def group_rows(ids, x, y, linked, vol, reserve, created, dex_codes, dex_values, 
         if reserve is not None:
             rv = reserve[chunk]
             row["median_reserve_usd_calc"] = r(np.nanmedian(rv), 4) if (~np.isnan(rv)).any() else None
+        if sellable is not None:
+            sv = np.nan_to_num(sellable[chunk], nan=0.0)   # no SOL/USDC/USDT side counts as $0
+            # full precision: equal to the stats file's median (tokens with such a side) when every token has a side,
+            # so the panel shows that one only where the two differ
+            row["median_sellable_usd_calc"] = float(np.median(sv))
+            row["share_sellable_lt_100usd_calc"] = r(float((sv < SELLABLE_LOW_USD).mean()), 4)
         if created is not None:
             c = created[chunk]
             c = c[c > 0]
@@ -643,6 +655,7 @@ def main():
     x, y = f64("x"), f64("y")
     linked = np.asarray(tokens["linked"].fill_null(True)) if "linked" in tokens.column_names else None
     vol, reserve = f64("vol24_usd"), f64("reserve_usd")
+    sellable = f64("quote_liquidity_usd")
     borrowed = np.asarray(tokens["borrowed_name"].fill_null(False)) if "borrowed_name" in tokens.column_names else None
     created = None
     if "creation_time" in tokens.column_names:
@@ -663,7 +676,8 @@ def main():
         if cpath.exists():
             cores_tab, cst = read_table(cpath)
             sources["cores"] = source_info(cpath, cst, cores_tab)
-        comp = group_rows(i64(core_col), x, y, linked, vol, reserve, created, dex_codes, dex_values, borrowed=borrowed)
+        comp = group_rows(i64(core_col), x, y, linked, vol, reserve, created, dex_codes, dex_values, borrowed=borrowed,
+                          sellable=sellable)
         rows, file_cols = merge_group_table(comp, cores_tab, ["core_id", "stable_core_id", "id"], "Core", "core_id")
         rpath = der / "related_cores.parquet"
         if rpath.exists():
@@ -727,7 +741,7 @@ def main():
             sub_tab, sst = read_table(spath)
             sources["subcores"] = source_info(spath, sst, sub_tab)
         comp = group_rows(i64(SUB_COL), x, y, linked, vol, reserve, created, dex_codes, dex_values,
-                          parent=i64(core_col) if core_col else None, borrowed=borrowed)
+                          parent=i64(core_col) if core_col else None, borrowed=borrowed, sellable=sellable)
         rows, file_cols = merge_group_table(comp, sub_tab, ["sub_core_id", "id"], "Sub-core", "sub_core_id")
         doc = {"id_column": SUB_COL, "columns_from_file": file_cols, "rows": rows}
         write_atomic(out / "subcores.json", json.dumps(doc, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))

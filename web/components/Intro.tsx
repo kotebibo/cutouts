@@ -43,6 +43,8 @@ export default function Intro() {
   const open = choice ?? stored !== "closed";
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [attempt, setAttempt] = useState(0);
+  // the first example's summary sits under the chart (free space in that column), filled by the check's LookupBox
+  const [previewSlot, setPreviewSlot] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -71,7 +73,7 @@ export default function Intro() {
       <h2 id="lookup-h" className="lookup-h">
         Check a token
       </h2>
-      <LookupBox compact />
+      <LookupBox compact previewSlot={previewSlot} />
     </section>
   );
   const lookupClosed = (
@@ -150,6 +152,7 @@ export default function Intro() {
           </p>
         )}
         {doc && <LaunchChart doc={doc} />}
+        <div ref={setPreviewSlot} className="intro-preview" />
       </div>
       <div className="intro-start">
         <h2 className="intro-h">Start here on the map</h2>

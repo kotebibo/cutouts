@@ -71,11 +71,12 @@ export const POOL_MIN_TOKENS = 2;
 /** A launch counts as "seen" for a pool when at least this many of the pool's wallets are among its first-minute buyers. */
 export const POOL_LAUNCH_MIN_WALLETS = 5;
 
-// ---- sellable liquidity, the held-out check and the random-token button
-/** Sellable liquidity counts as low under this many USD on the SOL, USDC or USDT side (share_quote_liquidity_lt_100usd). */
+// ---- sellable liquidity and the out-of-sample check
+/** Sellable liquidity counts as low under this many USD on the SOL, USDC or USDT side, a token without such a side
+ *  counting as zero dollars (share_sellable_lt_100usd, web/scripts/build_data.py SELLABLE_LOW_USD). */
 export const SELLABLE_LOW_USD = 100;
-/** Held-out check group A, and the check's random-token list: saved top lists holding at least this many wallets of one
- *  pool (analysis/n14_holdout.py MIN_POOL, analysis/lookup_index.py RANDOM_MIN_POOL). */
+/** Out-of-sample check group A: saved top lists holding at least this many wallets of one pool
+ *  (analysis/n14_holdout.py MIN_POOL). */
 export const TOP_LIST_POOL_MIN_WALLETS = 5;
 /** Core stats: developers counted in the top-developer share, and the linking wallets in the top-wallet check. */
 export const TOP_DEVS_COUNTED = 3;

@@ -13,16 +13,15 @@ Writes:
       FNV-1a(address) mod 64 (lookup.shard_of), plus the first-minute summary and timeline of every token read from the
       chain (launch_tokens.parquet + launch_buys.parquet, via lookup.summarize). Token names are not written (the map's
       names are masked at build time; these files keep only numbers).
-  web/public/data/lookup_random.json  addresses for the check's "Try a random dataset token with pool wallets" button: a
-      seeded sample (RANDOM_N) of the dataset tokens whose saved top-trader and top-holder lists together hold
-      RANDOM_MIN_POOL or more wallets of one pool (each wallet once; the group-A rule of analysis/n14_holdout.py).
-      Addresses only, no names.
+  web/public/data/lookup_random.json  addresses for the check's random-token button: every dataset token whose first
+      minute was read from the chain (launch_tokens.parquet, so the static card always has a first minute) and has
+      RANDOM_MIN_BUYERS or more first-minute buyers other than the creator (lookup.summarize, the card's own count), so a
+      pick never opens on an empty timeline. The site leaves out the example tokens itself. Addresses only, no names.
   data/derived/lookup_index.json      counts and checks.
 """
 import json
 import os
 import pathlib
-import random
 import sys
 
 import numpy as np
@@ -35,9 +34,7 @@ import lookup as LK  # noqa: E402
 WEB_STATIC = C.ROOT / "web" / "public" / "data" / "lookup_static"
 SHARDS = 64
 RANDOM_OUT = C.ROOT / "web" / "public" / "data" / "lookup_random.json"
-RANDOM_MIN_POOL = 5        # wallets of one pool in the saved top lists (n14_holdout.py MIN_POOL)
-RANDOM_N = 1000
-RANDOM_SEED = 20261209
+RANDOM_MIN_BUYERS = 1      # first-minute buyers other than the creator
 RANDOM_MAX_BYTES = 100_000
 
 
@@ -67,29 +64,26 @@ def top_list_counts(pools):
         per["ls"] = per["core"].map(ls).fillna(0)
         per = per.sort_values(["tok", "n", "ls", "core"], ascending=[True, False, False, True]).drop_duplicates("tok")
         out[kind] = (listed, n_pool, per.set_index("tok"))
-    # both lists together, each wallet once: wallets of the token's best pool (the rule of n14_holdout.py group A)
-    sel = np.isin(wal, pp["wal"].to_numpy())
-    df = pd.DataFrame({"tok": tok[sel], "wal": wal[sel]}).drop_duplicates().merge(pp[["wal", "core"]], on="wal")
-    out["both_best"] = df.groupby(["tok", "core"]).size().groupby(level=0).max()
     return out
 
 
-def write_random(addresses, both_best, read_tokens):
-    """Seeded sample of tokens with RANDOM_MIN_POOL+ wallets of one pool in their saved top lists -> lookup_random.json."""
-    eligible = sorted(addresses[i] for i, v in both_best.items() if v >= RANDOM_MIN_POOL)
-    pick = sorted(random.Random(RANDOM_SEED).sample(eligible, min(RANDOM_N, len(eligible))))
-    doc = {"schema": 1,
-           "rule": f"dataset tokens whose saved top-trader and top-holder lists hold {RANDOM_MIN_POOL} or more wallets "
-                   f"of one pool; seeded sample",
-           "min_pool_wallets": RANDOM_MIN_POOL, "eligible": len(eligible), "seed": RANDOM_SEED, "tokens": pick}
+def write_random(fm_of, dataset):
+    """Read tokens (in the dataset) with RANDOM_MIN_BUYERS+ first-minute buyers -> lookup_random.json."""
+    read = sorted(a for a in fm_of if a in dataset)
+    pick = [a for a in read if (fm_of[a]["buyers"] or 0) >= RANDOM_MIN_BUYERS]
+    doc = {"schema": 2,
+           "rule": f"dataset tokens whose first minute was read from the chain and has {RANDOM_MIN_BUYERS} or more "
+                   f"first-minute buyers other than the creator",
+           "min_buyers": RANDOM_MIN_BUYERS, "read_tokens": len(read), "eligible": len(pick), "tokens": pick}
     body = json.dumps(doc, separators=(",", ":"), ensure_ascii=True, allow_nan=False)
     if len(body.encode("utf-8")) > RANDOM_MAX_BYTES:
         raise SystemExit(f"lookup_random.json would be {len(body)} bytes (limit {RANDOM_MAX_BYTES})")
     tmp = RANDOM_OUT.with_suffix(".json.tmp")
     tmp.write_text(body, encoding="utf-8")
     os.replace(tmp, RANDOM_OUT)
-    return {"random_eligible": len(eligible), "random_written": len(pick),
-            "random_with_saved_first_minute": sum(1 for a in pick if a in read_tokens),
+    return {"random_read_tokens": len(read), "random_written": len(pick),
+            "random_left_out_no_buyers": len(read) - len(pick),
+            "random_with_saved_first_minute": sum(1 for a in pick if a in fm_of),
             "random_bytes": RANDOM_OUT.stat().st_size}
 
 
@@ -203,7 +197,7 @@ def main():
                 "tokens_with_holder_pool_wallets": int((df["holders_pool"] > 0).sum()),
                 "read_tokens_in_static": len(fm_of), "static_files": SHARDS, "static_bytes_total": int(sum(sizes)),
                 "static_bytes_max": int(max(sizes)), "data_version": LK.data_version()}
-        summ.update(write_random(tb["address"].to_numpy(), tops["both_best"], set(fm_of)))
+        summ.update(write_random(fm_of, set(tb["address"])))
         C.save_json("lookup_index.json", summ)
         print(json.dumps(summ, indent=1))
 

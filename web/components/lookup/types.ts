@@ -191,12 +191,13 @@ export type ExamplesFile = {
   examples: ExampleToken[];
 };
 
-/** web/public/data/lookup_random.json (analysis/lookup_index.py): dataset tokens with pool wallets in their top lists. */
+/** web/public/data/lookup_random.json (analysis/lookup_index.py): dataset tokens whose first minute was read from the
+ *  chain and has at least one buyer other than the creator. */
 export type RandomFile = {
   schema: number;
   rule: string;
-  min_pool_wallets: number;
+  min_buyers?: number;
+  read_tokens?: number;
   eligible: number;
-  seed: number;
   tokens: string[];
 };

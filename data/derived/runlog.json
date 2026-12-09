@@ -180,15 +180,15 @@
   "ok": true
  },
  "lookup_index": {
-  "seconds": 10.9,
-  "peak_mb": 606.2,
-  "finished_at": "2026-12-08 23:54:22 UTC",
+  "seconds": 11.0,
+  "peak_mb": 608.4,
+  "finished_at": "2026-12-09 00:29:43 UTC",
   "ok": true
  },
  "n14_holdout": {
-  "seconds": 307.7,
-  "peak_mb": 581.1,
-  "finished_at": "2026-12-08 23:31:41 UTC",
+  "seconds": 2.9,
+  "peak_mb": 575.0,
+  "finished_at": "2026-12-09 00:24:12 UTC",
   "ok": true
  },
  "wallet_index": {

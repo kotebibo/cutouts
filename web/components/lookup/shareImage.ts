@@ -3,13 +3,25 @@
 // (scripts/mask-names.mjs at build time, or the local server for live reads); this file never sees an unmasked name.
 import { SLOTS } from "@/lib/colors";
 import { ATTRIBUTION, SITE_NAME } from "@/lib/dataset";
+import { usdPow10 } from "@/lib/format";
 import { BADGE_MEDIAN_BUY_MAX_USD, LAUNCH_WINDOW_S } from "@/lib/rules";
 import { radius } from "./LaunchTimeline";
-import { intText, shareText } from "./fmt";
+import { dayText, intText, moneyText, shareText } from "./fmt";
 import type { TimelineBuy } from "./types";
 
 export const SHARE_W = 1200;
 export const SHARE_H = 675;
+
+/** The card's sellable-liquidity line: the main pool's SOL, USDC or USDT side against its reported liquidity. */
+export type ShareLiquidity = {
+  /** USD on the SOL, USDC or USDT side; 0 when the pool has no such side */
+  quote: number | null;
+  quoteToken: string | null;
+  reported: number | null;
+  noSide: boolean;
+  /** snapshot day, YYYY-MM-DD */
+  asOf: string | null;
+};
 
 export type ShareData = {
   /** masked name, "(name hidden)", or null (the short address is shown instead) */
@@ -24,7 +36,22 @@ export type ShareData = {
   core1ShareUnder1: number | null;
   timeline: TimelineBuy[];
   t0Epoch: number | null;
+  /** drawn instead of the first-minute numbers when no wallet other than the creator bought in the first minute */
+  liquidity: ShareLiquidity | null;
+  /** "Uses the name of X (SYM), a coin listed on CoinGecko at a different Solana address." or null */
+  nameLine: string | null;
 };
+
+/** The liquidity image replaces "0 / 0 of 0 / --" for a first minute without buyers. */
+export const isLiquidityImage = (d: ShareData) => d.buyers === 0 && !!d.liquidity && d.liquidity.reported !== null;
+
+/** Alt text for the image drawn from `d`. */
+export function shareAlt(d: ShareData | null): string {
+  if (d && isLiquidityImage(d)) {
+    return "Share image: the token's name, its main pool's reported liquidity against the part on the SOL, USDC or USDT side, and its first-minute buyers (none besides the creator).";
+  }
+  return "Share image: the token's name, its first-minute buyers, pool wallets among them, the share of buys under one dollar, and the first minute as dots.";
+}
 
 // site tokens (app/globals.css); the dots use the timeline's two categorical slots (LaunchTimeline.tsx)
 const C = {
@@ -78,13 +105,126 @@ function utcDay(epoch: number | null): string | null {
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
-/** Draws the share image for one token's first minute. */
+type Tile = { label: string; value: string; of?: string; note: string };
+
+function drawTiles(ctx: CanvasRenderingContext2D, P: number, tiles: Tile[]) {
+  const gap = 24;
+  const tw = (SHARE_W - 2 * P - 2 * gap) / 3;
+  const ty = 222;
+  const th = 150;
+  ctx.textAlign = "left";
+  tiles.forEach((t, i) => {
+    const x = P + i * (tw + gap);
+    ctx.fillStyle = C.panel;
+    roundRect(ctx, x, ty, tw, th, 12);
+    ctx.fill();
+    ctx.fillStyle = C.text2;
+    ctx.font = `500 21px ${SANS}`;
+    ctx.fillText(fit(ctx, t.label, tw - 48), x + 24, ty + 40);
+    ctx.fillStyle = C.text;
+    ctx.font = `700 60px ${SANS}`;
+    ctx.fillText(fit(ctx, t.value, tw - 48), x + 24, ty + 104);
+    if (t.of) {
+      const vw = ctx.measureText(t.value).width;
+      ctx.fillStyle = C.text2;
+      ctx.font = `400 24px ${SANS}`;
+      ctx.fillText(t.of, x + 24 + vw + 12, ty + 104);
+    }
+    ctx.fillStyle = C.dim;
+    ctx.font = `400 18px ${SANS}`;
+    ctx.fillText(fit(ctx, t.note, tw - 48), x + 24, ty + 134);
+  });
+}
+
+/**
+ * The card's sellable-liquidity line for a first minute without buyers: reported liquidity against the SOL, USDC or
+ * USDT side as two bars on one log axis, the name line (borrowed names) under them.
+ */
+function drawLiquidity(ctx: CanvasRenderingContext2D, P: number, d: ShareData) {
+  const lq = d.liquidity!;
+  const side = lq.quoteToken ? `${lq.quoteToken} side` : "SOL, USDC or USDT side";
+  const q = lq.noSide ? 0 : lq.quote;
+  const rep = lq.reported;
+  drawTiles(ctx, P, [
+    { label: "Reported liquidity", value: moneyText(rep).text, note: "main pool, as the pool reports it" },
+    {
+      label: `Sellable: ${side}`,
+      value: moneyText(q).text,
+      note: lq.noSide ? "the main pool has no such side" : "what a seller can be paid out of",
+    },
+    { label: "First-minute buyers", value: intText(d.buyers), note: "no wallet other than the creator" },
+  ]);
+
+  // bars on one log axis (powers of ten), so a few dollars and many millions fit on one line
+  const sx = P;
+  const sy = 400;
+  const sw = SHARE_W - 2 * P;
+  const sh = 150;
+  ctx.fillStyle = C.panel;
+  roundRect(ctx, sx, sy, sw, sh, 12);
+  ctx.fill();
+  const ml = 250;
+  const mr = 150;
+  const x0 = sx + ml;
+  const plotW = sw - ml - mr;
+  const vals = [rep, q].filter((v): v is number => typeof v === "number" && v > 0);
+  const lo = Math.min(-2, ...vals.map((v) => Math.floor(Math.log10(v))));
+  const hi = Math.max(lo + 2, ...vals.map((v) => Math.ceil(Math.log10(v))));
+  const xAt = (v: number) => x0 + ((Math.log10(v) - lo) / (hi - lo)) * plotW;
+  const base = sy + sh - 36;
+  const stepK = Math.max(1, Math.ceil((hi - lo) / 8));
+  ctx.lineWidth = 1;
+  ctx.font = `400 16px ${SANS}`;
+  ctx.textAlign = "center";
+  for (let k = lo; k <= hi; k += stepK) {
+    ctx.strokeStyle = C.grid;
+    ctx.beginPath();
+    ctx.moveTo(xAt(10 ** k), sy + 16);
+    ctx.lineTo(xAt(10 ** k), base);
+    ctx.stroke();
+    ctx.fillStyle = C.dim;
+    ctx.fillText(usdPow10(k), xAt(10 ** k), base + 24);
+  }
+  ctx.textAlign = "left";
+  ctx.fillText("log scale", sx + 24, base + 24);
+  const rows: { label: string; v: number | null; color: string }[] = [
+    { label: "Reported", v: rep, color: C.text2 },
+    { label: `Sellable (${side})`, v: q, color: C.accent },
+  ];
+  rows.forEach((row, i) => {
+    const cy = sy + 38 + i * 38;
+    ctx.fillStyle = C.text2;
+    ctx.font = `500 18px ${SANS}`;
+    ctx.textAlign = "left";
+    ctx.fillText(fit(ctx, row.label, ml - 40), sx + 24, cy + 6);
+    const end = row.v && row.v > 0 ? xAt(row.v) : x0;
+    if (end > x0) {
+      ctx.fillStyle = row.color;
+      roundRect(ctx, x0, cy - 10, end - x0, 20, 4);
+      ctx.fill();
+    }
+    ctx.fillStyle = C.text;
+    ctx.font = `700 20px ${SANS}`;
+    ctx.fillText(moneyText(row.v).text, end + 12, cy + 7);
+  });
+
+  // under the bars: the name line for a borrowed name, else the sellable share of the reported figure
+  const share = q !== null && rep ? q / rep : null;
+  const line = d.nameLine ?? (share !== null ? `The ${side} is ${shareText(share)} of the reported figure.` : "");
+  ctx.fillStyle = C.text2;
+  ctx.font = `400 19px ${SANS}`;
+  ctx.textAlign = "left";
+  ctx.fillText(fit(ctx, line, SHARE_W - 2 * P), P, 590);
+}
+
+/** Draws the share image for one token's first minute (or, with no first-minute buyers, its liquidity line). */
 export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
   canvas.width = SHARE_W;
   canvas.height = SHARE_H;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const P = 64;
+  const liqImage = isLiquidityImage(d);
   ctx.fillStyle = C.surface;
   ctx.fillRect(0, 0, SHARE_W, SHARE_H);
   ctx.textBaseline = "alphabetic";
@@ -97,7 +237,13 @@ export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
   ctx.fillStyle = C.dim;
   ctx.font = `400 21px ${SANS}`;
   ctx.textAlign = "right";
-  ctx.fillText(`First ${LAUNCH_WINDOW_S} seconds after the first transaction`, SHARE_W - P, 76);
+  ctx.fillText(
+    liqImage
+      ? `Main pool liquidity${d.liquidity?.asOf ? `, saved ${dayText(d.liquidity.asOf)}` : ""}`
+      : `First ${LAUNCH_WINDOW_S} seconds after the first transaction`,
+    SHARE_W - P,
+    76,
+  );
 
   // token
   ctx.textAlign = "left";
@@ -111,12 +257,14 @@ export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
     .join("  ·  ");
   ctx.fillText(fit(ctx, sub, SHARE_W - 2 * P), P, 188);
 
+  if (liqImage) {
+    drawLiquidity(ctx, P, d);
+    drawFooter(ctx, P, d);
+    return;
+  }
+
   // three headline numbers
-  const gap = 24;
-  const tw = (SHARE_W - 2 * P - 2 * gap) / 3;
-  const ty = 222;
-  const th = 150;
-  const tiles: { label: string; value: string; of?: string; note: string }[] = [
+  drawTiles(ctx, P, [
     { label: "First-minute buyers", value: intText(d.buyers), note: `${intText(d.buys)} buys, creator left out` },
     {
       label: "Pool wallets among them",
@@ -129,28 +277,7 @@ export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
       value: shareText(d.shareUnder1),
       note: d.core1ShareUnder1 !== null ? `core 1 launches: ${shareText(d.core1ShareUnder1)}` : "",
     },
-  ];
-  tiles.forEach((t, i) => {
-    const x = P + i * (tw + gap);
-    ctx.fillStyle = C.panel;
-    roundRect(ctx, x, ty, tw, th, 12);
-    ctx.fill();
-    ctx.fillStyle = C.text2;
-    ctx.font = `500 21px ${SANS}`;
-    ctx.fillText(fit(ctx, t.label, tw - 48), x + 24, ty + 40);
-    ctx.fillStyle = C.text;
-    ctx.font = `700 60px ${SANS}`;
-    ctx.fillText(t.value, x + 24, ty + 104);
-    if (t.of) {
-      const vw = ctx.measureText(t.value).width;
-      ctx.fillStyle = C.text2;
-      ctx.font = `400 24px ${SANS}`;
-      ctx.fillText(t.of, x + 24 + vw + 12, ty + 104);
-    }
-    ctx.fillStyle = C.dim;
-    ctx.font = `400 18px ${SANS}`;
-    ctx.fillText(fit(ctx, t.note, tw - 48), x + 24, ty + 134);
-  });
+  ]);
 
   // timeline strip: each first-minute buy by second, pool wallets in slot 2, size by USD (the card's scale, enlarged)
   const sx = P;
@@ -240,9 +367,14 @@ export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
   ctx.fillStyle = C.text2;
   ctx.fillText("dot size: buy in USD", lx, ly);
 
-  // footer: source and attribution
+  drawFooter(ctx, P, d);
+}
+
+/** Footer: source and attribution, and the day of the first transaction. */
+function drawFooter(ctx: CanvasRenderingContext2D, P: number, d: ShareData) {
   ctx.fillStyle = C.dim;
   ctx.font = `400 18px ${SANS}`;
+  ctx.textAlign = "left";
   ctx.fillText(`Read from the Solana chain · ${ATTRIBUTION}`, P, 632);
   const day = utcDay(d.t0Epoch);
   if (day) {
