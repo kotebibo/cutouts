@@ -92,12 +92,24 @@ def main():
             rows.append(r)
         prof = pd.DataFrame(rows).sort_values(["tokens", "core_id"], ascending=[False, True])
         prof.to_parquet(C.DER / "core_profiles.parquet", index=False)
+        # static copies for the site: profile pages read this at build time; downloads are served as files
+        web = C.ROOT / "web" / "public" / "data"
+        (web / "downloads").mkdir(parents=True, exist_ok=True)
+        recs = json.loads(prof.to_json(orient="records"))
+        (web / "core_profiles.json").write_text(json.dumps({"cores": recs, "tokens": int(len(flags)),
+            "linked": int(flags["core_id"].notna().sum()), "stale_tokens": checks["stale_vol24_tokens"],
+            "borrowed_tokens": checks["borrowed_tokens"]}, separators=(",", ":")), encoding="utf-8")
         # downloads
         g = flags[["token_address", "core_id", "core_size", "sub_core_id", "family_id"]].copy()
         g = g.merge(lc[["core_id", "launch_badge"]], on="core_id", how="left")
         g.to_csv(DL / "groups_per_token.csv", index=False)
         (DL / "groups_per_token_notes.md").write_text(NOTES.format(tokens=f"{len(g):,}", linked=f"{int(g['core_id'].notna().sum()):,}",
                                                                     cores=f"{prof.shape[0]:,}"), encoding="utf-8")
+        import shutil
+        for f in ("groups_per_token.csv", "groups_per_token_notes.md"):
+            shutil.copyfile(DL / f, web / "downloads" / f)
+        for f in ("wallet_pools.csv", "wallet_pools_dictionary.md"):
+            shutil.copyfile(C.DER / f, web / "downloads" / f)
         # report
         L = ["# Core profiles and token flags", "",
              "Script: analysis/n17_profiles.py. Outputs: data/derived/token_flags.parquet, core_profiles.parquet, "
