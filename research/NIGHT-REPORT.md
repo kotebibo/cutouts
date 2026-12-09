@@ -21,7 +21,7 @@ decision is a row dated 2026-12-09 in BUILDLOG.md "Decisions at a glance"; the e
 | 7 Numbers audit | `npm run verify`: every number in the site's text recomputed from data/derived and found on its report line; site data rebuilt and compared; launch rows checked; PASS at the final build |
 | 8 README | setup, .env.example, one command for site data, CoinGecko endpoint table, Solana section, method, limits; clean clone test caught 2 bugs (missing psutil; a fixed D:\gecko path that made clones read the original's data), both fixed |
 | 9 Quality loop | 3 rounds (round 3 found nothing above minor); lint added; map shown in 638 ms (was 2,291 ms); research/qa-round-1..3.md |
-| 10 Judge review | round 1 (research/judge-round-1.md), fixes applied; round 2 on the deployed site (research/judge-round-2.md) |
+| 10 Judge review | round 1 (research/judge-round-1.md): scores 4/8/5/7/5, fixes applied; round 2 on the deployed site (research/judge-round-2.md): 5/8/6/7/7, fixes applied |
 | 11 Drafts | docs/drafts/: submission text, 3-minute video script, four posts, note to CoinGecko about the stale 24h volume field; every number from the registry that passes verify |
 | 12 Fee comparison | cut: no batch of tokens launched 27 Nov to 2 Dec exists |
 | A Wallet pools | linking wallets of the 9 confirmed cores: 10,718 rows, 10,450 distinct wallets, 7,386 seen buying at launch; wallet_pools.csv and its data dictionary on the site |
@@ -30,10 +30,12 @@ decision is a row dated 2026-12-09 in BUILDLOG.md "Decisions at a glance"; the e
 | F Framing | drafts, README and judge review written around "a check for bought crowds, with the map as its evidence" |
 | X1-X4 Extras | wallet history line and wallet page; evidence links for every number on the card; replay of the first 60 seconds; share image 1200x675 with copy and download, og images |
 
-Key results (research/launchmap.md): the pools hold up on tokens they did not define: tokens never read before with 5
-or more pool wallets in their top lists had a median of 103.0 pool wallets among 124.0 first-minute buyers (97.0% had
-5 or more), against 0.0 (0.0%) for tokens created at the same time without pool wallets in their lists. None of the
-bot traces matched. In one day of new launches, no known pool showed up.
+Key results (research/launchmap.md): out of sample, on tokens never read before, those with 5 or more pool wallets in
+their top lists had a median of 103.0 pool wallets among 124.0 first-minute buyers (97.0% had 5 or more), against 0.0
+(0.0%) for tokens created at the same time without pool wallets in their lists. 97 of the 100 tokens in the first group
+belong to the core whose pool they matched, so this shows that pool wallets in top lists go with pool wallets at
+launch, not that the pools predict other groups' tokens. None of the bot traces matched. In the one-day census, none
+of the 19 new launches with 20 or more sub-cent first-minute buys had 5 or more buyers from a known pool.
 
 ## What failed or changed course, and why
 
