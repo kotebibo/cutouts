@@ -93,6 +93,11 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-09 | Random button over the read tokens with at least one first-minute buyer | Tokens with 5+ pool wallets in their top lists | Judge round 2: on the static site only 45 of 1,000 picks showed a first minute | Live reads on the hosted site |
 | 2026-12-09 | 30-day default view kept | All ages by default (judge round 2) | The owner asked for the 30-day default in the proof round; links to a core switch to all ages | The owner changing the default |
 | 2026-12-09 | Draft placeholders filled with keys of any letter case | The lower-case-only pattern | Keys like holdout_A_buyers were left unfilled and not reported as missing | |
+| 2026-12-09 | Reframe: one-line description "See which wallets bought in a token's first minute, and where else they have shown up." in one constant (SITE_DESCRIPTION) used by metadata, landing, share image and README | "A check for bought crowds, with the map as its evidence" | The owner's reframe; the bot check found none of the three traces and the census no known pool in new launches | |
+| 2026-12-09 | "Holder and buy counts can be bought." removed from the methods page too | Keeping it there (it was allowed on landing and methods) | It belongs to the removed framing ("and similar"); the bot-check and census sections stay as they are | The owner wanting it back |
+| 2026-12-09 | Fee study sampled on the chain: random one-minute windows, every creation in a drawn minute, cluster bootstrap for 95% ranges | CoinGecko's pool listing by creation hour | The listing drops pools with no recent trades, and the before-period launches had 9 to 19 days to drop out against 1 to 3 days | |
+| 2026-12-09 | Pump.fun creations found through its mint-authority account; the other launchpad's by scanning its program's transactions | One method for both | The mint-authority account appears only in Pump.fun creations; Meteora DBC has no creation-only account, so its creations are found among all its transactions | |
+| 2026-12-09 | Fee study reads every first minute with the token check's reader, with no 2,000-transaction skip | The night read's union history with the skip | The skip would drop more of the older launches, which have had longer to collect transactions | |
 
 ## Log
 
