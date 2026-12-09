@@ -1,0 +1,753 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T08:38:19.612Z",
+  "title": "Design System: Cutouts",
+  "extensions": {
+    "colorMeta": {
+      "record": {
+        "role": "primary",
+        "displayName": "Recording Red",
+        "canonical": "oklch(53.7% 0.186 31.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.186 31.2)",
+          "oklch(26.4% 0.186 31.2)",
+          "oklch(37.9% 0.186 31.2)",
+          "oklch(49.3% 0.186 31.2)",
+          "oklch(60.7% 0.186 31.2)",
+          "oklch(72.1% 0.186 31.2)",
+          "oklch(83.6% 0.186 31.2)",
+          "oklch(95.0% 0.186 31.2)"
+        ],
+        "note": "4.9:1 on the page paper, 5.3:1 on a sheet, 4.57:1 on paper-band: the thinnest margin of any text ink."
+      },
+      "record-deep": {
+        "role": "primary",
+        "displayName": "Record Deep",
+        "canonical": "oklch(45.4% 0.158 31.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.158 31.1)",
+          "oklch(26.4% 0.158 31.1)",
+          "oklch(37.9% 0.158 31.1)",
+          "oklch(49.3% 0.158 31.1)",
+          "oklch(60.7% 0.158 31.1)",
+          "oklch(72.1% 0.158 31.1)",
+          "oklch(83.6% 0.158 31.1)",
+          "oklch(95.0% 0.158 31.1)"
+        ]
+      },
+      "record-wash": {
+        "role": "primary",
+        "displayName": "Record Wash",
+        "canonical": "rgba(194, 48, 28, 0.08)",
+        "tonalRamp": [
+          "oklch(15.0% 0.186 31.2)",
+          "oklch(26.4% 0.186 31.2)",
+          "oklch(37.9% 0.186 31.2)",
+          "oklch(49.3% 0.186 31.2)",
+          "oklch(60.7% 0.186 31.2)",
+          "oklch(72.1% 0.186 31.2)",
+          "oklch(83.6% 0.186 31.2)",
+          "oklch(95.0% 0.186 31.2)"
+        ],
+        "note": "8% of recording red over the sheet; ramp is recording red's."
+      },
+      "channel": {
+        "role": "secondary",
+        "displayName": "Channel Blue",
+        "canonical": "oklch(43.7% 0.114 257.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.114 257.1)",
+          "oklch(26.4% 0.114 257.1)",
+          "oklch(37.9% 0.114 257.1)",
+          "oklch(49.3% 0.114 257.1)",
+          "oklch(60.7% 0.114 257.1)",
+          "oklch(72.1% 0.114 257.1)",
+          "oklch(83.6% 0.114 257.1)",
+          "oklch(95.0% 0.114 257.1)"
+        ]
+      },
+      "channel-wash": {
+        "role": "secondary",
+        "displayName": "Channel Wash",
+        "canonical": "rgba(36, 81, 143, 0.08)",
+        "tonalRamp": [
+          "oklch(15.0% 0.114 257.1)",
+          "oklch(26.4% 0.114 257.1)",
+          "oklch(37.9% 0.114 257.1)",
+          "oklch(49.3% 0.114 257.1)",
+          "oklch(60.7% 0.114 257.1)",
+          "oklch(72.1% 0.114 257.1)",
+          "oklch(83.6% 0.114 257.1)",
+          "oklch(95.0% 0.114 257.1)"
+        ],
+        "note": "8% of channel blue over the sheet; ramp is channel blue's."
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Chart Paper",
+        "canonical": "oklch(95.4% 0.007 132.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 132.4)",
+          "oklch(26.4% 0.007 132.4)",
+          "oklch(37.9% 0.007 132.4)",
+          "oklch(49.3% 0.007 132.4)",
+          "oklch(60.7% 0.007 132.4)",
+          "oklch(72.1% 0.007 132.4)",
+          "oklch(83.6% 0.007 132.4)",
+          "oklch(95.0% 0.007 132.4)"
+        ]
+      },
+      "paper-sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "oklch(98.1% 0.004 121.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 121.6)",
+          "oklch(26.4% 0.004 121.6)",
+          "oklch(37.9% 0.004 121.6)",
+          "oklch(49.3% 0.004 121.6)",
+          "oklch(60.7% 0.004 121.6)",
+          "oklch(72.1% 0.004 121.6)",
+          "oklch(83.6% 0.004 121.6)",
+          "oklch(95.0% 0.004 121.6)"
+        ]
+      },
+      "paper-band": {
+        "role": "neutral",
+        "displayName": "Band",
+        "canonical": "oklch(92.9% 0.010 140.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 140.5)",
+          "oklch(26.4% 0.010 140.5)",
+          "oklch(37.9% 0.010 140.5)",
+          "oklch(49.3% 0.010 140.5)",
+          "oklch(60.7% 0.010 140.5)",
+          "oklch(72.1% 0.010 140.5)",
+          "oklch(83.6% 0.010 140.5)",
+          "oklch(95.0% 0.010 140.5)"
+        ]
+      },
+      "atlas": {
+        "role": "neutral",
+        "displayName": "Atlas Sheet",
+        "canonical": "oklch(96.8% 0.006 128.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 128.5)",
+          "oklch(26.4% 0.006 128.5)",
+          "oklch(37.9% 0.006 128.5)",
+          "oklch(49.3% 0.006 128.5)",
+          "oklch(60.7% 0.006 128.5)",
+          "oklch(72.1% 0.006 128.5)",
+          "oklch(83.6% 0.006 128.5)",
+          "oklch(95.0% 0.006 128.5)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field White",
+        "canonical": "oklch(99.3% 0.003 106.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 106.4)",
+          "oklch(26.4% 0.003 106.4)",
+          "oklch(37.9% 0.003 106.4)",
+          "oklch(49.3% 0.003 106.4)",
+          "oklch(60.7% 0.003 106.4)",
+          "oklch(72.1% 0.003 106.4)",
+          "oklch(83.6% 0.003 106.4)",
+          "oklch(95.0% 0.003 106.4)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Ruling",
+        "canonical": "oklch(87.3% 0.015 148.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.015 148.8)",
+          "oklch(26.4% 0.015 148.8)",
+          "oklch(37.9% 0.015 148.8)",
+          "oklch(49.3% 0.015 148.8)",
+          "oklch(60.7% 0.015 148.8)",
+          "oklch(72.1% 0.015 148.8)",
+          "oklch(83.6% 0.015 148.8)",
+          "oklch(95.0% 0.015 148.8)"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Sheet Edge",
+        "canonical": "oklch(74.0% 0.025 155.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.025 155.0)",
+          "oklch(26.4% 0.025 155.0)",
+          "oklch(37.9% 0.025 155.0)",
+          "oklch(49.3% 0.025 155.0)",
+          "oklch(60.7% 0.025 155.0)",
+          "oklch(72.1% 0.025 155.0)",
+          "oklch(83.6% 0.025 155.0)",
+          "oklch(95.0% 0.025 155.0)"
+        ],
+        "note": "Edge colour only: 2.0:1 on the page paper, 2.2:1 on a sheet; never text."
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "oklch(23.4% 0.007 164.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 164.3)",
+          "oklch(26.4% 0.007 164.3)",
+          "oklch(37.9% 0.007 164.3)",
+          "oklch(49.3% 0.007 164.3)",
+          "oklch(60.7% 0.007 164.3)",
+          "oklch(72.1% 0.007 164.3)",
+          "oklch(83.6% 0.007 164.3)",
+          "oklch(95.0% 0.007 164.3)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "oklch(42.2% 0.014 161.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.014 161.5)",
+          "oklch(26.4% 0.014 161.5)",
+          "oklch(37.9% 0.014 161.5)",
+          "oklch(49.3% 0.014 161.5)",
+          "oklch(60.7% 0.014 161.5)",
+          "oklch(72.1% 0.014 161.5)",
+          "oklch(83.6% 0.014 161.5)",
+          "oklch(95.0% 0.014 161.5)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "oklch(50.0% 0.015 159.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.015 159.5)",
+          "oklch(26.4% 0.015 159.5)",
+          "oklch(37.9% 0.015 159.5)",
+          "oklch(49.3% 0.015 159.5)",
+          "oklch(60.7% 0.015 159.5)",
+          "oklch(72.1% 0.015 159.5)",
+          "oklch(83.6% 0.015 159.5)",
+          "oklch(95.0% 0.015 159.5)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(61.7% 0.015 152.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.015 152.4)",
+          "oklch(26.4% 0.015 152.4)",
+          "oklch(37.9% 0.015 152.4)",
+          "oklch(49.3% 0.015 152.4)",
+          "oklch(60.7% 0.015 152.4)",
+          "oklch(72.1% 0.015 152.4)",
+          "oklch(83.6% 0.015 152.4)",
+          "oklch(95.0% 0.015 152.4)"
+        ],
+        "note": "Mark contrast only: 3.3:1 on the strips' atlas ground, 3.5:1 on the share image's sheet; never text."
+      },
+      "atlas-slot-2": {
+        "role": "tertiary",
+        "displayName": "Atlas Slot 2, Ochre",
+        "canonical": "oklch(64.9% 0.140 65.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.140 65.1)",
+          "oklch(26.4% 0.140 65.1)",
+          "oklch(37.9% 0.140 65.1)",
+          "oklch(49.3% 0.140 65.1)",
+          "oklch(60.7% 0.140 65.1)",
+          "oklch(72.1% 0.140 65.1)",
+          "oklch(83.6% 0.140 65.1)",
+          "oklch(95.0% 0.140 65.1)"
+        ]
+      },
+      "atlas-slot-3": {
+        "role": "tertiary",
+        "displayName": "Atlas Slot 3, Spruce",
+        "canonical": "oklch(47.3% 0.090 162.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.090 162.3)",
+          "oklch(26.4% 0.090 162.3)",
+          "oklch(37.9% 0.090 162.3)",
+          "oklch(49.3% 0.090 162.3)",
+          "oklch(60.7% 0.090 162.3)",
+          "oklch(72.1% 0.090 162.3)",
+          "oklch(83.6% 0.090 162.3)",
+          "oklch(95.0% 0.090 162.3)"
+        ]
+      },
+      "atlas-slot-4": {
+        "role": "tertiary",
+        "displayName": "Atlas Slot 4, Rose",
+        "canonical": "oklch(61.7% 0.134 351.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.134 351.1)",
+          "oklch(26.4% 0.134 351.1)",
+          "oklch(37.9% 0.134 351.1)",
+          "oklch(49.3% 0.134 351.1)",
+          "oklch(60.7% 0.134 351.1)",
+          "oklch(72.1% 0.134 351.1)",
+          "oklch(83.6% 0.134 351.1)",
+          "oklch(95.0% 0.134 351.1)"
+        ]
+      },
+      "atlas-slot-5": {
+        "role": "tertiary",
+        "displayName": "Atlas Slot 5, Olive",
+        "canonical": "oklch(49.3% 0.103 100.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.103 100.3)",
+          "oklch(26.4% 0.103 100.3)",
+          "oklch(37.9% 0.103 100.3)",
+          "oklch(49.3% 0.103 100.3)",
+          "oklch(60.7% 0.103 100.3)",
+          "oklch(72.1% 0.103 100.3)",
+          "oklch(83.6% 0.103 100.3)",
+          "oklch(95.0% 0.103 100.3)"
+        ]
+      },
+      "atlas-slot-6": {
+        "role": "tertiary",
+        "displayName": "Atlas Slot 6, Teal",
+        "canonical": "oklch(62.4% 0.089 214.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.089 214.0)",
+          "oklch(26.4% 0.089 214.0)",
+          "oklch(37.9% 0.089 214.0)",
+          "oklch(49.3% 0.089 214.0)",
+          "oklch(60.7% 0.089 214.0)",
+          "oklch(72.1% 0.089 214.0)",
+          "oklch(83.6% 0.089 214.0)",
+          "oklch(95.0% 0.089 214.0)"
+        ]
+      },
+      "atlas-slot-7": {
+        "role": "tertiary",
+        "displayName": "Atlas Slot 7, Indigo",
+        "canonical": "oklch(37.3% 0.139 283.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.139 283.6)",
+          "oklch(26.4% 0.139 283.6)",
+          "oklch(37.9% 0.139 283.6)",
+          "oklch(49.3% 0.139 283.6)",
+          "oklch(60.7% 0.139 283.6)",
+          "oklch(72.1% 0.139 283.6)",
+          "oklch(83.6% 0.139 283.6)",
+          "oklch(95.0% 0.139 283.6)"
+        ]
+      },
+      "atlas-slot-8": {
+        "role": "tertiary",
+        "displayName": "Atlas Slot 8, Umber",
+        "canonical": "oklch(52.2% 0.077 41.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.077 41.4)",
+          "oklch(26.4% 0.077 41.4)",
+          "oklch(37.9% 0.077 41.4)",
+          "oklch(49.3% 0.077 41.4)",
+          "oklch(60.7% 0.077 41.4)",
+          "oklch(72.1% 0.077 41.4)",
+          "oklch(83.6% 0.077 41.4)",
+          "oklch(95.0% 0.077 41.4)"
+        ]
+      },
+      "atlas-none": {
+        "role": "tertiary",
+        "displayName": "No Group",
+        "canonical": "oklch(80.3% 0.013 149.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 149.2)",
+          "oklch(26.4% 0.013 149.2)",
+          "oklch(37.9% 0.013 149.2)",
+          "oklch(49.3% 0.013 149.2)",
+          "oklch(60.7% 0.013 149.2)",
+          "oklch(72.1% 0.013 149.2)",
+          "oklch(83.6% 0.013 149.2)",
+          "oklch(95.0% 0.013 149.2)"
+        ]
+      },
+      "atlas-in-core": {
+        "role": "tertiary",
+        "displayName": "In a Core, No Sub-group",
+        "canonical": "oklch(66.7% 0.016 148.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.016 148.7)",
+          "oklch(26.4% 0.016 148.7)",
+          "oklch(37.9% 0.016 148.7)",
+          "oklch(49.3% 0.016 148.7)",
+          "oklch(60.7% 0.016 148.7)",
+          "oklch(72.1% 0.016 148.7)",
+          "oklch(83.6% 0.016 148.7)",
+          "oklch(95.0% 0.016 148.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The landing headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Doc-page titles; core, download and map titles use the same face at their own clamps."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Doc section heads and the record slip's core name."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "The check's heading and the landing's record names."
+      },
+      "label": {
+        "displayName": "Record Label",
+        "purpose": "Uppercase field and control-group labels in ink-3; the heading of its own ruled block, never an eyebrow."
+      },
+      "label-section": {
+        "displayName": "Section Label",
+        "purpose": "Uppercase heads of the card's ruled sections and the landing's record heads, under a 1.5px ink rule."
+      },
+      "table-head": {
+        "displayName": "Table Head",
+        "purpose": "Uppercase column heads over a 1.5px ink rule."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Uppercase 'launch pattern confirmed' stamp in recording red with a 1.5px red border."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Hero subline and doc ledes in ink-2."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "The base; the map app sets 14px."
+      },
+      "body-report": {
+        "displayName": "Body Report",
+        "purpose": "Doc-page prose in a 760px column."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Status lines, sources, card-foot notes, stat field names."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Masthead links."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Headline figures, tabular mono."
+      },
+      "figure-table": {
+        "displayName": "Figure Table",
+        "purpose": "Numbers in ruled tables and the key's counts, tabular mono."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 1px 0 var(--rule), 0 22px 44px -30px rgba(27, 31, 29, 0.32)",
+        "purpose": "Token --shadow-sheet: a sheet laid on the paper (check, station report, helicorder, previews, core and download sheets)."
+      },
+      {
+        "name": "popover",
+        "value": "0 14px 30px -14px rgba(27, 31, 29, 0.35)",
+        "purpose": "Map tooltip and chart tip, with a 2px ink head."
+      },
+      {
+        "name": "popover-results",
+        "value": "0 14px 30px -12px rgba(27, 31, 29, 0.3)",
+        "purpose": "The search results list under the map's search."
+      },
+      {
+        "name": "record-slip",
+        "value": "0 24px 48px -24px rgba(27, 31, 29, 0.4)",
+        "purpose": "The details slip laid over the atlas; the deepest shadow."
+      },
+      {
+        "name": "field-inset",
+        "value": "inset 0 1px 2px rgba(27, 31, 29, 0.06)",
+        "purpose": "The token address input's recess."
+      },
+      {
+        "name": "selection-outline",
+        "value": "inset 0 0 0 1px rgba(194, 48, 28, 0.45)",
+        "purpose": "A selected core-list row or focused key entry: a full 1px red outline inside the edge, over record-wash. Never a side stripe."
+      },
+      {
+        "name": "key-halo",
+        "value": "0 0 0 2.5px rgba(194, 48, 28, 0.6)",
+        "purpose": "The atlas key's swatch for the confirmed cores' red halo on the map."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-pen",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Token --ease-pen: every state change and every pen draw."
+      },
+      {
+        "name": "state",
+        "value": "140ms",
+        "purpose": "Colour, border and fill changes on controls and links."
+      },
+      {
+        "name": "pen-row",
+        "value": "900ms, 22ms stagger per row, 150ms delay",
+        "purpose": "Helicorder rows sweep in from the left (clip-path inset) like a drum turning."
+      },
+      {
+        "name": "pen-thread",
+        "value": "1400ms from 1500ms",
+        "purpose": "The one wallet's thread draws down the sheet (stroke-dashoffset on pathLength 1)."
+      },
+      {
+        "name": "mark-fade",
+        "value": "240ms ease-out, 20ms stagger from 1500ms",
+        "purpose": "The one wallet's marks fade in along the thread."
+      },
+      {
+        "name": "replay",
+        "value": "about 8s for the 60-second window",
+        "purpose": "The replay's pen head draws the first minute behind a red playhead."
+      },
+      {
+        "name": "skeleton-pulse",
+        "value": "1.4s ease-in-out infinite (1.6s on the card skeleton)",
+        "purpose": "Loading placeholders only."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: no-preference",
+        "purpose": "Every animation above sits behind this query; without it the record appears drawn."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "methods-rail",
+        "value": "min-width: 1180px"
+      },
+      {
+        "name": "landing-collapse",
+        "value": "max-width: 1100px"
+      },
+      {
+        "name": "record-strip-2col",
+        "value": "max-width: 860px"
+      },
+      {
+        "name": "mobile",
+        "value": "max-width: 760px"
+      },
+      {
+        "name": "helicorder-phone",
+        "value": "max-width: 640px"
+      },
+      {
+        "name": "card-narrow",
+        "value": "max-width: 560px"
+      },
+      {
+        "name": "record-strip-1col",
+        "value": "max-width: 480px"
+      },
+      {
+        "name": "check-input-stack",
+        "value": "@container max-width: 380px"
+      },
+      {
+        "name": "touch",
+        "value": "pointer: coarse (controls 40px or more)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (ink)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action: a block of carbon ink that turns record-deep on hover.",
+      "html": "<button class=\"ds-btn-ink\">Look up</button>",
+      "css": ".ds-btn-ink { min-height: 48px; padding: 0 22px; background: var(--ink, #1b1f1d); color: var(--paper-sheet, #f8f9f6); border: 1px solid var(--ink, #1b1f1d); border-radius: var(--radius-instrument, 2px); font: 600 16px/1.2 var(--font-sans, Barlow, system-ui, sans-serif); letter-spacing: 0.01em; cursor: pointer; transition: background-color 140ms var(--ease-pen, cubic-bezier(0.2, 0.7, 0.2, 1)), border-color 140ms var(--ease-pen, cubic-bezier(0.2, 0.7, 0.2, 1)); } .ds-btn-ink:hover { background: var(--record-deep, #9b2414); border-color: var(--record-deep, #9b2414); } .ds-btn-ink:active { transform: translateY(1px); } .ds-btn-ink:focus-visible { outline: 2px solid var(--record, #c2301c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Every secondary action: an outline on the sheet that takes an ink border on hover.",
+      "html": "<button class=\"ds-btn-outline\">Copy link</button>",
+      "css": ".ds-btn-outline { min-height: 40px; padding: 6px 14px; background: transparent; color: var(--ink, #1b1f1d); border: 1px solid var(--rule-strong, #9fb0a4); border-radius: var(--radius-instrument, 2px); font: 400 14px/1.3 var(--font-sans, Barlow, system-ui, sans-serif); cursor: pointer; transition: background-color 140ms var(--ease-pen, cubic-bezier(0.2, 0.7, 0.2, 1)), border-color 140ms var(--ease-pen, cubic-bezier(0.2, 0.7, 0.2, 1)); } .ds-btn-outline:hover { border-color: var(--ink, #1b1f1d); background: var(--paper-sheet, #f8f9f6); } .ds-btn-outline:focus-visible { outline: 2px solid var(--record, #c2301c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented Toggle",
+      "kind": "chip",
+      "refersTo": "button-toggle-on",
+      "description": "Age and colour-mode controls in the atlas key; the chosen segment is filled with ink.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Age\"><button class=\"ds-seg-on\" aria-pressed=\"true\">All ages</button><button aria-pressed=\"false\">30 days or less</button></div>",
+      "css": ".ds-seg { display: flex; padding: 2px; background: var(--paper, #eef1ec); border: 1px solid var(--rule-strong, #9fb0a4); border-radius: var(--radius-instrument, 2px); max-width: 320px; } .ds-seg button { flex: 1; border: 0; background: transparent; padding: 6px 4px; border-radius: 1px; color: var(--ink-2, #47504b); font: 400 13.5px/1.3 var(--font-sans, Barlow, system-ui, sans-serif); cursor: pointer; transition: background-color 140ms var(--ease-pen, cubic-bezier(0.2, 0.7, 0.2, 1)), color 140ms var(--ease-pen, cubic-bezier(0.2, 0.7, 0.2, 1)); } .ds-seg button:hover { color: var(--ink, #1b1f1d); } .ds-seg .ds-seg-on { background: var(--ink, #1b1f1d); color: var(--paper-sheet, #f8f9f6); } .ds-seg button:focus-visible { outline: 2px solid var(--record, #c2301c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Address Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "The check's token address field: field white, mono text, a record label above, an ink border and red ring on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Token address</span><input class=\"ds-input\" placeholder=\"Paste a token (mint) address\" /></label>",
+      "css": ".ds-field { display: grid; gap: 8px; max-width: 460px; } .ds-field-label { font: 600 12px/1.2 var(--font-display, 'Barlow Semi Condensed', Barlow, sans-serif); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3, #5c6660); } .ds-input { min-height: 48px; padding: 10px 12px; background: var(--field, #fdfdfb); color: var(--ink, #1b1f1d); border: 1px solid var(--rule-strong, #9fb0a4); border-radius: var(--radius-instrument, 2px); font: 400 13.5px/1.4 var(--font-mono, 'Martian Mono', ui-monospace, monospace); letter-spacing: -0.01em; box-shadow: inset 0 1px 2px rgba(27, 31, 29, 0.06); caret-color: var(--record, #c2301c); transition: border-color 140ms var(--ease-pen, cubic-bezier(0.2, 0.7, 0.2, 1)); } .ds-input::placeholder { color: var(--ink-3, #5c6660); opacity: 0.85; } .ds-input:hover { border-color: var(--ink-3, #5c6660); } .ds-input:focus { border-color: var(--ink, #1b1f1d); } .ds-input:focus-visible { outline: 2px solid var(--record, #c2301c); outline-offset: 2px; } .ds-input[aria-invalid=\"true\"] { border-color: var(--record, #c2301c); }"
+    },
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky masthead: the needle mark and name, the pages (current page underlined in recording red), CoinGecko's attribution at the right.",
+      "html": "<header class=\"ds-mast\"><a class=\"ds-brand\" href=\"#\"><svg viewBox=\"0 0 22 16\" width=\"26\" height=\"19\" aria-hidden=\"true\"><line x1=\"0\" x2=\"22\" y1=\"8\" y2=\"8\" stroke=\"#1b1f1d\" stroke-width=\"0.8\" opacity=\"0.55\"/><line x1=\"4\" x2=\"4\" y1=\"4.5\" y2=\"11.5\" stroke=\"#1b1f1d\" stroke-width=\"1.6\"/><line x1=\"8.5\" x2=\"8.5\" y1=\"6\" y2=\"10\" stroke=\"#1b1f1d\" stroke-width=\"1.6\"/><line x1=\"13\" x2=\"13\" y1=\"1\" y2=\"15\" stroke=\"#c2301c\" stroke-width=\"1.9\"/><line x1=\"17.5\" x2=\"17.5\" y1=\"5.5\" y2=\"10.5\" stroke=\"#1b1f1d\" stroke-width=\"1.6\"/></svg><span>Cutouts</span></a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Check a token</a><a href=\"#\">Map</a><a href=\"#\">Cores</a><a href=\"#\">Methods</a><a href=\"#\">Downloads</a></nav><a class=\"ds-attr\" href=\"#\">Data provided by CoinGecko</a></header>",
+      "css": ".ds-mast { display: flex; align-items: center; gap: 32px; padding: 0 32px; min-height: 56px; background: color-mix(in srgb, var(--paper-sheet, #f8f9f6) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule-strong, #9fb0a4); font-family: var(--font-sans, Barlow, system-ui, sans-serif); } .ds-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink, #1b1f1d); text-decoration: none; font: 700 18px/1 var(--font-display, 'Barlow Semi Condensed', Barlow, sans-serif); letter-spacing: 0.14em; text-transform: uppercase; } .ds-nav { display: flex; align-self: stretch; gap: 4px; } .ds-nav a { display: inline-flex; align-items: center; padding: 0 12px; color: var(--ink-2, #47504b); text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 140ms var(--ease-pen, cubic-bezier(0.2, 0.7, 0.2, 1)), border-color 140ms var(--ease-pen, cubic-bezier(0.2, 0.7, 0.2, 1)); } .ds-nav a:hover { color: var(--ink, #1b1f1d); border-bottom-color: var(--rule-strong, #9fb0a4); } .ds-nav a[aria-current=\"page\"] { color: var(--ink, #1b1f1d); border-bottom-color: var(--record, #c2301c); } .ds-nav a:focus-visible, .ds-brand:focus-visible, .ds-attr:focus-visible { outline: 2px solid var(--record, #c2301c); outline-offset: 2px; } .ds-attr { margin-left: auto; font-size: 13px; color: var(--ink-3, #5c6660); text-decoration: none; white-space: nowrap; } .ds-attr:hover { color: var(--ink, #1b1f1d); text-decoration: underline; }"
+    },
+    {
+      "name": "Confirmed Stamp",
+      "kind": "chip",
+      "refersTo": "stamp-confirmed",
+      "description": "The 'launch pattern confirmed' label: outlined red caps, never a solid red block.",
+      "html": "<span class=\"ds-stamp\">Launch pattern confirmed</span>",
+      "css": ".ds-stamp { display: inline-block; padding: 0 7px; line-height: 18px; font: 700 11.5px/18px var(--font-display, 'Barlow Semi Condensed', Barlow, sans-serif); letter-spacing: 0.1em; text-transform: uppercase; color: var(--record, #c2301c); border: 1.5px solid var(--record, #c2301c); border-radius: var(--radius-instrument, 2px); background: transparent; white-space: nowrap; }"
+    },
+    {
+      "name": "Confidence Marks",
+      "kind": "chip",
+      "description": "Confidence as ink weight and line style, never traffic lights: high ink outline, medium grey outline, low dashed.",
+      "html": "<span class=\"ds-conf ds-conf-high\">high</span> <span class=\"ds-conf ds-conf-medium\">medium</span> <span class=\"ds-conf ds-conf-low\">low</span>",
+      "css": ".ds-conf { display: inline-block; min-width: 46px; text-align: center; font: 600 11.5px/17px var(--font-sans, Barlow, system-ui, sans-serif); letter-spacing: 0.02em; padding: 0 5px; border: 1px solid transparent; border-radius: var(--radius-instrument, 2px); background: transparent; } .ds-conf-high { color: var(--ink, #1b1f1d); border-color: var(--ink, #1b1f1d); } .ds-conf-medium { color: var(--ink-2, #47504b); border-color: var(--rule-strong, #9fb0a4); } .ds-conf-low { color: var(--ink-3, #5c6660); border: 1px dashed var(--ink-3, #5c6660); }"
+    },
+    {
+      "name": "Station Report Sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "The check card: a sheet with an ink head, ruled sections under caps labels, a summary marked by one red needle stroke in the margin, mono figures under rules.",
+      "html": "<article class=\"ds-sheet\"><section class=\"ds-summary\"><p><strong>379 of its 395 first-minute buyers</strong> are regulars of its own core.</p></section><section class=\"ds-sec\"><h3 class=\"ds-sec-h\">First minute</h3><dl class=\"ds-stats\"><div><dt>First-minute buyers</dt><dd>395</dd></div><div><dt>Regulars</dt><dd>379 <span>of 395</span></dd></div></dl></section><footer class=\"ds-foot\">Past patterns, not a prediction or a recommendation. <a href=\"#\">Data provided by CoinGecko</a></footer></article>",
+      "css": ".ds-sheet { max-width: 560px; background: var(--paper-sheet, #f8f9f6); border: 1px solid var(--rule-strong, #9fb0a4); border-top: 3px solid var(--ink, #1b1f1d); box-shadow: var(--shadow-sheet, 0 1px 0 #cfd8d0, 0 22px 44px -30px rgba(27, 31, 29, 0.32)); color: var(--ink-2, #47504b); font: 400 15px/1.55 var(--font-sans, Barlow, system-ui, sans-serif); } .ds-summary { position: relative; padding: 16px 24px; border-bottom: 1px solid var(--rule, #cfd8d0); } .ds-summary::before { content: \"\"; position: absolute; left: 11px; top: 20px; width: 2px; height: 19px; background: var(--record, #c2301c); } .ds-summary p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--ink, #1b1f1d); } .ds-summary strong { font-weight: 600; } .ds-sec { padding: 24px 24px 16px; border-bottom: 1px solid var(--rule, #cfd8d0); } .ds-sec-h { margin: 0 0 12px; font: 600 14px/1.2 var(--font-display, 'Barlow Semi Condensed', Barlow, sans-serif); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink, #1b1f1d); } .ds-stats { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; } .ds-stats div { padding: 8px 0 12px; border-top: 1px solid var(--rule-strong, #9fb0a4); } .ds-stats dt { font-size: 13px; color: var(--ink-3, #5c6660); } .ds-stats dd { margin: 0; font: 400 22px/1.3 var(--font-mono, 'Martian Mono', ui-monospace, monospace); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--ink, #1b1f1d); } .ds-stats dd span { font: 400 13.5px var(--font-sans, Barlow, system-ui, sans-serif); letter-spacing: 0; color: var(--ink-3, #5c6660); } .ds-foot { padding: 16px 24px 24px; background: var(--paper, #eef1ec); font-size: 13px; color: var(--ink-3, #5c6660); } .ds-foot a { color: var(--channel, #24518f); } .ds-foot a:focus-visible { outline: 2px solid var(--record, #c2301c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Evidence Link",
+      "kind": "custom",
+      "description": "A figure that links to its transaction, pool or group: ink figure, dotted channel-blue underline, solid and blue on hover.",
+      "html": "<p class=\"ds-ev-p\"><a class=\"ds-ev\" href=\"#\">379</a> of its <a class=\"ds-ev\" href=\"#\">395</a> first-minute buyers are regulars of <a href=\"#\" class=\"ds-link\">core 3</a>.</p>",
+      "css": ".ds-ev-p { font: 400 15px/1.55 var(--font-sans, Barlow, system-ui, sans-serif); color: var(--ink, #1b1f1d); } .ds-ev { color: inherit; font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size: 0.9em; font-variant-numeric: tabular-nums; text-decoration: underline dotted var(--channel, #24518f); text-decoration-thickness: 1.5px; text-underline-offset: 3px; } .ds-ev:hover { color: var(--channel, #24518f); text-decoration-style: solid; } .ds-link { color: var(--channel, #24518f); text-decoration-thickness: 1px; text-underline-offset: 2.5px; } .ds-link:hover { color: var(--record-deep, #9b2414); } .ds-ev:focus-visible, .ds-link:focus-visible { outline: 2px solid var(--record, #c2301c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Helicorder Rows (excerpt)",
+      "kind": "custom",
+      "description": "The signature sheet: ruled rows on a sheet, needle strokes on the log scale (ink for other buyers, red for regulars), and the one wallet's ringed red mark joined row to row by a red thread.",
+      "html": "<figure class=\"ds-heli\"><svg viewBox=\"0 0 300 70\" role=\"img\" aria-label=\"Launch sheet excerpt\"><g stroke=\"#cfd8d0\" stroke-width=\"0.8\"><line x1=\"30\" x2=\"30\" y1=\"6\" y2=\"66\"/><line x1=\"120\" x2=\"120\" y1=\"6\" y2=\"66\"/><line x1=\"210\" x2=\"210\" y1=\"6\" y2=\"66\"/></g><g stroke=\"#c2301c\" stroke-width=\"1.1\"><line x1=\"120\" x2=\"120\" y1=\"4\" y2=\"9\"/><line x1=\"210\" x2=\"210\" y1=\"4\" y2=\"9\"/></g><line x1=\"30\" x2=\"30\" y1=\"4\" y2=\"66\" stroke=\"#c2301c\" stroke-width=\"1\"/><g stroke=\"#1b1f1d\" stroke-width=\"0.35\" opacity=\"0.4\"><line x1=\"30\" x2=\"290\" y1=\"20\" y2=\"20\"/><line x1=\"30\" x2=\"290\" y1=\"36\" y2=\"36\"/><line x1=\"30\" x2=\"290\" y1=\"52\" y2=\"52\"/></g><path d=\"M60 20v-4M95 20v3M150 20v-6M240 36v5M70 36v-3M180 52v-4M260 52v3\" stroke=\"#1b1f1d\" stroke-width=\"0.7\" opacity=\"0.5\" fill=\"none\"/><path d=\"M110 20v6M130 36v-7M200 20v-5M220 52v6M84 52v-5\" stroke=\"#c2301c\" stroke-width=\"0.75\" opacity=\"0.62\" fill=\"none\"/><path class=\"ds-heli-thread\" d=\"M48 20L140 36L66 52\" pathLength=\"1\" stroke=\"#c2301c\" stroke-width=\"0.7\" opacity=\"0.9\" fill=\"none\"/><g fill=\"#c2301c\" stroke=\"#f8f9f6\" stroke-width=\"1\"><circle cx=\"48\" cy=\"20\" r=\"2.4\"/><circle cx=\"140\" cy=\"36\" r=\"2.4\"/><circle cx=\"66\" cy=\"52\" r=\"2.4\"/></g></svg><figcaption>the one wallet, row to row · other regulars · other first-minute buyers</figcaption></figure>",
+      "css": ".ds-heli { margin: 0; max-width: 520px; display: grid; gap: 8px; } .ds-heli svg { display: block; width: 100%; height: auto; background: var(--paper-sheet, #f8f9f6); border: 1px solid var(--rule-strong, #9fb0a4); border-top: 3px solid var(--ink, #1b1f1d); box-shadow: var(--shadow-sheet, 0 1px 0 #cfd8d0, 0 22px 44px -30px rgba(27, 31, 29, 0.32)); padding: 6px 4px 2px; } .ds-heli figcaption { font: 500 13.5px/1.45 var(--font-sans, Barlow, system-ui, sans-serif); color: var(--ink, #1b1f1d); } @media (prefers-reduced-motion: no-preference) { .ds-heli-thread { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ds-thread 1400ms var(--ease-pen, cubic-bezier(0.2, 0.7, 0.2, 1)) 300ms forwards; } } @keyframes ds-thread { to { stroke-dashoffset: 0; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Observatory Record",
+    "overview": "Cutouts is set as a seismological observatory's paper record. The ground is pale chart paper ruled in faint green-grey; text and traces are carbon ink; two pens write on it, recording red and channel blue. A launch is an event, its first minute is a trace, and every first-minute buy is a needle stroke on that trace. The check card reads like a station report, a core's profile like a zone sheet, the map like an atlas with its key, and the methods page like the observatory's report. Figures are typed like a bulletin, in tabular mono columns that never move.\n\nDensity follows the instrument. The map and its key are a working panel (14px base, a 360px key column, a 400px record slip laid over the map). The landing and the check card are a report (15px base, wide sheets, ruled sections). The doc pages are reading pages (17px, a 760px column, a contents rail on wide screens). Motion appears only where a pen draws. Everything else is still paper.\n\nThe direction set out to avoid two looks, and the build avoids both: the near-black crypto dashboard with one neon accent, and the block-explorer table. The paper ground is the risk the direction took knowingly for a crypto audience. Seismology shapes the form and never the words: the screen says launch, first minute, regulars, core, family and map, never the observatory's vocabulary.",
+    "keyCharacteristics": [
+      "Pale green-grey chart paper (`paper`), with sheets laid on it (`paper-sheet`) and banded fills (`paper-band`).",
+      "Two pens only: recording red for regulars, confirmed cores and the record's marks; channel blue for core 1 and links.",
+      "Sheets with cut edges: square corners, a 1px edge, a 3px ink head rule, one long low shadow.",
+      "Condensed caps for record labels, Barlow for words, Martian Mono with tabular numerals for every figure.",
+      "One mark for a buy: the needle stroke, on one shared log scale.",
+      "Pen-draw motion only where a trace is drawn, behind `prefers-reduced-motion`."
+    ],
+    "rules": [
+      {
+        "name": "The Fact Registry Rule",
+        "body": "Every number shown comes from the fact registry (`lib/facts.json`) or the built data files, and `npm run verify` checks it. Design never introduces a number: no sample figures, no decorative counts, no typed thresholds in copy. A chart's reference line or a legend value reads its number from `lib/rules.ts` or the data, not from the stylesheet or the markup.",
+        "section": "overview"
+      },
+      {
+        "name": "The Observed-Words Rule",
+        "body": "Wording describes what was observed. Never \"operator\", \"scam\", \"wash trading\", \"safe\", \"unsafe\", \"avoid\", \"fake\", \"hired\" or \"bought crowds\"; never \"buy\" as advice, and never that a crowd or token \"was bought\". \"First-minute buy\" describing an on-chain purchase is allowed.",
+        "section": "overview"
+      },
+      {
+        "name": "The Form-Not-Words Rule",
+        "body": "Seismology shapes the form, never the words on screen. The sheet, the needle, the pen draw, the stamp and the atlas are visual devices. Their names stay in code and comments. On screen, the landing's sheet is labelled \"Sheet of first minutes\" with the role \"launch sheet\", and the atlas is headed \"The map\". Accessible names count as words on screen.",
+        "section": "overview"
+      },
+      {
+        "name": "The Attribution Rule",
+        "body": "Every view that shows CoinGecko's data carries \"Data provided by CoinGecko\" linked to CoinGecko, and \"Past patterns, not a prediction or a recommendation.\" The build places them in the masthead (attribution, right), under the check (disclaimer), in the colophon, on the map sheet's corner, in the card foot, in every doc and core page footer, and on the share image. A new view adds both before it ships.",
+        "section": "overview"
+      },
+      {
+        "name": "The Two Pens Rule",
+        "body": "Recording red marks regulars and confirmed cores; channel blue marks core 1. No third accent exists. Red also carries the record's own marks and keyboard attention (focus ring, caret, current page), and blue also carries links. Neither pen is used for decoration, a background block or an icon tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Categorical-Only Rule",
+        "body": "Inks beyond the two pens appear only where categorical data needs them: the map's colour modes and their key. Recording red is kept out of the slots because it marks the confirmed cores on top of any mode.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-Weight Rule",
+        "body": "Grades of confidence and status are steps of ink weight and line style, never traffic-light colours: a high mark is an ink outline, medium a grey outline, low a dashed outline, \"not checked\" dotted.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every figure is set in Martian Mono with tabular numerals, right-aligned in its column, so columns never move as values change. Words around a figure (\"of 395\", \"tokens\") drop back to Barlow in `ink-3`. Addresses are mono too, at 12 to 13.5px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Record Label Rule",
+        "body": "Condensed caps name the thing that follows them: a ruled section, a field, a control group, a table column, a stamp. Each sits on or directly under its rule and is that block's heading. A small caps line stacked above a larger heading (an eyebrow) is not a record label and is not used.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sheet Rule",
+        "body": "A sheet is `paper-sheet` with a 1px `rule-strong` edge, square corners, a 3px `ink` head rule and the sheet shadow. The check, the station report card, the helicorder, the example preview, the record slip, the loading skeleton and the share image's panels all follow it. The report sheets on core and download pages keep the edge and shadow without the ink head. Popovers keep the ink head at 2px.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Flat-Controls Rule",
+        "body": "Controls never lift. State shows as a change of border, fill or ink in 140ms on `--ease-pen`; the only movement is the ink submit button pressing down 1px.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Wallet Rule",
+        "body": "On the helicorder, one wallet gets the only filled marks: a red dot (radius 2.4, ringed in `paper-sheet`) on each row's baseline at its first buy, joined row to row by a red thread (0.7 stroke, 0.9 opacity), so its launches read as one path down the sheet. The key names it first (\"the one wallet, row to row\"). Wherever the sheet is redrawn, the mark, the thread and the step-down of the other inks under it stay.",
+        "section": "components"
+      },
+      {
+        "name": "The Needle Rule",
+        "body": "A buy is a needle stroke from the pen's baseline. Its height is the buy in USD on one log scale, from $0.0001 or less (a stub, 12% of the swing) to $1,000 or more (the full swing), and the strokes alternate up and down in time order like a pen trace. `components/observatory/needle.ts` is the only scale, and the helicorder, the check card's strips and the share image all draw from it.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do take every number from `lib/facts.json` or the built data files, so `npm run verify` checks it.",
+      "Do keep \"Past patterns, not a prediction or a recommendation.\" and \"Data provided by CoinGecko\" (linked) on every view that shows its data.",
+      "Do describe what was observed, in the product's own words: launch, first minute, regulars, core, family, map.",
+      "Do use the two pens by meaning: recording red for regulars, confirmed cores and the record's marks; channel blue for core 1 and links.",
+      "Do keep the one wallet's red mark and thread on the helicorder, with the other inks stepped down beneath it.",
+      "Do draw every buy as a needle stroke on the scale in `components/observatory/needle.ts`.",
+      "Do build containers as sheets: `paper-sheet`, a 1px `rule-strong` edge, a 3px `ink` head, `--shadow-sheet`, square corners.",
+      "Do set every figure in Martian Mono with tabular numerals, right-aligned in ruled columns.",
+      "Do head ruled sections with condensed caps (0.14em) under a 1.5px ink rule.",
+      "Do draw icons from `components/Icon.tsx`: 16-unit grid, 1.5 stroke, `currentColor`.",
+      "Do show focus as a 2px `record` outline and keep touch targets at 40px or more under `pointer: coarse`.",
+      "Do put motion only where a pen draws a trace, behind `prefers-reduced-motion: no-preference`."
+    ],
+    "donts": [
+      "Don't introduce a number in design: no sample figures, typed thresholds or decorative counts.",
+      "Don't use \"operator\", \"scam\", \"wash trading\", \"safe\", \"unsafe\", \"avoid\", \"fake\", \"hired\" or \"bought crowds\", and never \"buy\" as advice.",
+      "Don't put seismology on screen in words: no \"helicorder\", \"seismic\", \"tremor\", \"epicentre\" or \"station\" in copy, labels, alt text or accessible names.",
+      "Don't add a third accent, or use the atlas inks anywhere but categorical data on the map and its key.",
+      "Don't put a coloured stripe down the side of a card, row, callout, panel or key entry. Selection is a wash with a full 1px outline. The summary's needle stroke (2px by one line, level with the first line) is the record's mark, not a stripe, and 1px `rule` dividers between ruled cells are ruling.",
+      "Don't set an eyebrow: no small caps line above a larger heading. Condensed caps are the heading of their own ruled block.",
+      "Don't use Unicode glyphs as icons (arrows, check marks, crosses, flags, triangles, dots); use `components/Icon.tsx`.",
+      "Don't grade confidence or status with traffic-light colours; step the ink weight and line style.",
+      "Don't use `graphite` or `rule-strong` for text; they fall below 4.5:1 on every paper ground.",
+      "Don't round sheets, or lift controls with shadows.",
+      "Don't return to the near-black dashboard with a neon accent, or to the bare block-explorer table."
+    ]
+  }
+}

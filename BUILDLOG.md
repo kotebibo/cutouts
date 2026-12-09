@@ -123,6 +123,8 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-09 | The one wallet shown as a ringed mark per row joined by a red thread; stroke heights kept on the USD scale | A full-swing stroke for the wallet (the reviewer's suggestion) | Height encodes buy size; a full swing would misstate its $0.0047 buys | |
 | 2026-12-09 | One needle-stroke scale (components/observatory/needle.ts) for the sheet, the card's traces and the share image | Dots sized by USD on the card and share image | Finish review: one mark for a buy across surfaces | |
 | 2026-12-09 | Full-page review captures stitched from frames at a fixed window | Resizing the window to the page height | The resize stretched every vh unit (map band 3,324 px instead of 523 on a phone) | |
+| 2026-12-09 | DESIGN.md written after the build, from the shipped code (impeccable documenter on degraded instructions) | Writing the rulebook before building | A rulebook written after the build describes what shipped | |
+| 2026-12-09 | Fix the documenter's 4 defects (selection side stripes, seismology word in an accessible label, CSS-drawn flag, rounded bars), then re-document | Recording them as known defects | Owner rules: no side stripes, seismology never in on-screen words | The owner allowing a side stripe to mark a selection |
 
 ## Log
 
@@ -342,3 +344,11 @@ Worth keeping for the write-up: a silent block: no build log and status UNKNOWN 
 - Final verdict: ship. Reviewer ran as a fresh general-purpose agent on the skill's degraded instructions (the shipped
   reviewer agent is not installed). Contrast comments corrected to measured values (red 4.9:1 on paper, labels 5.2:1).
 - npm run verify PASS; tsc and eslint clean. Morning notes: research/redesign.md. Nothing pushed or deployed.
+
+## 2026-12-09 — DESIGN.md recorded from the built site
+
+- web/DESIGN.md (430 lines) and web/.impeccable/design.json written from the shipped source: 25 colour tokens, 15 type
+  roles, 11 components, 13 named rules, 10 sidecar snippets; contrast stated per ground (record red 4.9:1 on the page
+  paper, 5.3:1 on a sheet; graphite 3.3:1 on the strip ground, marks only).
+- The documenter found 4 defects; all fixed in source, then the document updated over the changed surface.
+- Final: npm run verify PASS, tsc and eslint clean, share images regenerated. Nothing pushed or deployed.

@@ -7,7 +7,7 @@ import { hash01, needleFrac } from "@/components/observatory/needle";
 import s from "./lookup.module.css";
 
 // The helicorder's inks (DESIGN.md): other wallets in graphite, regulars of confirmed cores in recording red. On the
-// card sheet #f8f9f6 graphite is 3.5:1 and red 5.3:1; they differ in lightness (1.5:1) and stroke weight, so they stay apart in
+// strip ground (--atlas #f3f5f1) graphite is 3.3:1 and red 5.1:1; they differ in lightness (1.5:1) and stroke weight, so they stay apart in
 // colour-blind vision.
 const C_OTHER = "#7f8881";
 const C_POOL = "#c2301c";

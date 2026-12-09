@@ -42,6 +42,9 @@ Screenshots of the built site: `web/.impeccable/review/`, with `desktop.png`, `m
 
 To see it locally: in `web/`, run `npm run preview` and open http://127.0.0.1:3000. The build in `web/out` is current, made with SITE_URL set for the share images.
 
+## The design system
+`web/DESIGN.md` records the built system: tokens with measured contrast on each ground, type roles, sheets and rules, components, motion, and 13 named rules (the fact registry, observed words, two pens, the one wallet, the needle scale and others). A machine-readable copy is in `web/.impeccable/design.json`. Both were written from the shipped code after the review. Four small defects the documenter found were then fixed and the document updated: selection side stripes, a seismology word in the sheet's screen-reader label, a CSS-drawn flag, and rounded chart bars.
+
 ## How it was checked
 - **Numbers.** `npm run verify` PASS. Every check passes, including the numbers drawn on the rendered pages, and the new check 9 for core profiles, downloads and the card's record fields.
 - **Code checks.** `tsc` and `eslint` are clean.
