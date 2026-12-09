@@ -1,23 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Barlow_Semi_Condensed, Martian_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { DATASET_CAVEAT, DATASET_DESC, SITE_NAME, SITE_DESCRIPTION } from "@/lib/dataset";
 
 // Social previews: og images must be absolute URLs. A production build stops without SITE_URL (next.config.ts, which
 // also passes it here); `npm run verify` checks every built page's og:image and twitter:image.
-// The default image is web/public/og/default.png; the three landing examples have their own (scripts/og-images.mjs).
+// The default image is web/public/og/default.png; the three examples have their own (scripts/og-images.mjs).
 const SITE_URL = process.env.SITE_URL;
 
-// Type (DESIGN.md): Barlow for text and controls (instrument-panel grotesk), Barlow Semi Condensed for record headings,
-// Martian Mono for figures (bulletin type; its width axis lets tables set it narrower). Self-hosted by next/font at build.
-const barlow = Barlow({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-barlow", display: "swap" });
-const barlowSc = Barlow_Semi_Condensed({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-barlow-sc",
-  display: "swap",
-});
-const martian = Martian_Mono({ subsets: ["latin"], variable: "--font-martian", display: "swap", axes: ["wdth"] });
+// Type (owner's brand brief, 9 Dec 2026; DESIGN.md): Space Grotesk for headlines and big numbers, Inter for everything
+// else, JetBrains Mono only for addresses and axis ticks. Self-hosted by next/font at build.
+const display = Space_Grotesk({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-grotesk", display: "swap" });
+const text = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
   ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
@@ -27,26 +22,25 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/og/default.png"] },
 };
 
-export const viewport: Viewport = { themeColor: "#eef1ec" };
+export const viewport: Viewport = { themeColor: "#0E1116" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${barlow.variable} ${barlowSc.variable} ${martian.variable}`}>
+    <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`}>
       <body>
         {/*
-          DIRECTION CONTRACT (impeccable new-work, seed 10b3e7f5, index 5; research/design-direction.md)
-          THESIS: the first minute of a launch is an event worth recording; the same wallets keep turning up in it, and the
-            record makes that visible without saying more than the data does.
-          OWN-WORLD: a seismological observatory's paper record: helicorder sheets ruled in faint green, carbon ink,
-            a recording-red pen for regulars and launch marks, a channel-blue pen for core 1, typed bulletin figures,
-            an atlas for the map. Seismology shapes the form, never the words on screen.
-          STORY: headline and the check first; the sheet beside it shows 67 launches with one regular in each; then the
-            check's answer as a station report, three records to start from, the buy-size chart, and a band that opens the
-            atlas, which has its own page (/map/).
-          FIRST VIEWPORT: the headline "The first-minute crowd is the same crowd." on the left with the check under it;
-            the helicorder sheet on the right, one ruled row per launch, regulars' strokes in red.
-          FORM: paper ground, sheets with cut edges and ruled tables, condensed caps for record labels, tabular mono
-            figures, one red pen and one blue pen, pen-draw motion only where a trace is drawn.
+          DIRECTION CONTRACT (owner-pinned brand brief, 9 Dec 2026; replaces the observatory record)
+          THESIS: one question per screen, the answer before the explanation; ease of use over showing everything.
+          OWN-WORLD: cut paper. Flat, hard-edged, single-colour shapes on a dark ground; a paper-doll chain as the mark;
+            amber always means "regular" (solid), light blue is everyone else (hollow outline). No gradients, glows,
+            drop shadows or emoji.
+          STORY: Home asks one question (paste a token) and shows one worked answer (Goku's first minute); the result
+            page answers with a verdict, three numbers and the minute itself, and keeps all detail in three folded rows;
+            the map, the groups and how it works each have their own page.
+          FIRST VIEWPORT: "Who bought in the first minute?", one sentence, one large address box with Check, four
+            examples, then the Goku panel with its dot chart.
+          FORM: Space Grotesk headlines and big numbers, Inter text, JetBrains Mono only for addresses and ticks;
+            16px-radius panels on #0E1116, 1040px content column, generous spacing.
           FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
         */}
         {children}

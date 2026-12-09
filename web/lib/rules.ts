@@ -117,3 +117,8 @@ export const BOT_SOLD_MAX_PCT = 25;
 // one-day census of new pools (analysis/n12_census.py)
 export const CENSUS_HOURS = 20;
 export const CENSUS_MIN_SUB_CENT_BUYS = 20;
+
+/** Result page verdict (owner's brief, 9 Dec 2026: one line chosen from a short fixed set by the data). A launch whose
+ *  first-minute buyers are at least this share regulars of confirmed groups reads "This crowd has been here before.";
+ *  above zero but below it, "Mostly new faces, some regulars."; none, "Mostly new faces." A display rule, not analysis. */
+export const VERDICT_REGULARS_MIN_PCT = 50;

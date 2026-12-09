@@ -9,9 +9,13 @@ export type Confidence = "high" | "medium" | "low";
 export const CONFIDENCE_HELP = `Confidence: how many of the core's tokens stay together when the hub cutoff changes from ${HUB_CUTOFF_TOKENS} to ${HUB_CUTOFF_LOW} or ${HUB_CUTOFF_HIGH.toLocaleString("en-US")}.`;
 
 /** Short name used on the map, in the list and as panel titles. Ids can have gaps; they are shown as they are. */
+/** On screen a core is a "group" and a sub-core a "sub-group" (owner, 9 Dec): "Group 3", "Sub-group 12". */
 export function groupName(g: Pick<GroupRow, "id"> | undefined, kind: GroupKind, id?: number): string {
-  return `${kind === "core" ? "Core" : "Sub-core"} ${g?.id ?? id}`;
+  return `${kind === "core" ? "Group" : "Sub-group"} ${g?.id ?? id}`;
 }
+
+/** The page of a group (app/groups/[id]). */
+export const groupHref = (id: number) => `/groups/${id}/`;
 
 /**
  * Label segments dropped from older labels: "still trading" / "traded" (activity comes from share_active_7d_1usd),

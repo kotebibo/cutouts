@@ -1,7 +1,7 @@
 "use client";
 
 // Evidence links for the numbers on the token card: each number links to what backs it (a transaction on Solscan, the
-// pool on GeckoTerminal, the core on the map, or the card's own list of first-minute buyers, which links every buyer's
+// pool on GeckoTerminal, the group on the map, or the card's own list of first-minute buyers, which links every buyer's
 // transaction). A number the data cannot back says "not enough data" and why. The evidence is loaded once per card by
 // <EvidenceProvider> (./evidence.ts: the result's own fields, then web/public/data/token_static/).
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -114,10 +114,10 @@ export function EvPool({ pool, children, why }: { pool?: string | null; children
   return <External href={gtPool(p)} title="Pool on GeckoTerminal">{children}</External>;
 }
 
-/** A number backed by a core on the map. */
+/** A number backed by a group on the map. */
 export function EvCore({ core, children }: { core: number; children: ReactNode }) {
   return (
-    <a className={x.ev} href={mapCore(core)} title={`Core ${core} on the map`}>
+    <a className={x.ev} href={mapCore(core)} title={`Group ${core} on the map`}>
       {children}
     </a>
   );

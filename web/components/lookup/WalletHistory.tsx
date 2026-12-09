@@ -2,7 +2,7 @@
 
 // X1 on the token card: the token's first-minute buyers, each with how many other dataset tokens list it (saved
 // top-trader / top-holder lists, wallets.parquet k minus this token), its wallet pool if any (wallet_pools.parquet,
-// confirmed cores), its first buy (linked to the transaction on Solscan) and a link to the wallet on Solscan and on the
+// confirmed groups), its first buy (linked to the transaction on Solscan) and a link to the wallet on Solscan and on the
 // wallet page. Sorted by other tokens, most first. Rows come from <EvidenceProvider> (./evidence.ts).
 import { useMemo, useState } from "react";
 import { fact } from "@/lib/facts";
@@ -14,14 +14,14 @@ import x from "./extras.module.css";
 
 const FIRST_ROWS = 20;
 const SUB = `$${SUB_CENT_USD}`;
-const C_POOL = "#c2301c"; // recording red, the timeline's colour for regulars (LaunchTimeline.tsx)
+const C_POOL = "#F5A623"; // amber: regulars (owner's brand brief)
 
 const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 
 const FILTERS: { f: BuyerFilter; label: string; keep: (b: BuyerRow) => boolean }[] = [
   { f: "all", label: "All", keep: () => true },
   { f: "pool", label: "Regulars", keep: (b) => b.pools.length > 0 },
-  { f: "subcent", label: `Bought under ${SUB}`, keep: (b) => b.subCentBuys > 0 },
+  { f: "subcent", label: "Sub-cent buyers", keep: (b) => b.subCentBuys > 0 },
 ];
 
 function PoolCell({ b }: { b: BuyerRow }) {
@@ -36,7 +36,7 @@ function PoolCell({ b }: { b: BuyerRow }) {
       {b.pools.map((p, i) => (
         <span key={p.core}>
           {i > 0 && ", "}
-          <a href={mapCore(p.core)}>core {p.core}</a>
+          <a href={mapCore(p.core)}>group {p.core}</a>
         </span>
       ))}
       {seen > 0 && (
@@ -75,7 +75,7 @@ export default function WalletHistory() {
   const head = (
     <div className={x.lineHead}>
       <h3 id={`${ctx.listId}-h`}>First-minute buyers and their other tokens</h3>
-      <span className={x.source}>Saved top-trader and top-holder lists · regulars of confirmed cores</span>
+      <span className={x.source}>Saved top-trader and top-holder lists · regulars of confirmed groups</span>
     </div>
   );
   if (ctx.loading) {

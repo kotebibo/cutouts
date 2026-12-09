@@ -1,30 +1,36 @@
 "use client";
 
-// The landing's signature: a helicorder sheet. One ruled row per launch in which the regular seen on the most read launches
-// bought (data from analysis/n18_hero.py, /data/hero_helicorder.json), each row that launch's first 60 seconds read from the
-// chain. Every first-minute buy is a needle stroke (components/observatory/needle.ts: height = buy size on a log scale,
-// alternating up and down like a pen trace). Regulars' strokes are in recording red; the one wallet's buy in each row is a
-// ringed red mark on the baseline, joined row to row by a red thread, so its 67 launches read as one path down the sheet.
-// Rows draw in on load like a pen. The sheet is one control: pointer, touch or arrow keys pick a row, the readout names it
-// and offers the check for that launch's token.
+// "The regular seen most" (How it works, app/methods/page.tsx): one row per launch where the regular seen on the most
+// read launches was among the first-minute buyers (data from analysis/n18_hero.py, /data/hero_helicorder.json), each row
+// that launch's first 60 seconds read from the chain. Every first-minute buy is a dot at its second (spread across that
+// second; block times resolve one second), its size the buy in USD on the site's log scale (./needle.ts usdLogFrac). The
+// brand's dot grammar (components/ui/DotChart.tsx): regulars are solid amber dots, new faces hollow light-blue rings. The
+// one wallet's buy in each row is a larger amber dot, joined row to row by an amber thread, so its launches read as one
+// path down the chart. The chart is drawn at its own width in CSS pixels, so dots keep their size on a phone. It is one
+// control: pointer, touch or arrow keys pick a row; the readout names it and links to that token's page.
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { fact } from "@/lib/facts";
+import { fact, factValue } from "@/lib/facts";
 import { LAUNCH_WINDOW_S } from "@/lib/rules";
-import { CHECK_EVENT } from "@/components/lookup/LookupBox";
-import { needleFrac } from "./needle";
+import { groupHref } from "@/lib/groups";
+import { tokenHref } from "@/lib/copy";
+import { hash01, usdLogFrac } from "./needle";
 import s from "./Helicorder.module.css";
 
 type Buy = [second: number, usd: number, kind: 0 | 1 | 2];
 type Row = { token: string; core: number; t0: number; buys: Buy[] };
 type Sheet = { wallet: string; launches: number; buys: number; rows: Row[] };
 
-const W = 760; // drawing width in user units
-const LEFT = 46; // month gutter
-const RIGHT = 14;
-const TOP = 34; // axis band
-const PITCH = 8.2; // row spacing
-const AMP = 3.9; // full swing either side of a row's baseline
+const LEFT = 44; // month labels
+const RIGHT = 16; // room for the last tick label
+const TOP = 28; // tick labels
+const BOTTOM = 8;
+const PITCH = 10; // row spacing, px
+const R_MIN = 1.7; // a buy of $0.0001 or less
+const R_MAX = 4.4; // $1,000 or more: under half the row spacing, so rows never touch
+const R_MARK = 4.8; // the one wallet's buy
+const RING = 1.1; // new faces: ring width
+const DOMAIN_S = LAUNCH_WINDOW_S + 1; // second 60 gets its own slot, as in the dot chart
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "8 Sep 2026", the site's date form (UTC). */
@@ -33,18 +39,19 @@ function day(t0: number): string {
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 const monthOf = (t0: number) => new Date(t0 * 1000).getUTCMonth();
-const rowY = (i: number) => TOP + 8 + i * PITCH;
-
-/** Ask the landing's check for a token (LookupBox listens); elsewhere, open the check page. */
-function pick(token: string) {
-  if (document.getElementById("lookup-slot")) window.dispatchEvent(new CustomEvent(CHECK_EVENT, { detail: token }));
-  else window.location.assign(new URL(`/lookup/?token=${encodeURIComponent(token)}`, window.location.origin).href);
-}
+const rowY = (i: number) => TOP + PITCH / 2 + i * PITCH;
+const f1 = (v: number) => v.toFixed(1);
+/** A full circle as two arcs, so a row's dots of one kind draw as one path. */
+const disc = (cx: number, cy: number, r: number) =>
+  `M${f1(cx - r)} ${f1(cy)}a${f1(r)} ${f1(r)} 0 1 0 ${f1(2 * r)} 0a${f1(r)} ${f1(r)} 0 1 0 ${f1(-2 * r)} 0`;
+const open = (token: string) => window.location.assign(tokenHref(token));
 
 export default function Helicorder() {
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const [failed, setFailed] = useState(false);
   const [active, setActive] = useState<number | null>(null);
+  const [w, setW] = useState(720);
+  const plotRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
   const pointerKind = useRef<string>("mouse");
   const helpId = useId();
@@ -60,39 +67,48 @@ export default function Helicorder() {
     };
   }, []);
 
+  useEffect(() => {
+    const el = plotRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setW(Math.max(280, Math.floor(el.clientWidth))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const n = sheet?.rows.length ?? 0;
-  const span = W - LEFT - RIGHT;
-  const x = (sec: number) => LEFT + (Math.min(Math.max(sec, 0), LAUNCH_WINDOW_S) / LAUNCH_WINDOW_S) * span;
+  const span = w - LEFT - RIGHT;
+  const x = (sec: number) => LEFT + (Math.min(Math.max(sec, 0), DOMAIN_S) / DOMAIN_S) * span;
 
   const drawn = useMemo(() => {
     if (!sheet) return null;
+    const xs = (sec: number) => LEFT + (Math.min(Math.max(sec, 0), DOMAIN_S) / DOMAIN_S) * (w - LEFT - RIGHT);
     return sheet.rows.map((row, i) => {
       const y = rowY(i);
-      let ink = "";
-      let red = "";
+      let rings = "";
+      let dots = "";
       let mark: { x: number; y: number } | null = null;
       row.buys.forEach(([sec, usd, kind], j) => {
-        const a = needleFrac(usd) * AMP * (j % 2 === 0 ? -1 : 1);
-        const seg = `M${x(sec).toFixed(1)} ${y.toFixed(1)}l0 ${a.toFixed(2)}`;
-        if (kind === 0) ink += seg;
-        else red += seg;
-        if (kind === 2 && !mark) mark = { x: x(sec), y };
+        const cx = xs(Math.min(LAUNCH_WINDOW_S, Math.max(0, sec)) + 0.1 + hash01(j, i) * 0.8);
+        const r = R_MIN + usdLogFrac(usd) * (R_MAX - R_MIN);
+        if (kind === 0) rings += disc(cx, y, Math.max(1.2, r - RING / 2));
+        else if (kind === 2 && !mark) mark = { x: cx, y };
+        else dots += disc(cx, y, r);
       });
-      return { i, y, row, ink, red, mark: mark as { x: number; y: number } | null };
+      return { i, y, row, rings, dots, mark: mark as { x: number; y: number } | null };
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sheet]);
+  }, [sheet, w]);
 
   // the one wallet's thread: its first buy in each row, row to row
   const thread = useMemo(() => {
     if (!drawn) return "";
-    const pts = drawn.filter((d) => d.mark).map((d) => `${d.mark!.x.toFixed(1)},${d.mark!.y.toFixed(1)}`);
+    const pts = drawn.filter((d) => d.mark).map((d) => `${f1(d.mark!.x)},${f1(d.mark!.y)}`);
     return pts.length ? `M${pts.join("L")}` : "";
   }, [drawn]);
 
-  const height = (sheet ? rowY(n - 1) : rowY(66)) + 14;
+  const rows = sheet ? n : factValue("regular_top_launches");
+  const height = TOP + rows * PITCH + BOTTOM;
 
-  // margin: each month's name beside its first row, like the hour marks on a drum sheet
+  // left margin: each month's name beside its first row, with a rule down its rows
   const months = useMemo(() => {
     if (!sheet) return [];
     const out: { y: number; label: string }[] = [];
@@ -103,8 +119,9 @@ export default function Helicorder() {
   }, [sheet]);
   const first = sheet?.rows[0];
   const last = sheet?.rows[n - 1];
+  const ticks = w < 480 ? [0, 30, 60] : [0, 10, 20, 30, 40, 50, 60];
 
-  /** The row under a pointer: its height on the sheet mapped to the nearest row (rows are a few pixels tall). */
+  /** The row under a pointer: its height on the chart mapped to the nearest row. */
   const rowAt = (clientY: number): number | null => {
     const el = svgRef.current;
     if (!el || !n) return null;
@@ -117,10 +134,10 @@ export default function Helicorder() {
   };
   const onPointerDown = (e: PointerEvent<SVGSVGElement>) => {
     pointerKind.current = e.pointerType;
-    if (e.pointerType !== "mouse") setActive(rowAt(e.clientY)); // touch and pen: the first tap selects, the readout checks
+    if (e.pointerType !== "mouse") setActive(rowAt(e.clientY)); // touch and pen: the first tap selects, the readout opens
   };
   const onClick = () => {
-    if (pointerKind.current === "mouse" && active !== null && sheet) pick(sheet.rows[active].token);
+    if (pointerKind.current === "mouse" && active !== null && sheet) open(sheet.rows[active].token);
   };
   const onKeyDown = (e: KeyboardEvent<SVGSVGElement>) => {
     if (!n) return;
@@ -132,120 +149,127 @@ export default function Helicorder() {
       setActive(to);
     } else if ((e.key === "Enter" || e.key === " ") && active !== null && sheet) {
       e.preventDefault();
-      pick(sheet.rows[active].token);
+      open(sheet.rows[active].token);
     }
   };
 
-  const label = `Sheet of first minutes: the first ${LAUNCH_WINDOW_S} seconds of ${fact("regular_top_launches")} launches in which one regular bought, read from the Solana chain; ${fact("hero_buys")} first-minute buys, ${fact("hero_regular_share")} of them by regulars (red).`;
+  const label = `Chart of first minutes: one row for each of the ${fact("regular_top_launches")} launches where one regular was among the first-minute buyers, the first ${LAUNCH_WINDOW_S} seconds of each read from the Solana chain; ${fact("hero_buys")} first-minute buys, ${fact("hero_regular_share")} of them by regulars (solid amber dots).`;
   const ar = active !== null && sheet ? sheet.rows[active] : null;
 
   return (
     <figure className={s.figure}>
-      <div className={s.paper}>
-        {failed && <p className={s.note}>The sheet could not be loaded.</p>}
-        <svg
-          ref={svgRef}
-          className={s.svg}
-          viewBox={`0 0 ${W} ${height}`}
-          role="group"
-          aria-roledescription="launch sheet"
-          aria-label={label}
-          aria-describedby={helpId}
-          tabIndex={0}
-          onPointerMove={onPointerMove}
-          onPointerDown={onPointerDown}
-          onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}
-          onClick={onClick}
-          onKeyDown={onKeyDown}
-          onFocus={() => active === null && n && setActive(0)}
-        >
-          {/* chart-paper ruling every 5 seconds; red time marks every 10 at the top and foot of the sheet */}
-          <g aria-hidden="true">
-            {Array.from({ length: 13 }, (_, k) => k * 5).map((sec) => (
-              <line key={sec} x1={x(sec)} x2={x(sec)} y1={TOP - 4} y2={height - 6} className={sec % 10 === 0 ? s.ruleMajor : s.ruleMinor} />
-            ))}
-            {Array.from({ length: 7 }, (_, k) => k * 10).map((sec) => (
-              <g key={sec}>
-                <line x1={x(sec)} x2={x(sec)} y1={TOP - 4} y2={TOP + 2} className={s.tick} />
-                <line x1={x(sec)} x2={x(sec)} y1={height - 12} y2={height - 6} className={s.tick} />
-              </g>
-            ))}
-          </g>
-          <g className={s.axis} aria-hidden="true">
-            {[0, 10, 20, 30, 40, 50, 60].map((sec) => (
-              <text key={sec} x={x(sec)} y={TOP - 12} textAnchor={sec === 0 ? "start" : sec === 60 ? "end" : "middle"}>
-                {sec === 0 ? "0 s" : sec === 60 ? `${LAUNCH_WINDOW_S} s` : `${sec}`}
-              </text>
-            ))}
-          </g>
-          <g className={s.months} aria-hidden="true">
-            {months.map((m) => (
-              <g key={m.label}>
-                <line x1={6} x2={6} y1={m.y - 3} y2={m.end + 3} className={s.monthRule} />
-                <text x={12} y={m.y + 3}>
-                  {m.label}
+      <div className={s.panel} aria-busy={!sheet && !failed}>
+        {failed && <p className={s.note}>The chart could not be loaded.</p>}
+        <div ref={plotRef} className={s.plot}>
+          <svg
+            ref={svgRef}
+            className={s.svg}
+            viewBox={`0 0 ${w} ${height}`}
+            role="group"
+            aria-roledescription="launch chart"
+            aria-label={label}
+            aria-describedby={helpId}
+            tabIndex={0}
+            onPointerMove={onPointerMove}
+            onPointerDown={onPointerDown}
+            onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}
+            onClick={onClick}
+            onKeyDown={onKeyDown}
+            onFocus={() => active === null && n && setActive(0)}
+          >
+            <g aria-hidden="true">
+              {[0, 10, 20, 30, 40, 50, 60].map((sec) => (
+                <line key={sec} x1={x(sec)} x2={x(sec)} y1={TOP - 6} y2={height - BOTTOM} className={sec === 0 ? s.zero : s.guide} />
+              ))}
+            </g>
+            <g className={s.axis} aria-hidden="true">
+              {ticks.map((sec) => (
+                <text key={sec} x={x(sec)} y={TOP - 12} textAnchor={sec === 0 ? "start" : "middle"}>
+                  {sec === 0 ? "0 s" : sec === LAUNCH_WINDOW_S ? `${LAUNCH_WINDOW_S} s` : `${sec}`}
                 </text>
-              </g>
-            ))}
-          </g>
-          {ar && active !== null && <rect x={LEFT - 4} y={rowY(active) - PITCH / 2} width={W - LEFT + 4 - RIGHT + 4} height={PITCH} className={s.rowOn} />}
-          <g aria-hidden="true">
-            {drawn?.map((d) => (
-              <g key={d.row.token} className={s.row} style={{ ["--i" as string]: d.i }}>
-                <line x1={LEFT} x2={W - RIGHT} y1={d.y} y2={d.y} className={s.base} />
-                {d.ink && <path d={d.ink} className={s.ink} />}
-                {d.red && <path d={d.red} className={s.red} />}
-              </g>
-            ))}
-            {thread && <path d={thread} pathLength={1} className={s.thread} />}
-            {drawn?.map((d) =>
-              d.mark ? <circle key={d.row.token} cx={d.mark.x} cy={d.mark.y} r={2.4} className={s.mark} style={{ ["--i" as string]: d.i }} /> : null,
+              ))}
+            </g>
+            <g className={s.months} aria-hidden="true">
+              {months.map((m) => (
+                <g key={`${m.label}-${m.y}`}>
+                  <line x1={LEFT - 10} x2={LEFT - 10} y1={m.y - 3} y2={m.end + 3} className={s.monthRule} />
+                  <text x={0} y={m.y + 4}>
+                    {m.label}
+                  </text>
+                </g>
+              ))}
+            </g>
+            {ar && active !== null && (
+              <rect x={LEFT - 4} y={rowY(active) - PITCH / 2} width={w - LEFT - RIGHT + 8} height={PITCH} rx={2} className={s.rowOn} />
             )}
-          </g>
-          <line x1={LEFT} x2={LEFT} y1={TOP - 6} y2={height - 6} className={s.zero} aria-hidden="true" />
-        </svg>
+            <g aria-hidden="true">
+              {drawn?.map((d) => (
+                <g key={`${d.i}-${d.row.token}`} className={s.row} style={{ ["--i" as string]: d.i }}>
+                  {d.rings && <path d={d.rings} className={s.ring} />}
+                  {d.dots && <path d={d.dots} className={s.dot} />}
+                </g>
+              ))}
+              {thread && <path d={thread} pathLength={1} className={`${s.thread} ${s.threadCut}`} />}
+              {thread && <path d={thread} pathLength={1} className={s.thread} />}
+              {drawn?.map((d) =>
+                d.mark ? (
+                  <circle key={`${d.i}-${d.row.token}`} cx={d.mark.x} cy={d.mark.y} r={R_MARK} className={s.mark} style={{ ["--i" as string]: d.i }} />
+                ) : null,
+              )}
+            </g>
+          </svg>
+        </div>
       </div>
       <figcaption className={s.caption}>
-        <span className={s.key}>
-          <span>
-            <i className={s.keyMark} aria-hidden="true" />
+        <ul className={s.key} aria-label="Key">
+          <li>
+            <svg width="28" height="12" viewBox="0 0 28 12" aria-hidden="true">
+              <line x1="5" x2="23" y1="6" y2="6" stroke="var(--amber)" strokeWidth="1.5" />
+              <circle cx="5" cy="6" r="4.5" fill="var(--amber)" />
+              <circle cx="23" cy="6" r="4.5" fill="var(--amber)" />
+            </svg>
             the one wallet, row to row
-          </span>
-          <span>
-            <i className={s.keyRed} aria-hidden="true" />
+          </li>
+          <li>
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <circle cx="6" cy="6" r="4.5" fill="var(--amber)" />
+            </svg>
             other regulars
-          </span>
-          <span>
-            <i className={s.keyInk} aria-hidden="true" />
-            other first-minute buyers
-          </span>
-        </span>
-        <span>
-          The {fact("regular_top_launches")} launches in which one regular bought
+          </li>
+          <li>
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <circle cx="6" cy="6" r="4" fill="none" stroke="var(--blue)" strokeWidth="1.5" />
+            </svg>
+            new faces
+          </li>
+        </ul>
+        <p className={s.text}>
+          The {fact("regular_top_launches")} launches where one regular was among the first-minute buyers
           {first && last ? (
             <>
               , <span className={s.nowrap}>{day(first.t0)}</span> to <span className={s.nowrap}>{day(last.t0)}</span>
             </>
           ) : null}
-          , one row each, the first {LAUNCH_WINDOW_S} seconds read from the Solana chain. {fact("hero_buys")} first-minute buys;{" "}
-          {fact("hero_regular_share")} were made by regulars.{" "}
+          , one row each: the first {LAUNCH_WINDOW_S} seconds of each, read from the Solana chain. A dot&apos;s size is the buy in
+          USD, on a log scale. {fact("hero_buys")} first-minute buys; {fact("hero_regular_share")} were made by regulars.{" "}
           {sheet && <a href={`/wallet/?address=${encodeURIComponent(sheet.wallet)}`}>This wallet&apos;s record</a>}
-        </span>
-        <span className={s.readout} aria-live="polite">
+        </p>
+        <p className={s.readout} aria-live="polite">
           <span id={helpId} className={ar ? s.srOnly : undefined}>
-            Point at a row, tap it, or focus the sheet and use the arrow keys to read a launch; Enter checks its token.
+            Point at a row, tap it, or focus the chart and use the arrow keys to read a launch; Enter opens its token.
           </span>
           {ar && (
             <>
               <span>
-                {day(ar.t0)} · core {ar.core} · {ar.buys.length} first-minute buys, {ar.buys.filter((b) => b[2] > 0).length} by regulars
+                {day(ar.t0)} · <a href={groupHref(ar.core)}>group {ar.core}</a> · {ar.buys.length} first-minute buys,{" "}
+                {ar.buys.filter((b) => b[2] > 0).length} by regulars
               </span>
-              <button type="button" className={s.checkBtn} onClick={() => pick(ar.token)}>
+              <a className={`btn btn-quiet ${s.open}`} href={tokenHref(ar.token)}>
                 Check this token
-              </button>
+              </a>
             </>
           )}
-        </span>
+        </p>
       </figcaption>
     </figure>
   );

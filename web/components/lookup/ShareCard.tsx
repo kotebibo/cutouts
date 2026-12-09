@@ -1,10 +1,10 @@
 "use client";
 
 // X4 on the token card: "Copy link" (a link to this check, /lookup/?token=<address>) for every result, and a share image
-// (1200 x 675, ./shareImage.ts) for a first minute that was read: the masked name, the three headline numbers and the
-// timeline strip, or, when no wallet other than the creator bought in the first minute, the card's liquidity line
-// (reported against sellable). "Copy image" writes a PNG to the clipboard (Clipboard API); where the browser cannot, the
-// PNG is downloaded instead.
+// (1200 x 675, ./shareImage.ts) for a first minute that was read: the masked name and short address, regulars among the
+// first-minute buyers as "N of M" and as a paper chain, or, when there were no first-minute buyers besides the creator, an
+// all-outline chain and the main pool's reported and sellable liquidity. "Copy image" writes a PNG to the clipboard
+// (Clipboard API); where the browser cannot, the PNG is downloaded instead.
 import { useEffect, useId, useRef, useState } from "react";
 import { decodeEntities } from "@/lib/format";
 import { checkPage, readTokenName } from "./evidence";

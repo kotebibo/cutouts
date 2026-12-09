@@ -1,16 +1,42 @@
 import type { Dataset, GroupRow } from "./data";
 import { groupName, type GroupKind } from "./groups";
-import { ACTIVITY_COLOR, ACTIVITY_LABEL, ACTIVITY_LABEL_1USD, ACTIVITY_ORDER, activityBucket, activityColumn } from "./activity";
+import {
+  ACTIVITY_COLOR,
+  ACTIVITY_LABEL,
+  ACTIVITY_LABEL_1USD,
+  ACTIVITY_ORDER,
+  activityBucket,
+  activityColumn,
+} from "./activity";
 import { familyColumn, familyList } from "./launch";
 
-// Atlas on paper (redesign 9 Dec 2026, DESIGN.md). Slots checked on the atlas sheet #f3f5f1: every slot 3:1 or more,
-// pairwise CIE76 dE 26 or more in normal vision, 11 or more under deuteranopia (Machado 2009); one pair (slots 3 and 8)
-// is close under protanopia, so the map labels and the legend name every coloured core. Slot 1 is channel blue, the
-// site's colour for core 1. Recording red is kept out of the slots: it marks the confirmed cores.
-export const SURFACE = "#f3f5f1";
-export const SLOTS = ["#24518f", "#c87a14", "#1e6b4c", "#c0608f", "#6f6200", "#3a95a8", "#3b2f86", "#8f5a46"];
-export const NONE = "#b9c1ba";
-export const IN_CORE_NO_SUB = "#8e978f";
+// Map colours on the dark ground (Cutouts brand, 9 Dec 2026). Amber (#F5A623) means "regular" and is kept out of every
+// colour mode: it marks only the confirmed groups (MapView: an amber ring under each point, amber label chips).
+//
+// How the 8 slots were chosen and checked (dataviz skill's validator, scripts/validate_palette.js: OKLab distances x100,
+// CVD simulated with Machado, Oliveira & Fernandes 2009 at severity 1.0, WCAG 2 contrast):
+//   1. Candidates: an OKLCH grid (L 0.52 to 0.67, chroma 0.10 to 0.24, hue every 6 deg) inside sRGB, at least 3.4:1 on
+//      the ground #0E1116, and at least 40 deg of hue away from amber (OKLCH hue 73).
+//   2. Search: 150 random restarts of a slot-by-slot swap search maximising the worst pair over ALL pairs (a map is a
+//      scatter: any two groups can sit side by side), amber counted as a ninth member so no slot is close to the ring.
+//      Group 1 (half of the linked tokens) was held to a calm blue (hue about 258, L 0.60 or less).
+//   3. Order: the 7 other colours were assigned to ranks 2-8 (all 5,040 orders tried) so the groups that lie closest on
+//      the map (by centre and box: 7 and 9, 3 and 7, 3 and 9, 6 and 8, 3 and 5) get the most distinct pairs, the
+//      confirmed groups among them (3, 5, 9) stay far from amber, and red stays off them.
+//   4. Four hexes were nudged by 1 or 2 RGB units after rounding pushed them just out of the band or under the chroma floor.
+// Result, `validate_palette.js <slots> --mode dark --surface "#0e1116"`, adjacent and `--pairs all`: ALL CHECKS PASS.
+//   - every slot in the dark band (OKLCH L 0.48 to 0.67) with chroma 0.10 or more;
+//   - contrast on #0E1116: 3.79, 3.48, 5.78, 3.66, 5.77, 5.95, 3.50, 6.48 (slot order), so 3.48:1 at worst;
+//   - all pairs, normal vision: worst dE 15.9 (slots 1 and 8), floor 15;
+//   - all pairs, protanopia / deuteranopia: worst dE 8.5 (slots 1 and 5), target 8;
+//   - against amber: worst dE 17.8 normal / 9.8 CVD (slot 3, olive), every other slot 20+ normal / 19+ CVD.
+// Map labels ("Group N") and the legend name every coloured group, so identity never rests on colour alone.
+export const SURFACE = "#0e1116";
+export const SLOTS = ["#406bce", "#b3329d", "#8c9510", "#137c5d", "#a970fc", "#c87993", "#cc2631", "#17a4ca"];
+/** No group: a neutral grey a step down (3.22:1 on the ground), so the coloured groups lead. */
+export const NONE = "#5d6573";
+/** In a group but in no sub-group / no family: a lighter neutral (6.49:1), apart from "no group". */
+export const IN_CORE_NO_SUB = "#8f98a6";
 
 export type RGBA = [number, number, number, number];
 export type ColorMode = "core" | "family" | "sub" | "hub" | "activity";
@@ -20,19 +46,37 @@ export function hex(h: string, a = 255): RGBA {
   return [(v >> 16) & 255, (v >> 8) & 255, v & 255, a];
 }
 
-function hsl(h: number, s: number, l: number, a = 255): RGBA {
-  const k = (n: number) => (n + h / 30) % 12;
-  const f = (n: number) => l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
-  return [Math.round(f(0) * 255), Math.round(f(8) * 255), Math.round(f(4) * 255), a];
+/** OKLCH to sRGB (clamped), for the muted tones. */
+function oklch(L: number, C: number, hDeg: number, a = 255): RGBA {
+  const h = (hDeg * Math.PI) / 180;
+  const A = C * Math.cos(h);
+  const B = C * Math.sin(h);
+  const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3;
+  const m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3;
+  const s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+  const lin = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ];
+  const enc = (c: number) => {
+    const v = Math.max(0, Math.min(1, c));
+    return Math.round((v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055) * 255);
+  };
+  return [enc(lin[0]), enc(lin[1]), enc(lin[2]), a];
 }
 
 export const css = (c: RGBA) => `rgb(${c[0]},${c[1]},${c[2]})`;
 
-/** Largest groups get the categorical slots; the rest get muted tones (golden-angle hues, low saturation). */
+/**
+ * Largest groups get the categorical slots; the rest get muted tones: OKLCH L 0.58 (4.27 to 4.56:1 on the ground),
+ * chroma 0.055, golden-angle hues with the orange-to-yellow arc around amber (hue 35 to 110) skipped.
+ */
 export function groupColor(rank: number): RGBA {
   if (rank < 0) return hex(NONE);
   if (rank < SLOTS.length) return hex(SLOTS[rank]);
-  return hsl((rank * 137.508) % 360, 0.3, 0.46, 235);
+  const h = 110 + ((rank * 137.508) % 285); // 110..395, i.e. every hue but 35..110
+  return oklch(0.58, 0.055, h % 360, 235);
 }
 
 export function rankMap(groups: GroupRow[]): Map<number, number> {
@@ -57,11 +101,11 @@ const counted = (ds: Dataset, keep: Uint8Array | null, i: number) => ds.linked[i
 function groupColoring(ds: Dataset, kind: GroupKind, keep: Uint8Array | null): Coloring {
   const ids = (kind === "core" ? ds.core : ds.sub)!;
   const groups = kind === "core" ? ds.cores : ds.subcores;
-  const noun = kind === "core" ? "core" : "sub-core";
+  const noun = kind === "core" ? "group" : "sub-group";
   const ranks = rankMap(groups);
   const byId = new Map(groups.map((g) => [g.id, g]));
   const core = ds.core;
-  // sub-core mode: a token with no sub-core can still be in a core (common in core 1); keep that apart from "no core"
+  // sub-group mode: a token with no sub-group can still be in a group (common in group 1); keep that apart from "no group"
   const inCoreNoSub = hex(IN_CORE_NO_SUB, 200);
   const cache = new Map<number, RGBA>();
   const colorOf = (i: number) => {
@@ -87,21 +131,21 @@ function groupColoring(ds: Dataset, kind: GroupKind, keep: Uint8Array | null): C
   const rest = present.filter(([, r]) => r >= SLOTS.length);
   if (rest.length) {
     const restCount = rest.reduce((s, [id]) => s + (counts.get(id) ?? 0), 0);
-    legend.push({ color: groupColor(SLOTS.length + 3), label: `other ${noun}s (${rest.length}), muted tones`, count: restCount });
+    legend.push({ color: groupColor(SLOTS.length + 3), label: `${rest.length} other ${noun}s`, count: restCount });
   }
   if (kind === "sub" && core) {
-    legend.push({ color: inCoreNoSub, label: "in a core, no stable sub-core", count: noneInCore });
-    legend.push({ color: hex(NONE), label: "no core", count: (counts.get(0) ?? 0) - noneInCore });
+    legend.push({ color: inCoreNoSub, label: "In a group, no sub-group", count: noneInCore });
+    legend.push({ color: hex(NONE), label: "No group", count: (counts.get(0) ?? 0) - noneInCore });
   } else {
-    legend.push({ color: hex(NONE), label: `no ${noun}`, count: counts.get(0) ?? 0 });
+    legend.push({ color: hex(NONE), label: `No ${noun}`, count: counts.get(0) ?? 0 });
   }
   return { colors: fill(ds.n, colorOf), legend, colorOf };
 }
 
 /**
  * Colour by family: family k takes categorical slot k (family 1 holds the most tokens), in the fixed slot order, so a
- * family keeps its colour whatever the filter. Families past the slots share one muted tone. A token in a core with no
- * family is neutral grey; a token in no core the darker "none" grey.
+ * family keeps its colour whatever the filter. Families past the slots share one muted tone. A token in a group with no
+ * family is the light neutral; a token in no group the darker "none" grey.
  */
 function familyColoring(ds: Dataset, keep: Uint8Array | null): Coloring {
   const fam = familyColumn(ds)!;
@@ -124,13 +168,13 @@ function familyColoring(ds: Dataset, keep: Uint8Array | null): Coloring {
   const fams = familyList(ds);
   const legend: LegendItem[] = fams
     .filter((f) => f.id <= SLOTS.length)
-    .map((f) => ({ color: slot(f.id), label: `Family ${f.id} · ${f.cores} cores`, count: counts.get(f.id) ?? 0, id: f.id }));
+    .map((f) => ({ color: slot(f.id), label: `Family ${f.id} · ${f.cores} groups`, count: counts.get(f.id) ?? 0, id: f.id }));
   const rest = fams.filter((f) => f.id > SLOTS.length);
   if (rest.length) {
-    legend.push({ color: other, label: `other families (${rest.length}), muted tone`, count: rest.reduce((s, f) => s + (counts.get(f.id) ?? 0), 0) });
+    legend.push({ color: other, label: `${rest.length} other families`, count: rest.reduce((s, f) => s + (counts.get(f.id) ?? 0), 0) });
   }
-  legend.push({ color: noFamily, label: "in a core, no family", count: noFam });
-  legend.push({ color: none, label: "no core", count: noCore });
+  legend.push({ color: noFamily, label: "In a group, no family", count: noFam });
+  legend.push({ color: none, label: "No group", count: noCore });
   return { colors: fill(ds.n, colorOf), legend, colorOf };
 }
 
@@ -140,14 +184,15 @@ export function computeColoring(ds: Dataset, mode: ColorMode, keep: Uint8Array |
   if (mode === "sub" && ds.sub) return groupColoring(ds, "sub", keep);
   if (mode === "hub" && ds.hub) {
     const hub = ds.hub;
-    const byId = (id: number) => (id > 0 && id <= SLOTS.length ? hex(SLOTS[id - 1]) : id > 0 ? hex("#7d867f") : hex(NONE));
+    const otherHub = groupColor(SLOTS.length + 3);
+    const byId = (id: number) => (id > 0 && id <= SLOTS.length ? hex(SLOTS[id - 1]) : id > 0 ? otherHub : hex(NONE));
     const cache = Array.from({ length: SLOTS.length + 2 }, (_, k) => byId(k));
     const colorOf = (i: number) => (hub[i] <= SLOTS.length ? cache[Math.max(0, hub[i])] : cache[SLOTS.length + 1]);
     const counts = new Map<number, number>();
     for (let i = 0; i < ds.n; i++) if (counted(ds, keep, i)) counts.set(hub[i], (counts.get(hub[i]) ?? 0) + 1);
     const ids = [...counts.keys()].filter((k) => k > 0).sort((a, b) => a - b);
-    const legend: LegendItem[] = ids.map((id) => ({ color: byId(id), label: `hub group ${id}`, count: counts.get(id)! }));
-    legend.push({ color: hex(NONE), label: "no hub", count: counts.get(0) ?? 0 });
+    const legend: LegendItem[] = ids.map((id) => ({ color: byId(id), label: `Hub group ${id}`, count: counts.get(id)! }));
+    legend.push({ color: hex(NONE), label: "No hub group", count: counts.get(0) ?? 0 });
     return { colors: fill(ds.n, colorOf), legend, colorOf };
   }
   return activityColoring(ds, keep);
@@ -157,7 +202,8 @@ export function computeColoring(ds: Dataset, mode: ColorMode, keep: Uint8Array |
 function activityColoring(ds: Dataset, keep: Uint8Array | null): Coloring {
   const col = activityColumn((c) => ds.has(c)) ?? "activity_status";
   const words = col === "activity_status_1usd" ? ACTIVITY_LABEL_1USD : ACTIVITY_LABEL;
-  const spare = ["#3b2f86", "#c0608f", "#24518f", "#8f5a46", "#1e6b4c"];
+  // spare colours for unexpected status strings: categorical slots the activity buckets do not use
+  const spare = ["#a970fc", "#8c9510", "#137c5d", "#b3329d", "#c87993"];
   const byText = new Map<string, { color: RGBA; bucket: number; label: string; count: number }>();
   let spareUsed = 0;
   const entryFor = (raw: string | null) => {
@@ -165,8 +211,8 @@ function activityColoring(ds: Dataset, keep: Uint8Array | null): Coloring {
     let e = byText.get(key);
     if (!e) {
       const b = activityBucket(raw);
-      const color = b === "other" ? hex(spare[spareUsed++ % spare.length]) : hex(ACTIVITY_COLOR[b], b === "older" ? 220 : 255);
-      e = { color, bucket: ACTIVITY_ORDER.indexOf(b), label: raw === null || b === "nodata" ? "no data" : b === "other" ? raw : words[b], count: 0 };
+      const color = b === "other" ? hex(spare[spareUsed++ % spare.length]) : hex(ACTIVITY_COLOR[b]);
+      e = { color, bucket: ACTIVITY_ORDER.indexOf(b), label: raw === null || b === "nodata" ? words.nodata : b === "other" ? raw : words[b], count: 0 };
       byText.set(key, e);
     }
     return e;

@@ -24,7 +24,7 @@ export default function FamilySection({ ds, g, onSelectCore, family, onSelectFam
       <div className="family-block">
         <div className="sub-title">Family</div>
         <p className="dim small">
-          In no family: no name pair or first-minute buyer pair ties this core to another.{" "}
+          In no family: no name pair or first-minute buyer pair ties this group to another.{" "}
           <a href="/methods/#families">How families are made</a>
         </p>
       </div>
@@ -39,7 +39,7 @@ export default function FamilySection({ ds, g, onSelectCore, family, onSelectFam
         {f.id <= SLOTS.length && <span className="swatch" style={{ background: css(hex(SLOTS[f.id - 1])) }} aria-hidden="true" />}
         <b>Family {f.id}</b>
         <span className="dim">
-          {int(f.cores)} cores · {int(f.tokens)} tokens
+          {int(f.cores)} groups · {int(f.tokens)} tokens
         </span>
       </div>
       <div className="row-actions">
@@ -49,7 +49,7 @@ export default function FamilySection({ ds, g, onSelectCore, family, onSelectFam
       </div>
       {others.length > 0 && (
         <p className="fam-members">
-          <span className="dim">Other cores in it: </span>
+          <span className="dim">Other groups in it: </span>
           {others.map((id, k) => (
             <span key={id}>
               {k > 0 ? ", " : ""}
@@ -61,7 +61,7 @@ export default function FamilySection({ ds, g, onSelectCore, family, onSelectFam
         </p>
       )}
       <p className="dim small">
-        Cores tied by shared token names beyond chance or by shared first-minute buyers.{" "}
+        Groups tied by shared token names beyond chance or by shared first-minute buyers.{" "}
         <a href="/methods/#families">How families are made</a>
       </p>
     </div>

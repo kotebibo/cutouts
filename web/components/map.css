@@ -1,0 +1,661 @@
+/* The map page (components/Explorer.tsx imports this): a slim key panel, the map filling the rest of the window, and
+   a slim card over the map for the selection. Cut paper on the dark ground: flat fills, hard edges, no shadows, no
+   glows, no gradients. Colours and type come from the tokens in app/globals.css; amber appears only for the confirmed
+   groups ("Pattern confirmed"), because amber always means "regular". */
+
+/* ---------- frame: the masthead, then the map filling the window */
+.page-atlas {
+  min-height: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.atlas-page {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.app {
+  position: relative;
+  display: grid;
+  grid-template-columns: 312px minmax(0, 1fr);
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  font: 400 14px/1.45 var(--font-sans);
+  color: var(--text);
+}
+.atlas .app {
+  height: 100%;
+}
+
+/* ---------- the key panel: a 300px sheet laid on the ground beside the map */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  min-height: 0;
+  margin: var(--s-3) 0 var(--s-3) var(--s-3);
+  padding: var(--s-5) var(--s-4) var(--s-4);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: hidden;
+  overflow-y: auto; /* short windows: the panel scrolls */
+}
+.side-head {
+  display: grid;
+  gap: var(--s-2);
+}
+.atlas-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.atlas-sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+.side-loading {
+  margin: 0;
+  color: var(--text-3);
+}
+.section-title {
+  display: block;
+  margin: 0;
+  font: 600 12px/1.3 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.help {
+  margin: var(--s-2) 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+/* ---------- search */
+.search {
+  position: relative;
+  display: grid;
+  gap: var(--s-2);
+}
+.search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  background: var(--bg);
+  border: 1px solid var(--control);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  font: 400 15px var(--font-sans);
+}
+.search input::placeholder {
+  color: var(--text-3);
+}
+.search input:focus {
+  border-color: var(--text-2);
+}
+.results {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  max-height: 50vh;
+  overflow: auto;
+  list-style: none;
+  margin: 0;
+  padding: var(--s-1);
+  background: var(--panel);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-control);
+}
+.results[hidden] {
+  display: none;
+}
+.results li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px var(--s-2);
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.results li.active {
+  background: var(--raised);
+}
+.r-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--text);
+}
+.r-addr {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+}
+.r-meta {
+  grid-column: 1 / -1;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+.r-name .r-meta {
+  font-weight: 400;
+}
+.results li.r-note {
+  display: block;
+  cursor: default;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.r-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--blue);
+  font: 500 13px var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 2.5px;
+  cursor: pointer;
+}
+
+/* ---------- legend */
+.legend-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-2);
+  padding: 0 var(--s-2);
+  margin-bottom: var(--s-1);
+}
+.legend-unit {
+  font: 600 12px/1.3 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.legend-row,
+.legend-confirmed {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 var(--s-2);
+  border-radius: 8px;
+  font: 500 14px/1.3 var(--font-sans);
+  color: var(--text);
+  text-align: left;
+}
+.legend-btn {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.legend-btn:hover {
+  background: var(--raised);
+}
+.legend-btn.on {
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--text-3);
+}
+.legend-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.legend-num {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-2);
+}
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+/* the confirmed groups' ring on the map (MapView "confirmed-outline"): an amber disc under each point */
+.swatch-ring {
+  width: 14px;
+  height: 14px;
+  background: var(--text-3);
+  border: 3px solid var(--amber);
+}
+.legend-confirmed {
+  margin-top: var(--s-1);
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding-top: var(--s-1);
+}
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--s-1);
+  padding: 0 var(--s-2);
+  background: none;
+  border: 0;
+  color: var(--blue);
+  font: 500 14px var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 2.5px;
+  cursor: pointer;
+}
+.text-btn:hover {
+  color: var(--text);
+}
+
+/* ---------- More: the other colourings, the age and the unlinked strip */
+.more {
+  border-top: 1px solid var(--border);
+}
+.more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 var(--s-2);
+  cursor: pointer;
+  list-style: none;
+  font: 600 15px var(--font-sans);
+  color: var(--text);
+}
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+.more > summary:hover {
+  color: var(--text-2);
+}
+.more-chev {
+  flex: none;
+  color: var(--text-3);
+  transition: transform 160ms var(--ease);
+}
+.more[open] .more-chev {
+  transform: rotate(180deg);
+}
+.more-body {
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-1) 0 var(--s-4);
+}
+.more-set {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.more-set > legend {
+  padding: 0;
+  margin-bottom: var(--s-2);
+}
+.seg {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  background: var(--bg);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-control);
+}
+.sidebar .seg button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 6px;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  color: var(--text-2);
+  font: 500 14px/1.2 var(--font-sans);
+  white-space: normal;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.sidebar .seg button:hover {
+  color: var(--text);
+}
+.sidebar .seg button.on {
+  background: var(--text);
+  color: var(--bg);
+}
+.sidebar .seg-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.toggle input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--text);
+}
+
+/* ---------- the panel's foot: the disclaimer and the dataset note, quiet */
+.side-foot {
+  margin-top: auto;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+.side-foot p {
+  margin: 0 0 6px;
+}
+.side-foot p:last-child {
+  margin: 0;
+}
+
+/* ---------- the map */
+.map-wrap {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+.loading,
+.error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--s-4);
+  text-align: center;
+  color: var(--text-2);
+}
+.tooltip {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-control);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.tt-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text);
+}
+.tt-addr {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+  margin-bottom: 4px;
+}
+.tt-line {
+  color: var(--text-2);
+}
+.tt-conf {
+  color: var(--amber);
+}
+.map-controls {
+  position: absolute;
+  z-index: 2;
+  top: var(--s-3);
+  left: var(--s-3);
+  display: flex;
+  gap: var(--s-1);
+}
+.map-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  background: var(--panel);
+  border: 1px solid var(--control);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  font: 600 14px var(--font-sans);
+  cursor: pointer;
+}
+.map-btn:hover {
+  background: var(--raised);
+}
+.attribution {
+  position: absolute;
+  z-index: 2;
+  left: var(--s-3);
+  bottom: var(--s-3);
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  background: var(--panel);
+  border: 1px solid var(--border-2);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.attribution:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* ---------- the selection card over the map */
+.details {
+  position: absolute;
+  z-index: 3;
+  top: var(--s-4);
+  right: var(--s-4);
+  width: 320px;
+  max-height: calc(100% - 2 * var(--s-4));
+  overflow: auto;
+  padding: var(--s-5) var(--s-5) var(--s-5);
+  background: var(--panel);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+}
+/* focus moves here when a group or token is opened from the panel's controls */
+.details:focus {
+  outline: none;
+}
+.details:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: var(--text-2);
+  font-size: 18px;
+  cursor: pointer;
+}
+.close:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+.det-title {
+  margin: 0 40px var(--s-2) 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.det-sym {
+  font-weight: 500;
+  color: var(--text-3);
+}
+.det-addr {
+  margin: 0 0 var(--s-3);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-3);
+}
+.det-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin: 0 0 var(--s-3);
+}
+.det-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-4);
+}
+.det-in {
+  color: var(--text-2);
+  font-size: 15px;
+}
+.det-grouplink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  background: transparent;
+  border: 1px solid var(--control);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  font: 600 15px var(--font-sans);
+  cursor: pointer;
+}
+.det-grouplink:hover {
+  background: var(--raised);
+}
+.det-num {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  margin: 0;
+}
+.det-big {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.det-label {
+  font-size: 15px;
+  color: var(--text-2);
+}
+.det-text {
+  margin: 0 0 var(--s-4);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.details .det-action {
+  width: 100%;
+  border-color: var(--control);
+}
+.details .det-action:hover {
+  background: var(--raised);
+}
+
+/* ---------- touch screens: every control at least 44px */
+@media (pointer: coarse) {
+  .legend-row,
+  .legend-confirmed,
+  .map-btn,
+  .attribution {
+    min-height: 44px;
+  }
+}
+
+/* ---------- phones and narrow windows: the map first (about 62% of the screen), the panel below */
+@media (max-width: 760px) {
+  .page-atlas {
+    height: auto;
+    overflow: visible;
+  }
+  .app,
+  .atlas .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max(320px, 62vh) auto;
+    grid-template-rows: max(320px, 62svh) auto;
+    height: auto;
+    overflow: visible;
+  }
+  .sidebar {
+    order: 2;
+    margin: var(--s-3);
+    padding: var(--s-5) var(--s-4) var(--s-4);
+    overflow: visible;
+  }
+  .map-controls {
+    top: var(--s-2);
+    left: var(--s-2);
+  }
+  .attribution {
+    top: var(--s-2);
+    right: var(--s-2);
+    left: auto;
+    bottom: auto;
+  }
+  .details {
+    top: auto;
+    left: var(--s-2);
+    right: var(--s-2);
+    bottom: var(--s-2);
+    width: auto;
+    max-height: calc(100% - 2 * var(--s-2));
+    padding: var(--s-4);
+  }
+  .det-title {
+    font-size: 22px;
+  }
+  .det-big {
+    font-size: 30px;
+  }
+  .det-text {
+    margin-bottom: var(--s-3);
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,413 @@
+/* Groups list and group pages (owner's brief, 9 Dec 2026): one headline, one sentence, flat cut-paper panels on the dark
+   ground (no gradients, glows or shadows), Space Grotesk for headlines and big numbers, Inter for text. Tokens in
+   app/globals.css. */
+.main {
+  display: grid;
+  align-content: start;
+  gap: var(--s-6);
+  padding-top: var(--s-7);
+  padding-bottom: var(--s-8);
+}
+.head {
+  display: grid;
+  gap: var(--s-3);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  min-height: 44px;
+  margin-bottom: calc(-1 * var(--s-2));
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.back:hover {
+  color: var(--text);
+}
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 5.6vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+.sentence {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* ---------- the list */
+.tableBox {
+  max-width: 760px;
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.table th,
+.table td {
+  padding: 0 var(--s-5);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.table thead th {
+  padding: var(--s-2) calc(var(--s-5) - var(--s-2));
+  border-bottom: 1px solid var(--border-2);
+  font-weight: 400;
+}
+.table tbody tr + tr > * {
+  border-top: 1px solid var(--border);
+}
+.table tbody tr:hover {
+  background: var(--raised);
+}
+.table td {
+  color: var(--text);
+}
+.table .numCol {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.sortBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-2);
+  font: 600 15px/1.2 var(--font-sans);
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.sortBtn:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+.sortOn {
+  color: var(--text);
+}
+.sortMark {
+  flex: none;
+  color: var(--text-3);
+}
+.sortOn .sortMark {
+  color: var(--text);
+}
+.rowLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  text-decoration: none;
+}
+.rowLink:hover {
+  text-decoration: underline;
+}
+.tagQuiet {
+  font-size: 15px;
+  color: var(--text-3);
+}
+
+/* ---------- a group's page */
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-4);
+}
+.numbers > * {
+  padding: var(--s-5);
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.actions {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.folds {
+  margin-top: var(--s-2);
+}
+.foldStack {
+  display: grid;
+  gap: var(--s-5);
+}
+.note {
+  margin: 0;
+  max-width: 70ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.badgeLine {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: 15px;
+  color: var(--text-2);
+}
+.subTitle {
+  margin: var(--s-2) 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 19px;
+  color: var(--text);
+}
+
+/* figures inside a fold: short label, value, optional note */
+.figs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0 var(--s-5);
+}
+.fig {
+  padding: var(--s-3) 0 var(--s-4);
+  border-top: 1px solid var(--border);
+}
+.fig dt {
+  font-size: 15px;
+  color: var(--text-2);
+}
+.fig dd {
+  margin: 4px 0 0;
+}
+.figValue {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.figNote {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
+/* the two badge tests */
+.tests {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--s-4);
+}
+.test {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding: var(--s-5);
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.testLabel {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+.testRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+.testValue {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-2);
+  font: 500 15px/1 var(--font-sans);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.ruleOk {
+  border-color: var(--control);
+  color: var(--text);
+}
+.testNote,
+.testRef {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+.testRef {
+  color: var(--text-2);
+}
+.testRef b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* links under the regulars */
+.links {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-5);
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* family */
+.famLine {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+  font-size: 15px;
+  color: var(--text-2);
+}
+.famLine b {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 19px;
+  color: var(--text);
+}
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border-radius: 999px;
+  border: 1px solid var(--border-2);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+}
+.chip:hover {
+  border-color: var(--control);
+  background: var(--raised);
+  color: var(--text);
+}
+
+/* related groups */
+.relBox {
+  max-width: 640px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.rel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.rel th,
+.rel td {
+  height: 48px;
+  padding: 0 var(--s-4);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.rel th:first-child {
+  text-align: left;
+}
+.rel thead th {
+  font-weight: 600;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--border-2);
+}
+.rel tbody tr + tr > * {
+  border-top: 1px solid var(--border);
+}
+.rel tbody th {
+  font-weight: 500;
+}
+.rel a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 760px) {
+  .main {
+    gap: var(--s-5);
+    padding-top: var(--s-6);
+  }
+  .table th,
+  .table td {
+    padding: 0 10px;
+  }
+  .table thead th {
+    padding: var(--s-1) 2px;
+  }
+  .rowLink {
+    font-size: 17px;
+  }
+  .numbers {
+    grid-template-columns: 1fr;
+  }
+  .testValue {
+    font-size: 32px;
+  }
+  .rel th,
+  .rel td {
+    padding: 0 var(--s-3);
+  }
+}

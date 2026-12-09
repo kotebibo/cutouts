@@ -5,18 +5,21 @@ import type { Hist, LaunchDoc } from "@/lib/launch";
 import { int, pct, usdPow10 } from "@/lib/format";
 import { BADGE_MEDIAN_BUY_MAX_USD } from "@/lib/rules";
 
-// The record's two pens (DESIGN.md): core 1 in channel blue (its colour on the map), the confirmed cores in recording
-// red. On the sheet #f8f9f6: blue 7.5:1, red 5.3:1; the pair stays apart under deuteranopia and protanopia (blue-yellow
-// axis kept), and the legend names both series.
-const C_REF = "#24518f";
-const C_CONF = "#c2301c";
+// The brand's two marks (owner's brief, 9 Dec 2026): the confirmed groups pooled in solid amber (amber always means
+// regulars), group 1, the largest group, in hollow light-blue outlines (everyone else). On a panel #161B23: amber 8.5:1,
+// light blue 9.6:1; the two differ by fill as well as colour, and the legend names both. Square bars, no shadows.
+// Styles: the lchart / lc classes (app/globals.css), set for the dark brand in app/methods/methods.module.css (.chart).
+const C_REF = "var(--blue)";
+const C_CONF = "var(--amber)";
 
-const H = 158;
-const M = { top: 22, right: 10, bottom: 24, left: 38 };
-const MAX_BAR = 12;
-const GAP = 2;
+const H = 196;
+const M = { top: 22, right: 10, bottom: 26, left: 40 };
+const MAX_BAR = 14;
+const GAP = 3;
+const OUTLINE = 1.5; // hollow bars: outline width
+const OUTLINE_MIN_W = 5; // narrower than this, a hollow bar is drawn solid so it stays visible
 
-type Series = { key: string; label: string; short: string; color: string; hist: Hist };
+type Series = { key: string; label: string; short: string; color: string; hollow: boolean; hist: Hist };
 
 /** Bin edge in USD with two significant digits ($0.032, $3.2, $320, $3,200). */
 function usdEdge(log10: number): string {
@@ -24,14 +27,20 @@ function usdEdge(log10: number): string {
   return `$${v.toLocaleString("en-US", { maximumFractionDigits: 12 })}`;
 }
 
-function barPath(x: number, yTop: number, w: number, yBase: number) {
-  const r = 0; // square tops: the record's sheets and cells have no rounded corners
-  return `M${x},${yBase}L${x},${yTop + r}Q${x},${yTop} ${x + r},${yTop}L${x + w - r},${yTop}Q${x + w},${yTop} ${x + w},${yTop + r}L${x + w},${yBase}Z`;
+/** Legend and tooltip key: a small square, solid or outlined like the series' bars. */
+function Key({ s }: { s: Series }) {
+  return (
+    <span
+      className="lchart-key"
+      style={s.hollow ? { background: "transparent", border: `${OUTLINE}px solid ${s.color}` } : { background: s.color }}
+      aria-hidden="true"
+    />
+  );
 }
 
 /**
- * First-minute buy sizes: share of buys per half-decade bin of USD (log scale), the confirmed cores pooled against the
- * largest core. One axis (share of each group's buys), so the two groups compare whatever their sizes.
+ * First-minute buy sizes: share of buys per half-decade bin of USD (log scale), the confirmed groups pooled against the
+ * largest group. One axis (share of each series' buys), so the two compare whatever their sizes.
  */
 export default function LaunchChart({ doc }: { doc: LaunchDoc }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -50,10 +59,11 @@ export default function LaunchChart({ doc }: { doc: LaunchDoc }) {
     const out: Series[] = [];
     const c = doc.groups.confirmed;
     if (c && c.n > 0) {
-      out.push({ key: "confirmed", label: `Confirmed cores (${c.cores.length}), pooled`, short: "confirmed cores", color: C_CONF, hist: c });
+      out.push({ key: "confirmed", label: `Confirmed groups (${c.cores.length}), pooled`, short: "confirmed groups", color: C_CONF, hollow: false, hist: c });
     }
     const r = doc.groups.reference;
-    if (r && r.n > 0) out.push({ key: "reference", label: `Core ${r.core_id}, the largest core`, short: `core ${r.core_id}`, color: C_REF, hist: r });
+    if (r && r.n > 0)
+      out.push({ key: "reference", label: `Group ${r.core_id}, the largest group`, short: `group ${r.core_id}`, color: C_REF, hollow: true, hist: r });
     return out;
   }, [doc]);
 
@@ -119,14 +129,14 @@ export default function LaunchChart({ doc }: { doc: LaunchDoc }) {
     return x(edges[i]) + (bw - gw) / 2 + k * (b + GAP);
   };
 
-  // direct labels at each group's peak, dropped when they would collide (the legend still names both)
+  // direct labels at each series' peak, dropped when they would collide (the legend still names both)
   const peaks = series.map((s, k) => {
     let best = i0;
     for (let i = i0; i < i1; i++) if (shares[k][i] > shares[k][best]) best = i;
     const cx = barX(best, k) + barW(best) / 2;
-    return { k, i: best, cx: Math.min(w - M.right - 44, Math.max(M.left + 44, cx)), cy: y(shares[k][best]) - 6 };
+    return { k, i: best, cx: Math.min(w - M.right - 52, Math.max(M.left + 52, cx)), cy: y(shares[k][best]) - 7 };
   });
-  const labelsFit = peaks.every((p, a) => peaks.every((q, b) => a === b || Math.abs(p.cx - q.cx) > 110));
+  const labelsFit = peaks.every((p, a) => peaks.every((q, b) => a === b || Math.abs(p.cx - q.cx) > 120));
 
   const summary = series
     .map((s, k) => `${s.label}: most buys (${pct(shares[k][peaks[k].i])}) between ${usdEdge(edges[peaks[k].i])} and ${usdEdge(edges[peaks[k].i + 1])}`)
@@ -140,7 +150,7 @@ export default function LaunchChart({ doc }: { doc: LaunchDoc }) {
     setActive(Math.min(i1 - 1, Math.max(i0, cur + (e.key === "ArrowRight" ? 1 : -1))));
   };
 
-  const tipLeft = active !== null ? Math.min(w - 196, Math.max(0, (x(edges[active]) + x(edges[active + 1])) / 2 - 98)) : 0;
+  const tipLeft = active !== null ? Math.min(w - 200, Math.max(0, (x(edges[active]) + x(edges[active + 1])) / 2 - 100)) : 0;
   const zeros = series.filter((s) => s.hist.zero > 0);
 
   return (
@@ -148,7 +158,7 @@ export default function LaunchChart({ doc }: { doc: LaunchDoc }) {
       <ul className="lchart-legend">
         {series.map((s) => (
           <li key={s.key}>
-            <span className="lchart-key" style={{ background: s.color }} aria-hidden="true" />
+            <Key s={s} />
             {s.label} <span className="dim">· {int(s.hist.n)} buys</span>
           </li>
         ))}
@@ -174,7 +184,7 @@ export default function LaunchChart({ doc }: { doc: LaunchDoc }) {
             </g>
           ))}
           {xTicks.map((k) => (
-            <text key={k} x={x(k)} y={base + 15} textAnchor="middle" className="lc-tick">
+            <text key={k} x={x(k)} y={base + 17} textAnchor="middle" className="lc-tick">
               {usdPow10(k)}
             </text>
           ))}
@@ -187,12 +197,21 @@ export default function LaunchChart({ doc }: { doc: LaunchDoc }) {
               const v = shares[k][i];
               if (!(v > 0)) return null;
               const top = Math.min(base - 1, y(v));
-              return <path key={`${s.key}-${i}`} d={barPath(barX(i, k), top, barW(i), base)} fill={s.color} />;
+              const bx = barX(i, k);
+              const bw = barW(i);
+              if (s.hollow && bw >= OUTLINE_MIN_W && base - top >= 2 * OUTLINE) {
+                // outline inside the bar's box, so hollow and solid bars of the same share are the same size
+                const o = OUTLINE / 2;
+                return (
+                  <rect key={`${s.key}-${i}`} x={bx + o} y={top + o} width={bw - OUTLINE} height={base - top - o} fill="none" stroke={s.color} strokeWidth={OUTLINE} />
+                );
+              }
+              return <rect key={`${s.key}-${i}`} x={bx} y={top} width={bw} height={base - top} fill={s.color} />;
             }),
           )}
           {labelsFit &&
             peaks.map((p) => (
-              <text key={p.k} x={p.cx} y={Math.max(11, p.cy)} textAnchor="middle" className="lc-direct">
+              <text key={p.k} x={p.cx} y={Math.max(12, p.cy)} textAnchor="middle" className="lc-direct">
                 {series[p.k].short}
               </text>
             ))}
@@ -215,7 +234,7 @@ export default function LaunchChart({ doc }: { doc: LaunchDoc }) {
             </div>
             {series.map((s, k) => (
               <div key={s.key} className="lchart-tip-row">
-                <span className="lchart-key" style={{ background: s.color }} aria-hidden="true" />
+                <Key s={s} />
                 <span>{s.short}</span>
                 <b>{pct(shares[k][active])}</b>
                 <span className="dim">{int(s.hist.counts[active])}</span>

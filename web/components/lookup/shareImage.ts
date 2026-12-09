@@ -1,10 +1,9 @@
 // X4: the share image, drawn on a canvas at X's large-card size (1200 x 675). Used by ./ShareCard.tsx (copy / download)
 // and by web/app/share/[token]/ (the static og images, web/scripts/og-images.mjs). Names passed in are already masked
 // (scripts/mask-names.mjs at build time, or the local server for live reads); this file never sees an unmasked name.
+// Drawn in the Cutouts brand (owner's brief, 9 Dec 2026): cut paper on the dark ground, flat hard-edged single-colour
+// shapes, no gradients, glows or shadows. Amber is only ever the regulars; new faces are light-blue outlines.
 import { ATTRIBUTION, SITE_NAME } from "@/lib/dataset";
-import { usdPow10 } from "@/lib/format";
-import { BADGE_MEDIAN_BUY_MAX_USD, LAUNCH_WINDOW_S } from "@/lib/rules";
-import { hash01 as jitter, needleFrac } from "@/components/observatory/needle";
 import { dayText, intText, moneyText, shareText } from "./fmt";
 import type { TimelineBuy } from "./types";
 
@@ -41,99 +40,67 @@ export type ShareData = {
   nameLine: string | null;
 };
 
-/** The liquidity image replaces "0 / 0 of 0 / --" for a first minute without buyers. */
+/** The liquidity numbers replace "0 of 0" for a first minute without buyers besides the creator. */
 export const isLiquidityImage = (d: ShareData) => d.buyers === 0 && !!d.liquidity && d.liquidity.reported !== null;
+
+const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
+const sideName = (lq: ShareLiquidity) => (lq.quoteToken ? `${lq.quoteToken} side` : "SOL, USDC or USDT side");
 
 /** Alt text for the image drawn from `d`. */
 export function shareAlt(d: ShareData | null): string {
-  if (d && isLiquidityImage(d)) {
-    return "Share image: the token's name, its main pool's reported liquidity against the part on the SOL, USDC or USDT side, and its first-minute buyers (none besides the creator).";
+  if (!d) return "Share image: how many of a token's first-minute buyers were regulars, drawn as a paper chain.";
+  const who = d.name ?? `the token ${short(d.token)}`;
+  if (d.buyers === 0) {
+    const lq = d.liquidity;
+    const liq =
+      lq && lq.reported !== null
+        ? ` Its main pool reports ${moneyText(lq.reported).label} of liquidity; the ${sideName(lq)} holds ${moneyText(lq.noSide ? 0 : lq.quote).label}.`
+        : "";
+    return `Share image for ${who}: no first-minute buyers besides the creator, and a paper chain left as outlines.${liq}`;
   }
-  return "Share image: the token's name, its first-minute buyers, regulars of confirmed cores among them, the share of buys under one dollar, and the first minute as dots.";
+  return `Share image for ${who}: ${intText(d.poolWallets)} of ${intText(d.buyers)} first-minute buyers were regulars, drawn as a paper chain of solid amber figures for the regulars' share and outlined figures for new faces.`;
 }
 
-// The observatory record's tokens (app/globals.css, DESIGN.md): paper, carbon ink, the recording-red pen for regulars,
-// graphite for other wallets (the timeline's inks, LaunchTimeline.tsx).
+// The brand's tokens (app/globals.css) the images use: the ground, the border, three text greys, amber for regulars (and
+// the mark), light blue for everyone else.
 const C = {
-  surface: "#eef1ec",
-  panel: "#f8f9f6",
-  line: "#9fb0a4",
-  rule: "#cfd8d0",
-  text: "#1b1f1d",
-  text2: "#47504b",
-  dim: "#5c6660",
-  accent: "#c2301c",
-  grid: "#cfd8d0",
-  pool: "#c2301c",
-  other: "#7f8881",
+  ground: "#0E1116",
+  border: "#2A313C",
+  text: "#E8EAED",
+  text2: "#B6BEC9",
+  text3: "#9AA3AF",
+  amber: "#F5A623",
+  blue: "#9FC2FF",
 };
-// the site's faces (next/font family names, read from the root's custom properties when drawing in the page)
-let SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-let DISPLAY = SANS;
-let MONO = 'ui-monospace, "Cascadia Mono", Consolas, monospace';
+
+// The site's faces (next/font family names, read from the custom properties app/layout.tsx sets on <html>): Space
+// Grotesk for headlines and big numbers, Inter for the rest, JetBrains Mono only for addresses.
+let SANS = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+let DISPLAY = `"Space Grotesk", ${SANS}`;
+let MONO = '"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace';
 function setFaces() {
   if (typeof document === "undefined") return;
   const css = getComputedStyle(document.documentElement);
   const f = (v: string) => css.getPropertyValue(v).trim();
-  if (f("--font-barlow")) SANS = `${f("--font-barlow")}, system-ui, sans-serif`;
-  if (f("--font-barlow-sc")) DISPLAY = `${f("--font-barlow-sc")}, ${SANS}`;
-  if (f("--font-martian")) MONO = `${f("--font-martian")}, ui-monospace, monospace`;
+  if (f("--font-inter")) SANS = `${f("--font-inter")}, system-ui, sans-serif`;
+  if (f("--font-grotesk")) DISPLAY = `${f("--font-grotesk")}, ${SANS}`;
+  if (f("--font-jetbrains")) MONO = `${f("--font-jetbrains")}, ui-monospace, monospace`;
 }
 /** Resolves when the faces the images use are loaded (canvas text does not wait for web fonts by itself). */
 export async function shareFontsReady(): Promise<void> {
   if (typeof document === "undefined" || !document.fonts) return;
   setFaces();
-  const want = [`500 21px ${SANS}`, `400 18px ${SANS}`, `600 56px ${DISPLAY}`, `700 30px ${DISPLAY}`, `400 56px ${MONO}`];
+  const want = [`700 96px ${DISPLAY}`, `400 20px ${SANS}`, `500 20px ${SANS}`, `600 20px ${SANS}`, `400 20px ${MONO}`];
   await Promise.all(want.map((w) => document.fonts.load(w).catch(() => null)));
   await document.fonts.ready;
 }
 
-/** The record's mark (SiteHeader.tsx): four needle strokes on a base line, the third in red. */
-function drawMark(ctx: CanvasRenderingContext2D, x: number, y: number, k: number) {
-  ctx.strokeStyle = C.text;
-  ctx.globalAlpha = 0.55;
-  ctx.lineWidth = 0.8 * k;
-  ctx.beginPath();
-  ctx.moveTo(x, y + 8 * k);
-  ctx.lineTo(x + 22 * k, y + 8 * k);
-  ctx.stroke();
-  ctx.globalAlpha = 1;
-  for (const [sx, y0, y1, red] of [
-    [4, 4.5, 11.5, false],
-    [8.5, 6, 10, false],
-    [13, 1, 15, true],
-    [17.5, 5.5, 10.5, false],
-  ] as const) {
-    ctx.strokeStyle = red ? C.accent : C.text;
-    ctx.lineWidth = (red ? 1.9 : 1.6) * k;
-    ctx.beginPath();
-    ctx.moveTo(x + sx * k, y + y0 * k);
-    ctx.lineTo(x + sx * k, y + y1 * k);
-    ctx.stroke();
-  }
-}
-function drawWordmark(ctx: CanvasRenderingContext2D, x: number, baseline: number) {
-  drawMark(ctx, x, baseline - 23, 1.5);
-  ctx.fillStyle = C.text;
-  ctx.font = `700 27px ${DISPLAY}`;
-  ctx.textAlign = "left";
-  (ctx as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = "4px";
-  ctx.fillText(SITE_NAME.toUpperCase(), x + 46, baseline);
-  (ctx as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = "0px";
-}
-/** A sheet laid on the page: paper fill, a rule round it, an ink rule on top. */
-function sheet(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
-  ctx.fillStyle = C.panel;
-  ctx.fillRect(x, y, w, h);
-  ctx.strokeStyle = C.line;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
-  ctx.fillStyle = C.text;
-  ctx.fillRect(x, y, w, 3);
-}
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+type Ctx = CanvasRenderingContext2D & { letterSpacing?: string };
 
-const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
+/** Tracking for display type, where the browser supports it on canvas (measureText follows it). */
+function track(ctx: Ctx, px: number) {
+  if ("letterSpacing" in ctx) ctx.letterSpacing = `${px}px`;
+}
 
 function fit(ctx: CanvasRenderingContext2D, text: string, max: number): string {
   if (ctx.measureText(text).width <= max) return text;
@@ -142,413 +109,396 @@ function fit(ctx: CanvasRenderingContext2D, text: string, max: number): string {
   return `${t}…`;
 }
 
+/** Splits `text` into as few lines as fit `max` px in the current font; two lines are balanced (the split with the
+ *  shorter longest line), so a short last word is not left on a line of its own. */
+function balancedLines(ctx: CanvasRenderingContext2D, text: string, max: number): string[] {
+  const words = text.split(" ");
+  const rows: string[] = [];
+  let line = "";
+  for (const w of words) {
+    const t = line ? `${line} ${w}` : w;
+    if (ctx.measureText(t).width > max && line) {
+      rows.push(line);
+      line = w;
+    } else line = t;
+  }
+  if (line) rows.push(line);
+  if (rows.length !== 2) return rows;
+  let best = rows;
+  let bestW = Math.max(...rows.map((r) => ctx.measureText(r).width));
+  for (let i = 1; i < words.length; i++) {
+    const pair = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+    const w = Math.max(...pair.map((r) => ctx.measureText(r).width));
+    if (w <= max && w < bestW) {
+      best = pair;
+      bestW = w;
+    }
+  }
+  return best;
+}
+
+/** Largest size up to `size` at which `text` in Space Grotesk 700 fits `max` px; sets the font and its tracking. */
+function fitDisplay(ctx: Ctx, text: string, size: number, max: number): number {
+  let s = size;
+  for (let i = 0; i < 4; i++) {
+    ctx.font = `700 ${s}px ${DISPLAY}`;
+    track(ctx, -0.02 * s);
+    const w = ctx.measureText(text).width;
+    if (w <= max) break;
+    s = Math.floor((s * max) / w);
+  }
+  return s;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function utcDay(epoch: number | null): string | null {
   if (!epoch) return null;
   const d = new Date(epoch * 1000);
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
-type Tile = { label: string; value: string; of?: string; note: string };
+// ---------- the paper doll (components/ui/Logo.tsx, viewBox 0 0 44 18)
 
-function drawTiles(ctx: CanvasRenderingContext2D, P: number, tiles: Tile[]) {
-  const gap = 24;
-  const tw = (SHARE_W - 2 * P - 2 * gap) / 3;
-  const ty = 222;
-  const th = 150;
-  ctx.textAlign = "left";
-  tiles.forEach((t, i) => {
-    const x = P + i * (tw + gap);
-    ctx.fillStyle = C.text;
-    ctx.fillRect(x, ty, tw, 2);
-    ctx.fillStyle = C.rule;
-    ctx.fillRect(x, ty + th, tw, 1);
-    ctx.fillStyle = C.dim;
-    ctx.font = `500 21px ${SANS}`;
-    ctx.fillText(fit(ctx, t.label, tw - 8), x, ty + 38);
-    ctx.fillStyle = C.text;
-    ctx.font = `400 54px ${MONO}`;
-    ctx.fillText(fit(ctx, t.value, tw - 8), x, ty + 104);
-    if (t.of) {
-      const vw = ctx.measureText(t.value).width;
-      ctx.fillStyle = C.text2;
-      ctx.font = `400 24px ${SANS}`;
-      ctx.fillText(t.of, x + vw + 12, ty + 104);
-    }
-    ctx.fillStyle = C.text2;
-    ctx.font = `400 18px ${SANS}`;
-    ctx.fillText(fit(ctx, t.note, tw - 8), x, ty + 134);
-  });
+/** One figure in the mark's units: a head circle r 2.8 at y 3.3, a body 6.8 x 11.2 at y 6.4 with radius 3.4; figures
+ *  stand 15 units apart, joined by one arm strip at y 7.2, 2.6 tall, which reaches 6.5 units past the outer figures. */
+const DOLL = { pitch: 15, reach: 6.5, headY: 3.3, headR: 2.8, bodyY: 6.4, bodyW: 6.8, bodyH: 11.2, bodyR: 3.4, armY: 7.2, armH: 2.6, h: 18 };
+
+/** A rounded rectangle as its own clockwise subpath (so subpaths fill as a union). */
+function rrect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  if (w <= 0 || h <= 0) return;
+  const q = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.moveTo(x + q, y);
+  ctx.arcTo(x + w, y, x + w, y + h, q);
+  ctx.arcTo(x + w, y + h, x, y + h, q);
+  ctx.arcTo(x, y + h, x, y, q);
+  ctx.arcTo(x, y, x + w, y, q);
+  ctx.closePath();
 }
 
 /**
- * The card's sellable-liquidity line for a first minute without buyers: reported liquidity against the SOL, USDC or
- * USDT side as two bars on one log axis, the name line (borrowed names) under them.
+ * Adds a run of figures to the current path: figures centred at `cxs` (mark units from x0) and one arm strip from `armL`
+ * to `armR`, scaled by `k`, every edge pulled in by `inset` px (the inner edge of an outlined run).
  */
-function drawLiquidity(ctx: CanvasRenderingContext2D, P: number, d: ShareData) {
-  const lq = d.liquidity!;
-  const side = lq.quoteToken ? `${lq.quoteToken} side` : "SOL, USDC or USDT side";
-  const q = lq.noSide ? 0 : lq.quote;
-  const rep = lq.reported;
-  drawTiles(ctx, P, [
-    { label: "Reported liquidity", value: moneyText(rep).text, note: "main pool, as the pool reports it" },
-    {
-      label: `Sellable: ${side}`,
-      value: moneyText(q).text,
-      note: lq.noSide ? "the main pool has no such side" : "what a seller can be paid out of",
-    },
-    { label: "First-minute buyers", value: intText(d.buyers), note: "no wallet other than the creator" },
-  ]);
-
-  // bars on one log axis (powers of ten), so a few dollars and many millions fit on one line
-  const sx = P;
-  const sy = 400;
-  const sw = SHARE_W - 2 * P;
-  const sh = 150;
-  sheet(ctx, sx, sy, sw, sh);
-  const ml = 250;
-  const mr = 150;
-  const x0 = sx + ml;
-  const plotW = sw - ml - mr;
-  const vals = [rep, q].filter((v): v is number => typeof v === "number" && v > 0);
-  const lo = Math.min(-2, ...vals.map((v) => Math.floor(Math.log10(v))));
-  const hi = Math.max(lo + 2, ...vals.map((v) => Math.ceil(Math.log10(v))));
-  const xAt = (v: number) => x0 + ((Math.log10(v) - lo) / (hi - lo)) * plotW;
-  const base = sy + sh - 36;
-  const stepK = Math.max(1, Math.ceil((hi - lo) / 8));
-  ctx.lineWidth = 1;
-  ctx.font = `400 16px ${SANS}`;
-  ctx.textAlign = "center";
-  for (let k = lo; k <= hi; k += stepK) {
-    ctx.strokeStyle = C.grid;
-    ctx.beginPath();
-    ctx.moveTo(xAt(10 ** k), sy + 16);
-    ctx.lineTo(xAt(10 ** k), base);
-    ctx.stroke();
-    ctx.fillStyle = C.dim;
-    ctx.fillText(usdPow10(k), xAt(10 ** k), base + 24);
+function dollPath(ctx: CanvasRenderingContext2D, x0: number, y0: number, k: number, cxs: number[], armL: number, armR: number, inset = 0) {
+  const i = inset;
+  rrect(ctx, x0 + armL * k + i, y0 + DOLL.armY * k + i, (armR - armL) * k - 2 * i, DOLL.armH * k - 2 * i, (DOLL.armH * k) / 2 - i);
+  for (const cx of cxs) {
+    const X = x0 + cx * k;
+    const r = DOLL.headR * k - i;
+    if (r > 0) {
+      ctx.moveTo(X + r, y0 + DOLL.headY * k);
+      ctx.arc(X, y0 + DOLL.headY * k, r, 0, Math.PI * 2);
+    }
+    rrect(ctx, X - (DOLL.bodyW * k) / 2 + i, y0 + DOLL.bodyY * k + i, DOLL.bodyW * k - 2 * i, DOLL.bodyH * k - 2 * i, DOLL.bodyR * k - i);
   }
+}
+
+/** A run drawn solid, or hollow: the outline colour fills the run's shape, then the ground fills it again pulled in by
+ *  `line` px, leaving one flat outline of the whole run (heads, bodies and strip as one cut piece). */
+function drawRun(
+  ctx: CanvasRenderingContext2D,
+  x0: number,
+  y0: number,
+  k: number,
+  cxs: number[],
+  armL: number,
+  armR: number,
+  style: { fill: string } | { outline: string; ground: string; line: number },
+) {
+  ctx.beginPath();
+  dollPath(ctx, x0, y0, k, cxs, armL, armR);
+  ctx.fillStyle = "fill" in style ? style.fill : style.outline;
+  ctx.fill("nonzero");
+  if ("fill" in style) return;
+  ctx.beginPath();
+  dollPath(ctx, x0, y0, k, cxs, armL, armR, style.line);
+  ctx.fillStyle = style.ground;
+  ctx.fill("nonzero");
+}
+
+/** The Cutouts mark at (x, y), `k` px per unit: three figures on one strip, flat amber. */
+function drawMark(ctx: CanvasRenderingContext2D, x: number, y: number, k: number) {
+  drawRun(ctx, x, y, k, [7, 22, 37], 0.5, 43.5, { fill: C.amber });
+}
+
+/** The mark and the name as in the masthead (Space Grotesk 700), the name centred on the mark. */
+function drawWordmark(ctx: Ctx, x: number, y: number, k: number) {
+  drawMark(ctx, x, y, k);
+  ctx.fillStyle = C.text;
+  ctx.font = `700 ${Math.round(20 * k)}px ${DISPLAY}`;
+  track(ctx, -0.2 * k);
   ctx.textAlign = "left";
-  ctx.fillText("log scale", sx + 24, base + 24);
-  const rows: { label: string; v: number | null; color: string }[] = [
-    { label: "Reported", v: rep, color: C.other },
-    { label: `Sellable (${side})`, v: q, color: C.accent },
-  ];
-  rows.forEach((row, i) => {
-    const cy = sy + 38 + i * 38;
-    ctx.fillStyle = C.text2;
-    ctx.font = `500 18px ${SANS}`;
-    ctx.textAlign = "left";
-    ctx.fillText(fit(ctx, row.label, ml - 40), sx + 24, cy + 6);
-    const end = row.v && row.v > 0 ? xAt(row.v) : x0;
-    if (end > x0) {
-      ctx.fillStyle = row.color;
-      ctx.fillRect(x0, cy - 10, end - x0, 20);
+  ctx.textBaseline = "middle";
+  ctx.fillText(SITE_NAME, x + 54 * k, y + 9 * k);
+  const right = x + 54 * k + ctx.measureText(SITE_NAME).width;
+  track(ctx, 0);
+  ctx.textBaseline = "alphabetic";
+  return right;
+}
+
+/** Figures in a token image's chain. One figure per first-minute buyer would not fit, so the chain shows a share. */
+export const CHAIN_FIGURES = 40;
+
+/**
+ * How many of the chain's CHAIN_FIGURES figures are amber (the rest are outlined new faces). The split: regulars divided
+ * by first-minute buyers (the two numbers printed on the image), times CHAIN_FIGURES, rounded to the nearest whole figure
+ * (a half rounds up). Two clamps keep rounding from erasing a side: any regular at all gives at least 1 amber figure, and
+ * any buyer who is not a regular leaves at least 1 outlined figure. 379 of 395, for example: 38.4, so 38 amber and 2
+ * outlined. No buyers: 0, an all-outline chain. This count is only drawn, never printed on the image.
+ */
+export function amberFigures(regulars: number, buyers: number, n = CHAIN_FIGURES): number {
+  if (!(buyers > 0) || !(regulars > 0)) return 0;
+  const r = Math.min(regulars, buyers);
+  let a = Math.round((r / buyers) * n);
+  if (a < 1) a = 1;
+  if (r < buyers && a > n - 1) a = n - 1;
+  return a;
+}
+
+/** Width in mark units of a chain of `n` figures, strip end to strip end. */
+const chainUnits = (n: number) => DOLL.pitch * (n - 1) + 2 * DOLL.reach;
+
+/**
+ * A chain of `n` figures, strip end to strip end from x0, `amber` of them solid amber from the left, the rest a second
+ * piece in `outline` (hollow). The two pieces meet halfway between figures with a hairline cut between them.
+ */
+function drawChain(ctx: CanvasRenderingContext2D, x0: number, y0: number, k: number, n: number, amber: number, outline: string) {
+  const cx = (i: number) => DOLL.reach + DOLL.pitch * i;
+  const end = chainUnits(n);
+  const cut = 1.2 / k; // 1.2 px between the pieces
+  const idx = (from: number, to: number) => Array.from({ length: Math.max(0, to - from) }, (_, j) => cx(from + j));
+  if (amber > 0) {
+    const r = amber >= n ? end : cx(amber - 1) + DOLL.pitch / 2 - cut / 2;
+    drawRun(ctx, x0, y0, k, idx(0, Math.min(amber, n)), 0, r, { fill: C.amber });
+  }
+  if (amber < n) {
+    const l = amber <= 0 ? 0 : cx(amber) - DOLL.pitch / 2 + cut / 2;
+    drawRun(ctx, x0, y0, k, idx(Math.max(0, amber), n), l, end, { outline, ground: C.ground, line: Math.max(1.5, 0.8 * k) });
+  }
+}
+
+/** One figure with its arm stubs, as a key swatch. */
+function drawKeyDoll(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, solid: boolean) {
+  const style = solid ? { fill: C.amber } : { outline: C.blue, ground: C.ground, line: Math.max(1.5, 0.8 * k) };
+  drawRun(ctx, x, y, k, [DOLL.reach], 0, 2 * DOLL.reach, style);
+}
+
+// ---------- the per-token image
+
+const P = 64;
+const HEAD_Y = 50; // top of the mark
+const RULE_Y = 584; // the footer's rule
+const FOOT_Y = 626; // the footer's baseline
+
+/** Header: the mark and name on the left; the token's name (small) and short address (mono) on the right. */
+function drawHeader(ctx: Ctx, d: ShareData) {
+  const k = 1.8;
+  const wordRight = drawWordmark(ctx, P, HEAD_Y, k);
+  const mid = HEAD_Y + 9 * k;
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "right";
+  ctx.fillStyle = C.text3;
+  ctx.font = `400 21px ${MONO}`;
+  const addr = short(d.token);
+  ctx.fillText(addr, SHARE_W - P, mid);
+  let x = SHARE_W - P - ctx.measureText(addr).width - 16;
+  const room = x - wordRight - 48;
+  if (d.name) {
+    const sym = d.symbol && d.symbol !== d.name ? d.symbol : null;
+    ctx.font = `500 22px ${SANS}`;
+    const symW = sym ? ctx.measureText(sym).width + 10 : 0;
+    if (sym && symW < room / 3) {
+      ctx.fillStyle = C.text3;
+      ctx.fillText(sym, x, mid);
+      x -= symW;
     }
     ctx.fillStyle = C.text;
-    ctx.font = `400 19px ${MONO}`;
-    ctx.fillText(moneyText(row.v).text, end + 12, cy + 7);
-  });
+    ctx.font = `600 24px ${SANS}`;
+    ctx.fillText(fit(ctx, d.name, x - wordRight - 48), x, mid);
+  }
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left";
+}
 
-  // under the bars: the name line for a borrowed name, else the sellable share of the reported figure
-  const share = q !== null && rep ? q / rep : null;
-  const line = d.nameLine ?? (share !== null ? `The ${side} is ${shareText(share)} of the reported figure.` : "");
-  ctx.fillStyle = C.text2;
+/** Footer: a rule, where the numbers come from with the attribution, and the day of the first transaction. */
+function drawFooter(ctx: CanvasRenderingContext2D, d: ShareData) {
+  ctx.fillStyle = C.border;
+  ctx.fillRect(P, RULE_Y, SHARE_W - 2 * P, 1);
+  ctx.fillStyle = C.text3;
   ctx.font = `400 19px ${SANS}`;
   ctx.textAlign = "left";
-  ctx.fillText(fit(ctx, line, SHARE_W - 2 * P), P, 590);
-}
-
-/** Draws the share image for one token's first minute (or, with no first-minute buyers, its liquidity line). */
-export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
-  canvas.width = SHARE_W;
-  canvas.height = SHARE_H;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  const P = 64;
-  setFaces();
-  const liqImage = isLiquidityImage(d);
-  ctx.fillStyle = C.surface;
-  ctx.fillRect(0, 0, SHARE_W, SHARE_H);
-  ctx.textBaseline = "alphabetic";
-
-  // header: the mark and name, what the image shows
-  drawWordmark(ctx, P, 76);
-  ctx.fillStyle = C.dim;
-  ctx.font = `400 21px ${SANS}`;
-  ctx.textAlign = "right";
-  ctx.fillText(
-    liqImage
-      ? `Main pool liquidity${d.liquidity?.asOf ? `, saved ${dayText(d.liquidity.asOf)}` : ""}`
-      : `First ${LAUNCH_WINDOW_S} seconds after the first transaction`,
-    SHARE_W - P,
-    76,
-  );
-
-  // token
-  ctx.textAlign = "left";
-  ctx.fillStyle = C.text;
-  ctx.font = `600 56px ${DISPLAY}`;
-  ctx.fillText(fit(ctx, d.name ?? `Token ${short(d.token)}`, SHARE_W - 2 * P), P, 152);
-  ctx.fillStyle = C.text2;
-  ctx.font = `400 19px ${MONO}`;
-  const sub = [d.symbol && d.name && d.symbol !== d.name ? d.symbol : null, short(d.token), d.core ? `core ${d.core}` : null]
-    .filter(Boolean)
-    .join("  ·  ");
-  ctx.fillText(fit(ctx, sub, SHARE_W - 2 * P), P, 188);
-
-  if (liqImage) {
-    drawLiquidity(ctx, P, d);
-    drawFooter(ctx, P, d);
-    return;
-  }
-
-  // three headline numbers
-  drawTiles(ctx, P, [
-    { label: "First-minute buyers", value: intText(d.buyers), note: `${intText(d.buys)} buys, creator left out` },
-    {
-      label: "Regulars among them",
-      value: intText(d.poolWallets),
-      of: `of ${intText(d.buyers)}`,
-      note: "regulars of confirmed cores",
-    },
-    {
-      label: `First-minute buys under $${BADGE_MEDIAN_BUY_MAX_USD}`,
-      value: shareText(d.shareUnder1),
-      note: d.core1ShareUnder1 !== null ? `core 1 launches: ${shareText(d.core1ShareUnder1)}` : "",
-    },
-  ]);
-
-  // timeline strip: each first-minute buy by second, pool wallets in slot 2, size by USD (the card's scale, enlarged)
-  const sx = P;
-  const sy = 400;
-  const sw = SHARE_W - 2 * P;
-  const sh = 150;
-  sheet(ctx, sx, sy, sw, sh);
-  const ml = 22;
-  const mr = 22;
-  const base = sy + sh - 34;
-  const top = sy + 20;
-  const plotW = sw - ml - mr;
-  const domain = LAUNCH_WINDOW_S + 1;
-  const xAt = (t: number) => sx + ml + (t / domain) * plotW;
-  ctx.strokeStyle = C.grid;
-  ctx.lineWidth = 1;
-  ctx.fillStyle = C.dim;
-  ctx.font = `400 14px ${MONO}`;
-  for (let t = 0; t <= LAUNCH_WINDOW_S; t += 10) {
-    ctx.beginPath();
-    ctx.moveTo(xAt(t), top);
-    ctx.lineTo(xAt(t), base);
-    ctx.stroke();
-    ctx.textAlign = t === 0 ? "left" : t === LAUNCH_WINDOW_S ? "right" : "center";
-    ctx.fillText(t === 0 ? "0 s" : t === LAUNCH_WINDOW_S ? `${t} s` : String(t), xAt(t), base + 24);
-  }
-  ctx.strokeStyle = C.line;
-  ctx.beginPath();
-  ctx.moveTo(sx + ml, base);
-  ctx.lineTo(sx + ml + plotW, base);
-  ctx.stroke();
-  // the first minute as a pen trace (components/observatory/needle.ts): a stroke per buy at its second, height by USD
-  // on the sheet's log scale, alternating up and down in time order; regulars in red over graphite
-  const mid = (top + base) / 2;
-  const swing = (base - top) / 2 - 4;
-  ctx.strokeStyle = C.text;
-  ctx.globalAlpha = 0.45;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(sx + ml, mid);
-  ctx.lineTo(sx + ml + plotW, mid);
-  ctx.stroke();
-  ctx.globalAlpha = 1;
-  const dots = d.timeline
-    .map((b, i) => ({ b, i }))
-    .sort((p, q) => p.b[0] - q.b[0] || p.i - q.i)
-    .map(({ b, i }, k) => ({
-      b,
-      x: xAt(Math.min(LAUNCH_WINDOW_S, Math.max(0, b[0])) + 0.1 + jitter(i, 1) * 0.8),
-      dy: needleFrac(b[1]) * swing * (k % 2 === 0 ? -1 : 1),
-    }));
-  for (const pool of [false, true]) {
-    for (const p of dots) {
-      if ((p.b[2] !== 0) !== pool) continue;
-      ctx.strokeStyle = pool ? C.pool : C.other;
-      ctx.lineWidth = pool ? 2.2 : 1.8;
-      ctx.setLineDash(p.b[1] === null ? [2, 2] : []);
-      ctx.beginPath();
-      ctx.moveTo(p.x, mid);
-      ctx.lineTo(p.x, mid + p.dy);
-      ctx.stroke();
-    }
-  }
-  ctx.setLineDash([]);
-  if (!dots.length) {
-    ctx.fillStyle = C.dim;
-    ctx.font = `400 20px ${SANS}`;
-    ctx.textAlign = "center";
-    ctx.fillText("No first-minute buys by wallets other than the creator", sx + sw / 2, (top + base) / 2 + 6);
-  }
-
-  // legend
-  ctx.textAlign = "left";
-  ctx.font = `400 18px ${SANS}`;
-  let lx = P;
-  const ly = 584;
-  for (const [color, label] of [
-    [C.pool, "regulars"],
-    [C.other, "other wallets"],
-  ] as const) {
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(lx + 5, ly - 16);
-    ctx.lineTo(lx + 5, ly + 2);
-    ctx.stroke();
-    ctx.fillStyle = C.text2;
-    ctx.fillText(label, lx + 18, ly);
-    lx += 18 + ctx.measureText(label).width + 28;
-  }
-  ctx.fillStyle = C.text2;
-  ctx.fillText("stroke height: buy in USD (log scale)", lx, ly);
-
-  drawFooter(ctx, P, d);
-}
-
-/** Footer: source and attribution, and the day of the first transaction. */
-function drawFooter(ctx: CanvasRenderingContext2D, P: number, d: ShareData) {
-  ctx.fillStyle = C.dim;
-  ctx.font = `400 18px ${SANS}`;
-  ctx.textAlign = "left";
-  ctx.fillText(`Read from the Solana chain · ${ATTRIBUTION}`, P, 632);
+  ctx.fillText(`Read from the Solana chain · ${ATTRIBUTION}`, P, FOOT_Y);
   const day = utcDay(d.t0Epoch);
   if (day) {
     ctx.textAlign = "right";
-    ctx.fillText(`First transaction ${day} (UTC)`, SHARE_W - P, 632);
+    ctx.fillText(`First transaction ${day} (UTC)`, SHARE_W - P, FOOT_Y);
+    ctx.textAlign = "left";
   }
 }
 
-/** One launch on the landing's helicorder sheet (/data/hero_helicorder.json, analysis/n18_hero.py): each first-minute
- *  buy as [second, USD, kind], kind 2 = the one wallet, 1 = another regular, 0 = other wallets. */
-export type SheetRow = { buys: [number, number, number][] };
+/** The chain at the image's text width: CHAIN_FIGURES figures, strip end to strip end from P to SHARE_W - P. */
+const CHAIN_K = (SHARE_W - 2 * P) / chainUnits(CHAIN_FIGURES);
 
-/** The site's default social image: the mark and name, the headline, what it is; on the right the landing's helicorder
- *  sheet drawn from its data (one row per launch, regulars in red, the one wallet's buy capped). */
-export function drawSiteImage(
-  canvas: HTMLCanvasElement,
-  lines: { title: string; lede: string; sub: string; headline?: string },
-  sheetRows: SheetRow[] = [],
-) {
+/**
+ * The first minute without buyers besides the creator: said plainly, the chain left as outlines (in the quiet grey, as
+ * there are no new faces either), and the main pool's reported and sellable liquidity as of its saved day.
+ */
+function drawNoBuyers(ctx: Ctx, d: ShareData) {
+  const head = "No first-minute buyers";
+  fitDisplay(ctx, head, 104, SHARE_W - 2 * P);
+  ctx.fillStyle = C.text;
+  ctx.fillText(head, P, 206);
+  track(ctx, 0);
+  ctx.fillStyle = C.text2;
+  ctx.font = `500 32px ${SANS}`;
+  ctx.fillText("besides the creator", P, 260);
+
+  drawChain(ctx, P, 300, CHAIN_K, CHAIN_FIGURES, 0, C.text3);
+
+  const lq = d.liquidity;
+  if (!lq || lq.reported === null) {
+    if (d.nameLine) {
+      ctx.fillStyle = C.text2;
+      ctx.font = `400 21px ${SANS}`;
+      ctx.fillText(fit(ctx, d.nameLine, SHARE_W - 2 * P), P, 400);
+    }
+    return;
+  }
+  const q = lq.noSide ? 0 : lq.quote;
+  const rep = lq.reported;
+  const share = q !== null && rep ? q / rep : null;
+  ctx.fillStyle = C.text3;
+  ctx.font = `500 20px ${SANS}`;
+  ctx.fillText(`Main pool liquidity${lq.asOf ? `, saved ${dayText(lq.asOf)}` : ""}`, P, 398);
+  const cols: { value: string; label: string }[] = [
+    { value: moneyText(rep).text, label: "Reported" },
+    { value: moneyText(q).text, label: lq.noSide ? "No SOL, USDC, USDT side" : lq.quoteToken ? `Sellable: ${lq.quoteToken} side` : "Sellable side" },
+  ];
+  if (share !== null) cols.push({ value: shareText(share), label: "Sellable share of reported" });
+  const colW = (SHARE_W - 2 * P) / 3;
+  cols.forEach((c, i) => {
+    const x = P + i * colW;
+    fitDisplay(ctx, c.value, 60, colW - 32);
+    ctx.fillStyle = C.text;
+    ctx.fillText(c.value, x, 462);
+    track(ctx, 0);
+    ctx.fillStyle = C.text2;
+    ctx.font = `500 20px ${SANS}`;
+    ctx.fillText(fit(ctx, c.label, colW - 32), x, 496);
+  });
+  // under the numbers: the name line for a borrowed name
+  if (d.nameLine) {
+    ctx.fillStyle = C.text2;
+    ctx.font = `400 20px ${SANS}`;
+    ctx.fillText(fit(ctx, d.nameLine, SHARE_W - 2 * P), P, 546);
+  }
+}
+
+/** Draws the share image for one token's first minute: regulars among the first-minute buyers, as a number and a chain. */
+export function drawShareImage(canvas: HTMLCanvasElement, d: ShareData) {
   canvas.width = SHARE_W;
   canvas.height = SHARE_H;
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d") as Ctx | null;
   if (!ctx) return;
   setFaces();
-  const P = 72;
-  ctx.fillStyle = C.surface;
+  ctx.fillStyle = C.ground;
   ctx.fillRect(0, 0, SHARE_W, SHARE_H);
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left";
 
-  // the sheet (right): ruled rows, needle strokes
-  const sx = 676;
-  const sy = 64;
-  const sw = SHARE_W - sx - 48;
-  const sh = SHARE_H - sy - 64;
-  sheet(ctx, sx, sy, sw, sh);
-  const left = sx + 26;
-  const right = sx + sw - 18;
-  ctx.strokeStyle = C.grid;
-  ctx.lineWidth = 1;
-  for (let k = 0; k <= 6; k++) {
-    const x = left + ((right - left) * k) / 6;
-    ctx.beginPath();
-    ctx.moveTo(x + 0.5, sy + 18);
-    ctx.lineTo(x + 0.5, sy + sh - 12);
-    ctx.stroke();
-  }
-  ctx.strokeStyle = C.accent;
-  ctx.beginPath();
-  ctx.moveTo(left + 0.5, sy + 18);
-  ctx.lineTo(left + 0.5, sy + sh - 12);
-  ctx.stroke();
-  // the sheet's rows, as the landing draws them (components/observatory/Helicorder.tsx): x = second, stroke height = buy
-  // size on a log scale ($0.0001 a stub, $1,000 the full swing), alternating up and down
-  const rows = sheetRows.length;
-  const pitch = rows ? (sh - 44) / rows : 0;
-  const ampMax = Math.min(5.5, pitch * 0.48);
-  const amp = (usd: number) => Math.min(1, Math.max(0.12, (Math.log10(Math.max(usd, 1e-4)) + 4) / 7)) * ampMax;
-  const xs = (sec: number) => left + (Math.min(Math.max(sec, 0), LAUNCH_WINDOW_S) / LAUNCH_WINDOW_S) * (right - left);
-  // as on the landing: other regulars a step down in red, the one wallet's first buy per row a ringed mark on the
-  // baseline, its marks joined row to row by a red thread
-  const marks: [number, number][] = [];
-  sheetRows.forEach((row, r) => {
-    const y = sy + 30 + r * pitch;
-    ctx.strokeStyle = C.text;
-    ctx.globalAlpha = 0.4;
-    ctx.lineWidth = 0.5;
-    ctx.beginPath();
-    ctx.moveTo(left, y);
-    ctx.lineTo(right, y);
-    ctx.stroke();
-    let marked = false;
-    row.buys.forEach(([sec, usd, kind], j) => {
-      const a = amp(usd) * (j % 2 === 0 ? -1 : 1);
-      ctx.strokeStyle = kind ? C.pool : C.text;
-      ctx.globalAlpha = kind ? 0.62 : 0.5;
-      ctx.lineWidth = kind ? 0.9 : 0.8;
-      ctx.beginPath();
-      ctx.moveTo(xs(sec), y);
-      ctx.lineTo(xs(sec), y + a);
-      ctx.stroke();
-      if (kind === 2 && !marked) {
-        marks.push([xs(sec), y]);
-        marked = true;
-      }
-    });
-    ctx.globalAlpha = 1;
-  });
-  if (marks.length) {
-    ctx.strokeStyle = C.pool;
-    ctx.globalAlpha = 0.9;
-    ctx.lineWidth = 0.9;
-    ctx.beginPath();
-    marks.forEach(([mx, my], k) => (k ? ctx.lineTo(mx, my) : ctx.moveTo(mx, my)));
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-    for (const [mx, my] of marks) {
-      ctx.fillStyle = C.pool;
-      ctx.strokeStyle = C.panel;
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(mx, my, 2.6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    }
+  drawHeader(ctx, d);
+  if (d.buyers === 0) {
+    drawNoBuyers(ctx, d);
+    drawFooter(ctx, d);
+    return;
   }
 
-  // the record (left): mark and name, headline, lede
-  drawWordmark(ctx, P, 112);
-  const wrap = (text: string, y: number, size: number, color: string, max: number, font: string, lead = 1.3) => {
-    ctx.fillStyle = color;
-    ctx.font = font;
-    ctx.textAlign = "left";
-    const words = text.split(" ");
-    let line = "";
-    for (const w of words) {
-      const t = line ? `${line} ${w}` : w;
-      if (ctx.measureText(t).width > max && line) {
-        ctx.fillText(line, P, y);
-        y += size * lead;
-        line = w;
-      } else line = t;
-    }
-    if (line) ctx.fillText(line, P, y);
-    return y + size * lead;
-  };
-  const head = lines.headline ?? lines.title;
-  let y = wrap(head, 232, 66, C.text, 548, `600 66px ${DISPLAY}`, 1.0);
-  y = wrap(lines.lede, y + 24, 27, C.text2, 540, `400 27px ${SANS}`, 1.35);
-  wrap(lines.sub, y + 4, 21, C.dim, 540, `400 21px ${SANS}`, 1.35);
-  ctx.fillStyle = C.dim;
+  // the headline number: regulars (amber) of first-minute buyers
+  const regs = intText(d.poolWallets);
+  const of = ` of ${intText(d.buyers)}`;
+  fitDisplay(ctx, regs + of, 184, SHARE_W - 2 * P);
+  ctx.fillStyle = C.amber;
+  ctx.fillText(regs, P, 304);
+  const rw = ctx.measureText(regs).width;
+  ctx.fillStyle = C.text;
+  ctx.fillText(of, P + rw, 304);
+  track(ctx, 0);
+  ctx.fillStyle = C.text2;
+  ctx.font = `500 34px ${SANS}`;
+  ctx.fillText("first-minute buyers were regulars", P, 364);
+
+  // the chain: the regulars' share in amber, new faces outlined (amberFigures has the split)
+  drawChain(ctx, P, 432, CHAIN_K, CHAIN_FIGURES, amberFigures(d.poolWallets, d.buyers), C.blue);
+
+  // key under the chain
+  const ky = 500;
+  const kk = 1.3;
+  ctx.font = `500 20px ${SANS}`;
+  ctx.textBaseline = "middle";
+  let x = P;
+  for (const [solid, label] of [
+    [true, "Regulars"],
+    [false, "New faces"],
+  ] as const) {
+    drawKeyDoll(ctx, x, ky, kk, solid);
+    ctx.fillStyle = C.text2;
+    ctx.fillText(label, x + 2 * DOLL.reach * kk + 10, ky + 9 * kk);
+    x += 2 * DOLL.reach * kk + 10 + ctx.measureText(label).width + 32;
+  }
+  ctx.fillStyle = C.text3;
   ctx.font = `400 19px ${SANS}`;
-  ctx.fillText(ATTRIBUTION, P, SHARE_H - 64);
+  ctx.textAlign = "right";
+  ctx.fillText("Figures show shares, not wallets", SHARE_W - P, ky + 9 * kk);
+  ctx.textAlign = "left";
+  ctx.textBaseline = "alphabetic";
+
+  drawFooter(ctx, d);
+}
+
+// ---------- the site's default image
+
+/** The site's default social image: the mark and name, the landing's headline and its one sentence, a long amber paper
+ *  chain running off both edges, and the attribution. */
+export function drawSiteImage(canvas: HTMLCanvasElement, lines: { headline: string; sentence: string }) {
+  canvas.width = SHARE_W;
+  canvas.height = SHARE_H;
+  const ctx = canvas.getContext("2d") as Ctx | null;
+  if (!ctx) return;
+  setFaces();
+  const SP = 72;
+  ctx.fillStyle = C.ground;
+  ctx.fillRect(0, 0, SHARE_W, SHARE_H);
+  ctx.textAlign = "left";
+  ctx.textBaseline = "alphabetic";
+
+  drawWordmark(ctx, SP, 56, 1.8);
+
+  // headline, wrapped by words into as few lines as fit, the lines balanced so no word is left alone
+  const size = 96;
+  ctx.font = `700 ${size}px ${DISPLAY}`;
+  track(ctx, -0.02 * size);
+  const max = SHARE_W - 2 * SP;
+  const rows = balancedLines(ctx, lines.headline, max);
+  ctx.fillStyle = C.text;
+  const top = rows.length > 2 ? 200 : 244;
+  rows.forEach((r, i) => ctx.fillText(r, SP, top + i * size));
+  track(ctx, 0);
+
+  ctx.fillStyle = C.text2;
+  ctx.font = `400 32px ${SANS}`;
+  ctx.fillText(fit(ctx, lines.sentence, max), SP, top + (rows.length - 1) * size + 70);
+
+  // the chain, edge to edge: figures centred on the image's middle, the strip cut off by both edges
+  const k = 3;
+  const step = DOLL.pitch * k;
+  const n = Math.ceil(SHARE_W / step / 2);
+  const cxs: number[] = [];
+  for (let j = -n; j <= n; j++) cxs.push((SHARE_W / 2 + j * step) / k);
+  drawRun(ctx, 0, 482, k, cxs, -DOLL.reach, SHARE_W / k + DOLL.reach, { fill: C.amber });
+
+  ctx.fillStyle = C.text3;
+  ctx.font = `400 19px ${SANS}`;
+  ctx.fillText(ATTRIBUTION, SP, FOOT_Y);
 }
 
 export function canvasBlob(canvas: HTMLCanvasElement): Promise<Blob> {

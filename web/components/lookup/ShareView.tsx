@@ -4,12 +4,10 @@
 // scripts/og-images.mjs calls window.__cutoutsShareImage() and window.__cutoutsSiteImage() on this page to write the
 // static og images (web/public/og/), so the og image and the copied image are the same drawing.
 import { useEffect, useRef, useState } from "react";
-import { fact } from "@/lib/facts";
-import { SITE_NAME, SITE_DESCRIPTION } from "@/lib/dataset";
-import { HEADLINE } from "@/lib/copy";
+import { HEADLINE, HOME_SENTENCE } from "@/lib/copy";
 import { checkPage } from "./evidence";
 import { maskedName, shareData } from "./ShareCard";
-import { canvasBlob, drawShareImage, drawSiteImage, shareAlt, shareFontsReady, type SheetRow } from "./shareImage";
+import { canvasBlob, drawShareImage, drawSiteImage, shareAlt, shareFontsReady } from "./shareImage";
 import type { ExamplesFile } from "./types";
 import x from "./extras.module.css";
 import s from "./lookup.module.css";
@@ -21,12 +19,8 @@ declare global {
   }
 }
 
-export const SITE_IMAGE_TEXT = {
-  title: SITE_NAME,
-  headline: HEADLINE,
-  lede: SITE_DESCRIPTION,
-  sub: `A map of ${fact("dataset_tokens")} Solana tokens placed by shared wallets.`,
-};
+/** The site's default image says what the landing says first: its headline and its one sentence. */
+export const SITE_IMAGE_TEXT = { headline: HEADLINE, sentence: HOME_SENTENCE };
 
 export default function ShareView({ token }: { token: string }) {
   const canvas = useRef<HTMLCanvasElement | null>(null);
@@ -34,17 +28,10 @@ export default function ShareView({ token }: { token: string }) {
   useEffect(() => {
     let cancelled = false;
     let made: string | null = null;
-    // the default image draws the landing's helicorder sheet from its data file
-    let sheetRows: SheetRow[] = [];
-    const sheetLoaded = fetch("/data/hero_helicorder.json")
-      .then((r) => (r.ok ? (r.json() as Promise<{ rows: SheetRow[] }>) : null))
-      .then((h) => {
-        if (h?.rows) sheetRows = h.rows;
-      })
-      .catch(() => undefined);
+    // the og script draws the default image once this page's own image is ready (so the fonts are loaded by then)
     window.__cutoutsSiteImage = () => {
       const c = document.createElement("canvas");
-      drawSiteImage(c, SITE_IMAGE_TEXT, sheetRows);
+      drawSiteImage(c, SITE_IMAGE_TEXT);
       return c.toDataURL("image/png");
     };
     fetch("/data/lookup_examples.json")
@@ -56,7 +43,6 @@ export default function ShareView({ token }: { token: string }) {
         const data = shareData(r, await maskedName(r));
         if (!data) throw new Error("This example's first minute was not read.");
         await shareFontsReady();
-        await sheetLoaded; // the og script draws the default image once this page's image is ready
         const c = document.createElement("canvas");
         drawShareImage(c, data);
         canvas.current = c;
@@ -71,8 +57,8 @@ export default function ShareView({ token }: { token: string }) {
     };
   }, [token]);
   return (
-    <div>
-      {state === null && <div className={x.skRow} style={{ height: 200 }} />}
+    <div className={x.shareView}>
+      {state === null && <div className={`${x.skRow} ${x.previewSk}`} />}
       {state && "error" in state && (
         <div className={`${s.message} ${s.messageError}`} role="alert">
           <p>{state.error}</p>
@@ -81,7 +67,7 @@ export default function ShareView({ token }: { token: string }) {
       {state && "url" in state && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          className={x.preview}
+          className={`${x.preview} ${x.previewWide}`}
           data-og=""
           src={state.url}
           width={1200}
@@ -89,7 +75,7 @@ export default function ShareView({ token }: { token: string }) {
           alt={state.alt}
         />
       )}
-      <p>
+      <p className={x.shareNext}>
         <a href={checkPage(token)}>Open the full check</a> for the evidence behind each number.
       </p>
     </div>

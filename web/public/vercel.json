@@ -1,0 +1,11 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/lookup/", "has": [{ "type": "query", "key": "token", "value": "(?<t>[1-9A-HJ-NP-Za-km-z]{32,44})" }], "destination": "/token/:t/", "permanent": true },
+    { "source": "/lookup/", "destination": "/", "permanent": true },
+    { "source": "/core/", "destination": "/groups/", "permanent": true },
+    { "source": "/core/:id/", "destination": "/groups/:id/", "permanent": true },
+    { "source": "/data/", "destination": "/methods/#downloads", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/token/:address/", "destination": "/token/_/index.html" }]
+}

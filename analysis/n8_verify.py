@@ -152,7 +152,8 @@ def page_text(html):
 
 # static pages generated from a data file at build time (web/app/core/**, web/app/data/page.tsx: lib/profiles.ts;
 # web/app/share/[token]/page.tsx) -> the files they read
-BUILD_TIME_DATA = {"core/": ["core_profiles.json"], "data/": ["core_profiles.json"], "share/": ["lookup_examples.json"]}
+BUILD_TIME_DATA = {"core/": ["core_profiles.json"], "data/": ["core_profiles.json"], "share/": ["lookup_examples.json"],
+                   "groups/": ["core_profiles.json", "cores.json", "launch.json"], "token/": ["lookup_examples.json"]}
 
 
 def check_pages(lines, facts):
@@ -433,6 +434,17 @@ def lookup_derived(page, out_data):
     results = [e["result"] for e in ex["examples"] if tok in (None, e["token"])]
     if tok is None:
         results = results[:1]                                # the landing previews the first example
+    if tok and not results:
+        # a dataset token answered from the saved snapshot (/token/<address>/ via the shell): its lookup_static record,
+        # read the way components/lookup/static.ts rebuilds the result
+        for res in page.get("resources", []):
+            if res.startswith("/data/lookup_static/"):
+                rec = json.loads((out_data / res.removeprefix("/data/")).read_text(encoding="utf-8"))["tokens"].get(tok)
+                if rec and rec.get("f"):
+                    f = rec["f"]
+                    results.append({"first_minute": {**f, "status": "ok",
+                                                     "pool": {"wallets": f["pool"][1]} if f.get("pool") else None},
+                                    "liquidity": {"quote_usd": rec.get("q"), "reported_usd": rec.get("r")}})
     for r in results:
         fm = r["first_minute"]
         if fm.get("status") != "ok":
@@ -468,6 +480,24 @@ def lookup_derived(page, out_data):
                 vals |= {float(b[1] - (1 if b[2] == 1 else 0)) for b in rows if len(b) > 2}
                 vals |= {float(len(rows)), float(sum(1 for b in rows if len(b) > 9 and b[9])),
                          float(sum(1 for b in rows if len(b) > 7 and (b[7] or 0) > 0))}
+    forms = set(strs)
+    for v in vals:
+        forms |= site_forms(v)
+    return forms
+
+
+def launch_derived(out_data):
+    """The buy-size histogram's numbers (web/components/LaunchChart.tsx and its table): each bin's share of its series
+    (counts / n) and the bin edges as USD at two significant digits (usdEdge: Number(10^e .toPrecision(2)), en-US)."""
+    d = json.loads((out_data / "launch.json").read_text(encoding="utf-8"))
+    vals, strs = set(), set()
+    for g in (d.get("groups") or {}).values():
+        n = g.get("n") or 0
+        if n:
+            vals |= {c / n for c in g.get("counts", [])}
+        for e in g.get("edges_log10_usd", []):
+            v = float(f"{10 ** e:.2g}")
+            strs.add("$" + f"{v:,.12f}".rstrip("0").rstrip("."))
     forms = set(strs)
     for v in vals:
         forms |= site_forms(v)
@@ -549,7 +579,7 @@ def report_tables():
 def same_figure(shown, want):
     def norm(t):
         # case-blind: CSS may set a label in capitals (the confirmed stamp), which the rendered text then carries
-        t = t.lower().replace("launch pattern confirmed", "confirmed").strip()
+        t = t.lower().replace("launch pattern confirmed", "confirmed").replace("pattern confirmed", "confirmed").strip()
         t = re.sub(r"(\.\d*?)0+(?=%|$)", r"\1", t)
         return re.sub(r"\.(?=%|$)", "", t)
     return shown == want or norm(shown) == norm(want)
@@ -627,6 +657,10 @@ def check_rendered(lines, facts):
             continue
         text, dates = strip_dates(pg["text"])
         res = [x for x in pg.get("resources", []) if x.startswith("/data/")]
+        # pages built from data files at build time read them without loading them (app/groups, app/token)
+        for pre, files in BUILD_TIME_DATA.items():
+            if pg.get("path", "").lstrip("/").startswith(pre):
+                res += [f"/data/{f}" for f in files if f"/data/{f}" not in res]
         data_forms = set()
         for x in res:
             data_forms |= file_forms(x)
@@ -639,6 +673,8 @@ def check_rendered(lines, facts):
             derived |= lookup_derived(pg, out_data)
         if name == "wallet":
             derived |= wallet_derived(pg, out_data)
+        if "/data/launch.json" in res:
+            derived |= launch_derived(out_data)
         counts = {"fact": 0, "rule": 0, "date": len(dates), "data": 0, "derived": 0, "fail": 0}
         seen = set()
         for t in tokens_of(text):
@@ -812,7 +848,7 @@ def check_profiles(lines):
             break
         cells = [c.strip() for c in l.strip("|").split("|")]
         rows[int(cells[0])] = dict(zip(cols, cells))
-    out = WEB / "out" / "core"
+    out = WEB / "out" / "groups"   # the group pages (app/groups); /core/ only redirects there
     figs = ["tokens", "median sellable", "sellable under $100", "stale 24h volume", "borrowed name", "read from chain"]
     launch = ["median first-minute buyers", "median first-minute buy", "buys under $1"]
     index = " ".join(page_text((out / "index.html").read_text(encoding="utf-8")).split()) if (out / "index.html").exists() else ""
@@ -825,20 +861,22 @@ def check_profiles(lines):
             continue
         pages += 1
         text = " ".join(page_text(f.read_text(encoding="utf-8")).split())
+        low = text.lower()
         first, last = (x.strip() for x in r["created"].split(" to "))
         want = [r[k] for k in figs] + ([r[k] for k in launch if r[k]] if r["read from chain"] != "0" else [])
-        want += [f"{day_text(first)} to {day_text(last)}"]
+        want += [f"on {day_text(first)}" if first == last else f"{day_text(first)} to {day_text(last)}"]
         badge = "confirmed" if r["badge"] == "confirmed" else r["badge"]
         missing = [w for w in want if w not in text]
-        if badge not in text:
+        if badge.lower() not in low:
             missing.append(badge)
-        # the index row: same figures, short dates
-        row_ok = f"Core {core} " in index and f"{day_text(first, True)} to {day_text(last, True)}" in index
+        # the list row (app/groups): name, token count and the badge as its tag, in that order
+        row_ok = bool(re.search(rf"Group {core} {re.escape(r['tokens'])} (Pattern )?{re.escape(badge)}", index, re.I))
         if missing or not row_ok:
             bad += 1
             detail.append(f"| core {core} | {'; '.join(missing) or 'index row'} | FAIL |")
     lines += [f"Profile pages: {pages} built for {len(rows)} report rows (research/profiles.md); figures checked per page: "
-              f"{', '.join(figs)}, creation dates, the badge, and the three first-minute figures where tokens were read.", ""]
+              f"{', '.join(figs)}, creation dates, the badge, and the three first-minute figures where tokens were read; "
+              f"each list row (/groups/) shows the group, its token count and its badge.", ""]
     # (b) downloads
     pairs = [(WEB / "out" / "data" / "downloads" / "groups_per_token.csv", C.DER / "downloads" / "groups_per_token.csv"),
              (WEB / "out" / "data" / "downloads" / "groups_per_token_notes.md", C.DER / "downloads" / "groups_per_token_notes.md"),

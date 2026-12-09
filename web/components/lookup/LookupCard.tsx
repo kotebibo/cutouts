@@ -27,15 +27,15 @@ import s from "./lookup.module.css";
 const UNDER_USD = BADGE_MEDIAN_BUY_MAX_USD;
 
 const plural = (n: number | null | undefined, one: string, many: string) => (n === 1 ? one : many);
-/** A median of whole counts with one decimal, as the reports print it (core 1: 8.0 first-minute buyers). */
+/** A median of whole counts with one decimal, as the reports print it (group 1: 8.0 first-minute buyers). */
 const med1 = (v: number | null | undefined) => (typeof v === "number" && Number.isFinite(v) ? fixedPy(v, 1) : "--");
 const decoded = (v: string | null | undefined) => (v ? decodeEntities(v) : v);
 
-/** Map link for a core (web/lib/url.ts: c = core id; age=all so the core shows at every token age). */
-export const coreHref = (core: number) => `/map/#c=${core}&age=all`;
+/** A group's own page (app/groups/[id]); the map stays one click away from there. */
+export const coreHref = (core: number) => `/groups/${core}/`;
 
 function CoreLink({ core, children }: { core: number; children?: ReactNode }) {
-  return <a href={coreHref(core)}>{children ?? `core ${core}`}</a>;
+  return <a href={coreHref(core)}>{children ?? `group ${core}`}</a>;
 }
 
 function Line({ id, title, source, children }: { id: string; title: string; source?: string; children: ReactNode }) {
@@ -73,8 +73,8 @@ function OwnCoreNote({ pool }: { pool: PoolRef | null | undefined }) {
   if (!pool?.own_core) return null;
   return (
     <p className={s.note}>
-      This token is in core {pool.core_id}, so its own saved trader and holder lists are part of the evidence for that
-      core&apos;s regulars.
+      This token is in group {pool.core_id}, so its own saved trader and holder lists are part of the evidence for that
+      group&apos;s regulars.
     </p>
   );
 }
@@ -92,7 +92,7 @@ function PoolSentence({ pool, what }: { pool: PoolRef; what: string }) {
         </EvPool>
       )}{" "}
       of the {what} {pool.wallets === 1 ? "is a regular" : "are regulars"} of{" "}
-      <CoreLink core={pool.core_id}>core {pool.core_id}</CoreLink>
+      <CoreLink core={pool.core_id}>group {pool.core_id}</CoreLink>
       {pool.pool_size ? (
         <>
           {" "}
@@ -107,7 +107,7 @@ function PoolSentence({ pool, what }: { pool: PoolRef; what: string }) {
       ) : null}
       {pool.launches_seen ? (
         <>
-          ; core {pool.core_id}&apos;s regulars were seen buying in the first minute of{" "}
+          ; group {pool.core_id}&apos;s regulars were seen buying in the first minute of{" "}
           <EvCore core={pool.core_id}>
             <span data-fig="pool_launches_seen" data-core={pool.core_id}>
               <Int v={pool.launches_seen} />
@@ -156,8 +156,8 @@ function topPool(r: LookupResult): PoolRef | null {
 }
 
 /**
- * One sentence on the saved top lists: "41 of 50 top traders and 1 of 28 top holders are regulars of a confirmed core.",
- * "None of its 50 top traders and 13 top holders is a regular of a confirmed core.", or one list with a plain clause for
+ * One sentence on the saved top lists: "41 of 50 top traders and 1 of 28 top holders are regulars of a confirmed group.",
+ * "None of its 50 top traders and 13 top holders is a regular of a confirmed group.", or one list with a plain clause for
  * the other.
  */
 function TopListsSentence({ traders, holders }: { traders?: TopList; holders?: TopList }) {
@@ -170,7 +170,7 @@ function TopListsSentence({ traders, holders }: { traders?: TopList; holders?: T
       <>
         None of its {t && <><Int v={t.listed} /> top {plural(t.listed, "trader", "traders")}</>}
         {t && h && " and "}
-        {h && <><Int v={h.listed} /> top {plural(h.listed, "holder", "holders")}</>} is a regular of a confirmed core
+        {h && <><Int v={h.listed} /> top {plural(h.listed, "holder", "holders")}</>} is a regular of a confirmed group
         {!t && `; ${missing(traders, "trader")}`}
         {!h && `; ${missing(holders, "holder")}`}.
       </>
@@ -179,14 +179,14 @@ function TopListsSentence({ traders, holders }: { traders?: TopList; holders?: T
   if (t && h) {
     return (
       <>
-        {listPart(t, "traders")} and {listPart(h, "holders")} are regulars of a confirmed core.
+        {listPart(t, "traders")} and {listPart(h, "holders")} are regulars of a confirmed group.
       </>
     );
   }
   const one = (t ?? h)!;
   return (
     <>
-      {listPart(one, t ? "traders" : "holders")} are regulars of a confirmed core; {t ? missing(holders, "holder") : missing(traders, "trader")}.
+      {listPart(one, t ? "traders" : "holders")} are regulars of a confirmed group; {t ? missing(holders, "holder") : missing(traders, "trader")}.
     </>
   );
 }
@@ -238,7 +238,7 @@ function liquidityClause(r: LookupResult): ReactNode {
 
 /**
  * What was observed, in plain numbers, under the pool-free range (./Core1Range.tsx): the first minute (regulars of
- * confirmed cores among the buyers, the share of buys under $1 against core 1's), or the top lists when the first minute
+ * confirmed groups among the buyers, the share of buys under $1 against group 1's), or the top lists when the first minute
  * was not read, plus the
  * name and liquidity when the token uses a listed coin's name. Describes what was seen, not who controls a wallet.
  * Also shown alone on the landing, before any click (./ExamplePreview.tsx), with its own heading id.
@@ -253,7 +253,7 @@ export function Summary({ r, headingId = "lk-sum" }: { r: LookupResult; headingI
     const total = fm.pool_wallets ?? 0;
     const share = fm.share_buys_under_1usd;
     if (n === 0) {
-      sentences.push(<>No wallet other than the creator bought in its first {LAUNCH_WINDOW_S} seconds.</>);
+      sentences.push(<>No wallet other than the creator was a buyer in its first {LAUNCH_WINDOW_S} seconds.</>);
     } else {
       sentences.push(
         <>
@@ -272,10 +272,10 @@ export function Summary({ r, headingId = "lk-sum" }: { r: LookupResult; headingI
               {p.wallets === 1 ? "is a regular" : "are regulars"} of{" "}
               {p.own_core ? (
                 <>
-                  its own core (<CoreLink core={p.core_id} />)
+                  its own group (<CoreLink core={p.core_id} />)
                 </>
               ) : (
-                <CoreLink core={p.core_id}>core {p.core_id}</CoreLink>
+                <CoreLink core={p.core_id}>group {p.core_id}</CoreLink>
               )}
               {p.launches_seen ? (
                 <>
@@ -295,7 +295,7 @@ export function Summary({ r, headingId = "lk-sum" }: { r: LookupResult; headingI
                   <EvBuyers filter="pool">
                     <Int v={total - p.wallets} />
                   </EvBuyers>{" "}
-                  {plural(total - p.wallets, "regular", "regulars")} of other cores)
+                  {plural(total - p.wallets, "regular", "regulars")} of other groups)
                 </>
               ) : null}
             </>
@@ -305,7 +305,7 @@ export function Summary({ r, headingId = "lk-sum" }: { r: LookupResult; headingI
               <EvBuyers>
                 <Int v={n} />
               </EvBuyers>{" "}
-              first-minute {plural(n, "buyer", "buyers")} is a regular of a confirmed core
+              first-minute {plural(n, "buyer", "buyers")} is a regular of a confirmed group
             </>
           )}
           {share !== null && share !== undefined ? (
@@ -320,7 +320,7 @@ export function Summary({ r, headingId = "lk-sum" }: { r: LookupResult; headingI
               {c1share !== null && c1share !== undefined && (
                 <>
                   {" "}
-                  (core 1 launches:{" "}
+                  (group 1 launches:{" "}
                   <EvCore core={1}>
                     <span data-fig="share_buys_under_1usd" data-core={1}>
                       <Share v={c1share} />
@@ -355,10 +355,10 @@ export function Summary({ r, headingId = "lk-sum" }: { r: LookupResult; headingI
               Most of them are regulars of{" "}
               {tp.own_core ? (
                 <>
-                  its own core (<CoreLink core={tp.core_id} />)
+                  its own group (<CoreLink core={tp.core_id} />)
                 </>
               ) : (
-                <CoreLink core={tp.core_id}>core {tp.core_id}</CoreLink>
+                <CoreLink core={tp.core_id}>group {tp.core_id}</CoreLink>
               )}
               {tp.launches_seen ? (
                 <>
@@ -410,7 +410,7 @@ export function Summary({ r, headingId = "lk-sum" }: { r: LookupResult; headingI
 const hasNoBuyers = (r: LookupResult) => r.first_minute.status === "ok" && (r.first_minute.buyers ?? 0) === 0;
 
 /**
- * First-minute strips (this token, and a typical core 1 launch) right under the summary. A token with no first-minute
+ * First-minute strips (this token, and a typical group 1 launch) right under the summary. A token with no first-minute
  * buyers gets one plain line instead of an empty strip and a replay that plays nothing.
  */
 function TimelineLead({ r, typical }: { r: LookupResult; typical: Core1Typical | null }) {
@@ -420,7 +420,7 @@ function TimelineLead({ r, typical }: { r: LookupResult; typical: Core1Typical |
     return (
       <Line id="lk-tl" title="First minute, second by second" source={fmSource(fm)}>
         <p className={s.muted}>
-          Nothing to replay: no wallet other than the creator bought in the first {LAUNCH_WINDOW_S} seconds.
+          Nothing to replay: no first-minute buyers besides the creator.
         </p>
       </Line>
     );
@@ -436,7 +436,7 @@ function TimelineLead({ r, typical }: { r: LookupResult; typical: Core1Typical |
   if (typical && typical.token !== r.token) {
     strips.push({
       key: "core1",
-      title: `Typical core 1 launch: ${intText(typical.buys)} buys by ${intText(typical.buyers)} wallets`,
+      title: `Typical group 1 launch: ${intText(typical.buys)} buys by ${intText(typical.buyers)} wallets`,
       timeline: typical.timeline,
       creatorSellS: typical.creator_sell_s,
     });
@@ -449,7 +449,7 @@ function TimelineLead({ r, typical }: { r: LookupResult; typical: Core1Typical |
 }
 
 /** First transaction, transactions in the window, the creator and its first sell. */
-function CreatorLine({ fm, token }: { fm: FirstMinute; token: string }) {
+export function CreatorLine({ fm, token }: { fm: FirstMinute; token: string }) {
   const ev = useEvidence()?.ev;
   const sold = fm.creator_sell_s !== null && fm.creator_sell_s !== undefined;
   return (
@@ -502,7 +502,7 @@ function MedianBuy({ v }: { v: number | null | undefined }) {
   );
 }
 
-function FirstMinuteLine({ r }: { r: LookupResult }) {
+export function FirstMinuteLine({ r }: { r: LookupResult }) {
   const fm = r.first_minute;
   const c1 = r.core1;
   if (fm.status !== "ok") {
@@ -530,8 +530,8 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
           </div>
         </dl>
         <p className={s.muted}>
-          No wallet other than the creator bought in the first {LAUNCH_WINDOW_S} seconds, so regulars and buy sizes do not
-          apply. Core 1 launches for comparison: a median of{" "}
+          No wallet other than the creator was a buyer in the first {LAUNCH_WINDOW_S} seconds, so regulars and buy sizes do not
+          apply. Group 1 launches for comparison: a median of{" "}
           <EvCore core={1}>
             <span data-fig="median_first_minute_buyers" data-core={1}>
               {med1(c1?.median_first_minute_buyers)}
@@ -580,7 +580,7 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
                 most of <CoreLink core={fm.pool.core_id} />
               </>
             ) : (
-              "of no confirmed core"
+              "of no confirmed group"
             )}
           </dd>
         </div>
@@ -592,7 +592,7 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
             </EvBuyers>
           </dd>
           <dd className={s.statSub}>
-            core 1 launches:{" "}
+            group 1 launches:{" "}
             <EvCore core={1}>
               <span data-fig="share_buys_under_1usd" data-core={1}>
                 <Share v={c1?.share_buys_under_1usd} />
@@ -601,7 +601,7 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
           </dd>
         </div>
         <div className={s.stat}>
-          <dt>Bought under ${SUB_CENT_USD}</dt>
+          <dt>Sub-cent buyers</dt>
           <dd className={s.big}>
             <EvBuyers filter="subcent">
               <Int v={fm.sub_cent_buyers} />
@@ -616,7 +616,7 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
             <EvBuyers filter="subcent">
               <Share v={subShare} />
             </EvBuyers>
-            ; core 1:{" "}
+            ; group 1:{" "}
             <EvCore core={1}>
               <span data-fig="share_sub_cent_buys" data-core={1}>
                 <Share v={c1?.share_sub_cent_buys} />
@@ -651,13 +651,13 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
       <OwnCoreNote pool={fm.pool} />
       {c1 && (
         <table className={s.compare}>
-          <caption className={s.visuallyHidden}>This token against core 1</caption>
+          <caption className={s.visuallyHidden}>This token against group 1</caption>
           <thead>
             <tr>
               <th scope="col" />
               <th scope="col">This token</th>
               <th scope="col">
-                Core 1 (
+                Group 1 (
                 <EvCore core={1}>
                   <span data-fig="tokens_read" data-core={1}>
                     {intText(c1.tokens_read)}
@@ -736,7 +736,7 @@ function FirstMinuteLine({ r }: { r: LookupResult }) {
   );
 }
 
-function TopListsLine({ r }: { r: LookupResult }) {
+export function TopListsLine({ r }: { r: LookupResult }) {
   const tl = r.top_lists;
   const src = cgSource(tl?.source, tl?.as_of, `top ${TOP_TRADERS_LISTED} traders, top ${TOP_HOLDERS_LISTED} holders`);
   if (!tl || tl.status !== "ok") {
@@ -768,7 +768,7 @@ function TopListsLine({ r }: { r: LookupResult }) {
   );
 }
 
-function NameLine({ r }: { r: LookupResult }) {
+export function NameLine({ r }: { r: LookupResult }) {
   const nc = r.name_check;
   const src = `CoinGecko top ${NAME_CHECK_TOP_COINS.toLocaleString("en-US")} coins, saved ${NAME_CHECK_DATE_TEXT}`;
   if (!nc || nc.status !== "ok") {
@@ -803,7 +803,7 @@ function NameLine({ r }: { r: LookupResult }) {
   );
 }
 
-function LiquidityLine({ r }: { r: LookupResult }) {
+export function LiquidityLine({ r }: { r: LookupResult }) {
   const lq = r.liquidity;
   const src = cgSource(lq?.source, lq?.as_of, "main pool");
   if (!lq || lq.status !== "ok") {
@@ -855,7 +855,7 @@ function LiquidityLine({ r }: { r: LookupResult }) {
   );
 }
 
-function LastDayLine({ r }: { r: LookupResult }) {
+export function LastDayLine({ r }: { r: LookupResult }) {
   const ld = r.last_day;
   const src =
     ld?.source === "snapshot"
@@ -880,7 +880,7 @@ function LastDayLine({ r }: { r: LookupResult }) {
   );
 }
 
-function CopyButton({ text }: { text: string }) {
+export function CopyButton({ text }: { text: string }) {
   const [done, setDone] = useState(false);
   return (
     <button
@@ -906,7 +906,7 @@ const ORIGIN: Record<string, string> = { live: "Live lookup", static: "Saved sna
 
 /** Card title: the token's name (and symbol), "Name hidden" when masked, or "No name on record". A static-host answer
  *  carries no names (the snapshot files keep numbers only), so it says what the card is instead. */
-function Title({ r }: { r: LookupResult }) {
+export function Title({ r }: { r: LookupResult }) {
   const ti = r.token_info;
   const name = decoded(ti.name) || decoded(ti.symbol);
   const sym = ti.name && ti.symbol && ti.symbol !== ti.name ? decoded(ti.symbol) : null;
@@ -924,7 +924,7 @@ function Title({ r }: { r: LookupResult }) {
 }
 
 /**
- * One token's lookup result: a summary of what was observed, the first-minute timeline against a typical core 1
+ * One token's lookup result: a summary of what was observed, the first-minute timeline against a typical group 1
  * launch, then the five detail lines, each with its source.
  */
 export default function LookupCard({
@@ -934,7 +934,7 @@ export default function LookupCard({
 }: {
   result: LookupResult;
   typical: Core1Typical | null;
-  /** core 1's launches read (web/public/data/core1_launches.json); null while loading or when the file is missing */
+  /** group 1's launches read (web/public/data/core1_launches.json); null while loading or when the file is missing */
   core1: Core1Launches | null;
 }) {
   const ds = r.dataset;
@@ -961,11 +961,11 @@ export default function LookupCard({
             {ds.in_dataset ? (
               ds.core_id ? (
                 <a className={s.chip} href={coreHref(ds.core_id)}>
-                  In the dataset: core {ds.core_id}
+                  In the dataset: group {ds.core_id}
                   {ds.core_confirmed ? ", launch pattern confirmed" : ""}
                 </a>
               ) : (
-                <span className={s.chip}>In the dataset, in no core</span>
+                <span className={s.chip}>In the dataset, in no group</span>
               )
             ) : (
               <span className={s.chip}>Not in the dataset</span>

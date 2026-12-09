@@ -60,7 +60,7 @@ export default function RecordStrip({ r }: { r: LookupResult }) {
             "Not in the dataset"
           ) : ds.core_id ? (
             <>
-              <a href={`/core/${ds.core_id}/`}>Core {ds.core_id}</a>
+              <a href={`/groups/${ds.core_id}/`}>Group {ds.core_id}</a>
               <span className={s.sub}>
                 {rec?.coreSize ? (
                   <>
@@ -74,7 +74,7 @@ export default function RecordStrip({ r }: { r: LookupResult }) {
             </>
           ) : (
             <>
-              In no core<span className={s.sub}>no stable group of 5 or more tokens</span>
+              In no group<span className={s.sub}>no stable group of 5 or more tokens</span>
             </>
           )}
         </Field>

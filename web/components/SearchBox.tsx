@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import type { Dataset } from "@/lib/data";
 import { DATASET_CAVEAT, DATASET_DESC } from "@/lib/dataset";
-import { shortAddr, usd, utc } from "@/lib/format";
+import { shortAddr, utc } from "@/lib/format";
+import { groupName } from "@/lib/groups";
 import { RECENT_DAYS } from "@/lib/rules";
 
 const ADDRESS_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -18,10 +19,14 @@ type Props = {
   onShowAllAges: () => void;
 };
 
+/** Token search on the map: a labelled combobox; arrow keys move through the list, Enter picks. */
 export default function SearchBox({ ds, ready, onPick, ageKeep, onShowAllAges }: Props) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const uid = useId();
+  const inputId = `${uid}-q`;
+  const listId = `${uid}-list`;
 
   // results inside the age view, plus how many matches the age filter leaves out (capped at LIMIT)
   const { results, hidden } = useMemo(() => {
@@ -49,14 +54,26 @@ export default function SearchBox({ ds, ready, onPick, ageKeep, onShowAllAges }:
     return c;
   }, [ds, results]);
 
+  const listOpen = open && (results.length > 0 || hidden > 0 || notFound);
+  const activeId = listOpen && results.length ? `${uid}-r${Math.min(active, results.length - 1)}` : undefined;
+
   return (
     <div className="search">
+      <label className="section-title" htmlFor={inputId}>
+        Find a token
+      </label>
       <input
+        id={inputId}
         type="search"
-        aria-label="Search tokens on the map by name, symbol or address"
-        placeholder={ready ? "Token name, symbol or address" : "Loading names…"}
+        role="combobox"
+        aria-expanded={listOpen}
+        aria-controls={listId}
+        aria-autocomplete="list"
+        aria-activedescendant={activeId}
+        placeholder={ready ? "Name, symbol or address" : "Loading names…"}
         value={q}
         spellCheck={false}
+        autoComplete="off"
         onChange={(e) => {
           setQ(e.target.value);
           setOpen(true);
@@ -65,24 +82,30 @@ export default function SearchBox({ ds, ready, onPick, ageKeep, onShowAllAges }:
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         onKeyDown={(e) => {
-          if (e.key === "ArrowDown") setActive((a) => Math.min(a + 1, results.length - 1));
-          else if (e.key === "ArrowUp") setActive((a) => Math.max(a - 1, 0));
-          else if (e.key === "Enter" && results.length) pick(results[Math.min(active, results.length - 1)]);
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            setOpen(true);
+            setActive((a) => Math.min(a + 1, results.length - 1));
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            setActive((a) => Math.max(a - 1, 0));
+          } else if (e.key === "Enter" && results.length) pick(results[Math.min(active, results.length - 1)]);
           else if (e.key === "Escape") setOpen(false);
         }}
       />
-      {open && (results.length > 0 || hidden > 0 || notFound) && (
-        <ul className="results">
-          {notFound && (
-            <li className="dim r-note">
-              <span>
-                Address not in this dataset: {DATASET_DESC}. {DATASET_CAVEAT}
-              </span>
-            </li>
-          )}
-          {results.map((i, k) => (
+      <ul className="results" id={listId} role="listbox" aria-label="Matching tokens" hidden={!listOpen}>
+        {listOpen && notFound && (
+          <li className="r-note" role="presentation">
+            Address not in this dataset: {DATASET_DESC}. {DATASET_CAVEAT}
+          </li>
+        )}
+        {listOpen &&
+          results.map((i, k) => (
             <li
               key={i}
+              id={`${uid}-r${k}`}
+              role="option"
+              aria-selected={k === active}
               className={k === active ? "active" : ""}
               onMouseDown={(e) => {
                 e.preventDefault();
@@ -92,32 +115,33 @@ export default function SearchBox({ ds, ready, onPick, ageKeep, onShowAllAges }:
             >
               <span className="r-name">
                 {ds.name(i)}
-                {(sameName.get(ds.name(i)) ?? 0) > 1 && <span className="dim small"> · created {utc(ds.num("creation_time", i))}</span>}
+                {(sameName.get(ds.name(i)) ?? 0) > 1 && <span className="r-meta"> · created {utc(ds.num("creation_time", i))}</span>}
               </span>
-              <span className="mono dim">{shortAddr(ds.address(i))}</span>
-              <span className="dim small">
-                {ds.core && ds.core[i] ? `core ${ds.core[i]}` : ds.linked[i] ? "no core" : "unlinked"} · {usd(ds.num("vol24_usd", i))}
-                {ageKeep && !ageKeep[i] ? ` · older than ${RECENT_DAYS} days (opens with all ages)` : ""}
+              <span className="r-addr">{shortAddr(ds.address(i))}</span>
+              <span className="r-meta">
+                {ds.core && ds.core[i] ? groupName(undefined, "core", ds.core[i]) : ds.linked[i] ? "No group" : "Not linked"}
+                {ageKeep && !ageKeep[i] ? ` · older than ${RECENT_DAYS} days` : ""}
               </span>
             </li>
           ))}
-          {hidden > 0 && (
-            <li
-              className="dim r-note"
-              onMouseDown={(e) => {
-                e.preventDefault();
+        {listOpen && hidden > 0 && (
+          <li role="presentation" className="r-note">
+            {results.length === 0 ? `No match among tokens ${RECENT_DAYS} days old or less. ` : ""}
+            {hidden >= LIMIT ? `${LIMIT}+` : hidden} {results.length ? "more " : ""}
+            {hidden === 1 ? "match is" : "matches are"} older.{" "}
+            <button
+              type="button"
+              className="r-more"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => {
                 onShowAllAges();
               }}
             >
-              <span>
-                {results.length === 0 ? "No match among tokens 30 days old or less; " : ""}
-                {hidden >= LIMIT ? `${LIMIT}+` : hidden} {results.length ? "more " : ""}
-                {hidden === 1 ? "match is" : "matches are"} older. <span className="link-text">Show all ages</span>
-              </span>
-            </li>
-          )}
-        </ul>
-      )}
+              Show all ages
+            </button>
+          </li>
+        )}
+      </ul>
     </div>
   );
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import Icon from "@/components/Icon";
 import { useCallback, useMemo, useRef, useState } from "react";
 import DeckGL from "@deck.gl/react";
 import { OrthographicView, type OrthographicViewState, type PickingInfo } from "@deck.gl/core";
@@ -9,13 +8,13 @@ import { CollisionFilterExtension, DataFilterExtension } from "@deck.gl/extensio
 import type { Dataset, GroupRow } from "@/lib/data";
 import { hex, SURFACE, type ColorMode, type Coloring } from "@/lib/colors";
 import type { ViewCounts } from "@/lib/age";
-import { shortAddr, usd } from "@/lib/format";
-import { confidenceOf, groupName, mergedInto } from "@/lib/groups";
-import { activityText, borrowedText } from "@/lib/tokens";
-import { familyOf } from "@/lib/launch";
-import { PULL_DATE_TEXT } from "@/lib/rules";
+import { shortAddr } from "@/lib/format";
+import { groupName, mergedInto } from "@/lib/groups";
+import { activityText } from "@/lib/tokens";
+import { activityTitle } from "@/lib/activity";
+import { BADGE_LABEL, familyOf } from "@/lib/launch";
 
-/** Core label; in family mode it also names the core's family (the second identity cue next to the colour). */
+/** Group label; in family mode it also names the group's family (the second identity cue next to the colour). */
 function coreLabel(d: GroupRow, mode: ColorMode) {
   const f = mode === "family" ? familyOf(d) : null;
   return f ? `${groupName(d, "core")} · family ${f.id}` : groupName(d, "core");
@@ -35,7 +34,7 @@ type Props = {
   highlight: number[] | null;
   highlightGroup: GroupRow | null;
   selectedToken: number | null;
-  /** cores with the "launch pattern confirmed" badge: their points get an outline and their labels a frame */
+  /** groups with the "Pattern confirmed" badge: an amber ring under their points and amber label chips */
   confirmed: Set<number>;
   initialViewState: MapViewState;
   fitZoom: number;
@@ -44,26 +43,32 @@ type Props = {
   onPick: (index: number | null, screenX?: number) => void;
 };
 
+type C4 = [number, number, number, number];
+
 const VIEW = new OrthographicView({ id: "ortho", flipY: false });
 // two filter values per point: linked (0/1) and in the 30-day age view (0/1)
 const FILTER2 = new DataFilterExtension({ filterSize: 2 });
 const COLLIDE = new CollisionFilterExtension();
-// atlas on paper (DESIGN.md): ink labels on paper slips; recording red marks the confirmed cores
-const TEXT1: [number, number, number, number] = [27, 31, 29, 255];
-const TEXT2: [number, number, number, number] = [71, 80, 75, 255];
-const INK: [number, number, number, number] = [27, 31, 29, 255];
-const LABEL_BG: [number, number, number, number] = [248, 249, 246, 230];
+// Cut paper on the dark ground (brand tokens in app/globals.css): labels are flat panel-coloured chips with light text
+// (14.3:1) and a 1px edge; a confirmed group's label is an amber chip with near-black text (9.1:1), because amber
+// always means "regular". No shadows, no glows.
+const TEXT: C4 = [232, 234, 237, 255]; // --text
+const TEXT_2: C4 = [182, 190, 201, 255]; // --text-2
+const LABEL_BG: C4 = [22, 27, 35, 235]; // --panel
+const LABEL_EDGE: C4 = [58, 66, 80, 255]; // --border-2
+const AMBER: C4 = [245, 166, 35, 255]; // --amber
+const ON_AMBER: C4 = [20, 20, 19, 255]; // --on-amber
+const GROUND_TEXT: C4 = [14, 17, 22, 255]; // --bg, as text on a light chip (15.7:1)
 const POINT_RADIUS = 0.7; // layout units; scales with zoom, clamped in pixels below
-const DIM = 0.22; // share of its own colour a point outside the highlighted group keeps (the rest is background)
+const DIM = 0.22; // share of its own colour a point outside the highlighted group keeps (the rest is the ground)
 const BG = hex(SURFACE);
-// outline of the confirmed cores' points: a recording-red disc drawn under each point, a little larger than it
-const CONF_RING: [number, number, number, number] = [194, 48, 28, 170];
-const CONF_RING_DIM: [number, number, number, number] = [194, 48, 28, 55];
-const CONF_LABEL_BORDER: [number, number, number, number] = [194, 48, 28, 255];
-/** The site's text face for map labels (next/font's family name, read from the root's custom property). */
+// the confirmed groups' ring: a flat amber disc drawn under each of their points, a little larger than the point
+const CONF_RING: C4 = [245, 166, 35, 190];
+const CONF_RING_DIM: C4 = [245, 166, 35, 60];
+/** The site's text face (Inter) for map labels: next/font's family name, read from the root's custom property. */
 const labelFont = () =>
-  (typeof window !== "undefined" && getComputedStyle(document.documentElement).getPropertyValue("--font-barlow").trim()) ||
-  "system-ui, sans-serif";
+  (typeof window !== "undefined" && getComputedStyle(document.documentElement).getPropertyValue("--font-inter").trim()) ||
+  "Inter, system-ui, sans-serif";
 
 /** Labels shown: the `base` largest at the fit zoom, 4x more per zoom level in, then the collision filter thins overlaps. */
 function labelCount(zoom: number, fitZoom: number, total: number, base: number) {
@@ -79,7 +84,7 @@ export default function MapView(p: Props) {
   const [hover, setHover] = useState<{ i: number; x: number; y: number } | null>(null);
   const [zoomQ, setZoomQ] = useState(() => Math.round(Number(p.initialViewState.zoom ?? 0) * 2) / 2);
 
-  // keep the label zoom step in sync when the view is set from outside (URL, search, core list): adjust state while
+  // keep the label zoom step in sync when the view is set from outside (URL, search, legend): adjust state while
   // rendering when the prop changes, instead of in an effect (https://react.dev/learn/you-might-not-need-an-effect)
   const [viewSeen, setViewSeen] = useState(p.initialViewState);
   if (viewSeen !== p.initialViewState) {
@@ -106,7 +111,7 @@ export default function MapView(p: Props) {
     return f;
   }, [ds]);
 
-  // the confirmed cores' points, with the same two filter values as the map's points (linked, 30-day view)
+  // the confirmed groups' points, with the same two filter values as the map's points (linked, 30-day view)
   const confData = useMemo(() => {
     if (!ds.core || !confirmed.size) return null;
     const rows: number[] = [];
@@ -138,9 +143,9 @@ export default function MapView(p: Props) {
     return { length: rows.length, attributes: { getPosition: { value: pos, size: 2 }, getFillColor: { value: col, size: 4, normalized: true } } };
   }, [ds, highlight, coloring, showUnlinked, ageKeep]);
 
-  // While a group is highlighted the other points are pulled toward the background colour, and the highlighted points
-  // are redrawn on top at full strength. (Lowering opacity alone left dense areas such as core 1 looking solid, because
-  // overlapping translucent dots add up.)
+  // While a group is highlighted the other points are pulled toward the ground colour, and the highlighted points
+  // are redrawn on top at full strength. (Lowering opacity alone left dense areas such as group 1 looking solid,
+  // because overlapping translucent dots add up.)
   const fillColors = useMemo(() => {
     if (!hlData) return coloring.colors;
     const c = new Uint8Array(coloring.colors);
@@ -164,8 +169,8 @@ export default function MapView(p: Props) {
     [ds, fillColors, filterVals],
   );
 
-  // labels only for groups with tokens in the current view: the confirmed cores first (always labelled, framed), then the
-  // largest (in view)
+  // labels only for groups with tokens in the current view: the confirmed groups first (always labelled, amber), then
+  // the largest (in view)
   const coreLabels = useMemo(() => {
     const n = (c: GroupRow) => view.core.get(c.id) ?? 0;
     const conf = (c: GroupRow) => (confirmed.has(c.id) ? 1 : 0);
@@ -190,7 +195,7 @@ export default function MapView(p: Props) {
     ];
     const out: unknown[] = [];
     if (confData) {
-      // drawn first, so each confirmed point sits on a slightly larger light disc: an outline that hides no other dot
+      // drawn first, so each confirmed point sits on a slightly larger amber disc: a ring that hides no other dot
       out.push(
         new ScatterplotLayer({
           id: "confirmed-outline",
@@ -219,7 +224,7 @@ export default function MapView(p: Props) {
         stroked: false,
         pickable: true,
         autoHighlight: true,
-        highlightColor: INK,
+        highlightColor: TEXT,
         extensions: [FILTER2],
         filterRange,
       } as never),
@@ -243,11 +248,11 @@ export default function MapView(p: Props) {
       out.push(
         new TextLayer({
           id: "band-label",
-          data: [{ p: [x0, y1 + 4], t: `no link: ${view.unlinkedInAge.toLocaleString("en-US")} tokens (not tied to others by shared wallets)` }],
+          data: [{ p: [x0, y1 + 4], t: `Not linked: ${view.unlinkedInAge.toLocaleString("en-US")} tokens` }],
           getPosition: (d: { p: [number, number] }) => d.p,
           getText: (d: { t: string }) => d.t,
-          getSize: 11,
-          getColor: TEXT2,
+          getSize: 12,
+          getColor: TEXT_2,
           getTextAnchor: "start",
           getAlignmentBaseline: "bottom",
           fontFamily: labelFont(),
@@ -261,14 +266,15 @@ export default function MapView(p: Props) {
           data: subLabels.slice(0, labelCount(zoomQ, p.fitZoom + 1, subLabels.length, 20)),
           getPosition: below,
           getText: (d: GroupRow) => groupName(d, "sub"),
-          getSize: 10,
-          getColor: TEXT2,
+          getSize: 11,
+          getColor: TEXT_2,
           updateTriggers: { getPosition: zoomQ },
           background: true,
           getBackgroundColor: LABEL_BG,
-          backgroundPadding: [3, 1],
+          backgroundPadding: [4, 2],
           collisionTestProps: { sizeScale: 2 },
           fontFamily: labelFont(),
+          fontWeight: 500,
           characterSet: "auto",
           extensions: [COLLIDE],
           collisionGroup: "subs",
@@ -277,6 +283,7 @@ export default function MapView(p: Props) {
       );
     }
     if (labelsOn && coreLabels.length) {
+      const isConf = (d: GroupRow) => confirmed.has(d.id);
       out.push(
         new TextLayer<GroupRow>({
           id: "core-labels",
@@ -284,14 +291,20 @@ export default function MapView(p: Props) {
           getPosition: above,
           getText: (d: GroupRow) => coreLabel(d, p.mode),
           getSize: 12,
-          getColor: TEXT1,
-          updateTriggers: { getPosition: zoomQ, getText: p.mode, getBorderWidth: confirmed },
+          // a confirmed group's label is an amber chip (the legend's "Pattern confirmed" line)
+          getColor: (d: GroupRow) => (isConf(d) ? ON_AMBER : TEXT),
+          getBackgroundColor: (d: GroupRow) => (isConf(d) ? AMBER : LABEL_BG),
+          getBorderColor: LABEL_EDGE,
+          getBorderWidth: (d: GroupRow) => (isConf(d) ? 0 : 1),
+          updateTriggers: {
+            getPosition: zoomQ,
+            getText: p.mode,
+            getColor: confirmed,
+            getBackgroundColor: confirmed,
+            getBorderWidth: confirmed,
+          },
           background: true,
-          getBackgroundColor: LABEL_BG,
-          // a confirmed core's label is framed (the legend's "launch pattern confirmed" line)
-          getBorderColor: CONF_LABEL_BORDER,
-          getBorderWidth: (d: GroupRow) => (confirmed.has(d.id) ? 1.5 : 0),
-          backgroundPadding: [4, 2],
+          backgroundPadding: [5, 3],
           collisionTestProps: { sizeScale: 2 },
           fontFamily: labelFont(),
           fontWeight: 600,
@@ -303,6 +316,7 @@ export default function MapView(p: Props) {
       );
     }
     if (labelsOn && p.highlightGroup && Number.isFinite(p.highlightGroup.cx)) {
+      // the selected group: a light chip, apart from both the panel chips and the amber ones
       out.push(
         new TextLayer<GroupRow>({
           id: "selected-label",
@@ -310,13 +324,13 @@ export default function MapView(p: Props) {
           getPosition: (d: GroupRow) => [d.cx, d.cy],
           getText: (d: GroupRow) => groupName(d, ds.subById.get(d.id) === d ? "sub" : "core"),
           getSize: 13,
-          getColor: [248, 249, 246, 255],
+          getColor: GROUND_TEXT,
           getPixelOffset: [0, -14],
           background: true,
-          getBackgroundColor: [27, 31, 29, 240],
-          backgroundPadding: [5, 3],
+          getBackgroundColor: TEXT,
+          backgroundPadding: [6, 4],
           fontFamily: labelFont(),
-          fontWeight: 700,
+          fontWeight: 600,
           characterSet: "auto",
         }),
       );
@@ -331,7 +345,7 @@ export default function MapView(p: Props) {
           getRadius: 9,
           filled: false,
           stroked: true,
-          getLineColor: INK,
+          getLineColor: TEXT,
           lineWidthUnits: "pixels",
           getLineWidth: 2,
           updateTriggers: { getPosition: selectedToken },
@@ -377,40 +391,50 @@ export default function MapView(p: Props) {
         onAfterRender={onAfterRender}
         getCursor={({ isDragging, isHovering }) => (isDragging ? "grabbing" : isHovering ? "pointer" : "grab")}
       />
-      {hover && <Tooltip ds={ds} i={hover.i} x={hover.x > p.width - 290 ? hover.x - 290 : hover.x} y={hover.y} v={p.stringsVersion} />}
+      {hover && (
+        <Tooltip
+          ds={ds}
+          i={hover.i}
+          x={hover.x > p.width - TIP_W - 24 ? hover.x - TIP_W - 28 : hover.x}
+          y={hover.y}
+          mode={p.mode}
+          confirmed={confirmed}
+          v={p.stringsVersion}
+        />
+      )}
     </>
   );
 }
 
-function Tooltip({ ds, i, x, y }: { ds: Dataset; i: number; x: number; y: number; v: number }) {
+const TIP_W = 240;
+
+/** Hover card: the token's name, short address and group; outside the default colouring, the value it is coloured by. */
+function Tooltip({ ds, i, x, y, mode, confirmed }: { ds: Dataset; i: number; x: number; y: number; mode: ColorMode; confirmed: Set<number>; v: number }) {
   const core = ds.core ? ds.core[i] : 0;
-  const conf = core ? confidenceOf(ds.coreById.get(core)) : null;
-  const coreText = core ? `${groupName(undefined, "core", core)}${conf ? ` (${conf} confidence)` : ""}` : "no core";
-  const fam = core ? familyOf(ds.coreById.get(core)) : null;
-  const sub = ds.sub ? ds.sub[i] : 0;
   const addr = ds.address(i);
-  const activity = activityText(ds, i);
-  const borrowed = borrowedText(ds, i);
+  let modeLine: string | null = null;
+  if (mode === "family") {
+    const f = core ? familyOf(ds.coreById.get(core)) : null;
+    modeLine = f ? `Family ${f.id}` : "No family";
+  } else if (mode === "sub") {
+    const s = ds.sub ? ds.sub[i] : 0;
+    modeLine = s ? groupName(undefined, "sub", s) : "No sub-group";
+  } else if (mode === "hub") {
+    const h = ds.hub ? ds.hub[i] : 0;
+    modeLine = h ? `Hub group ${h}` : "No hub group";
+  } else if (mode === "activity") {
+    const a = activityText(ds, i);
+    if (a) modeLine = `${activityTitle((c) => ds.has(c))}: ${a.charAt(0).toLowerCase()}${a.slice(1)}`;
+  }
   return (
-    <div className="tooltip" style={{ left: x + 14, top: y + 14 }}>
+    <div className="tooltip" style={{ left: x + 14, top: y + 14, width: TIP_W }}>
       <div className="tt-name">{ds.name(i) || "…"}</div>
-      <div className="mono dim">{addr ? shortAddr(addr) : "loading…"}</div>
-      <div>
-        {coreText}
-        {fam ? ` · family ${fam.id}` : ""}
-        {sub ? ` · ${groupName(undefined, "sub", sub)}` : ""}
-        {!ds.linked[i] ? " · unlinked" : ""}
+      <div className="tt-addr">{addr ? shortAddr(addr) : "…"}</div>
+      <div className="tt-line">
+        {core ? groupName(undefined, "core", core) : ds.linked[i] ? "No group" : "Not linked to other tokens"}
+        {core && confirmed.has(core) ? <span className="tt-conf"> · {BADGE_LABEL.confirmed}</span> : null}
       </div>
-      <div>
-        {(ds.value("dex", i) as string) ?? "n/a"} · 24h vol {usd(ds.num("vol24_usd", i))}
-      </div>
-      {activity && <div>activity: {activity}</div>}
-      {borrowed && (
-        <div className="flag">
-          <Icon name="flag" /> {borrowed}
-        </div>
-      )}
-      <div className="dim small">24h volume: pool snapshot {PULL_DATE_TEXT}</div>
+      {modeLine && <div className="tt-line tt-mode">{modeLine}</div>}
     </div>
   );
 }

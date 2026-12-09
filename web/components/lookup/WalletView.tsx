@@ -1,7 +1,7 @@
 "use client";
 
 // The wallet page (/wallet/?address=<address>): for any Solana address, how many dataset tokens list it in their saved
-// top-trader or top-holder lists, its wallet pools (confirmed cores), and its first-minute buys among the launches read
+// top-trader or top-holder lists, its wallet pools (confirmed groups), and its first-minute buys among the launches read
 // from the chain. Static files only (web/public/data/wallet_static/, analysis/wallet_index.py), so it works on any host.
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ATTRIBUTION, COINGECKO_URL } from "@/lib/dataset";
@@ -22,7 +22,7 @@ const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 type FoundWallet = Extract<WalletRecord, { found: true }>;
 
 /**
- * The wallet's launch count over every read launch (any core, with or without the badge): wallet_pools.csv
+ * The wallet's launch count over every read launch (any group, with or without the badge): wallet_pools.csv
  * launches_seen_any, the same on each of the wallet's pool rows, so it is said once, not per pool.
  */
 function WalletLaunchTotal({ rec }: { rec: FoundWallet }) {
@@ -36,7 +36,7 @@ function WalletLaunchTotal({ rec }: { rec: FoundWallet }) {
   }
   return (
     <p className={x.lead}>
-      In all, this wallet bought in the first minute of <Int v={n} /> read {n === 1 ? "launch" : "launches"}, in any core
+      In all, this wallet was a first-minute buyer of <Int v={n} /> read {n === 1 ? "launch" : "launches"}, in any group
       (listed below).
     </p>
   );
@@ -65,7 +65,7 @@ function Result({ address, rec }: { address: string; rec: WalletRecord }) {
           <p className={x.lead}>
             <strong>Not among the saved wallets</strong>: this wallet is on fewer than {intText(rec.minK)} dataset tokens, or not in
             the saved lists. The site ships the wallets that {intText(rec.minK)} or more of the {fact("dataset_tokens")} tokens list
-            among their saved top traders or holders, every regular of a confirmed core, and every first-minute buyer of a launch
+            among their saved top traders or holders, every regular of a confirmed group, and every first-minute buyer of a launch
             read from the chain.
           </p>
         </section>
@@ -92,20 +92,20 @@ function Result({ address, rec }: { address: string; rec: WalletRecord }) {
           <section className={x.section} aria-labelledby="wl-pools">
             <div className={x.lineHead}>
               <h3 id="wl-pools">Regular of</h3>
-              <span className={x.source}>Linking wallets of confirmed cores</span>
+              <span className={x.source}>Linking wallets of confirmed groups</span>
             </div>
             {rec.pools.length === 0 ? (
-              <p className={x.dim}>Not a regular of any confirmed core.</p>
+              <p className={x.dim}>Not a regular of any confirmed group.</p>
             ) : (
               <>
                 <ul className={x.lead}>
                   {rec.pools.map((p) => {
-                    // per pool: launches of this core only (the wallet's rows below; equal to wallet_pools.csv
+                    // per pool: launches of this group only (the wallet's rows below; equal to wallet_pools.csv
                     // launches_seen_this_core). The count over every read launch is the wallet's, said once below.
                     const inCore = rec.launchBuys.filter((b) => b.core === p.core).length;
                     return (
                       <li key={p.core}>
-                        A regular of <a href={mapCore(p.core)}>core {p.core}</a>
+                        A regular of <a href={mapCore(p.core)}>group {p.core}</a>
                         {p.poolSize ? (
                           <>
                             {" "}
@@ -116,14 +116,14 @@ function Result({ address, rec }: { address: string; rec: WalletRecord }) {
                             regulars)
                           </>
                         ) : null}
-                        : listed on <Int v={p.coreTokensListed} /> of the core&apos;s tokens;{" "}
+                        : listed on <Int v={p.coreTokensListed} /> of the group&apos;s tokens;{" "}
                         {inCore > 0 ? (
                           <>
-                            bought in the first minute of <Int v={inCore} /> of the core&apos;s read{" "}
+                            a first-minute buyer of <Int v={inCore} /> of the group&apos;s read{" "}
                             {inCore === 1 ? "launch" : "launches"}.
                           </>
                         ) : (
-                          "not seen in the first minute of the core's read launches."
+                          "not seen in the first minute of the group's read launches."
                         )}
                       </li>
                     );
@@ -147,7 +147,7 @@ function Result({ address, rec }: { address: string; rec: WalletRecord }) {
                   <thead>
                     <tr>
                       <th scope="col">Token</th>
-                      <th scope="col">Core</th>
+                      <th scope="col">Group</th>
                       <th scope="col" className={x.right}>
                         First buy
                       </th>
@@ -171,7 +171,7 @@ function Result({ address, rec }: { address: string; rec: WalletRecord }) {
                           )}
                         </th>
                         <td>
-                          <a href={mapCore(b.core)}>core {b.core}</a>
+                          <a href={mapCore(b.core)}>group {b.core}</a>
                         </td>
                         <td className={x.right}>
                           <span className={x.num}>{b.firstS} s</span> · <Money v={b.firstUsd} />

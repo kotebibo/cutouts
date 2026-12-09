@@ -9,8 +9,8 @@ import s from "./lookup.module.css";
 // The helicorder's inks (DESIGN.md): other wallets in graphite, regulars of confirmed cores in recording red. On the
 // strip ground (--atlas #f3f5f1) graphite is 3.3:1 and red 5.1:1; they differ in lightness (1.5:1) and stroke weight, so they stay apart in
 // colour-blind vision.
-const C_OTHER = "#7f8881";
-const C_POOL = "#c2301c";
+const C_OTHER = "#9FC2FF";
+const C_POOL = "#F5A623";
 
 const H = 112;
 const M = { top: 16, right: 14, bottom: 22, left: 14 };
@@ -59,7 +59,7 @@ function StripChart({ strip, width, upTo = null }: { strip: Strip; width: number
   const sell = strip.creatorSellS;
   const sellX = sell !== null && sell !== undefined && sell <= 60 ? x(Math.max(0, sell) + 0.5) : null;
   const label = summary(strip);
-  const shown = upTo === null ? marks : marks.filter((m) => m.b[0] <= upTo); // replay (ReplayTimeline): not bought yet
+  const shown = upTo === null ? marks : marks.filter((m) => m.b[0] <= upTo); // replay (ReplayTimeline): not yet in the window
   const path = (pool: boolean, known: boolean) =>
     shown
       .filter((m) => m.pool === pool && (m.b[1] !== null) === known)

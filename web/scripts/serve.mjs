@@ -455,6 +455,32 @@ createServer((req, res) => {
     });
     return;
   }
+  // moved pages (the same rules as public/vercel.json): 308 to the new address
+  const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+  const moved = (() => {
+    if (p === "/lookup/" || p === "/lookup") {
+      const t = url.searchParams.get("token");
+      return t && B58.test(t) ? `/token/${t}/` : "/";
+    }
+    if (p === "/core/" || p === "/core") return "/groups/";
+    const c = p.match(new RegExp("^/core/(\\d+)/?$"));
+    if (c) return `/groups/${c[1]}/`;
+    if (p === "/data/" || p === "/data") return "/methods/#downloads";
+    return null;
+  })();
+  if (moved) {
+    res.writeHead(308, { location: moved }).end();
+    return;
+  }
+  // /token/<address>/: a prebuilt page when there is one (the examples), else the /token/_/ shell (it reads the URL)
+  const tk = p.match(new RegExp("^/token/([^/]+)/?$"));
+  if (tk && B58.test(tk[1])) {
+    try {
+      statSync(join(dir, "token", tk[1], "index.html"));
+    } catch {
+      p = "/token/_/";
+    }
+  }
   const route = p;
   if (p.endsWith("/")) p += "index.html";
   let file = normalize(join(dir, p));

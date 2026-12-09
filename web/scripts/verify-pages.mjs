@@ -69,6 +69,9 @@ const TYPES = {
 };
 const server = createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname);
+  // /token/<address>/ with no prebuilt page: the /token/_/ shell, as the host serves it (public/vercel.json rewrite)
+  const tk = p.match(new RegExp("^/token/([1-9A-HJ-NP-Za-km-z]{32,44})/?$"));
+  if (tk && !existsSync(join(outDir, "token", tk[1], "index.html"))) p = "/token/_/";
   let f = normalize(join(outDir, p));
   if (f !== outDir && !f.startsWith(outDir + sep)) return res.writeHead(403).end();
   try {
@@ -122,17 +125,26 @@ function pickWallet() {
 // a page is drawn when `ready` holds and nothing is loading (no aria-busy, no new resource for QUIET_MS)
 const LOOKUP_READY =
   "!!document.querySelector('#lk-title') && !document.querySelector('[aria-busy=true]') && !!document.querySelector('[data-fig-block=pool-free]')";
-const PANEL_READY = (core) =>
-  `(() => { const d = document.querySelector('.details'); return !!d && d.querySelector('h2')?.textContent.trim() === 'Core ${core}' && !!d.querySelector('.launch-block') && !!document.querySelector('.corelist .cl-row'); })()`;
+// a group's own page carries its launch figures (data-fig) from build-time data
+const GROUP_READY = "!!document.querySelector('main h1') && !!document.querySelector('[data-fig]')";
+/** a dataset token outside the examples, answered through the /token/_/ shell from the saved snapshot */
+const shellToken = (() => {
+  try {
+    const r = JSON.parse(readFileSync(join(outDir, "data", "lookup_random.json"), "utf-8")).tokens ?? [];
+    const ex = new Set(examples.map((e) => e.token));
+    return r.find((t) => !ex.has(t)) ?? null;
+  } catch {
+    return null;
+  }
+})();
 const PAGES = [
-  {
-    name: "landing",
-    path: "/",
-    ready: "!!document.querySelector('#lk-prev-sum') && !!document.querySelector('.intro-chart svg') && !!document.querySelector('[data-fig-block=pool-free]')",
-  },
-  ...examples.map((e, i) => ({ name: `lookup-example-${i + 1}`, path: `/lookup/?token=${encodeURIComponent(e.token)}`, ready: LOOKUP_READY, token: e.token })),
-  { name: "core1", path: "/map/#c=1&age=all", ready: PANEL_READY(1) },
-  { name: "core3", path: "/map/#c=3&age=all", ready: PANEL_READY(3) },
+  { name: "landing", path: "/", ready: "!!document.querySelector('#lk-prev-sum .dotplot')" },
+  ...examples.map((e, i) => ({ name: `lookup-example-${i + 1}`, path: `/token/${e.token}/`, ready: LOOKUP_READY, token: e.token })),
+  ...(shellToken ? [{ name: "token-shell", path: `/token/${shellToken}/`, ready: LOOKUP_READY, token: shellToken }] : []),
+  { name: "core1", path: "/groups/1/", ready: GROUP_READY },
+  { name: "core3", path: "/groups/3/", ready: GROUP_READY },
+  { name: "groups", path: "/groups/", ready: "!!document.querySelector('main h1') && !!document.querySelector('main a[href^=\"/groups/\"]')" },
+  { name: "map", path: "/map/", ready: "!!document.querySelector('.sidebar') && !!document.querySelector('canvas')" },
   { name: "methods", path: "/methods/", ready: "!!document.querySelector('main h1')" },
 ];
 const wallet = pickWallet();
@@ -141,6 +153,8 @@ else report.error = "no wallet to open: the first example has no first-minute bu
 
 // ---------------------------------------------------------------- capture (runs in the page)
 const CAPTURE = `(() => {
+  // folded rows hold the detail: open them so their figures are read too
+  document.querySelectorAll('details').forEach((d) => { d.open = true; });
   // chart axis ticks are read apart from the text (they are scale marks, not figures)
   const axis = [...document.querySelectorAll('svg text')].filter((t) => t.getClientRects().length > 0).map((t) => t.textContent.trim()).filter(Boolean);
   const hide = document.createElement('style');

@@ -1,9 +1,9 @@
 "use client";
 
 // Pool-free summary at the top of every token card (and of the landing's example preview): the token's first-minute
-// buyers and its share of first-minute buys under $1, each placed against the range of core 1's launches read from the
-// chain (web/public/data/core1_launches.json, analysis/lookup_index.py: one [buyers, share under $1] pair per read core 1
-// token, with the median and middle half). It needs no wallet pool, so it reads the same for a token in no core, a
+// buyers and its share of first-minute buys under $1, each placed against the range of group 1's launches read from the
+// chain (web/public/data/core1_launches.json, analysis/lookup_index.py: one [buyers, share under $1] pair per read group 1
+// token, with the median and middle half). It needs no wallet pool, so it reads the same for a token in no group, a
 // token whose buyers are nobody's regulars, a saved read and a live read.
 import { BADGE_MEDIAN_BUY_MAX_USD } from "@/lib/rules";
 import { fixedPy } from "@/lib/format";
@@ -16,12 +16,12 @@ export type Core1Launches = {
   schema: number;
   core_id: number;
   rule: string;
-  /** core 1 tokens read from the chain (= launch_cores tokens_read) */
+  /** group 1 tokens read from the chain (= launch_cores tokens_read) */
   launches: number;
   buyers: { n: number; median: number; p25: number; p75: number };
   /** over the launches with at least one first-minute buy in USD */
   share_under_1usd: { n: number; median: number | null; p25: number | null; p75: number | null };
-  /** per read core 1 token: [first-minute buyers, share of first-minute buys under $1 or null when it had none] */
+  /** per read group 1 token: [first-minute buyers, share of first-minute buys under $1 or null when it had none] */
   tokens: [number, number | null][];
 };
 
@@ -78,7 +78,7 @@ export default function Core1Range({ r, dist, headingId = "lk-range" }: { r: Loo
   return (
     <section className={s.range} aria-labelledby={headingId} data-fig-block={dist ? "pool-free" : undefined}>
       <h3 id={headingId} className={s.rangeHead}>
-        First minute against core 1 launches
+        First minute against group 1 launches
       </h3>
       <p>
         <strong>
@@ -96,7 +96,7 @@ export default function Core1Range({ r, dist, headingId = "lk-range" }: { r: Loo
         .{" "}
         {bPlace && (
           <>
-            Against the {intText(bVals.length)} core 1 launches read: {bPlace}
+            Against the {intText(bVals.length)} group 1 launches read: {bPlace}
             {sPlace ? <>; {sPlace}</> : null}.
           </>
         )}
@@ -104,7 +104,7 @@ export default function Core1Range({ r, dist, headingId = "lk-range" }: { r: Loo
       </p>
       {dist && (
         <p className={s.muted}>
-          Core 1&apos;s{" "}
+          Group 1&apos;s{" "}
           <span data-fig="tokens_read" data-core={dist.core_id}>
             {intText(n)}
           </span>{" "}

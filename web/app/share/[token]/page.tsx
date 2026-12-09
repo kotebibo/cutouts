@@ -46,8 +46,8 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
       ? `First minute of ${name}`
       : "First minute of an example token";
   const description = liq
-    ? "Its main pool's reported liquidity against the part on the SOL, USDC or USDT side; no wallet other than the creator bought in its first minute."
-    : "First-minute buyers, regulars of confirmed cores among them and the share of buys under one dollar, read from the Solana chain.";
+    ? "No first-minute buyers besides the creator. Its main pool's reported liquidity against the part on the SOL, USDC or USDT side."
+    : "How many of its first-minute buyers were regulars, drawn as a paper chain. Read from the Solana chain.";
   return {
     title: "Share image",
     description,
@@ -62,9 +62,9 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
     <div className="page page-doc">
       <SiteHeader />
       <main className={`doc ${s.main}`}>
-        <h1>Share image</h1>
-        <p className="doc-lede">
-          An example token&apos;s check, as a picture sized for X. The full check has every number with its evidence.
+        <h1 className={s.title}>Share image</h1>
+        <p className={`doc-lede ${s.lede}`}>
+          An example token&apos;s first minute, as a picture sized for X. The full check has every number with its evidence.
         </p>
         <ShareView token={token} />
         <p className={s.note}>Describes what was observed, not who controls a wallet. {DISCLAIMER}</p>

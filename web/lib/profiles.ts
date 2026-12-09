@@ -2,6 +2,8 @@
 // research/profiles.md). Formats follow analysis/n7_facts.py so every figure matches its report row.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import type { GroupRow } from "./data";
+import type { LaunchStats } from "./launch";
 
 export type CoreProfile = {
   core_id: number;
@@ -58,4 +60,52 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 export function pDay(iso: string, short = false): string {
   const [y, m, d] = iso.split("-").map(Number);
   return short ? `${d} ${MONTHS[m - 1]}` : `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+// ---- groups pages (app/groups/**): the per-core rows of public/data/cores.json (launch findings, family, related cores,
+// reported reserve) and the reference core of public/data/launch.json, read at build time like the profiles above.
+export type CoreRow = {
+  core_id: number;
+  tokens: number;
+  median_reserve_usd?: number | null;
+  related?: GroupRow["related"];
+  related_cores?: string | null;
+  launch?: LaunchStats | null;
+  family?: { id: number; cores?: number; tokens?: number | null; members?: number[] } | null;
+  [k: string]: unknown;
+};
+
+let rowsCache: Map<number, CoreRow> | null = null;
+/** cores.json rows by core id. */
+export function loadCoreRows(): Map<number, CoreRow> {
+  if (!rowsCache) {
+    const f = JSON.parse(readFileSync(join(process.cwd(), "public", "data", "cores.json"), "utf-8")) as { rows: CoreRow[] };
+    rowsCache = new Map(f.rows.map((r) => [r.core_id, r]));
+  }
+  return rowsCache;
+}
+
+/** A cores.json row in the shape the map's helpers take (lib/launch.ts, lib/groups.ts): `id` for core_id. */
+export function asGroupRow(r: CoreRow): GroupRow {
+  return { ...r, id: r.core_id } as unknown as GroupRow;
+}
+
+type LaunchFile = { reference_core?: { id: number } | null; downloads?: { csv?: string; dictionary?: string } };
+let launchCache: LaunchFile | null = null;
+export function loadLaunchFile(): LaunchFile {
+  if (!launchCache) launchCache = JSON.parse(readFileSync(join(process.cwd(), "public", "data", "launch.json"), "utf-8")) as LaunchFile;
+  return launchCache;
+}
+
+/** The core every core's launch is compared with: launch.json's reference core, else the largest core in cores.json
+ *  (lib/launch.ts referenceCore picks it the same way). */
+export function referenceCoreId(): number | null {
+  const id = loadLaunchFile().reference_core?.id;
+  if (typeof id === "number") return id;
+  let best: CoreRow | null = null;
+  for (const r of loadCoreRows().values()) {
+    if (r.merged_into !== null && r.merged_into !== undefined) continue;
+    if (!best || r.tokens > best.tokens || (r.tokens === best.tokens && r.core_id < best.core_id)) best = r;
+  }
+  return best ? best.core_id : null;
 }

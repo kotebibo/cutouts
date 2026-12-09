@@ -41,9 +41,9 @@ export type FamilyInfo = { id: number; cores: number; tokens: number | null; mem
 
 /** Exact badge labels shown on the site. */
 export const BADGE_LABEL: Record<LaunchBadge, string> = {
-  confirmed: "launch pattern confirmed",
-  "not confirmed": "not confirmed",
-  "not checked": "not checked",
+  confirmed: "Pattern confirmed",
+  "not confirmed": "Not confirmed",
+  "not checked": "Not checked",
 };
 
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
