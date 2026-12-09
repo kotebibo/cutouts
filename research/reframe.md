@@ -71,3 +71,22 @@ its read tokens plus developer addresses in saved token info. Creator check: a f
 wallet, or a funder, whose first 25 transactions include SOL sent by a creator.
 
 (results filled when the run ends)
+
+## 6. Useful for every token
+
+Data (analysis/n17_profiles.py; report research/profiles.md; no API or RPC calls):
+- Per token (data/derived/token_flags.parquet, all 50,000): core and core size, sub-core, family, reported liquidity
+  (the listing pool's reserve in USD at the pull) next to sellable liquidity (SOL, USDC or USDT side; $0 when none),
+  stale 24-hour volume flag (saved 24h volume above zero, no volume in the 1 Dec daily candle), borrowed-name flag and
+  the coin it matches.
+- Checks: stale flag on 19,196 tokens and borrowed-name flag on 4,297, equal to research/mapfix.md. Sellable side found
+  for 41,731 tokens; 8,269 count as $0 (research/mapfix.md part B gives 8,268 without such a side; one token has no
+  liquidity record at all).
+- Per core (data/derived/core_profiles.parquet, 136 cores): token count, creation-date range, median sellable
+  liquidity, share with sellable under $100, share with stale 24h volume, borrowed-name share, family, and the launch
+  figures for the 39 cores with tokens read from the chain (775 tokens).
+- Downloads (data/derived/downloads/): groups_per_token.csv (50,000 rows) with notes; the regulars file
+  wallet_pools.csv with its data dictionary.
+
+Site side (lookup card fields for every token, profile pages, downloads page, verify coverage): (filled when the site
+agent reports)
