@@ -7,13 +7,13 @@ A map of 50,000 Solana pools created 7 to 90 days before 2 Dec 2026 that CoinGec
 Pools with no recent trades drop out of the listing, so long-dead tokens are under-represented and those aged 80 to
 90 days are over-represented.
 
-Cutouts is a check for bought crowds, with the map as its evidence. Paste a
+See which wallets bought in a token's first minute, and where else they have shown up. Paste a Solana
 token address and the check shows what was observed: how many of its first-minute buyers, and of its top traders and
 holders, belong to a known wallet pool, and which pool; the share of its first-minute buys under $1 next to a typical
 launch, and how many were under one cent; whether its name belongs to a different listed coin; how much liquidity sits
 on the SOL, USDC or USDT side; and its last day with $1 or more of trading.
 
-The map is the evidence behind the pools. Each dot is a token; tokens sit close together when the same wallets trade or
+The map shows where else those wallets have shown up. Each dot is a token; tokens sit close together when the same wallets trade or
 hold them, so tokens tied together by the same wallets show up as islands ("cores"). For a sample of tokens, the first
 minute after launch was read directly from the Solana chain. Where at least 25% of a core's first-minute buyers return
 on 2 or more of its read launches and its median first-minute buy is under $1, the core gets the badge "launch pattern

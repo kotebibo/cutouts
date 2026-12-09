@@ -5,7 +5,7 @@
 // static og images (web/public/og/), so the og image and the copied image are the same drawing.
 import { useEffect, useRef, useState } from "react";
 import { fact } from "@/lib/facts";
-import { SITE_NAME } from "@/lib/dataset";
+import { SITE_NAME, SITE_DESCRIPTION } from "@/lib/dataset";
 import { checkPage } from "./evidence";
 import { maskedName, shareData } from "./ShareCard";
 import { canvasBlob, drawShareImage, drawSiteImage, shareAlt } from "./shareImage";
@@ -22,8 +22,8 @@ declare global {
 
 export const SITE_IMAGE_TEXT = {
   title: SITE_NAME,
-  lede: "Who bought in a Solana token's first minute, and whether those wallets turn up together across launches.",
-  sub: `A map of ${fact("dataset_tokens")} Solana tokens placed by shared wallets, and a check for any token.`,
+  lede: SITE_DESCRIPTION,
+  sub: `A map of ${fact("dataset_tokens")} Solana tokens placed by shared wallets.`,
 };
 
 export default function ShareView({ token }: { token: string }) {

@@ -132,9 +132,9 @@ export default function Methods() {
       <main className="doc">
         <h1>Methods</h1>
         <p className="doc-lede">
-          Holder and buy counts can be bought. Cutouts checks whether a token&apos;s first-minute buyers and top wallets
-          belong to wallet pools, wallets seen together across launches of the same core (both terms are defined below),
-          with the map as the evidence. This
+          Cutouts shows which wallets bought in a token&apos;s first minute, and where else they have shown up: in wallet
+          pools, wallets seen together across launches of the same core (both terms are defined below), and on the map.
+          This
           page explains how, in plain words. Numbers measured from the data come from the analysis files; rules and dates are given as they were applied.
         </p>
         <nav aria-label="On this page" className="toc">

@@ -14,8 +14,8 @@ OUT = ROOT / "docs" / "drafts"
 
 SUBMISSION = """# Submission draft: Cutouts
 
-**One sentence.** Cutouts checks whether a Solana token's first-minute buyers and top wallets belong to wallet pools
-seen across several launches, and shows the map of {dataset_tokens} tokens that the pools come from.
+**One sentence.** See which wallets bought in a token's first minute, and where else they have shown up: Cutouts reads
+a Solana token's first minute and places its buyers on a map of {dataset_tokens} tokens linked by shared wallets.
 
 **Who it is for.** Anyone looking at a new Solana token's holder and buy counts and wanting to know what stands behind
 them: researchers, journalists, listing reviewers, and traders doing their own checks. The check shows what was
@@ -99,8 +99,8 @@ the median first minute had {holdout_A_pool_buyers} pool wallets among {holdout_
 same time without them had {holdout_B_pool_buyers}. The check tells you how many pool wallets a token's first minute holds.
 
 ## 4. Submission day
-Cutouts is in for CoinGecko's Long Tail hackathon: a check for bought crowds, with the map of {dataset_tokens}
-Solana tokens as its evidence. Paste a token, see what was observed. Past patterns, not a prediction or a
+Cutouts is in for CoinGecko's Long Tail hackathon: see which wallets bought in a token's first minute, and where else
+they have shown up, on a map of {dataset_tokens} Solana tokens. Paste a token, see what was observed. Past patterns, not a prediction or a
 recommendation.
 """
 

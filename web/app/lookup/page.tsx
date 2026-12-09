@@ -19,8 +19,8 @@ export default function LookupPage() {
         <p className="doc-lede">
           Paste a Solana token address to see who bought in its first minute, how many of those wallets and of its top
           traders and holders are pool wallets of confirmed cores, whether it uses a listed coin&apos;s name, how much of
-          its liquidity is on the SOL, USDC or USDT side, and its last day with $1 or more of trading. The map is the
-          evidence: each pool links to its core there.
+          its liquidity is on the SOL, USDC or USDT side, and its last day with $1 or more of trading. Each pool links
+          to its core on the map.
         </p>
         <LookupBox />
         <section className={s.how} aria-labelledby="how">

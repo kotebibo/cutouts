@@ -1,7 +1,7 @@
 # Submission draft: Cutouts
 
-**One sentence.** Cutouts checks whether a Solana token's first-minute buyers and top wallets belong to wallet pools
-seen across several launches, and shows the map of 50,000 tokens that the pools come from.
+**One sentence.** See which wallets bought in a token's first minute, and where else they have shown up: Cutouts reads
+a Solana token's first minute and places its buyers on a map of 50,000 tokens linked by shared wallets.
 
 **Who it is for.** Anyone looking at a new Solana token's holder and buy counts and wanting to know what stands behind
 them: researchers, journalists, listing reviewers, and traders doing their own checks. The check shows what was

@@ -20,6 +20,6 @@ the median first minute had 103.0 pool wallets among 124.0 buyers; tokens create
 same time without them had 0.0. The check tells you how many pool wallets a token's first minute holds.
 
 ## 4. Submission day
-Cutouts is in for CoinGecko's Long Tail hackathon: a check for bought crowds, with the map of 50,000
-Solana tokens as its evidence. Paste a token, see what was observed. Past patterns, not a prediction or a
+Cutouts is in for CoinGecko's Long Tail hackathon: see which wallets bought in a token's first minute, and where else
+they have shown up, on a map of 50,000 Solana tokens. Paste a token, see what was observed. Past patterns, not a prediction or a
 recommendation.

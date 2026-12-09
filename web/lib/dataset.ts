@@ -5,6 +5,10 @@ import { PULL_DATE_TEXT, SAMPLE_MAX_DAYS, SAMPLE_MIN_DAYS, SKEW_AGE_FROM_DAYS } 
 
 export const SITE_NAME = "Cutouts";
 
+/** The one-line description of the site (owner, 9 Dec): used in metadata, the landing lede and the site image. */
+export const SITE_DESCRIPTION =
+  "See which wallets bought in a token's first minute, and where else they have shown up.";
+
 export const DATASET_DESC = `${fact("dataset_tokens")} Solana pools created ${SAMPLE_MIN_DAYS} to ${SAMPLE_MAX_DAYS} days before ${PULL_DATE_TEXT} that CoinGecko's pool listing still returned`;
 
 export const DATASET_CAVEAT = `Pools with no recent trades drop out of the listing, so tokens that stopped trading long ago are under-represented and those aged ${SKEW_AGE_FROM_DAYS} to ${SAMPLE_MAX_DAYS} days are over-represented.`;

@@ -6,15 +6,14 @@ import LookupBox from "@/components/lookup/LookupBox";
 import LaunchBadge from "./LaunchBadge";
 import { fact, factValue } from "@/lib/facts";
 import { int, usdP } from "@/lib/format";
-import { DISCLAIMER } from "@/lib/dataset";
+import { DISCLAIMER, SITE_DESCRIPTION } from "@/lib/dataset";
 import { BADGE_LABEL, POOLS_CSV, POOLS_DICT, type LaunchDoc } from "@/lib/launch";
 import { BADGE_MEDIAN_BUY_MAX_USD, LAUNCH_WINDOW_S, SELLABLE_LOW_USD } from "@/lib/rules";
 
 const KEY = "tokenmap.intro";
 
-const LEDE_1 =
-  "This check shows whether a token's first-minute buyers and top wallets belong to wallet pools: wallets seen together across launches of the same core.";
-const LEDE_2 = `The map is the evidence: each dot is one of ${fact("dataset_tokens")} Solana tokens, and tokens sit close together when the same wallets trade or hold them.`;
+const LEDE_1 = SITE_DESCRIPTION;
+const LEDE_2 = `Each dot on the map is one of ${fact("dataset_tokens")} Solana tokens, and tokens sit close together when the same wallets trade or hold them; wallets seen together across launches of the same core form its wallet pool.`;
 
 type Load = { state: "loading" } | { state: "ready"; doc: LaunchDoc } | { state: "error"; message: string };
 
