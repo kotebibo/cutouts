@@ -59,7 +59,33 @@ How each sample was drawn (the same in both periods):
 - Why not CoinGecko's pool listing: it drops pools with no recent trades, and the before-period launches have had 9 to
   19 days to drop out against 1 to 3 days for the after period.
 
-(results filled when the run ends)
+Results (data/derived/fee.json):
+
+Other launchpad: Meteora DBC, with 101 creations in 40 random minutes against 14 for Raydium LaunchLab in 40.
+
+| group | sampled | first minute read | too large (over 1,000 successful first-minute transactions) | minutes drawn of minutes in period | creations per drawn minute | launches with 20+ first-minute buys under $0.01 (95% range) | launches with 20+ first-minute buys under $1 (95% range) | median first-minute buys |
+|---|---|---|---|---|---|---|---|---|
+| Pump.fun, 20-30 Nov | 300 | 290 | 10 | 100 of 15,840 | 28.06 | 0.3% (0.0% to 1.2%) | 2.8% (1.2% to 4.9%) | 3 |
+| Pump.fun, 6-8 Dec | 300 | 291 | 9 | 100 of 4,320 | 29.93 | 0.0% (0.0% to 0.0%) | 3.1% (1.1% to 5.4%) | 2 |
+| Meteora DBC, 20-30 Nov | 150 | 150 | 0 | 172 of 15,840 | 2.62 | 9.3% (5.2% to 14.2%) | 14.7% (9.2% to 20.7%) | 0 |
+| Meteora DBC, 6-8 Dec | 150 | 150 | 0 | 176 of 4,320 | 2.59 | 12.7% (7.4% to 17.9%) | 20.0% (13.9% to 26.0%) | 4 |
+
+Shares are of launches whose first minute was read; too-large launches are left out of them. 95% ranges: 2,000
+resamples of the drawn minutes that contributed launches (cluster bootstrap, seed 15).
+
+RPC calls: sampling 1,728 (data/derived/rpc_calls_fee.json, including the replaced first run); first-minute reads in the token
+check's ledger (data/derived/rpc_calls_lookup.json), 6,232 in that ledger after the run (it also holds earlier lookups and tests).
+Budget: 120,000.
+
+How the two periods differ in sampling:
+- Length: 11 days (15,840 minutes) before, 3 days (4,320 minutes) after; the same number of minutes was drawn for
+  Pump.fun (100 each), so a larger share of the after-period minutes was drawn.
+- SOL/USD for buy sizes: the before-period launches used the saved hourly CoinGecko series (fetched 5 Dec, ending
+  6 Dec); the after-period launches used hourly CoinGecko prices fetched during this run. Both are hourly CoinGecko
+  prices.
+- Age at the read: 9 to 19 days before, 1 to 3 days after. The first minute is read from the chain, which does not
+  change with age; the reader has no history-size skip.
+- Everything else (creation markers, minute draws, pool-then-sample rule, reader, buyer rules, measures) is the same.
 
 ## 5. Who funds the pools
 

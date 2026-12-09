@@ -1,0 +1,15 @@
+{
+ "cap": 120000,
+ "calls": 1728,
+ "by_method": {
+  "getTransactionsForAddress": 1728
+ },
+ "statuses": {
+  "200": 1724,
+  "429": 3
+ },
+ "retries": 2,
+ "rate_limited": 3,
+ "rate_per_s_now": 3.0,
+ "updated_at": "2026-12-09T01:34:31.244040+00:00"
+}

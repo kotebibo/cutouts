@@ -1,0 +1,158 @@
+{
+ "periods": {
+  "before": [
+   "2026-11-20",
+   "2026-11-30"
+  ],
+  "after": [
+   "2026-12-06",
+   "2026-12-08"
+  ]
+ },
+ "targets": {
+  "pump": 300,
+  "other": 150
+ },
+ "rules": {
+  "sub_cent_usd": 0.01,
+  "under_usd": 1.0,
+  "min_buys": 20
+ },
+ "phase0_other_launchpads": {
+  "meteora-dbc": {
+   "creations": 101,
+   "minutes": 40
+  },
+  "raydium-launchlab": {
+   "creations": 14,
+   "minutes": 40
+  }
+ },
+ "other_launchpad": "meteora-dbc",
+ "groups": {
+  "pump_before": {
+   "launchpad": "pump.fun",
+   "period": [
+    "2026-11-20",
+    "2026-11-30"
+   ],
+   "sampled": 300,
+   "minutes_drawn": 100,
+   "minutes_in_period": 15840,
+   "creations_per_drawn_minute": 28.06,
+   "windows_incomplete": 0,
+   "status": {
+    "read": 290,
+    "too_large": 10
+   },
+   "share_20plus_sub_cent": {
+    "share": 0.0034,
+    "lo": 0.0,
+    "hi": 0.0118,
+    "n": 290,
+    "minutes": 90
+   },
+   "share_20plus_under_1usd": {
+    "share": 0.0276,
+    "lo": 0.0118,
+    "hi": 0.0485,
+    "n": 290,
+    "minutes": 90
+   },
+   "median_first_minute_buys": 3.0
+  },
+  "pump_after": {
+   "launchpad": "pump.fun",
+   "period": [
+    "2026-12-06",
+    "2026-12-08"
+   ],
+   "sampled": 300,
+   "minutes_drawn": 100,
+   "minutes_in_period": 4320,
+   "creations_per_drawn_minute": 29.93,
+   "windows_incomplete": 0,
+   "status": {
+    "read": 291,
+    "too_large": 9
+   },
+   "share_20plus_sub_cent": {
+    "share": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 291,
+    "minutes": 89
+   },
+   "share_20plus_under_1usd": {
+    "share": 0.0309,
+    "lo": 0.0113,
+    "hi": 0.0538,
+    "n": 291,
+    "minutes": 89
+   },
+   "median_first_minute_buys": 2.0
+  },
+  "other_before": {
+   "launchpad": "meteora-dbc",
+   "period": [
+    "2026-11-20",
+    "2026-11-30"
+   ],
+   "sampled": 150,
+   "minutes_drawn": 172,
+   "minutes_in_period": 15840,
+   "creations_per_drawn_minute": 2.62,
+   "windows_incomplete": 0,
+   "status": {
+    "read": 150
+   },
+   "share_20plus_sub_cent": {
+    "share": 0.0933,
+    "lo": 0.0519,
+    "hi": 0.1418,
+    "n": 150,
+    "minutes": 94
+   },
+   "share_20plus_under_1usd": {
+    "share": 0.1467,
+    "lo": 0.0915,
+    "hi": 0.2072,
+    "n": 150,
+    "minutes": 94
+   },
+   "median_first_minute_buys": 0.0
+  },
+  "other_after": {
+   "launchpad": "meteora-dbc",
+   "period": [
+    "2026-12-06",
+    "2026-12-08"
+   ],
+   "sampled": 150,
+   "minutes_drawn": 176,
+   "minutes_in_period": 4320,
+   "creations_per_drawn_minute": 2.59,
+   "windows_incomplete": 0,
+   "status": {
+    "read": 150
+   },
+   "share_20plus_sub_cent": {
+    "share": 0.1267,
+    "lo": 0.0738,
+    "hi": 0.1795,
+    "n": 150,
+    "minutes": 100
+   },
+   "share_20plus_under_1usd": {
+    "share": 0.2,
+    "lo": 0.1389,
+    "hi": 0.2597,
+    "n": 150,
+    "minutes": 100
+   },
+   "median_first_minute_buys": 4.0
+  }
+ },
+ "rpc_calls_sampling_ledger": 1728,
+ "rpc_calls_lookup_ledger": 6232
+}
