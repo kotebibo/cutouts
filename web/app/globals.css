@@ -7,12 +7,12 @@
   --rule: #cfd8d0; /* chart ruling */
   --rule-strong: #9fb0a4; /* sheet edges, table rules */
   --ink: #1b1f1d; /* carbon ink: text, traces */
-  --ink-2: #47504b; /* secondary text, 7.4:1 on paper */
-  --ink-3: #5c6660; /* labels, 5.6:1 on paper */
-  --record: #c2301c; /* recording red: regulars, the launch mark, the confirmed stamp; 5.0:1 on paper */
+  --ink-2: #47504b; /* secondary text, 7.3:1 on paper */
+  --ink-3: #5c6660; /* labels, 5.2:1 on paper, 4.8:1 on paper-band */
+  --record: #c2301c; /* recording red: regulars, the launch mark, the confirmed label; 4.9:1 on paper, 5.3:1 on a sheet */
   --record-deep: #9b2414;
   --record-wash: rgba(194, 48, 28, 0.08);
-  --channel: #24518f; /* channel blue: core 1, the comparison channel; links; 7.3:1 */
+  --channel: #24518f; /* channel blue: core 1, the comparison channel; links; 7.0:1 on paper */
   --channel-wash: rgba(36, 81, 143, 0.08);
   --ruling: #4f7a5c; /* ruling green */
 

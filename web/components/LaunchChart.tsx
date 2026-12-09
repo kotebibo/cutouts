@@ -6,7 +6,7 @@ import { int, pct, usdPow10 } from "@/lib/format";
 import { BADGE_MEDIAN_BUY_MAX_USD } from "@/lib/rules";
 
 // The record's two pens (DESIGN.md): core 1 in channel blue (its colour on the map), the confirmed cores in recording
-// red. On the sheet #f8f9f6: blue 7.6:1, red 5.2:1; the pair stays apart under deuteranopia and protanopia (blue-yellow
+// red. On the sheet #f8f9f6: blue 7.5:1, red 5.3:1; the pair stays apart under deuteranopia and protanopia (blue-yellow
 // axis kept), and the legend names both series.
 const C_REF = "#24518f";
 const C_CONF = "#c2301c";

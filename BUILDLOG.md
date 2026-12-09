@@ -120,6 +120,9 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-09 | Hero sheet drawn from data (67 launches of the most-seen regular, analysis/n18_hero.py); the default share image draws the same rows | An illustrative pattern | Every mark on the site is data | |
 | 2026-12-09 | Detector findings fixed: side-stripe card borders replaced by a needle-stroke mark and a key square; the map's decorative grid removed | Keeping the left bars and the graticule | Both read as generated-UI tells and the grid had no coordinate meaning | |
 | 2026-12-09 | Verify compares text figures case-blind | Exact match | CSS capitals on the confirmed stamp change the rendered text, not the value | |
+| 2026-12-09 | The one wallet shown as a ringed mark per row joined by a red thread; stroke heights kept on the USD scale | A full-swing stroke for the wallet (the reviewer's suggestion) | Height encodes buy size; a full swing would misstate its $0.0047 buys | |
+| 2026-12-09 | One needle-stroke scale (components/observatory/needle.ts) for the sheet, the card's traces and the share image | Dots sized by USD on the card and share image | Finish review: one mark for a buy across surfaces | |
+| 2026-12-09 | Full-page review captures stitched from frames at a fixed window | Resizing the window to the page height | The resize stretched every vh unit (map band 3,324 px instead of 523 on a phone) | |
 
 ## Log
 
@@ -326,3 +329,16 @@ Worth keeping for the write-up: a silent block: no build log and status UNKNOWN 
 - Impeccable detector: 6 findings, all fixed. Finish review: run as a fresh general-purpose agent following the skill's
   degraded reviewer instructions (the shipped reviewer agent is not installed here).
 - Nothing pushed or deployed.
+
+## 2026-12-09 — Redesign finish review
+
+- Review captures: the first phone capture was invalid (window resized to the page, vh units stretched); recaptured with a
+  fixed-window stitcher.
+- Round 1 (disposition fix), 8 material fixes: one wallet findable on the sheet (ringed marks and a thread), sheet usable
+  by keyboard and touch, needle-stroke traces on the card and share image, eyebrows removed, authored icon set instead of
+  Unicode glyphs, level labels and no side rules, two pens only on the operate surfaces, phone nav, placeholder, example
+  row and answer-band alignment.
+- Round 2 (disposition fix): thread dash fixed (pathLength), default share image redrawn in the new grammar.
+- Final verdict: ship. Reviewer ran as a fresh general-purpose agent on the skill's degraded instructions (the shipped
+  reviewer agent is not installed). Contrast comments corrected to measured values (red 4.9:1 on paper, labels 5.2:1).
+- npm run verify PASS; tsc and eslint clean. Morning notes: research/redesign.md. Nothing pushed or deployed.
