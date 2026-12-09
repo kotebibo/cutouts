@@ -237,6 +237,12 @@ Result (with numbers): judge round 2 scores: usefulness 5, CoinGecko data 8, run
 Decision and why: see the rows above.
 Worth keeping for the write-up: the judge's sharpest round-2 point: the product promises "a check for bought crowds", but the census found the known pools in 0 of the 19 new launches it could test, and none of the bot traces matched. The site says so; the headline is left to the owner.
 
+### 2026-12-09 04:55  Final deploy did not go live
+What was done: after the round-2 fixes the final build (SITE_URL set) was committed, pushed and deployed to Vercel (team mercato, project cutouts).
+Result (with numbers): the deployment was created and uploaded but never started building (status UNKNOWN, no builds); so did a preview test. Only the 04:00 deployment is live; vercel-status.com showed all systems operational. The stuck preview and two earlier stalled attempts were removed; the queued production deployment was left in place.
+Decision and why: left for the owner (research/NIGHT-REPORT.md, Needs Kote) with the exact redeploy command; the live site works, but without the round-2 fixes and with link previews pointing at localhost.
+Worth keeping for the write-up: the first deploy took 5 seconds; every later one stalled with no error and no build log.
+
 ## Still to capture for the write-up
 
 - Screenshot of the first rough map next to the finished one
