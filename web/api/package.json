@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Hosted live token lookup (Vercel Node.js function api/lookup.js). Not part of the Next.js build. See docs/hosted-lookup.md."
+}
