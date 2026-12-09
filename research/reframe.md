@@ -99,7 +99,24 @@ map or an address with a CoinGecko label in the saved trader and holder lists. C
 its read tokens plus developer addresses in saved token info. Creator check: a funder that is a creator; a sampled
 wallet, or a funder, whose first 25 transactions include SOL sent by a creator.
 
-(results filled when the run ends)
+Results (data/derived/funding.json; RPC calls 913 in data/derived/rpc_calls_funding.json, budget 60,000; read errors 0):
+
+| group | sampled | funder found | no SOL in first 25 txs | distinct funders | top 3 funders cover | known exchange or hub funders (wallets they funded) | without those: wallets, distinct funders, top 3 cover | creators of the group's tokens | funders that are creators | sampled wallets with SOL from a creator (first 25 txs) | funders with SOL from a creator (first 25 txs) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| core 3 | 50 | 49 | 1 | 42 | 20.4% | 1 (8) | 41, 41, 7.3% | 87 | 0 | 0 | 0 |
+| core 5 | 50 | 50 | 0 | 39 | 28.0% | 3 (14) | 36, 36, 8.3% | 73 | 0 | 0 | 0 |
+| core 9 | 50 | 50 | 0 | 50 | 6.0% | 1 (1) | 49, 49, 6.1% | 492 | 0 | 0 | 0 |
+| core 15 | 50 | 50 | 0 | 46 | 14.0% | 0 (0) | 50, 46, 14.0% | 390 | 0 | 0 | 0 |
+| core 16 | 50 | 50 | 0 | 7 | 92.0% | 1 (1) | 49, 6, 93.9% | 242 | 0 | 0 | 1 |
+| core 17 | 50 | 50 | 0 | 4 | 98.0% | 0 (0) | 50, 4, 98.0% | 262 | 0 | 0 | 1 |
+| core 22 | 50 | 48 | 2 | 7 | 79.2% | 0 (0) | 48, 7, 79.2% | 293 | 1 | 23 | 0 |
+| core 39 | 50 | 50 | 0 | 50 | 6.0% | 0 (0) | 50, 50, 6.0% | 25 | 0 | 0 | 1 |
+| core 56 | 50 | 50 | 0 | 50 | 6.0% | 0 (0) | 50, 50, 6.0% | 22 | 0 | 0 | 1 |
+| core 1 baseline (first-minute buyers) | 50 | 49 | 1 | 44 | 12.2% | 4 (6) | 43, 40, 14.0% | 304 | 0 | 0 | 0 |
+
+Shares of the top three funders are of the wallets with a funder found. The first run stopped itself after repeated
+rate-limit answers while the fee study ran at the same time; the rerun resumed from the saved reads (data/raw/rpc/funding/).
+The site's wording was not changed on the basis of these results.
 
 ## 6. Useful for every token
 

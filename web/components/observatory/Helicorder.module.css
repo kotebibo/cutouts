@@ -1,0 +1,153 @@
+/* Helicorder sheet. Colours come from the observatory tokens (app/observatory.css); fallbacks keep it legible alone. */
+.figure {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.paper {
+  position: relative;
+  background: var(--paper-sheet, #f7f8f5);
+  border: 1px solid var(--rule-strong, #9fb0a4);
+  box-shadow: 0 1px 0 var(--rule, #cfd8d0), 0 18px 40px -28px rgba(27, 31, 29, 0.35);
+  padding: 6px 4px 2px;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ruleMajor {
+  stroke: var(--rule, #cfd8d0);
+  stroke-width: 0.8;
+}
+.ruleMinor {
+  stroke: var(--rule, #cfd8d0);
+  stroke-width: 0.4;
+  stroke-dasharray: 1 2;
+}
+.axis text {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  fill: var(--ink-2, #48514c);
+  letter-spacing: 0.02em;
+}
+.zero {
+  stroke: var(--record, #c8321e);
+  stroke-width: 1;
+}
+.row {
+  cursor: pointer;
+}
+.hit {
+  fill: transparent;
+}
+.rowOn .hit {
+  fill: var(--record-wash, rgba(200, 50, 30, 0.07));
+}
+.rowLabel {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 7px;
+  fill: var(--ink-3, #6b746f);
+}
+.rowCore {
+  fill: var(--ink-2, #48514c);
+}
+.rowOn .rowLabel {
+  fill: var(--ink, #1b1f1d);
+}
+.base {
+  stroke: var(--ink-3, #6b746f);
+  stroke-width: 0.35;
+  opacity: 0.55;
+}
+.ink {
+  stroke: var(--ink, #1b1f1d);
+  stroke-width: 0.75;
+  opacity: 0.62;
+  fill: none;
+}
+.red {
+  stroke: var(--record, #c8321e);
+  stroke-width: 0.9;
+  fill: none;
+}
+.cap {
+  fill: var(--record, #c8321e);
+}
+
+/* pen draw: each row's strokes sweep in from the left, rows following like a drum turning */
+@media (prefers-reduced-motion: no-preference) {
+  .row .ink,
+  .row .red,
+  .row .base {
+    clip-path: inset(0 100% 0 0);
+    animation: pen 900ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: calc(var(--i) * 22ms + 150ms);
+  }
+  .row .cap {
+    opacity: 0;
+    animation: cap 260ms ease-out forwards;
+    animation-delay: calc(var(--i) * 22ms + 900ms);
+  }
+}
+@keyframes pen {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes cap {
+  to {
+    opacity: 1;
+  }
+}
+
+.caption {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-2, #48514c);
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+  color: var(--ink, #1b1f1d);
+}
+.key i {
+  display: inline-block;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+.keyRed {
+  width: 2px;
+  height: 11px;
+  background: var(--record, #c8321e);
+}
+.keyInk {
+  width: 2px;
+  height: 11px;
+  background: var(--ink, #1b1f1d);
+  opacity: 0.62;
+}
+.keyCap {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--record, #c8321e);
+}
+.readout {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--ink, #1b1f1d);
+}
+.note {
+  margin: 12px;
+  color: var(--ink-2, #48514c);
+}
