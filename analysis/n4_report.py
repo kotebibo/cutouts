@@ -97,11 +97,16 @@ def main():
     reg = per[per.index.isin(pw)].sort_values(["launches", "med"], ascending=[False, True])
     top = reg.iloc[0]
     allw = per.sort_values(["launches", "med"], ascending=[False, True]).iloc[0]
+    hero = json.loads((C.DER / "hero_helicorder.json").read_text(encoding="utf-8")) if (C.DER / "hero_helicorder.json").exists() else None
     w(f"Regulars (pool wallets): the regular seen on the most read launches bought in the first minute of "
       f"{n(top['launches'])} launches, median first-minute buy {usd(float(top['med']))} ({reg.index[0][:4]}...{reg.index[0][-4:]}). "
       f"Over all first-minute buyers, including hub wallets (not regulars): {n(allw['launches'])} launches, median "
       f"{usd(float(allw['med']))} ({per.sort_values(['launches', 'med'], ascending=[False, True]).index[0][:4]}...).")
     w("")
+    if hero:
+        w(f"Those launches (landing hero, analysis/n18_hero.py): {n(hero['launches'])} launches, {n(hero['buys'])} first-minute "
+          f"buys, {pc(hero['share_buys_by_regulars'])} of them by regulars; that wallet's median second: {hero['wallet_median_second']:.0f}.")
+        w("")
     w(f"Pool wallets (linking wallets of the confirmed cores, one row per wallet and core): {n(n2['pool_wallets_total'])}; "
       f"distinct wallets: {n(n2['pool_wallets_distinct'])}; distinct pool wallets seen buying in the first minute of a token "
       f"read from the chain: {n(n2['pool_wallets_seen_at_launch'])}. File: data/derived/wallet_pools.csv.")

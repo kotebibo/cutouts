@@ -76,6 +76,8 @@ Families: 5, holding 64 cores and 35,022 tokens; cores without a family: 72.
 
 Regulars (pool wallets): the regular seen on the most read launches bought in the first minute of 67 launches, median first-minute buy $0.0047 (7NNz...a6KL). Over all first-minute buyers, including hub wallets (not regulars): 356 launches, median $0.0010 (Fs9R...).
 
+Those launches (landing hero, analysis/n18_hero.py): 67 launches, 7,171 first-minute buys, 64.8% of them by regulars; that wallet's median second: 21.
+
 Pool wallets (linking wallets of the confirmed cores, one row per wallet and core): 10,718; distinct wallets: 10,450; distinct pool wallets seen buying in the first minute of a token read from the chain: 7,386. File: data/derived/wallet_pools.csv.
 
 ## Does the pattern match holder and buy bots?
