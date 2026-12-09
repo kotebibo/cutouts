@@ -66,6 +66,14 @@ wording; held-out check; census on the methods page; static deploy.
 
 ## Needs Kote
 
+- **Final deploy is stuck in Vercel.** The live site (https://cutouts-henna.vercel.app) serves the 04:00 build: every
+  task, the extras and the round-1 fixes, but not the round-2 fixes, and its link previews point to localhost. Every
+  deploy after it (production and a preview test) was created and then never started building (status UNKNOWN, no
+  builds), while vercel-status.com showed all systems operational. Please look at the project in the Vercel dashboard
+  (team mercato, project cutouts); deployment cutouts-k84qlwheb is the queued final one. To redeploy by hand:
+  `cd D:\gecko	mp\cutouts` then `vercel deploy --prod --yes --scope mercato2` (that folder holds the final build,
+  the same as web/out, built with SITE_URL=https://cutouts-henna.vercel.app).
+
 - **Make the repository public** for the judges (it is private):
   `gh repo edit kotebibo/cutouts --visibility public --accept-visibility-change-consequences`.
 - **Live check online:** the deployed site answers the 50,000 dataset tokens and the three examples from the
