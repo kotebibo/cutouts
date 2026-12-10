@@ -501,3 +501,12 @@ and each sent 0.005 SOL in 55.0% to 97.8% of its SOL transfers. Group 16's 15 on
 single regular. Solscan could not be read by a script. verify's page-number check accepts a number found inside any
 fact's text, so "31" and "61" on the new sections passed by matching other facts; both are also funding facts, but the
 check is looser than it looks.
+
+### 2026-12-10 00:10  Deployed the funding follow-up round
+What was done: on the owner's "deploy", pushed main to GitHub (c1d8b82..ea6c760: the project report and the funding
+follow-up round) and deployed the verified web/out build (built 21:33 on 9 Dec, newer than every source file) to Vercel
+production.
+Result (with numbers): deployment cutouts-5ekvl4be5, 2,353 files, live at https://cutouts-henna.vercel.app. Live checks:
+/, /map/, /groups/, /groups/16/, /groups/22/, /methods/, an example token page and /data/funding.json all 200; the
+"Who funded the regulars" fold on /groups/22/, the fee section and the corrected map sentence on /methods/ are live;
+/core/22/ still 308s to /groups/22/.
