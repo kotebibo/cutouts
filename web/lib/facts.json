@@ -703,5 +703,20 @@
   "value": 61,
   "text": "61",
   "source": "research/funding2.md:174"
+ },
+ "bubbles_tokens": {
+  "value": 100,
+  "text": "100",
+  "source": "research/bubbles.md:16"
+ },
+ "bubbles_buyers": {
+  "value": 11378,
+  "text": "11,378",
+  "source": "research/bubbles.md:16"
+ },
+ "bubbles_traced": {
+  "value": 11378,
+  "text": "11,378",
+  "source": "research/bubbles.md:16"
  }
 }

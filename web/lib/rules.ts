@@ -145,3 +145,9 @@ export const FUNDING_BUSY_TXS = 10000;
 export const FUNDING_MANY_RECIPIENTS = 100;
 /** ... and under this percent of those wallets are regulars or first-minute buyers in the dataset. */
 export const FUNDING_DATASET_SHARE_PCT = 25;
+/** The result page shows "First SOL from one wallet" only when that wallet funded at least this many of the token's
+ *  first-minute buyers (one buyer funded by one wallet says nothing). */
+export const FUNDING_SAME_WALLET_MIN = 2;
+/** ... and names that wallet only when it funded at least this percent of them; below it the figure says how many
+ *  different wallets funded the buyers (analysis/n21b_bubbles_site.py uses the same cut for its caption). */
+export const FUNDING_KEY_SHARE_MIN_PCT = 10;

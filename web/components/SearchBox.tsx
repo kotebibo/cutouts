@@ -5,6 +5,7 @@ import type { Dataset } from "@/lib/data";
 import { DATASET_CAVEAT, DATASET_DESC } from "@/lib/dataset";
 import { shortAddr, utc } from "@/lib/format";
 import { groupName } from "@/lib/groups";
+import { Tagged } from "@/lib/Fact";
 import { RECENT_DAYS } from "@/lib/rules";
 
 const ADDRESS_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -96,7 +97,7 @@ export default function SearchBox({ ds, ready, onPick, ageKeep, onShowAllAges }:
       <ul className="results" id={listId} role="listbox" aria-label="Matching tokens" hidden={!listOpen}>
         {listOpen && notFound && (
           <li className="r-note" role="presentation">
-            Address not in this dataset: {DATASET_DESC}. {DATASET_CAVEAT}
+            Address not in this dataset: <Tagged text={DATASET_DESC} keys={["dataset_tokens"]} />. {DATASET_CAVEAT}
           </li>
         )}
         {listOpen &&

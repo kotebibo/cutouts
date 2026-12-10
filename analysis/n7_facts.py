@@ -319,6 +319,20 @@ if (D / "funding2.json").exists():
     FACTS.update(_funding_facts())
 
 
+# who funded them (analysis/n21_bubbles_trace.py; research/bubbles.md, written by analysis/n21b_bubbles_site.py)
+def _bubbles():
+    d = J("bubbles_trace.json")
+    return len(d["tokens"]), sum(t["buyers"] for t in d["tokens"]), sum(t["traced"] for t in d["tokens"])
+
+
+if (D / "bubbles_trace.json").exists() and (ROOT / "research" / "bubbles.md").exists():
+    FACTS.update({
+        "bubbles_tokens": (lambda: _bubbles()[0], fint, "research/bubbles.md", r"^Tokens: "),
+        "bubbles_buyers": (lambda: _bubbles()[1], fint, "research/bubbles.md", r"^Tokens: "),
+        "bubbles_traced": (lambda: _bubbles()[2], fint, "research/bubbles.md", r"^Tokens: "),
+    })
+
+
 def locate(path, text, pattern):
     lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
     for i, line in enumerate(lines, 1):

@@ -8,6 +8,8 @@ Picks (from tokens read on chain, data/derived/launch_tokens.parquet):
      the pick's own name is not borrowed). Without a read core 12 token: the same pick as 1 from another confirmed core;
   3. a core 1 token: the read token whose median first-minute buy is closest to core 1's median buy (the typical-launch
      token below is left out so the two strips differ); tag "general crowd".
+Owner's picks come first (9 Dec 2026, research/funding2.md section 5): Port (core 17) and MarsCoin (core 22), whose
+first-minute buyers were traced to their funders. Home shows the first example and the first three as buttons.
 Typical core 1 launch: the core 1 read token whose first-minute buyer count is closest to core 1's median
 (launch_cores.median_first_minute_buyers); ties by buys, then address.
 Each example's full lookup result comes from analysis/lookup.py (saved launch read + snapshot lines).
@@ -33,6 +35,12 @@ import lookup as LK  # noqa: E402
 WEB_DATA = C.ROOT / "web" / "public" / "data"
 OUT = WEB_DATA / "lookup_examples.json"
 BORROWED_CORE = 12
+OWNER_PICKS = [
+    ("61bf6EKDCEZ7ZStTpPo5vaB49qcUPmGJSXHnWX538zUt", "owner's pick (9 Dec): core 17, first-minute buyers traced to their funders",
+     "pool launch"),
+    ("MZGMQoqgkYDWUTdkj8DtDPMsXv8vpVQJ8ZcYqXN3tzk", "owner's pick (9 Dec): core 22, first-minute buyers traced to their funders",
+     "pool launch"),
+]
 HIDDEN = "(hidden)"
 
 
@@ -130,7 +138,8 @@ def main():
     typ_raw = LK.raw_from_saved(typ.to_dict(), [{"wallet": w, "t": int(o), "usd": LK.fnum(u), "sol": LK.fnum(s)}
                                                 for w, o, u, s in zip(tb["wallet"], tb["t_offset_s"], tb["usd"], tb["sol"])])
     typ_b = LK.summarize(typ_raw["buys"], typ_raw["creator"], typ_raw["t0"], typ_raw["source"], pools, 1, typ_raw["extra"])
-    picks = [(ex1, "confirmed core, most pool wallets among first-minute buyers", "pool launch"),
+    owner = [(lt[lt["token"] == t].iloc[0], why, tag) for t, why, tag in OWNER_PICKS]
+    picks = owner + [(ex1, "confirmed core, most pool wallets among first-minute buyers", "pool launch"),
              (ex2, why2, tag2),
              (ex3, "core 1 read token with median first-minute buy closest to core 1's", "general crowd")]
     names = shipped_names([p[0]["token"] for p in picks])

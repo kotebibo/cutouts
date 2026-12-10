@@ -5,12 +5,13 @@
 // reference_core). Launch figures carry data-fig / data-core: the numbers audit compares each with that group's row in
 // research/launchmap.md.
 import { ConfirmedPill } from "@/components/ui/ui";
-import { fact, factValue } from "@/lib/facts";
+import { factValue } from "@/lib/facts";
 import { int, usdP } from "@/lib/format";
 import { groupHref } from "@/lib/groups";
 import { BADGE_LABEL } from "@/lib/launch";
 import { SELLABLE_LOW_USD } from "@/lib/rules";
 import { useLaunchDoc } from "./launchDoc";
+import { F } from "@/lib/Fact";
 import s from "./methods.module.css";
 
 export default function StartGroups() {
@@ -84,14 +85,14 @@ export default function StartGroups() {
         <li className={s.record}>
           <div className={s.recordTop}>
             <a href={groupHref(borrowedId)} className={s.recordName}>
-              Group {fact("borrowed_core")}
+              Group <F k="borrowed_core" />
             </a>
             <span className="pill pill-quiet">borrowed names, reported vs sellable</span>
           </div>
           <p className={s.recordText}>
-            Median reported reserve {fact("core12_reported_reserve")} against a median {fact("core12_sellable")} on the SOL, USDC
-            or USDT side; {fact("core12_sellable_under_100")} of its tokens have under ${SELLABLE_LOW_USD} there.{" "}
-            {fact("borrowed_core_count")} of its tokens use the name or symbol of an established coin, at a different address.
+            Median reported reserve <F k="core12_reported_reserve" /> against a median <F k="core12_sellable" /> on the SOL, USDC
+            or USDT side; <F k="core12_sellable_under_100" /> of its tokens have under ${SELLABLE_LOW_USD} there.{" "}
+            <F k="borrowed_core_count" /> of its tokens use the name or symbol of an established coin, at a different address.
           </p>
         </li>
         {ref && (

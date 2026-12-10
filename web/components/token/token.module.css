@@ -1,30 +1,50 @@
-/* Result page (owner's brief): the answer before the explanation; big numbers, one chart, one comparison, three folds. */
+/* Result page as a stats page (owner, 10 Dec 2026): identity, verdict, one ruled strip of figures, the first minute
+   (with "Who funded them" for traced tokens), the typical-launch range, then the buyers, the record and the notes,
+   all open. Cut paper on the dark ground: flat fills, hard 1px rules, no shadows or glows; amber only for regulars. */
 .result {
   display: grid;
-  gap: var(--s-6);
+  gap: var(--s-7);
   padding: var(--s-7) 0 var(--s-8);
 }
+
+/* ---------- identity */
 .head {
   display: grid;
   gap: var(--s-3);
 }
-.nameRow {
+.ident {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--s-2) var(--s-3);
+  gap: var(--s-2) var(--s-4);
 }
 .name {
+  margin: 0;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 22px;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
   color: var(--text);
+  overflow-wrap: anywhere;
+}
+.name :global([data-name]) > span {
+  margin-left: 8px;
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--text-3);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
 }
 .group {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 14px;
   border-radius: 999px;
   border: 1px solid var(--border-2);
   color: var(--text);
@@ -34,6 +54,7 @@
 }
 .group:hover {
   border-color: var(--control);
+  background: var(--panel);
   color: var(--text);
 }
 .groupNone {
@@ -46,111 +67,390 @@
   align-items: center;
   gap: var(--s-2) var(--s-3);
 }
+.addr {
+  font-size: 13.5px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.ext {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--blue);
+  font-weight: 500;
+  font-size: 14.5px;
+}
 .verdict {
-  margin: var(--s-2) 0 0;
+  margin: var(--s-3) 0 0;
+  max-width: 24ch;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(36px, 5vw, 60px);
-  line-height: 1.04;
+  line-height: 1.05;
   letter-spacing: -0.025em;
   color: var(--text);
   text-wrap: balance;
 }
-.numbers {
+
+/* ---------- the strip of figures: one ruled band, cells split by hairlines (not cards) */
+.stats {
+  margin: calc(-1 * var(--s-3)) 0 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-4);
+  border-top: 1px solid var(--border-2);
+  border-bottom: 1px solid var(--border-2);
 }
-.numbers > * {
-  padding: var(--s-5);
-  border-radius: var(--radius);
-  background: var(--panel);
-  border: 1px solid var(--border);
+.stats[data-cells="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.flags {
+.stats[data-cells="5"] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.stat {
+  min-width: 0;
+  padding: var(--s-4) var(--s-4) var(--s-5);
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-  margin-top: calc(-1 * var(--s-3));
+  flex-direction: column;
+  gap: 6px;
 }
-.noFlags {
-  font-size: 15px;
+.stat:first-child {
+  padding-left: 0;
+}
+.stat + .stat {
+  border-left: 1px solid var(--border);
+}
+.statLabel {
+  font-size: 13.5px;
+  line-height: 1.3;
   color: var(--text-3);
 }
-.sectionTitle {
-  margin: 0 0 var(--s-4);
+.statValue {
+  margin: 0;
   font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.statOf {
+  font-size: 19px;
   font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-3);
+}
+.statContext {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+.walletLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.walletLink code {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--blue) 45%, transparent);
+}
+.walletLink:hover code {
+  text-decoration-color: var(--blue);
+}
+
+/* ---------- section heads */
+.h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 22px;
   letter-spacing: -0.01em;
   color: var(--text);
 }
+.secHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-5);
+  margin-bottom: var(--s-4);
+}
+.secNote {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 14px;
+  color: var(--text-3);
+}
+.block {
+  display: grid;
+  gap: var(--s-4);
+}
+.sub {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* ---------- the first-minute panel and its tabs */
 .minute {
   display: grid;
   gap: var(--s-4);
+  padding: var(--s-5) var(--s-6) var(--s-6);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--panel);
 }
-.minute .sectionTitle {
-  margin: 0;
+.tabs {
+  display: flex;
+  gap: var(--s-5);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--s-2);
+}
+.tab {
+  min-height: 48px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: var(--text-3);
+  font: 700 19px/1 var(--font-display);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+.tab:hover {
+  color: var(--text-2);
+}
+.tab[aria-selected="true"] {
+  color: var(--text);
+  border-bottom-color: var(--text);
 }
 
-/* against a typical launch */
-.pairs {
+/* the minute chart */
+.mc {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) 220px;
   gap: var(--s-6);
+  align-items: start;
 }
-.pairTitle {
-  margin: 0 0 var(--s-3);
-  font: 500 15px/1.3 var(--font-sans);
-  color: var(--text-2);
+.mcMain {
+  min-width: 0;
 }
-.barRow {
-  display: grid;
-  grid-template-columns: 120px minmax(0, 1fr) 72px;
+.mcPlot {
+  min-width: 0;
+}
+.mcSvg {
+  display: block;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.mcGrid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.mcAxis {
+  stroke: var(--border-2);
+  stroke-width: 1;
+}
+.mcTick {
+  font: 400 11px var(--font-mono);
+  fill: var(--text-3);
+}
+.mcLater {
+  opacity: 0.16;
+}
+.mcRun {
+  fill: none;
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+}
+.mcRunReg {
+  stroke: var(--amber);
+}
+.mcRunNew {
+  stroke: var(--blue);
+}
+.mcFaint {
+  opacity: 0.22;
+}
+.mcHead {
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+.mcControls {
+  display: flex;
   align-items: center;
-  gap: var(--s-3);
-  min-height: 36px;
+  gap: var(--s-4);
+  margin-top: var(--s-3);
 }
-.barLabel {
-  font-size: 14.5px;
+.mcPlay {
+  flex: none;
+}
+.mcSlider {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.mcSlider input {
+  width: 100%;
+  accent-color: var(--text);
+  cursor: pointer;
+}
+.mcRead {
+  display: grid;
+  gap: var(--s-3);
+  padding-top: var(--s-2);
+}
+.mcWhen {
+  margin: 0;
+  font: 700 17px/1.2 var(--font-display);
+  color: var(--text);
+}
+.mcCounts {
+  margin: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.mcCounts > div {
+  display: grid;
+  gap: 2px;
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--border);
+}
+.mcCounts dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
   color: var(--text-2);
 }
-.barTrack {
-  position: relative;
-  height: 22px;
-  border-radius: 6px;
-  background: var(--raised);
-  overflow: hidden;
-}
-.bar {
-  position: absolute;
-  inset: 0 auto 0 0;
-  border-radius: 6px;
-}
-/* neutral inks: amber is kept for regulars only */
-.barToken {
-  background: var(--text-2);
-}
-.barTypical {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--text-3);
-}
-.barValue {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 19px;
-  text-align: right;
+.mcCounts dd {
+  margin: 0;
+  font: 700 34px/1 var(--font-display);
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
-
-/* folds */
-.folds {
-  margin-top: var(--s-2);
+.mcHint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-3);
 }
-.foldStack {
+
+/* legend swatches */
+.sw {
+  flex: none;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.swReg {
+  background: var(--amber);
+}
+.swNew {
+  border: 1.5px solid var(--blue);
+}
+.swFunder {
+  width: 13px;
+  height: 13px;
+  background: var(--raised);
+  border: 1.5px solid var(--text-2);
+}
+.swSvg {
+  flex: none;
+  display: block;
+}
+.swCreatorDisc {
+  fill: var(--text);
+}
+.swCreatorRing {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 1.5;
+}
+
+/* ---------- against a typical launch */
+.typical {
   display: grid;
-  gap: var(--s-4);
+  gap: var(--s-5);
+}
+.typical .secHead {
+  margin-bottom: 0;
+}
+.tyRow {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: var(--s-3) var(--s-6);
+  align-items: center;
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--border);
+}
+.tyHead {
+  display: grid;
+  gap: 4px;
+}
+.tyTitle {
+  margin: 0;
+  font: 700 18px/1.25 var(--font-display);
+  color: var(--text);
+}
+.tyTypical {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-2);
+}
+.tyScale {
+  display: block;
+  overflow: visible;
+}
+.tyTrack {
+  stroke: var(--border-2);
+  stroke-width: 1;
+}
+.tyBand {
+  fill: var(--raised);
+  stroke: var(--control);
+  stroke-width: 1;
+}
+.tyMedian {
+  stroke: var(--text-3);
+  stroke-width: 2;
+}
+.tyMark {
+  stroke: var(--text);
+  stroke-width: 4;
+}
+.tyTick {
+  font: 400 11px var(--font-mono);
+  fill: var(--text-3);
+}
+
+/* ---------- how these figures were read */
+.how {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+  gap: var(--s-6);
+  align-items: start;
+}
+.howText {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 72ch;
+  font-size: 15px;
+  color: var(--text-2);
 }
 .notes {
   margin: 0;
@@ -165,8 +465,225 @@
 .source a {
   color: var(--text-2);
 }
+.share {
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
 
-/* loading and messages */
+/* ---------- who funded them */
+.fv {
+  display: grid;
+  gap: var(--s-4);
+}
+.fvCaption {
+  margin: 0;
+  font: 700 20px/1.3 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.fvBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: var(--s-5);
+  align-items: start;
+}
+.fvPlot {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+}
+.fvSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fvLink {
+  stroke: var(--text-3);
+  stroke-width: 0.75;
+  opacity: 0.55;
+}
+.fvLinkCreator {
+  stroke: var(--text);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.7;
+}
+.fvOn {
+  opacity: 1;
+  stroke: var(--text);
+  stroke-width: 1.25;
+}
+.fvOff {
+  opacity: 0.12;
+}
+.fvBuyerReg {
+  fill: var(--amber);
+}
+.fvBuyerNew {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.5;
+}
+.fvHub {
+  cursor: pointer;
+  outline: none;
+}
+.fvFunder circle {
+  fill: var(--raised);
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+}
+.fvCreator > circle:first-child {
+  fill: var(--text);
+}
+.fvCreatorInner {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.fvHub:hover circle:first-child,
+.fvHub:focus-visible circle:first-child {
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+.fvHub:focus-visible circle:first-child {
+  stroke: var(--amber);
+  stroke-width: 3;
+}
+.fvSel circle:first-child {
+  stroke: var(--text);
+  stroke-width: 3;
+}
+.fvHubLabel {
+  font: 500 11px var(--font-mono);
+  fill: var(--text-2);
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+}
+.fvSide {
+  display: grid;
+  gap: var(--s-4);
+}
+.fvPrompt {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-3);
+}
+.fvDetails {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-control);
+}
+.fvDetailsHead {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.fvDetailsKind {
+  font: 700 15px var(--font-display);
+  color: var(--text);
+}
+.fvFacts {
+  margin: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.fvFacts dt {
+  font-size: 13px;
+  color: var(--text-3);
+}
+.fvFacts dd {
+  margin: 0;
+  font: 700 22px/1.1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.fvOpen {
+  justify-self: start;
+}
+.fvDetails a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue);
+  font-weight: 500;
+}
+.fvLegend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+.fvLegend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fvNote {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+.fvToggle {
+  justify-self: start;
+}
+.fvTableWrap {
+  display: grid;
+  gap: var(--s-3);
+  overflow-x: auto;
+}
+.fvTableWrap[hidden] {
+  display: none;
+}
+.fvTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+.fvTable caption {
+  text-align: left;
+  padding-bottom: var(--s-2);
+  font-size: 13.5px;
+  color: var(--text-3);
+}
+.fvTable th,
+.fvTable td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+.fvTable th:first-child {
+  text-align: left;
+}
+.fvTable thead th {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text-3);
+}
+.fvTable tbody th a {
+  color: var(--blue);
+}
+.fvRole {
+  margin-left: 8px;
+  font-weight: 400;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+/* ---------- loading and messages (TokenPage) */
 .loading {
   display: grid;
   gap: var(--s-5);
@@ -185,14 +702,12 @@
   background: var(--raised);
 }
 .skelNums {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-4);
+  height: 118px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 .skelNums > div {
-  height: 118px;
-  border-radius: var(--radius);
-  background: var(--panel);
+  display: none;
 }
 .message {
   display: grid;
@@ -210,19 +725,84 @@
   gap: var(--s-3);
 }
 
+/* ---------- tablets and phones */
+@media (max-width: 1080px) {
+  .stats[data-cells="4"],
+  .stats[data-cells="5"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stats[data-cells="4"] .stat:nth-child(4),
+  .stats[data-cells="5"] .stat:nth-child(4) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .stats[data-cells="4"] .stat:nth-child(n + 4),
+  .stats[data-cells="5"] .stat:nth-child(n + 4) {
+    border-top: 1px solid var(--border);
+  }
+  .mc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mcRead {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+  }
+  .mcCounts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mcHint {
+    grid-column: 1 / -1;
+  }
+  .fvBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 760px) {
   .result {
+    gap: var(--s-6);
     padding-top: var(--s-6);
-    gap: var(--s-5);
   }
-  .numbers,
-  .skelNums {
-    grid-template-columns: 1fr;
+  .name {
+    font-size: 22px;
   }
-  .pairs {
-    grid-template-columns: 1fr;
+  .stats,
+  .stats[data-cells="4"],
+  .stats[data-cells="5"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .barRow {
-    grid-template-columns: 104px minmax(0, 1fr) 64px;
+  .stat,
+  .stat:first-child,
+  .stats .stat:nth-child(n) {
+    padding: var(--s-4) var(--s-3) var(--s-4) 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .stats .stat:nth-child(even) {
+    padding-left: var(--s-3);
+    border-left: 1px solid var(--border);
+  }
+  .stats .stat:nth-child(-n + 2) {
+    border-top: 0;
+  }
+  .statValue {
+    font-size: 30px;
+  }
+  .minute {
+    padding: var(--s-4) var(--s-4) var(--s-5);
+  }
+  .tabs {
+    gap: var(--s-4);
+  }
+  .tab {
+    font-size: 16px;
+  }
+  .mcRead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tyRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .how {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

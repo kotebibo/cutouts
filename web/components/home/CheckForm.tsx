@@ -68,7 +68,7 @@ export default function CheckForm({ autoFocus = false }: { autoFocus?: boolean }
       )}
       <div className={s.tries} role="group" aria-label="Examples">
         <span className={s.triesLabel}>Or try one:</span>
-        {examples?.examples.map((e) => (
+        {examples?.examples.slice(0, 3).map((e) => (
           <a key={e.token} className={s.try} href={tokenHref(e.token)} data-name="">
             {decodeEntities(e.name || e.symbol || "Example")}
           </a>

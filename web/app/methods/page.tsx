@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import SiteHeader from "@/components/SiteHeader";
@@ -6,7 +7,8 @@ import SiteFooter from "@/components/SiteFooter";
 import Icon from "@/components/Icon";
 import Helicorder from "@/components/observatory/Helicorder";
 import { Fold } from "@/components/ui/ui";
-import { fact, factText } from "@/lib/facts";
+import { factText } from "@/lib/facts";
+import { F, Tagged } from "@/lib/Fact";
 import { DATASET_CAVEAT, DATASET_DESC } from "@/lib/dataset";
 import { BADGE_LABEL } from "@/lib/launch";
 import {
@@ -75,34 +77,41 @@ export const metadata: Metadata = {
     "How Cutouts is built: what a dot is, how links, hubs, groups, the launch badge, regulars and families are made, the out-of-sample check, reported and sellable liquidity, the limits of the sample, and the downloads.",
 };
 
-/** Fact text, or a placeholder when the fact is not in this build (rows whose verdict is missing are left out). */
-const ft = (k: string) => factText(k) ?? "n/a";
 
 /** The three bot traces: what was checked, the numbers (all from facts.json), and the verdict fact. */
-const BOT_ROWS: { key: string; trace: string; rule: string; verdict: string; body: () => string }[] = [
+const BOT_ROWS: { key: string; trace: string; rule: string; verdict: string; body: () => ReactNode }[] = [
   {
     key: "amounts",
     trace: "Fixed tiny amounts",
     rule: `trace if the ${BOT_TOP_AMOUNTS} most common exact SOL amounts hold ${BOT_TOP_SHARE_MIN_PCT}% or more of buys`,
     verdict: "bots_match_amounts",
-    body: () =>
-      `${ft("bots_top5_share")} of the confirmed groups' first-minute buys are at the ${BOT_TOP_AMOUNTS} most common exact SOL amounts (group 1: ${ft("bots_core1_top5_share")}). Buys are tiny but not fixed: ${ft("bots_under_0001_sol")} are under ${BOT_TINY_SOL} SOL (group 1: ${ft("bots_core1_under_0001_sol")}), with a median of ${ft("bots_median_sol")} (group 1: ${ft("bots_core1_median_sol")}).`,
+    body: () => (
+      <>
+        <F k="bots_top5_share" /> of the confirmed groups&apos; first-minute buys are at the {BOT_TOP_AMOUNTS} most common exact SOL amounts (group 1: <F k="bots_core1_top5_share" />). Buys are tiny but not fixed: <F k="bots_under_0001_sol" /> are under {BOT_TINY_SOL} SOL (group 1: <F k="bots_core1_under_0001_sol" />), with a median of <F k="bots_median_sol" /> (group 1: <F k="bots_core1_median_sol" />).
+      </>
+    ),
   },
   {
     key: "fresh",
     trace: "Fresh wallets",
     rule: `trace if the median wallet is under ${BOT_FRESH_DAYS} day old at its first observed launch buy`,
     verdict: "bots_match_fresh",
-    body: () =>
-      `Pool wallets were a median ${ft("bots_age_median")} old at their first observed launch buy (middle half ${ft("bots_age_p25")} to ${ft("bots_age_p75")}); ${ft("bots_age_under_1d")} were under ${BOT_FRESH_DAYS} day old. Group 1 buyers not in a pool: a median ${ft("bots_core1_age_median")}.`,
+    body: () => (
+      <>
+        Pool wallets were a median <F k="bots_age_median" /> old at their first observed launch buy (middle half <F k="bots_age_p25" /> to <F k="bots_age_p75" />); <F k="bots_age_under_1d" /> were under {BOT_FRESH_DAYS} day old. Group 1 buyers not in a pool: a median <F k="bots_core1_age_median" />.
+      </>
+    ),
   },
   {
     key: "sells",
     trace: "Never selling",
     rule: `trace if under ${BOT_SOLD_MAX_PCT}% of pool wallets ever sold`,
     verdict: "bots_match_sells",
-    body: () =>
-      `${ft("bots_sold_share")} of pool wallets with a saved top-trader record ever sold (group 1: ${ft("bots_core1_sold_share")}).`,
+    body: () => (
+      <>
+        <F k="bots_sold_share" /> of pool wallets with a saved top-trader record ever sold (group 1: <F k="bots_core1_sold_share" />).
+      </>
+    ),
   },
 ];
 
@@ -123,7 +132,13 @@ const hasFee = () => !!factText("fee_pump_before_sub_cent_share");
 const hasFunding = () => !!factText("funding_g16_funders");
 
 /** One fee-study cell: the share with its range, e.g. "0.3% (0.0% to 1.2%)". */
-const feeCell = (g: string, m: string) => `${ft(`fee_${g}_${m}_share`)} (${ft(`fee_${g}_${m}_lo`)} to ${ft(`fee_${g}_${m}_hi`)})`;
+function FeeCell({ g, m }: { g: string; m: string }) {
+  return (
+    <>
+      <F k={`fee_${g}_${m}_share`} /> (<F k={`fee_${g}_${m}_lo`} /> to <F k={`fee_${g}_${m}_hi`} />)
+    </>
+  );
+}
 const FEE_ROWS: [string, string, string][] = [
   ["pump_before", "Pump.fun", FEE_BEFORE_TEXT],
   ["pump_after", "Pump.fun", FEE_AFTER_TEXT],
@@ -212,8 +227,8 @@ export default function Methods() {
             <section className={s.section} aria-labelledby="regular">
               <H id="regular" />
               <p>
-                One wallet was among the first-minute buyers of {fact("regular_top_launches")} launches read from the chain, with
-                a median first-minute buy of {fact("regular_top_median_buy")}: the regular seen on the most launches. Each row
+                One wallet was among the first-minute buyers of <F k="regular_top_launches" /> launches read from the chain, with
+                a median first-minute buy of <F k="regular_top_median_buy" />: the regular seen on the most launches. Each row
                 below is one of those launches. Regulars are defined in{" "}
                 <a href="#pools">Regulars, launches seen and sub-cent buys</a>.
               </p>
@@ -246,7 +261,7 @@ export default function Methods() {
               <H id="dot" />
               <p>
                 Each dot is one <dfn>token</dfn>: a coin created on Solana. The dot stands for the token&apos;s main <dfn>pool</dfn>,
-                the trading pair where most of its trading happens. The map holds {fact("dataset_tokens")} tokens.
+                the trading pair where most of its trading happens. The map holds <F k="dataset_tokens" /> tokens.
               </p>
               <p>
                 A dot&apos;s position comes from a <dfn>force-directed layout</dfn> (igraph&apos;s DrL method) of the link graph:
@@ -267,7 +282,7 @@ export default function Methods() {
                 tokens&apos; lists, after hubs (next section) and <dfn>flagged addresses</dfn> (addresses labelled as exchanges or
                 pools) are removed. Each shared wallet adds <code>{LINK_WEIGHT_FORMULA}</code> to the link&apos;s weight, where{" "}
                 <var>k</var> is the number of tokens the wallet appears on, so a wallet seen on few tokens counts more than one
-                seen on many. The map has {fact("links")} links.
+                seen on many. The map has <F k="links" /> links.
               </p>
             </section>
 
@@ -290,7 +305,7 @@ export default function Methods() {
               </ul>
               <p>
                 A <dfn>community</dfn> is a set of tokens that link more to each other than to the rest, found by community
-                detection (next section). The rule marks {fact("hubs")} wallets as hubs.
+                detection (next section). The rule marks <F k="hubs" /> wallets as hubs.
               </p>
             </section>
 
@@ -301,7 +316,7 @@ export default function Methods() {
                 than to the rest. The Louvain method was run {LOUVAIN_RUNS} times, each from a different <dfn>seed</dfn> (the
                 random starting point). Runs can split the tokens a little differently, so only what repeats is kept: a{" "}
                 <dfn>group</dfn> is a set of at least {CORE_MIN_TOKENS} tokens that land in the same community in at least{" "}
-                {CORE_MIN_RUNS} of the {LOUVAIN_RUNS} runs. There are {fact("cores")} groups.
+                {CORE_MIN_RUNS} of the {LOUVAIN_RUNS} runs. There are <F k="cores" /> groups.
               </p>
             </section>
 
@@ -311,8 +326,8 @@ export default function Methods() {
                 The {n(HUB_CUTOFF_TOKENS)}-token cutoff in the first hub rule is a choice. To see how much the groups depend on
                 it, the whole pipeline was also run with the cutoff at {n(HUB_CUTOFF_LOW)} and at {n(HUB_CUTOFF_HIGH)} tokens. The
                 groups were compared with the <dfn>adjusted Rand index</dfn>, a score of how alike two groupings of the same
-                tokens are ({ARI_IDENTICAL} means identical): {fact("ari_500_250")} for {n(HUB_CUTOFF_TOKENS)} against{" "}
-                {n(HUB_CUTOFF_LOW)}, and {fact("ari_500_1000")} for {n(HUB_CUTOFF_TOKENS)} against {n(HUB_CUTOFF_HIGH)}.
+                tokens are ({ARI_IDENTICAL} means identical): <F k="ari_500_250" /> for {n(HUB_CUTOFF_TOKENS)} against{" "}
+                {n(HUB_CUTOFF_LOW)}, and <F k="ari_500_1000" /> for {n(HUB_CUTOFF_TOKENS)} against {n(HUB_CUTOFF_HIGH)}.
               </p>
               <p>
                 Each group&apos;s <dfn>confidence</dfn> badge on the map (high, medium or low) says how many of its tokens stay
@@ -325,13 +340,13 @@ export default function Methods() {
               <p>
                 The tokens come from CoinGecko&apos;s on-chain pool listing for Solana: pools created {SAMPLE_MIN_DAYS} to{" "}
                 {SAMPLE_MAX_DAYS} days before {PULL_DATE_TEXT}, the day the pool records were fetched (&quot;the pull&quot;). That
-                gave {fact("dataset_tokens")} tokens.
+                gave <F k="dataset_tokens" /> tokens.
               </p>
               <p>
                 The sample is skewed. Pools with no recent trades drop out of the listing, so tokens that stopped trading long
                 ago are under-represented and those aged {SKEW_AGE_FROM_DAYS} to {SAMPLE_MAX_DAYS} days are over-represented:{" "}
-                {fact("age_80_90_tokens")} tokens are {SKEW_AGE_FROM_DAYS} to {SAMPLE_MAX_DAYS} days old. The map opens on tokens of every age;
-                under &quot;More&quot;, the &quot;{RECENT_DAYS} days or less&quot; switch shows only the {fact("tokens_30d")} tokens
+                <F k="age_80_90_tokens" /> tokens are {SKEW_AGE_FROM_DAYS} to {SAMPLE_MAX_DAYS} days old. The map opens on tokens of every age;
+                under &quot;More&quot;, the &quot;{RECENT_DAYS} days or less&quot; switch shows only the <F k="tokens_30d" /> tokens
                 created on or after {RECENT_FROM_TEXT}.
               </p>
             </section>
@@ -339,9 +354,9 @@ export default function Methods() {
             <section className={s.section} aria-labelledby="nov25">
               <H id="nov25" />
               <p>
-                For {fact("nov25_tokens")} tokens the last day with any trade is {NOV25_DATE_TEXT}, and the median amount traded
-                that day was {fact("nov25_median_usd")}. Reading a sample of those trades directly from the chain found{" "}
-                {fact("nov25_chain_trades")} trades on that day, coming from {fact("nov25_chain_wallets")} wallets.
+                For <F k="nov25_tokens" /> tokens the last day with any trade is {NOV25_DATE_TEXT}, and the median amount traded
+                that day was <F k="nov25_median_usd" />. Reading a sample of those trades directly from the chain found{" "}
+                <F k="nov25_chain_trades" /> trades on that day, coming from <F k="nov25_chain_wallets" /> wallets.
               </p>
               <p>
                 Trades this small would make many tokens look recently active, so activity on the map (the activity colours and
@@ -362,8 +377,8 @@ export default function Methods() {
               <p>
                 A <dfn>first-minute buyer</dfn> is a wallet, other than the token&apos;s creator, that buys the token in those{" "}
                 {LAUNCH_WINDOW_S} seconds; a <dfn>first-minute buy</dfn> is one such purchase, valued in USD. Tokens with more
-                than {n(LAUNCH_MAX_TXS)} transactions were skipped. In all, {fact("launch_tokens_read")} tokens were read in{" "}
-                {fact("launch_cores_read")} groups and {fact("launch_skipped")} were skipped, using {fact("rpc_calls")} calls.
+                than {n(LAUNCH_MAX_TXS)} transactions were skipped. In all, <F k="launch_tokens_read" /> tokens were read in{" "}
+                <F k="launch_cores_read" /> groups and <F k="launch_skipped" /> were skipped, using <F k="rpc_calls" /> calls.
               </p>
             </section>
 
@@ -371,8 +386,8 @@ export default function Methods() {
               <H id="vol24" />
               <p>
                 Each pool record carries a saved <dfn>{VOL_WINDOW_HOURS}-hour volume</dfn>: the amount traded in the{" "}
-                {VOL_WINDOW_HOURS} hours before the record was made. It is often out of date. Of {fact("vol24_positive")} tokens
-                whose saved {VOL_WINDOW_HOURS}-hour volume was above zero, {fact("vol24_stale")} had no trading at all in the{" "}
+                {VOL_WINDOW_HOURS} hours before the record was made. It is often out of date. Of <F k="vol24_positive" /> tokens
+                whose saved {VOL_WINDOW_HOURS}-hour volume was above zero, <F k="vol24_stale" /> had no trading at all in the{" "}
                 {CANDLE_CHECK_DATE_TEXT} <dfn>daily candle</dfn> (the day&apos;s trading summary). The map shows the field as
                 saved, marked with its date ({PULL_DATE_TEXT}); activity uses the daily candles instead.
               </p>
@@ -388,10 +403,10 @@ export default function Methods() {
                 {NO_SIDE_SELLABLE_USD}.
               </p>
               <p>
-                The two can be far apart. Group {fact("borrowed_core")}, the group of borrowed names, has a median reported
-                reserve of {ft("core12_reported_reserve")} and a median sellable liquidity of {ft("core12_sellable")};{" "}
-                {ft("core12_sellable_under_100")} of its tokens have under ${SELLABLE_LOW_USD} on the SOL, USDC or USDT side, and{" "}
-                {fact("borrowed_core_count")} of them use the name or symbol of an established coin listed on CoinGecko, at a
+                The two can be far apart. Group <F k="borrowed_core" />, the group of borrowed names, has a median reported
+                reserve of <F k="core12_reported_reserve" /> and a median sellable liquidity of <F k="core12_sellable" />;{" "}
+                <F k="core12_sellable_under_100" /> of its tokens have under ${SELLABLE_LOW_USD} on the SOL, USDC or USDT side, and{" "}
+                <F k="borrowed_core_count" /> of them use the name or symbol of an established coin listed on CoinGecko, at a
                 different address.
               </p>
             </section>
@@ -404,8 +419,8 @@ export default function Methods() {
                 the group&apos;s first-minute buyers appear on {RECUR_MIN_TOKENS} or more of its read tokens, and the
                 group&apos;s median first-minute buy is under ${BADGE_MEDIAN_BUY_MAX_USD}. A group that misses either test is
                 &quot;{BADGE_LABEL["not confirmed"]}&quot;; a group with no token read is &quot;{BADGE_LABEL["not checked"]}
-                &quot;. In this build: {fact("launch_confirmed")} confirmed, {fact("launch_not_confirmed")} not confirmed,{" "}
-                {fact("launch_not_checked")} not checked.
+                &quot;. In this build: <F k="launch_confirmed" /> confirmed, <F k="launch_not_confirmed" /> not confirmed,{" "}
+                <F k="launch_not_checked" /> not checked.
               </p>
               <p>A group&apos;s panel shows both numbers against the rule, next to the same numbers for the largest group.</p>
               <p>
@@ -436,9 +451,9 @@ export default function Methods() {
               </p>
               {factText("pool_wallets_total") && (
                 <p>
-                  Across the {fact("launch_confirmed")} confirmed groups there are {factText("pool_wallets_total")} regulars (
-                  {factText("pool_wallets_distinct") ?? "n/a"} distinct wallets, as a wallet can be a regular of more than one
-                  group); {factText("pool_wallets_seen_at_launch") ?? "n/a"} of the distinct wallets were seen buying at launch.
+                  Across the <F k="launch_confirmed" /> confirmed groups there are <F k="pool_wallets_total" /> regulars (
+                  <F k="pool_wallets_distinct" /> distinct wallets, as a wallet can be a regular of more than one
+                  group); <F k="pool_wallets_seen_at_launch" /> of the distinct wallets were seen buying at launch.
                 </p>
               )}
               <p>
@@ -483,35 +498,35 @@ export default function Methods() {
                   <tbody>
                     <tr>
                       <th scope="row">tokens read</th>
-                      <td>{ft("holdout_read_A")}</td>
-                      <td>{ft("holdout_read_B")}</td>
+                      <td><F k="holdout_read_A" /></td>
+                      <td><F k="holdout_read_B" /></td>
                     </tr>
                     <tr>
                       <th scope="row">median first-minute buyers</th>
-                      <td>{ft("holdout_A_buyers")}</td>
-                      <td>{ft("holdout_B_buyers")}</td>
+                      <td><F k="holdout_A_buyers" /></td>
+                      <td><F k="holdout_B_buyers" /></td>
                     </tr>
                     <tr>
                       <th scope="row">median regulars among first-minute buyers</th>
-                      <td>{ft("holdout_A_pool_buyers")}</td>
-                      <td>{ft("holdout_B_pool_buyers")}</td>
+                      <td><F k="holdout_A_pool_buyers" /></td>
+                      <td><F k="holdout_B_pool_buyers" /></td>
                     </tr>
                     <tr>
                       <th scope="row">tokens with {POOL_LAUNCH_MIN_WALLETS}+ regulars among first-minute buyers</th>
-                      <td>{ft("holdout_A_5plus")}</td>
-                      <td>{ft("holdout_B_5plus")}</td>
+                      <td><F k="holdout_A_5plus" /></td>
+                      <td><F k="holdout_B_5plus" /></td>
                     </tr>
                     <tr>
                       <th scope="row">median share of first-minute buyers that are regulars</th>
-                      <td>{ft("holdout_A_pool_share")}</td>
-                      <td>{ft("holdout_B_pool_share")}</td>
+                      <td><F k="holdout_A_pool_share" /></td>
+                      <td><F k="holdout_B_pool_share" /></td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               {factText("holdout_A_same_core") && factText("holdout_read_A") && (
                 <p>
-                  Of the {ft("holdout_read_A")} tokens in set A, {ft("holdout_A_same_core")} belong to the group whose regulars
+                  Of the <F k="holdout_read_A" /> tokens in set A, <F k="holdout_A_same_core" /> belong to the group whose regulars
                   they matched, so their own wallet lists helped define those regulars; the check shows that regulars in a
                   token&apos;s top lists go with regulars in its first minute, not that the regulars predict tokens from other
                   groups.
@@ -530,15 +545,22 @@ export default function Methods() {
                   To see whether the pattern shows up in new launches, random Solana pools created in the {CENSUS_HOURS} hours
                   before the run were drawn from CoinGecko&apos;s pool listing, and their first minute was taken from
                   CoinGecko&apos;s trades endpoint (the last {VOL_WINDOW_HOURS} hours of trades). A probe of{" "}
-                  {ft("census_probe_pools")} pools came first: the first minute was recovered for {ft("census_probe_recovered")}{" "}
-                  ({ft("census_probe_share")}), enough to go on.
+                  <F k="census_probe_pools" /> pools came first: the first minute was recovered for <F k="census_probe_recovered" />{" "}
+                  (<F k="census_probe_share" />), enough to go on.
                 </p>
                 {factText("census_recovered") && (
                   <p>
-                    Of {ft("census_recovered")} launches whose first minute was recovered, {ft("census_flagged")} (
-                    {ft("census_flagged_share")}) had {CENSUS_MIN_SUB_CENT_BUYS} or more first-minute buys under one cent. Pool
-                    wallets were counted only in those {ft("census_flagged")}:{" "}
-                    {factText("census_overlap") === "0" ? "none of them" : `${ft("census_overlap")} of them`} had{" "}
+                    Of <F k="census_recovered" /> launches whose first minute was recovered, <F k="census_flagged" /> (
+                    <F k="census_flagged_share" />) had {CENSUS_MIN_SUB_CENT_BUYS} or more first-minute buys under one cent. Pool
+                    wallets were counted only in those <F k="census_flagged" />:{" "}
+                    {factText("census_overlap") === "0" ? (
+                      "none of them"
+                    ) : (
+                      <>
+                        <F k="census_overlap" /> of them
+                      </>
+                    )}{" "}
+                    had{" "}
                     {POOL_LAUNCH_MIN_WALLETS} or more first-minute buyers from one known wallet pool.
                   </p>
                 )}
@@ -551,7 +573,7 @@ export default function Methods() {
                 <p>
                   Did Pump.fun&apos;s first-block fee change how many launches draw a crowd of tiny first-minute buys? Launches
                   were drawn at random from the chain in two periods, {FEE_BEFORE_TEXT} (before) and {FEE_AFTER_TEXT}{" "}
-                  (after): {ft("fee_pump_before_sampled")} Pump.fun launches and {ft("fee_other_before_sampled")} from Meteora
+                  (after): <F k="fee_pump_before_sampled" /> Pump.fun launches and <F k="fee_other_before_sampled" /> from Meteora
                   DBC, the largest other launchpad, in each period. Every first minute was read from the chain with the token
                   check&apos;s reader.
                 </p>
@@ -577,10 +599,14 @@ export default function Methods() {
                             {pad}, {period}
                           </th>
                           <td>
-                            {ft(`fee_${g}_read`)} of {ft(`fee_${g}_sampled`)}
+                            <F k={`fee_${g}_read`} /> of <F k={`fee_${g}_sampled`} />
                           </td>
-                          <td>{feeCell(g, "sub_cent")}</td>
-                          <td>{feeCell(g, "under_1usd")}</td>
+                          <td>
+                            <FeeCell g={g} m="sub_cent" />
+                          </td>
+                          <td>
+                            <FeeCell g={g} m="under_1usd" />
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -603,7 +629,7 @@ export default function Methods() {
                   <strong>Name pairs.</strong> Two groups share more token names than chance would give. Chance is measured by
                   shuffling which group each token belongs to, {SHUFFLES} times, keeping group sizes; a pair counts when its
                   real shared-name count is above the {SHUFFLE_PERCENTILE}th percentile of its shuffled counts. That gives{" "}
-                  {fact("related_pairs")} pairs, where about {fact("related_pairs_chance")} would pass by chance.
+                  <F k="related_pairs" /> pairs, where about <F k="related_pairs_chance" /> would pass by chance.
                 </li>
                 <li>
                   <strong>Buyer pairs.</strong> The two groups&apos; first-minute buyers overlap by{" "}
@@ -613,8 +639,8 @@ export default function Methods() {
               </ul>
               <p>
                 These pairs chain most groups into one connected whole, so families are found with Louvain community detection
-                run on the graph of group pairs. There are {fact("families")} families, holding {fact("families_cores")} groups
-                and {fact("families_tokens")} tokens. Family numbers rank families by tokens; a group in no pair has no family
+                run on the graph of group pairs. There are <F k="families" /> families, holding <F k="families_cores" /> groups
+                and <F k="families_tokens" /> tokens. Family numbers rank families by tokens; a group in no pair has no family
                 and is drawn grey when the map is coloured by family.
               </p>
             </section>
@@ -645,8 +671,8 @@ export default function Methods() {
               )}
               {factText("bots_age_p25") && factText("bots_age_p75") && (
                 <p>
-                  Wallet ages: at their first observed launch buy, the middle half of pool wallets were {ft("bots_age_p25")} to{" "}
-                  {ft("bots_age_p75")} old; group 1 buyers not in a pool had a median age of {ft("bots_core1_age_median")}.
+                  Wallet ages: at their first observed launch buy, the middle half of pool wallets were <F k="bots_age_p25" /> to{" "}
+                  <F k="bots_age_p75" /> old; group 1 buyers not in a pool had a median age of <F k="bots_core1_age_median" />.
                 </p>
               )}
             </section>
@@ -658,35 +684,51 @@ export default function Methods() {
                   A regular&apos;s <dfn>funder</dfn> is the wallet that sent it its first SOL, found in its first{" "}
                   {FUNDING_FIRST_TXS} transactions. For each group with the pattern confirmed, {FUNDING_SAMPLE} regulars picked at
                   random were traced this way; so were {FUNDING_SAMPLE} of group 1&apos;s first-minute buyers, for comparison:{" "}
-                  {ft("funding_c1_with_funder")} of them had a funder found, from {ft("funding_c1_funders")} different wallets.
+                  <F k="funding_c1_with_funder" /> of them had a funder found, from <F k="funding_c1_funders" /> different wallets.
                 </p>
                 <p>
                   In six of the groups the regulars were funded by many wallets: the three most common funders funded{" "}
-                  {ft("funding_spread_top3_lo")} to {ft("funding_spread_top3_hi")} of the traced regulars. In groups <a href="/groups/16/">16</a>,{" "}
-                  <a href="/groups/17/">17</a> and <a href="/groups/22/">22</a> a few wallets funded most of them, so {FUNDING_WIDE_SAMPLE} regulars of each were traced. Group 16 was funded
-                  by {ft("funding_g16_funders")} wallets, group 17 by {ft("funding_g17_funders")} and group 22 by{" "}
-                  {ft("funding_g22_funders")}; the three most common funders funded {ft("funding_g16_top3")},{" "}
-                  {ft("funding_g17_top3")} and {ft("funding_g22_top3")} of the traced regulars.
+                  <F k="funding_spread_top3_lo" /> to <F k="funding_spread_top3_hi" /> of the traced regulars. In three of the nine confirmed groups,{" "}
+                  <a href="/groups/16/">group 16</a>, <a href="/groups/17/">group 17</a> and <a href="/groups/22/">group 22</a>, a
+                  few wallets funded most of them, so {FUNDING_WIDE_SAMPLE} regulars of each were traced. Group 16 was funded
+                  by <F k="funding_g16_funders" /> wallets, group 17 by <F k="funding_g17_funders" /> and group 22 by{" "}
+                  <F k="funding_g22_funders" />; the three most common funders funded <F k="funding_g16_top3" />,{" "}
+                  <F k="funding_g17_top3" /> and <F k="funding_g22_top3" /> of the traced regulars.
                 </p>
                 <p>
-                  Of the {ft("funding_checked")} funders checked for exchange or service activity, {ft("funding_judged")} was
+                  Of the <F k="funding_checked" /> funders checked for exchange or service activity, <F k="funding_judged" /> was
                   judged one: a hub wallet of the map. A funder counts as one when it is a hub of the map or carries a CoinGecko
                   address label, or when it has {n(FUNDING_BUSY_TXS)} or more transactions and, in a sample of its history, sends
                   SOL or tokens to {FUNDING_MANY_RECIPIENTS} or more wallets, under {FUNDING_DATASET_SHARE_PCT}% of them regulars
                   or first-minute buyers in the dataset. Solscan&apos;s public labels could not be read by a script.
                 </p>
                 <p>
-                  In group 22, {ft("funding_g22_creator_any")} of the {FUNDING_WIDE_SAMPLE} traced regulars received SOL from a
+                  In group 22, <F k="funding_g22_creator_any" /> of the {FUNDING_WIDE_SAMPLE} traced regulars received SOL from a
                   creator of the group&apos;s tokens in their first {FUNDING_FIRST_TXS} transactions, and{" "}
-                  {ft("funding_g22_creator_first")} got their first SOL from the same one. That creator made one token of the group: of
-                  its {ft("funding_g22_creator_token_buyers")} first-minute buyers, {ft("funding_g22_creator_token_first")} got
-                  their first SOL from it. In group 16, {ft("funding_g16_creator_any")} traced regulars received SOL from a
+                  <F k="funding_g22_creator_first" /> got their first SOL from the same one. That creator made one token of the group: of
+                  its <F k="funding_g22_creator_token_buyers" /> first-minute buyers, <F k="funding_g22_creator_token_first" /> got
+                  their first SOL from it. In group 16, <F k="funding_g16_creator_any" /> traced regulars received SOL from a
                   creator of its tokens; in group 17,{" "}
-                  {factText("funding_g17_creator_any") === "0" ? "none did" : `${ft("funding_g17_creator_any")} did`}.
+                  {factText("funding_g17_creator_any") === "0" ? (
+                    "none did"
+                  ) : (
+                    <>
+                      <F k="funding_g17_creator_any" /> did
+                    </>
+                  )}
+                  .
                 </p>
+                {factText("bubbles_tokens") && (
+                  <p>
+                    For <F k="bubbles_tokens" /> tokens with a saved first minute, mostly from group 16, group 17 and group 22, every
+                    first-minute buyer was traced the same way: <F k="bubbles_traced" /> of <F k="bubbles_buyers" /> buyers read.
+                    Their result pages add a &quot;Who funded them&quot; view: each buyer, each wallet that sent the first SOL to
+                    two or more of them, and the token&apos;s creator with the buyers it sent SOL to.
+                  </p>
+                )}
                 <p>
-                  Funding says where a wallet&apos;s first SOL came from. It does not say who controls the wallet. Each confirmed
-                  group&apos;s page shows its own figures.
+                  Funding says where a wallet&apos;s first SOL came from. It does not say who controls the funder, or the wallets it
+                  funded. Each confirmed group&apos;s page shows its own figures.
                 </p>
               </section>
             )}
@@ -699,18 +741,18 @@ export default function Methods() {
                 shared at least {LINK_MIN_SHARED_WALLETS} wallets with it.
               </p>
               <p>
-                We tested whether belonging to a group predicts how a token ends. It did not: {fact("oot_matched_share_round")} of
+                We tested whether belonging to a group predicts how a token ends. It did not: <F k="oot_matched_share_round" /> of
                 newer tokens matched an older group and matched tokens did not end worse. Comparing medians among tokens with
                 similar wallet counts and ages, matched tokens had more days with ${ACTIVE_MIN_USD}+ of trading (
-                {fact("oot_band_days")} days) but lower volume ({fact("oot_band_vol24")} in the first {VOL_WINDOW_HOURS} hours,{" "}
-                {fact("oot_band_lifetime")} over their life).
+                <F k="oot_band_days" /> days) but lower volume (<F k="oot_band_vol24" /> in the first {VOL_WINDOW_HOURS} hours,{" "}
+                <F k="oot_band_lifetime" /> over their life).
               </p>
             </section>
 
             <section className={s.section} aria-labelledby="downloads">
               <H id="downloads" />
               <p>
-                Two files, each with how it was made and its limits. They cover {DATASET_DESC}. {DATASET_CAVEAT}
+                Two files, each with how it was made and its limits. They cover <Tagged text={DATASET_DESC} keys={["dataset_tokens"]} />. {DATASET_CAVEAT}
               </p>
               <div className={s.files}>
                 <section className={s.file} aria-labelledby="dl-groups">
@@ -728,7 +770,7 @@ export default function Methods() {
                     {has.groupsNotes && <a href={DL.groupsNotes}>Notes and columns</a>}
                   </p>
                   <p>
-                    One row per token ({fact("dataset_tokens")}): its group, the group&apos;s size, sub-group, family and the
+                    One row per token (<F k="dataset_tokens" />): its group, the group&apos;s size, sub-group, family and the
                     group&apos;s launch badge. How it was made: two tokens are linked when at least {LINK_MIN_SHARED_WALLETS} of
                     the same wallets appear in both tokens&apos; saved top-trader or top-holder lists (CoinGecko, pulled{" "}
                     {PULL_DATE_TEXT}), after removing hub wallets and labelled addresses; a group is a set of {CORE_MIN_TOKENS} or

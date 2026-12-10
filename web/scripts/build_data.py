@@ -297,6 +297,34 @@ def mask_names(tokens, extra):
     return tokens, extra, counts
 
 
+def shard_of(address):
+    """FNV-1a 32-bit of the address, mod 64 (analysis/lookup.shard_of and web/components/lookup/static.ts use the same)."""
+    h = 0x811C9DC5
+    for b in address.encode("ascii"):
+        h ^= b
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return h % 64
+
+
+def write_name_shards(out, tokens, extra):
+    """token_names/NN.json: {address: [name, symbol]} for every token, masked as in strings.bin, split like
+    lookup_static so a token page fetches one small file for its title (the static answers carry no names)."""
+    addrs = tokens["token_address"].to_pylist()
+    n = len(addrs)
+    names = tokens["name"].to_pylist() if "name" in tokens.column_names else [None] * n
+    sc = extra.get("symbol") if "symbol" in extra else (tokens["symbol"] if "symbol" in tokens.column_names else None)
+    syms = sc.to_pylist() if sc is not None else [None] * n
+    shards = [dict() for _ in range(64)]
+    for a, nm, sy in zip(addrs, names, syms):
+        if nm or sy:
+            shards[shard_of(a)][a] = [nm or None, sy or None]
+    d = out / "token_names"
+    d.mkdir(exist_ok=True)
+    for i, sh in enumerate(shards):
+        write_atomic(d / f"{i:02d}.json", json.dumps(sh, separators=(",", ":"), ensure_ascii=False, sort_keys=True).encode("utf-8"))
+    return sum(len(sh) for sh in shards)
+
+
 def attach_related(rows, table):
     """related_cores.parquet -> row["related"] = [{id, shared_names, shared_devs, shuffled_mean_names, ...}], both
     directions, most shared names first. A core without a pair in the file gets [], so the browser does not fall back
@@ -640,6 +668,7 @@ def main():
     tokens, extra, mask_counts = mask_names(tokens, extra)
     log(f"names: {mask_counts['tokens_masked']} tokens masked ({mask_counts['names_masked']} names, "
         f"{mask_counts['symbols_masked']} symbols, {mask_counts['coin_ids_masked']} borrowed-name coin ids)")
+    log(f"token_names/: {write_name_shards(out, tokens, extra)} tokens with a name or symbol, 64 files")
 
     bins = {}
     columns = []

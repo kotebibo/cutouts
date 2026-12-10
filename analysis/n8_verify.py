@@ -134,10 +134,22 @@ def check_launch(lines):
 
 
 def rule_constants():
+    """Numbers a page may show untagged because they are rules: the values of web/lib/rules.ts's exported constants
+    (a number literal, or the numbers inside a string literal), never digits from its comments."""
     p = WEB / "lib" / "rules.ts"
     if not p.exists():
         return set()
-    return set(re.findall(r"\d[\d,.]*", p.read_text(encoding="utf-8")))
+    out = set()
+    for m in re.finditer(r"^export const \w+(?:\s*:\s*[\w<>\[\] |]+)?\s*=\s*(.+?);?\s*$", p.read_text(encoding="utf-8"), re.M):
+        v = m.group(1).strip()
+        if re.fullmatch(r"-?\d[\d_]*(?:\.\d+)?", v):
+            out.add(v.replace("_", ""))
+            n = float(v.replace("_", ""))
+            if n == int(n) and abs(n) >= 1000:
+                out.add(f"{int(n):,}")
+        elif v[:1] in "\"'`":
+            out |= set(re.findall(r"\d[\d,.]*\d|\d", v))
+    return out
 
 
 NUM = re.compile(r"(?<![\w.])[-+]?\$?\d[\d,]*(?:\.\d+)?%?")
@@ -154,6 +166,25 @@ def page_text(html):
 # web/app/share/[token]/page.tsx) -> the files they read
 BUILD_TIME_DATA = {"core/": ["core_profiles.json"], "data/": ["core_profiles.json"], "share/": ["lookup_examples.json"],
                    "groups/": ["core_profiles.json", "cores.json", "launch.json", "funding.json"], "token/": ["lookup_examples.json"]}
+
+
+FACT_SPAN = re.compile(r'<(span|b|strong|em|td|dd)\b[^>]*\bdata-fact="([^"]+)"[^>]*>(.*?)</\1>', re.S)
+
+
+def tagged_facts(html, facts):
+    """(html with every data-fact element emptied, [(key, shown, ok)]): each element marked data-fact must show only
+    numbers of that fact's text (web/lib/facts.json)."""
+    found = []
+
+    def one(m):
+        key, inner = m.group(2), re.sub(r"<[^>]+>", "", m.group(3))
+        inner = re.sub(r"&[a-z#0-9]+;", " ", inner)
+        want = facts.get(key)
+        nums = tokens_of(inner)
+        ok = want is not None and bool(nums) and all(t in tokens_of(want["text"]) for t in nums)
+        found.append((key, inner.strip(), ok))
+        return " "
+    return FACT_SPAN.sub(one, html), found
 
 
 def check_pages(lines, facts):
@@ -189,14 +220,20 @@ def check_pages(lines, facts):
                     fs |= set(tokens_of(t))
                 built_forms[f] = fs
             forms |= built_forms[f]
-        txt, _ = strip_dates(page_text(p.read_text(encoding="utf-8", errors="replace")))
-        for num in sorted(set(NUM.findall(txt))):
-            core = num.strip("+-$%").replace(",", "")
+        html = p.read_text(encoding="utf-8", errors="replace")
+        body = re.sub(r"<script\b.*?</script>", " ", html, flags=re.S | re.I)
+        body, tagged = tagged_facts(body, facts)
+        for key, shown, ok in tagged:
+            bad += not ok
+            if not ok:
+                lines.append(f"| {p.relative_to(WEB).as_posix()} | {shown} | tagged fact {key}: "
+                             f"{facts[key]['text'] if key in facts else 'no such fact'} | FAIL |")
+        txt, _ = strip_dates(strip_group_ids(page_text(body)))
+        # the same tokenizer as the rendered-page check, so a subscript price ("$0.0₅15") is read whole
+        for num in sorted(set(tokens_of(txt))):
+            core = num.lstrip("<>").replace("−", "-").strip("+-$%").replace(",", "")
             src = None
-            for k, v in facts.items():
-                if num in v["text"] or num.strip("+-") in v["text"]:
-                    src = f"fact {k} ({v['source']})"
-                    break
+            # an untagged number may no longer pass by appearing inside some fact's text: facts must be tagged
             if not src and (num.strip("$%+-") in rules or core in {r.replace(',', '') for r in rules}):
                 src = "rule constant (web/lib/rules.ts)"
             if not src and re.fullmatch(r"(19|20)\d\d", core):
@@ -229,6 +266,32 @@ NUM5 = re.compile(r"(?<![\w.$₀-₉,/])[<>]?[-+−]?\$?\d[\d,]*(?:\.\d+)?(?:[�
 
 def tokens_of(text):
     return [t.rstrip(",") for t in NUM5.findall(text)]
+
+
+_GROUP_IDS = None
+
+
+def strip_group_ids(text):
+    """Group and sub-group numbers are names, not figures: "Group 17", "group 3's", "sub-group 2" are taken out when that
+    group exists in the shipped data (web/out/data/cores.json, subcores.json); any other number stays and is checked."""
+    global _GROUP_IDS
+    if _GROUP_IDS is None:
+        ids = {"core": set(), "sub": set()}
+        for f, k in (("cores.json", "core"), ("subcores.json", "sub")):
+            p = WEB / "out" / "data" / f
+            if p.exists():
+                d = json.loads(p.read_text(encoding="utf-8"))
+                rows = d.get("cores") or d.get("subcores") or d.get("rows") or (d if isinstance(d, list) else [])
+                for r in rows:
+                    v = (r.get("sub_core_id") if k == "sub" else r.get("core_id")) if isinstance(r, dict) else None
+                    if isinstance(v, (int, float)):
+                        ids[k].add(int(v))
+        _GROUP_IDS = ids
+
+    def one(m):
+        kind = "sub" if m.group(1).lower().startswith("sub") else "core"
+        return " " if int(m.group(2)) in _GROUP_IDS[kind] else m.group(0)
+    return re.sub(r"\b((?:sub-)?groups?)\s+(\d{1,3})\b", one, text, flags=re.I)
 
 
 def strip_dates(text):
@@ -469,6 +532,10 @@ def lookup_derived(page, out_data):
                     p = js_round(100 * k / n)
                     strs.add(">99%" if p >= 100 else "<1%" if p <= 0 else f"{p}%")
             vals.add(float(n))
+        # the minute chart's running counts at rest (web/components/token/MinuteChart.tsx): buys by regulars and by new
+        # faces over the whole minute, from the timeline ([second, usd, regular's group id or 0])
+        tl = fm.get("timeline") or []
+        vals |= {float(sum(1 for x in tl if x[2] != 0)), float(sum(1 for x in tl if x[2] == 0))}
     # buyer-list filter counts (token_static rows: index 9 = pools, 7 = sub-cent buys)
     for res in page.get("resources", []):
         if res.startswith("/data/token_static/") and tok:
@@ -527,9 +594,9 @@ def wallet_derived(page, out_data):
 
 
 def axis_ok(t):
-    """A chart's scale mark: 0, a round step (10, 20, 30 s), a power of ten in USD ($0.001, $1K) or a whole percent step."""
+    """A chart's scale mark: 0, a round step (10, 20, 30 s), a power of ten (1,000; in USD $0.001, $1K) or a whole percent step."""
     t = t.strip()
-    return bool(re.fullmatch(r"\$?(?:0\.0*1|1|10+|[1-9]0*K|[1-9]0*M)|\d0? ?(?:s|%)?|[1-9]0 ?(?:s|%)?|0 s|0%", t))
+    return bool(re.fullmatch(r"\$?(?:0\.0*1|1|10+|10*(?:,000)+|[1-9]0*K|[1-9]0*M)|\d0? ?(?:s|%)?|[1-9]0 ?(?:s|%)?|0 s|0%", t))
 
 
 LAUNCH_COLS = {   # data-fig -> column of the per-core table in research/launchmap.md "## Launch findings"
@@ -655,7 +722,16 @@ def check_rendered(lines, facts):
             bad += 1
             summary.append(f"| {name} | not captured | | | | | | FAIL | {'; '.join(pg.get('errors', []))[:300]} |")
             continue
-        text, dates = strip_dates(pg["text"])
+        text, dates = strip_dates(strip_group_ids(pg["text"]))
+        for fe in pg.get("facts", []):
+            want = facts.get(fe["fact"])
+            nums = tokens_of(fe["text"])
+            ok = want is not None and bool(nums) and all(t in tokens_of(want["text"]) for t in nums)
+            if not ok:
+                bad += 1
+                detail.append(f"| {name} | {fe['text']} | tagged fact {fe['fact']}: "
+                              f"{want['text'] if want else 'no such fact'} | FAIL |")
+        n_tagged = len(pg.get("facts", []))
         res = [x for x in pg.get("resources", []) if x.startswith("/data/")]
         # pages built from data files at build time read them without loading them (app/groups, app/token)
         for pre, files in BUILD_TIME_DATA.items():
@@ -675,7 +751,7 @@ def check_rendered(lines, facts):
             derived |= wallet_derived(pg, out_data)
         if "/data/launch.json" in res:
             derived |= launch_derived(out_data)
-        counts = {"fact": 0, "rule": 0, "date": len(dates), "data": 0, "derived": 0, "fail": 0}
+        counts = {"fact": n_tagged, "rule": 0, "date": len(dates), "data": 0, "derived": 0, "fail": 0}
         seen = set()
         for t in tokens_of(text):
             if t in seen:
@@ -683,10 +759,7 @@ def check_rendered(lines, facts):
             seen.add(t)
             core = t.lstrip("<>").replace("−", "-").strip("+-$%").replace(",", "")
             src = None
-            if t in allowed_fact or t.lstrip("<>+-") in allowed_fact:
-                src = f"fact {allowed_fact.get(t) or allowed_fact.get(t.lstrip('<>+-'))}"
-                counts["fact"] += 1
-            elif re.fullmatch(r"\d+(?:\.\d+)?", core) and float(core) in rules:
+            if re.fullmatch(r"\d+(?:\.\d+)?", core) and float(core) in rules:
                 src = "rule constant"
                 counts["rule"] += 1
             elif re.fullmatch(r"(?:19|20)\d\d", core):
@@ -702,10 +775,10 @@ def check_rendered(lines, facts):
                 counts["fail"] += 1
                 i = pg["text"].find(t)
                 ctx = pg["text"][max(0, i - 60): i + 40].replace("\n", " ").replace("|", "/") if i >= 0 else ""
-                detail.append(f"| {name} | {t} | not a fact, rule constant, date or data-file value | FAIL: …{ctx}… |")
+                detail.append(f"| {name} | {t} | untagged: not a rule constant, date or data-file value | FAIL: …{ctx}… |")
         # chart text: a scale mark, or a label whose numbers are data values (a series named "core 1")
         axis_bad = [a for a in pg.get("axis", []) if tokens_of(a) and not axis_ok(a)
-                    and not all(t in data_forms or t in allowed_fact for t in tokens_of(a))]
+                    and not all(t in data_forms for t in tokens_of(a))]
         for a in axis_bad:
             counts["fail"] += 1
             detail.append(f"| {name} | {a} (chart text) | not a scale mark | FAIL |")
@@ -741,7 +814,8 @@ def check_rendered(lines, facts):
                     bad += 1
                     figs_tab.append(f"| {name} | {fig} | {need[0]} | not shown | | FAIL |")
     lines += ["### 5a. Numbers in the rendered text", "",
-              "Each number must be a fact text (web/lib/facts.json), a rule constant (web/lib/rules.ts), a date, a value "
+              "A number inside an element marked data-fact must be that fact's text (web/lib/facts.json); any other number "
+              "must be a rule constant (an exported value in web/lib/rules.ts), a date, a value "
               "in a data file the page loaded (cores.json, launch.json, lookup_examples.json, core1_launches.json, "
               "token_static / wallet_static shards, ...) in one of the site's formats, or derived from those files the way "
               "the page derives it (map legend and view counts from points.bin, the card's sub-cent and sellable shares, "

@@ -155,6 +155,16 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-09 | Map fit: fix the map page's box (desktop: main may shrink to the window) | Recomputing the fit after layout | `.page > main` (flex 1 0 auto) let the map box grow to the key panel's height, so the fit was right for the wrong box | A layout where the panel overlays the map |
 | 2026-12-09 | A click on a group label selects the group and flies to it, every time | Toggling like the legend (a second press clears) | A label on the map is a place to go; clearing on a second click would undo a deliberate move | Owner preferring the legend's toggle |
 | 2026-12-09 | Proposed home example: Port (group 17), not applied | MarsCoin (group 22) | Port's figures read in one line (369 buyers, 296 regulars, 292 first-funded by one wallet); MarsCoin's point is the creator link, which needs a sentence of method | Owner wanting the creator link on the home page |
+| 2026-12-10 | Result page with no folded rows: identity, verdict, one ruled strip of figures, the first minute, the typical-launch range, buyers, record and notes all open | Keeping the three folds | Owner: the folds read like an FAQ and the page was not intuitive as a stats page | A page too long to scan on phones |
+| 2026-12-10 | Replay replaced by a minute you can read at any second (slider, click, hover; Play steps through it) with running counts of buys by regulars and new faces and cumulative curves | A better-looking redraw animation | Owner: Replay "just redraws the chart"; a position with counts says something the static chart cannot (who arrived first) | Owner wanting the old animation back |
+| 2026-12-10 | "Against a typical launch" as range rows (group 1's middle half, median, this token) | Two pairs of bars against the median | A bar against a median hides that most launches sit far below or above it; the band shows the spread | A reader who finds the band harder than bars |
+| 2026-12-10 | A saved answer first for a dataset token with a saved first minute, the live route only for the rest | Live route first whenever it exists | On the local preview "Surprise me" went to the live route (5 lookups per 10 minutes, slow Python start), so it looked broken | A live read that adds something the saved one lacks |
+| 2026-12-10 | Names for every dataset token in web/public/data/token_names/ (64 shards, masked like the map) | The map's 3.6 MB string file on the token page; "Token in the dataset" as the title | A token page fetches one shard of about 56 KB | A host where 64 more files cost too much |
+| 2026-12-10 | verify: a number inside an element marked data-fact must be that fact; untagged numbers no longer pass by appearing in some fact's text; rule constants are the exported values of rules.ts only; group and sub-group numbers count as names when the group exists | Substring matching against every fact | Owner asked for the stricter check; "31" and "61" on the funding section had passed by matching unrelated facts | A tag scheme that costs more than it catches |
+| 2026-12-10 | Funding figure on the result page only where every first-minute buyer was traced, and only when one wallet funded 2 or more of them | Partial traces; any single funder | A partial trace would undercount; one buyer funded by one wallet says nothing | Traces for every read token |
+| 2026-12-10 | 100 tokens traced: group 17 all 30 (it has only 30 with a saved first minute), group 16 all 30, group 22 all 30, 10 from spread groups incl. Goku | 40 / 30 / 20 / 10 as briefed | Group 17 cannot supply 40; group 22 takes the 10 it could not | More group 17 tokens read from the chain |
+| 2026-12-10 | Bubble layout computed at build time in Python (links pull buyers to their funder, no overlaps, weak pull to the middle; seed 21) and saved; positions may spread up to 3x, bubbles grow at most 1.1x | A force layout in the browser | The page only draws; the same picture every time; no layout code shipped | Interactive dragging |
+| 2026-12-10 | Funders of a single buyer are not drawn; the creator drawn once (as the creator) even when it is also a funder | Every funder; the creator twice | The brief; one bubble per wallet keeps lines honest | — |
 
 ## Log
 
@@ -510,3 +520,39 @@ Result (with numbers): deployment cutouts-5ekvl4be5, 2,353 files, live at https:
 /, /map/, /groups/, /groups/16/, /groups/22/, /methods/, an example token page and /data/funding.json all 200; the
 "Who funded the regulars" fold on /groups/22/, the fee section and the corrected map sentence on /methods/ are live;
 /core/22/ still 308s to /groups/22/.
+
+### 2026-12-11 03:30  Result page as a stats page; "Who funded them"; stricter verify; Port on Home; Surprise me
+What was done: (owner, 10 Dec: the token page "unintuitive", folds "look like an FAQ", "Replay has no value"; "Surprise me
+didn't work"; two pasted briefs; plan in research/plan-2026-12-10.md.) Result page rebuilt (components/token/): identity
+(name and symbol, group, pill, address with Copy and Solscan), verdict, one ruled strip of figures, the first minute as a
+chart readable at any second (slider, click, hover, Play steps through it; running counts of buys by regulars and new
+faces; cumulative curves on the same axis; later buys dimmed), "Against a typical launch" as range rows, the buyers table,
+a 3x3 token record and "How these figures were read", with no folded rows. Funding figure in the strip where every
+first-minute buyer was traced (analysis/n20_token_funding.py): buyers whose first SOL came from the most common funder and,
+where it applies, buyers sent SOL by the token's creator, both linked to the wallet on Solscan. "Who funded them" tab
+(components/token/FundingView.tsx) for 100 traced tokens (analysis/n21_bubbles_trace.py, n21b_bubbles_site.py; report
+research/bubbles.md): buyer bubbles (area by buy, floor), funders of 2+ buyers with lines, the creator marked with lines,
+a layout computed at build time, funder details on click or keyboard, a table alternative, one caption line. Home: Port
+first ("Port: 369 buyers in 60 seconds. 296 were regulars." and "292 of them got their first SOL from the same wallet."),
+buttons Port, MarsCoin, Goku, Surprise me; Port and MarsCoin added to the saved examples (analysis/lookup_examples.py);
+share images regenerated. Surprise me: the cause was the local preview sending every dataset token to the live route
+(5 lookups per 10 minutes, slow Python start) and static answers having no name; saved answers now come first and names
+ship as web/public/data/token_names/ (64 shards, masked like the map). verify: elements marked data-fact must show that
+fact; untagged numbers no longer pass by appearing in some fact's text; rule constants are rules.ts's exported values;
+the static check reads subscript prices whole; group numbers after "group" count as names when the group exists; hidden
+tab panels and table alternatives are opened before capture; the minute chart's counts are recomputed. How it works:
+the fee study and the funding study's scale (three of the nine confirmed groups) and that funding does not say who
+controls the funder; facts tagged across How it works, the map, the wallet page and the buyer list. rpc.py: ledger saves
+serialised (threads raced on one temp file and stopped the first trace run).
+Result (with numbers): strict check before tagging: 112 static-page numbers and 43 rendered numbers failed (almost all
+untagged facts; real ones: "$0.0" from split subscript prices on 6 group pages, "50,000" untagged on token and wallet
+pages, "31" and "61" that had matched unrelated facts). After the round: npm run verify PASS (facts 0, data files 0,
+launch rows 0, page numbers 0, rendered pages 0, share images 0, drafts 0, random list 0, profiles 0 failing), 144 facts,
+141 tagged on How it works. Trace: 100 tokens, 11,378 first-minute buyers, all traced (100.0%); 4,405 RPC calls of
+30,000; 0 HTTP 429. Funding figure on 103 tokens (100 plus 3 whose buyers were already all traced). Surprise me on the
+local preview: three clicks, three named result pages, 0 live lookups. Screenshots: research/screens/round-2026-12-10/
+(11). Not pushed or deployed.
+Decision and why: see the ten rows of 10 Dec in "Decisions at a glance".
+Worth keeping for the write-up: in group 22, 29 of the 30 traced tokens had a creator that sent SOL to at least one of
+its first-minute buyers (research/bubbles.md). Spread-funded tokens read as a cloud with no hub: Goku's 395 buyers had
+392 different funders.

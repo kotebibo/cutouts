@@ -65,6 +65,7 @@ class RPC:
         self.retries = old.get("retries", 0)
         self.rate_limited = old.get("rate_limited", 0)
         self.lock = threading.Lock()
+        self._save_lock = threading.Lock()   # one ledger write at a time: threads used to race on the same temp file
         self.next_t = 0.0
         self.recent = collections.deque(maxlen=600)
         self.consec429 = 0
@@ -76,9 +77,17 @@ class RPC:
             obj = {"cap": self.cap, "calls": self.calls, "by_method": dict(self.by_method), "statuses": dict(self.statuses),
                    "retries": self.retries, "rate_limited": self.rate_limited, "rate_per_s_now": round(1.0 / self.gap, 2),
                    "updated_at": dt.datetime.now(dt.timezone.utc).isoformat()}
-        tmp = self.ledger.with_suffix(f".{os.getpid()}.tmp")
-        tmp.write_text(json.dumps(obj, indent=1), encoding="utf-8")
-        os.replace(tmp, self.ledger)
+        with self._save_lock:
+            tmp = self.ledger.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_text(json.dumps(obj, indent=1), encoding="utf-8")
+            for i in range(5):   # Windows refuses the rename while another process has the ledger open: retry briefly
+                try:
+                    os.replace(tmp, self.ledger)
+                    break
+                except PermissionError:
+                    if i == 4:
+                        raise
+                    time.sleep(0.2 * (i + 1))
 
     def _slot(self):
         with self.lock:

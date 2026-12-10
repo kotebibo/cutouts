@@ -73,6 +73,23 @@ function loadShard(n: number): Promise<Shard | null> {
   return p;
 }
 
+const nameCache = new Map<number, Promise<Record<string, [string | null, string | null]> | null>>();
+
+/** The token's name and symbol as the map ships them (web/public/data/token_names/NN.json, masked at build time by
+ *  web/scripts/build_data.py; same shard number as lookup_static). Null when the file or the token is missing. */
+export async function tokenName(address: string): Promise<{ name: string | null; symbol: string | null } | null> {
+  const n = shardOf(address);
+  let p = nameCache.get(n);
+  if (!p) {
+    p = fetch(`/data/token_names/${String(n).padStart(2, "0")}.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<Record<string, [string | null, string | null]>>) : null))
+      .catch(() => null);
+    nameCache.set(n, p);
+  }
+  const rec = (await p)?.[address];
+  return rec ? { name: rec[0], symbol: rec[1] } : null;
+}
+
 function poolRef(meta: Meta, core: number, wallets: number, ownCore: number | null): PoolRef | null {
   if (!core) return null;
   const m = meta.pools[String(core)];
@@ -88,7 +105,7 @@ function poolRef(meta: Meta, core: number, wallets: number, ownCore: number | nu
 /** Snapshot result for a dataset token, or null when the token is not in the dataset (or the files are missing). */
 export async function staticLookup(address: string): Promise<LookupResult | null> {
   if (!isAddress(address)) return null;
-  const shard = await loadShard(shardOf(address));
+  const [shard, nm] = await Promise.all([loadShard(shardOf(address)), tokenName(address)]);
   const rec = shard?.tokens[address];
   if (!shard || !rec) return null;
   const meta = shard.meta;
@@ -137,7 +154,7 @@ export async function staticLookup(address: string): Promise<LookupResult | null
       core_confirmed: own !== null && meta.confirmed_cores.includes(own),
       snapshot_date: meta.snapshot_date,
     },
-    token_info: { name: null, symbol: null, created: null },
+    token_info: { name: nm?.name ?? null, symbol: nm?.symbol ?? null, created: null },
     core1: meta.core1,
     notes: [],
     first_minute: fm,

@@ -15,6 +15,7 @@ import { LAUNCH_WINDOW_S } from "@/lib/rules";
 import { groupHref } from "@/lib/groups";
 import { tokenHref } from "@/lib/copy";
 import { hash01, usdLogFrac } from "./needle";
+import { F } from "@/lib/Fact";
 import s from "./Helicorder.module.css";
 
 type Buy = [second: number, usd: number, kind: 0 | 1 | 2];
@@ -153,7 +154,7 @@ export default function Helicorder() {
     }
   };
 
-  const label = `Chart of first minutes: one row for each of the ${fact("regular_top_launches")} launches where one regular was among the first-minute buyers, the first ${LAUNCH_WINDOW_S} seconds of each read from the Solana chain; ${fact("hero_buys")} first-minute buys, ${fact("hero_regular_share")} of them by regulars (solid amber dots).`;
+  const label = `Chart of first minutes: one row for each of the ${fact("regular_top_launches")} launches where one regular was among the first-minute buyers, the first ${LAUNCH_WINDOW_S} seconds of each read from the Solana chain; $<F k="hero_buys" /> first-minute buys, $<F k="hero_regular_share" /> of them by regulars (solid amber dots).`;
   const ar = active !== null && sheet ? sheet.rows[active] : null;
 
   return (
@@ -244,14 +245,14 @@ export default function Helicorder() {
           </li>
         </ul>
         <p className={s.text}>
-          The {fact("regular_top_launches")} launches where one regular was among the first-minute buyers
+          The <F k="regular_top_launches" /> launches where one regular was among the first-minute buyers
           {first && last ? (
             <>
               , <span className={s.nowrap}>{day(first.t0)}</span> to <span className={s.nowrap}>{day(last.t0)}</span>
             </>
           ) : null}
           , one row each: the first {LAUNCH_WINDOW_S} seconds of each, read from the Solana chain. A dot&apos;s size is the buy in
-          USD, on a log scale. {fact("hero_buys")} first-minute buys; {fact("hero_regular_share")} were made by regulars.{" "}
+          USD, on a log scale. <F k="hero_buys" /> first-minute buys; <F k="hero_regular_share" /> were made by regulars.{" "}
           {sheet && <a href={`/wallet/?address=${encodeURIComponent(sheet.wallet)}`}>This wallet&apos;s record</a>}
         </p>
         <p className={s.readout} aria-live="polite">

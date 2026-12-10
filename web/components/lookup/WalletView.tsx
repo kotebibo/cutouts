@@ -5,10 +5,10 @@
 // from the chain. Static files only (web/public/data/wallet_static/, analysis/wallet_index.py), so it works on any host.
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ATTRIBUTION, COINGECKO_URL } from "@/lib/dataset";
-import { fact } from "@/lib/facts";
 import { checkPage, isAddress, loadWallet, mapCore, solscanAccount, type WalletRecord } from "./evidence";
 import { Int, Money, intText } from "./fmt";
 import s from "./lookup.module.css";
+import { F } from "@/lib/Fact";
 import x from "./extras.module.css";
 
 type View =
@@ -64,7 +64,7 @@ function Result({ address, rec }: { address: string; rec: WalletRecord }) {
         <section className={x.section}>
           <p className={x.lead}>
             <strong>Not among the saved wallets</strong>: this wallet is on fewer than {intText(rec.minK)} dataset tokens, or not in
-            the saved lists. The site ships the wallets that {intText(rec.minK)} or more of the {fact("dataset_tokens")} tokens list
+            the saved lists. The site ships the wallets that {intText(rec.minK)} or more of the <F k="dataset_tokens" /> tokens list
             among their saved top traders or holders, every regular of a confirmed group, and every first-minute buyer of a launch
             read from the chain.
           </p>
@@ -78,7 +78,7 @@ function Result({ address, rec }: { address: string; rec: WalletRecord }) {
             </div>
             {rec.k > 0 ? (
               <p className={s.big}>
-                <Int v={rec.k} /> <span className={s.of}>of the {fact("dataset_tokens")} tokens</span>
+                <Int v={rec.k} /> <span className={s.of}>of the <F k="dataset_tokens" /> tokens</span>
               </p>
             ) : (
               <p>Not in any saved top-trader or top-holder list; it is here as a first-minute buyer of a read launch.</p>

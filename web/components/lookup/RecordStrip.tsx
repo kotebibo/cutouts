@@ -14,7 +14,7 @@ import { NAME_CHECK_TOP_COINS } from "@/lib/rules";
 import Icon from "@/components/Icon";
 import s from "./record.module.css";
 
-function Field({ label, children, tone }: { label: string; children: React.ReactNode; tone?: "flag" | "dim" }) {
+export function Field({ label, children, tone }: { label: string; children: React.ReactNode; tone?: "flag" | "dim" }) {
   return (
     <div className={`${s.field} ${tone === "flag" ? s.flag : tone === "dim" ? s.dim : ""}`}>
       <dt>{label}</dt>
@@ -29,7 +29,8 @@ function Field({ label, children, tone }: { label: string; children: React.React
 const decoded = (v: string | null | undefined) => (v ? decodeEntities(v) : null);
 const TOP = NAME_CHECK_TOP_COINS.toLocaleString("en-US");
 
-export default function RecordStrip({ r }: { r: LookupResult }) {
+/** bare: no heading of its own (the result page gives the section one); children: more fields in the same grid. */
+export default function RecordStrip({ r, bare = false, children }: { r: LookupResult; bare?: boolean; children?: React.ReactNode }) {
   // the shard's record for this token: undefined while it loads, null outside the dataset or when the files are missing
   const [loaded, setLoaded] = useState<{ token: string; rec: TokenRecord | null } | null>(null);
   useEffect(() => {
@@ -50,10 +51,12 @@ export default function RecordStrip({ r }: { r: LookupResult }) {
   const lqOk = lq && lq.status === "ok";
 
   return (
-    <section className={s.strip} aria-labelledby="lk-record">
-      <h3 id="lk-record" className={s.head}>
-        Snapshot record
-      </h3>
+    <section className={`${s.strip} ${bare ? s.bare : ""}`} aria-labelledby={bare ? undefined : "lk-record"} aria-label={bare ? "Token record" : undefined}>
+      {!bare && (
+        <h3 id="lk-record" className={s.head}>
+          Snapshot record
+        </h3>
+      )}
       <dl className={s.grid}>
         <Field label="Group" tone={ds.in_dataset ? undefined : "dim"}>
           {!ds.in_dataset ? (
@@ -142,6 +145,7 @@ export default function RecordStrip({ r }: { r: LookupResult }) {
             </>
           )}
         </Field>
+        {children}
       </dl>
     </section>
   );

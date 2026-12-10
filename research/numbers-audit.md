@@ -149,10 +149,13 @@ Result: PASS: facts 0, data files 0, launch rows 0, page numbers 0, rendered pag
 | funding_g22_creator_first | 98 | research/funding2.md:168 | 98 | ok |
 | funding_g22_creator_token_buyers | 72 | research/funding2.md:174 | 72 | ok |
 | funding_g22_creator_token_first | 61 | research/funding2.md:174 | 61 | ok |
+| bubbles_tokens | 100 | research/bubbles.md:16 | 100 | ok |
+| bubbles_buyers | 11,378 | research/bubbles.md:16 | 11,378 | ok |
+| bubbles_traced | 11,378 | research/bubbles.md:16 | 11,378 | ok |
 
 ## 2. Site data rebuilt from data/derived
 
-Files in web/public/data not made by build_data.py (made by their own scripts, e.g. the lookup's analysis/lookup_examples.py): core1_launches.json, core_profiles.json, funding.json, hero_helicorder.json, lookup_examples.json, lookup_random.json.
+Files in web/public/data not made by build_data.py (made by their own scripts, e.g. the lookup's analysis/lookup_examples.py): core1_launches.json, core_profiles.json, funding.json, hero_helicorder.json, lookup_examples.json, lookup_random.json, token_funding.json.
 
 | file | result |
 |---|---|
@@ -216,397 +219,233 @@ Pages generated at build time from a data file (BUILD_TIME_DATA: /core/ and /dat
 
 | page | number | source | result |
 |---|---|---|---|
-| out/core/1/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/core/10/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/core/100/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
-| out/core/101/index.html | 101 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/102/index.html | 102 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/103/index.html | 103 | fact holdout_A_pool_buyers (research/launchmap.md:139) | ok |
-| out/core/104/index.html | 104 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/105/index.html | 105 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/106/index.html | 106 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/107/index.html | 107 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/108/index.html | 108 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/109/index.html | 109 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/11/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/core/110/index.html | 110 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/111/index.html | 111 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/112/index.html | 112 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/113/index.html | 113 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/114/index.html | 114 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/core/115/index.html | 115 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/116/index.html | 116 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/117/index.html | 117 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/118/index.html | 118 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/119/index.html | 119 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/12/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
-| out/core/120/index.html | 120 | fact core1_tokens_read (research/launchmap.md:17) | ok |
-| out/core/121/index.html | 121 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/122/index.html | 122 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/123/index.html | 123 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/124/index.html | 124 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/core/125/index.html | 125 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/126/index.html | 126 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/127/index.html | 127 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/128/index.html | 128 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/129/index.html | 129 | fact rpc_calls (research/launchmap.md:5) | ok |
-| out/core/13/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/core/130/index.html | 130 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/131/index.html | 131 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/132/index.html | 132 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/133/index.html | 133 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/134/index.html | 134 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/135/index.html | 135 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/136/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
-| out/core/137/index.html | 137 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/14/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/core/15/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
-| out/core/16/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/core/17/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/core/18/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/core/19/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/core/20/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
-| out/core/21/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/core/22/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/core/23/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/core/24/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/core/25/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/core/26/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/core/27/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/core/28/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/core/29/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/core/3/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
-| out/core/30/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/core/31/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/core/32/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/core/33/index.html | 33 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/34/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/core/35/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/core/36/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/core/37/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/core/38/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/core/39/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/core/4/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/core/40/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/core/41/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/core/42/index.html | 42 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/43/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/core/44/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/core/45/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/core/46/index.html | 46 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/47/index.html | 47 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/core/48/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/core/49/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/core/5/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/core/50/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/core/51/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/core/52/index.html | 52 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/53/index.html | 53 | fact bots_age_p75 (research/launchmap.md:96) | ok |
-| out/core/54/index.html | 54 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/55/index.html | 55 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/56/index.html | 56 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/57/index.html | 57 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/58/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/core/59/index.html | 59 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/6/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/core/60/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/core/61/index.html | 61 | fact hubs (research/maprefine.md:38) | ok |
-| out/core/62/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/core/63/index.html | 63 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/64/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/core/65/index.html | 65 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/66/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/core/67/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
-| out/core/68/index.html | 68 | fact census_recovered (research/launchmap.md:127) | ok |
-| out/core/69/index.html | 69 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/core/7/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/core/70/index.html | 70 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/71/index.html | 71 | fact pool_wallets_total (research/launchmap.md:81) | ok |
-| out/core/72/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/core/73/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/core/74/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/core/75/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
-| out/core/76/index.html | 76 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/77/index.html | 77 | fact launch_tokens_read (research/launchmap.md:9) | ok |
-| out/core/78/index.html | 78 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/79/index.html | 79 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/8/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/core/80/index.html | 80 | rule constant (web/lib/rules.ts) | ok |
-| out/core/81/index.html | 81 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/82/index.html | 82 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/core/83/index.html | 83 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/core/84/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/core/85/index.html | 85 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/core/86/index.html | 86 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/core/87/index.html | 87 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/core/88/index.html | 88 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/core/89/index.html | 89 | value in core_profiles.json (the page is generated from it at build time) | ok |
-| out/core/9/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/core/90/index.html | 90 | fact links (research/maprefine.md:752) | ok |
-| out/core/91/index.html | 91 | fact fee_pump_after_read (research/reframe.md:125) | ok |
-| out/core/92/index.html | 92 | fact core12_sellable_under_100 (research/launchmap.md:118) | ok |
-| out/core/93/index.html | 93 | fact funding_g17_top3 (research/funding2.md:95) | ok |
-| out/core/94/index.html | 94 | fact funding_g22_creator_any (research/funding2.md:168) | ok |
-| out/core/95/index.html | 95 | rule constant (web/lib/rules.ts) | ok |
-| out/core/96/index.html | 96 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/core/97/index.html | 97 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/core/98/index.html | 98 | fact funding_g22_creator_first (research/funding2.md:168) | ok |
-| out/core/99/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/1/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/1/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/1/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/1/index.html | $0.69 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/1/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/1/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/1/index.html | $1,734 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/1/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/1/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/1/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/1/index.html | $69.63 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/1/index.html | $7.03 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/1/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/1/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/1/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/1/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/1/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/1/index.html | 1,789 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/1/index.html | 10.9% | fact core1_share_under_1usd (research/launchmap.md:17) | ok |
-| out/groups/1/index.html | 120 | fact core1_tokens_read (research/launchmap.md:17) | ok |
+| out/groups/1/index.html | 10.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/1/index.html | 120 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/1/index.html | 131,082 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/1/index.html | 156 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/1/index.html | 18.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/1/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/1/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/1/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/1/index.html | 2.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/1/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/1/index.html | 21,770 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/1/index.html | 22,152 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/1/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/1/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/1/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/1/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/groups/1/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/1/index.html | 293 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/1/index.html | 37.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/1/index.html | 39.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/1/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/1/index.html | 5.2% | fact fee_other_before_sub_cent_lo (research/reframe.md:126) | ok |
+| out/groups/1/index.html | 49 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/1/index.html | 5.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/1/index.html | 57 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/1/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/1/index.html | 65 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/1/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
-| out/groups/1/index.html | 68 | fact census_recovered (research/launchmap.md:127) | ok |
-| out/groups/1/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/1/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/1/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/1/index.html | 7.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/1/index.html | 70.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/1/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
-| out/groups/1/index.html | 8.0 | fact census_probe_share (research/launchmap.md:125) | ok |
-| out/groups/1/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/1/index.html | 82 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/groups/1/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/10/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/1/index.html | 8.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/1/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/1/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/10/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/10/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/10/index.html | $0.31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/10/index.html | $0.56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/10/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/10/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/10/index.html | $1.00 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/10/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/10/index.html | $2.97 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/10/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/10/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/10/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/10/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/10/index.html | 1,383 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/10/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/groups/10/index.html | 16.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/10/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/10/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/10/index.html | 17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/10/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/10/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/10/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/10/index.html | 205 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/10/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/10/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/10/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/10/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/10/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/groups/10/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/10/index.html | 34 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/10/index.html | 50.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/10/index.html | 505 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/10/index.html | 6.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/10/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/10/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/10/index.html | 7.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/10/index.html | 8.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/10/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/10/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/10/index.html | 87.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/10/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
 | out/groups/10/index.html | 99.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/100/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/100/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/100/index.html | $0.0025 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/100/index.html | $0.0071 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/100/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/100/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/100/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/100/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/100/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/100/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/100/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/groups/100/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/groups/100/index.html | 10 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/100/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/100/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/100/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/100/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/100/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/100/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/100/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/100/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/101/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/100/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/100/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/100/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/101/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/101/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/101/index.html | $972.09 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/101/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/101/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/101/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/101/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/101/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/101/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/101/index.html | 101 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/101/index.html | 11.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/101/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/101/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/101/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/101/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/101/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/101/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/101/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/101/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/101/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/102/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/101/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/101/index.html | 39 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/101/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/101/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/102/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/102/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/102/index.html | $13,996 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/102/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/102/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/102/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/102/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/102/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/102/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/102/index.html | 102 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/102/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/102/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/102/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/102/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/102/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/102/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/102/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/102/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/102/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/103/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/102/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/102/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/102/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/102/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/103/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/103/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/103/index.html | $13,762 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/103/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/103/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/103/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/103/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/103/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/103/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/103/index.html | 103 | fact holdout_A_pool_buyers (research/launchmap.md:139) | ok |
-| out/groups/103/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/103/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/103/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/103/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/103/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/103/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/103/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/103/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/104/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/103/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/103/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/103/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/104/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/104/index.html | $0.0000025 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/104/index.html | $1,578 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/104/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/104/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/104/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/104/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/104/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/104/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/104/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/104/index.html | 104 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/104/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/104/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/104/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/104/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/104/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/104/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/104/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/104/index.html | 98 | fact funding_g22_creator_first (research/funding2.md:168) | ok |
-| out/groups/104/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/105/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
-| out/groups/105/index.html | $0.0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/104/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/104/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/104/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/104/index.html | 98 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/105/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/105/index.html | $0.000000068 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/105/index.html | $0.0₇73 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/105/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/105/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/105/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/105/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/105/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/105/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/105/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/105/index.html | 105 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/105/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/105/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/105/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/105/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/105/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/105/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/105/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/105/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/106/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/105/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/105/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/105/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/106/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/106/index.html | $1,824 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/106/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/106/index.html | $286.83 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/106/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/106/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/106/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/106/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/106/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/106/index.html | 106 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/106/index.html | 12.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/106/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/106/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/106/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/106/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/106/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/106/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/106/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/106/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/106/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/106/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/106/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/106/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/107/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/107/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/107/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/107/index.html | $2,262 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/107/index.html | $516.77 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/107/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/107/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/107/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/107/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/107/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/107/index.html | 107 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/107/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/107/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/107/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/107/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/107/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/107/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/107/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/107/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/107/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/107/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/108/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/107/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/107/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/107/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/108/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/108/index.html | $1,280 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/108/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/108/index.html | $18.47 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/108/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/108/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/108/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/108/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/108/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/108/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/108/index.html | 108 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/108/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/108/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/108/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/108/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/108/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/108/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/108/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/108/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/108/index.html | 63 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/108/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/108/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/109/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/108/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/109/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/109/index.html | $1,415 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/109/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/109/index.html | $62.56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/109/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/109/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/109/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/109/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/109/index.html | 109 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/109/index.html | 12.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/109/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/109/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/109/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/109/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/109/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/109/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/109/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/109/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/109/index.html | 25.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/109/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/109/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/109/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/11/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/109/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/109/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/11/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/11/index.html | $0.0031 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/11/index.html | $0.010 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | $0.032 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/11/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/11/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/11/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/11/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | $5.00 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | $83.80 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/11/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/11/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/11/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/11/index.html | 1,531 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 1.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
@@ -615,810 +454,679 @@ Pages generated at build time from a data file (BUILD_TIME_DATA: /core/ and /dat
 | out/groups/11/index.html | 10.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 10.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/groups/11/index.html | 13.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 14.2 | fact fee_other_before_sub_cent_hi (research/reframe.md:126) | ok |
+| out/groups/11/index.html | 14.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 14.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 147.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
 | out/groups/11/index.html | 15.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 15.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/11/index.html | 16.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 16.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
 | out/groups/11/index.html | 17.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
+| out/groups/11/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 19.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/11/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/11/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/11/index.html | 2.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/11/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/11/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/11/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/11/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/groups/11/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/11/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/11/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/11/index.html | 25.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
+| out/groups/11/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 26.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/11/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/groups/11/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 29.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/11/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
+| out/groups/11/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/11/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 31.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/11/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/11/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/11/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/11/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/11/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/11/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/11/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/groups/11/index.html | 32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/11/index.html | 37 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/11/index.html | 39 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/11/index.html | 40 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/11/index.html | 42.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/11/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/11/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/11/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/11/index.html | 43 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 47.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/11/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/11/index.html | 48 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/11/index.html | 49 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 495 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 53 | fact bots_age_p75 (research/launchmap.md:96) | ok |
-| out/groups/11/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/11/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/11/index.html | 53 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/11/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/11/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/11/index.html | 648 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 77 | fact launch_tokens_read (research/launchmap.md:9) | ok |
-| out/groups/11/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/11/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/11/index.html | 77 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/11/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 89 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/11/index.html | 9.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
+| out/groups/11/index.html | 9.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/11/index.html | 918 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/11/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/11/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/11/index.html | 99.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/110/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/110/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/110/index.html | $0.0017 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/110/index.html | $0.0051 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/110/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/110/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/110/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/110/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/110/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/110/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/110/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/110/index.html | 110 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/110/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/110/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/110/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/110/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/110/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/110/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/110/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/110/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/110/index.html | 79 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/110/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/110/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/110/index.html | 87.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/110/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/111/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/111/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/111/index.html | $1.68 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/111/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/111/index.html | $3.98 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/111/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/111/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/111/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/111/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/111/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/111/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/111/index.html | 111 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/111/index.html | 118 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/111/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/111/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/111/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/111/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/111/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/111/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/111/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/111/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/112/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/111/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/111/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/111/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/112/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/112/index.html | $0.36 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/112/index.html | $1.66 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/112/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/112/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/112/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/112/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/112/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/112/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/112/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/112/index.html | 112 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/112/index.html | 143 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/112/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/112/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/112/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/112/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/112/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/112/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/112/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/112/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/113/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/112/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/112/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/112/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/113/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/113/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/113/index.html | $2,374 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/113/index.html | $553.97 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/113/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/113/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/113/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/113/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/113/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/113/index.html | 113 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/113/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/113/index.html | 14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/113/index.html | 14.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/113/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/113/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/113/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/113/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/113/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/113/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/113/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/113/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/114/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/113/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/113/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/113/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/114/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/114/index.html | $0.000018 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/114/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/114/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/114/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/114/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/114/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/114/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/114/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/114/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/114/index.html | 114 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/114/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/114/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/114/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/114/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/114/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/114/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/114/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/114/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/114/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/115/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/114/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/114/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/114/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/114/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/115/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/115/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/115/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/115/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/115/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/115/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/115/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/115/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/115/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/115/index.html | 115 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/115/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/115/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/115/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/115/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/115/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/115/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/115/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/115/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/115/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/116/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/115/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/115/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/115/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/115/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/116/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/116/index.html | $1,802 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/116/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/116/index.html | $260.89 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/116/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/116/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/116/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/116/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/116/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/116/index.html | 116 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/116/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/116/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/116/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/116/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/116/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/116/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/116/index.html | 33.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/116/index.html | 59 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/116/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/116/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/116/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/117/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/116/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/116/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/117/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/117/index.html | $1,638 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/117/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/117/index.html | $68.89 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/117/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/117/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/117/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/117/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/117/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/117/index.html | 117 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/117/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/117/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/117/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/117/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/117/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/117/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/117/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/117/index.html | 50 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/117/index.html | 50.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/117/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/117/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/117/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/118/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/117/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/117/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/118/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/118/index.html | $1,500 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/118/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/118/index.html | $121.76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/118/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/118/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/118/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/118/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/118/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/118/index.html | 118 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/118/index.html | 16.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/118/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/118/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/118/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/118/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/118/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/118/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/118/index.html | 33.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/118/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/118/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/118/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/118/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/119/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/118/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/118/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/119/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/119/index.html | $0.0019 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/119/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/119/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/119/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/119/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/119/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/119/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/119/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/119/index.html | 119 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/119/index.html | 16.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/119/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/119/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/119/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/119/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/119/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/119/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/119/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/119/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/119/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/119/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/119/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/119/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/12/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/12/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/12/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/12/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/12/index.html | $10.40 | fact core12_sellable (research/launchmap.md:118) | ok |
+| out/groups/12/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/12/index.html | $10.40 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/12/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/12/index.html | $114,299,012 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/12/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/12/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/12/index.html | 0.0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/12/index.html | $114,299,012 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/12/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/12/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/12/index.html | 0.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/12/index.html | 0.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/12/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/12/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/12/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
-| out/groups/12/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/12/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/12/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/12/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/12/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/12/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/12/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/12/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/groups/12/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/12/index.html | 333 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/12/index.html | 493 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/12/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/12/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/12/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/12/index.html | 51 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/12/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/12/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/12/index.html | 84.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/12/index.html | 92.9% | fact core12_sellable_under_100 (research/launchmap.md:118) | ok |
-| out/groups/12/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/120/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/12/index.html | 92.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/120/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/120/index.html | $1,599 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/120/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/120/index.html | $181.31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/120/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/120/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/120/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/120/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/120/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/120/index.html | 120 | fact core1_tokens_read (research/launchmap.md:17) | ok |
 | out/groups/120/index.html | 16.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/120/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/120/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/120/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/120/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/120/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/120/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/120/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/120/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/120/index.html | 33.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/120/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/120/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/120/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/121/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/120/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/120/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/121/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/121/index.html | $0.0028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/121/index.html | $0.0071 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/121/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/121/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/121/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/121/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/121/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/121/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/121/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/121/index.html | 121 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/121/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/121/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/121/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/121/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/121/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/121/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/121/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/121/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/121/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/121/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/121/index.html | 83.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/121/index.html | 91 | fact fee_pump_after_read (research/reframe.md:125) | ok |
-| out/groups/121/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/122/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/121/index.html | 91 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/122/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/122/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/122/index.html | $2.09 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/122/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/122/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/122/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/122/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/122/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/122/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/122/index.html | 122 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/122/index.html | 132 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/122/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/122/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/122/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/122/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/122/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/122/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/122/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/122/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/123/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/122/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/122/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/122/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/123/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/123/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/123/index.html | $2.78 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/123/index.html | $4.23 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/123/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/123/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/123/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/123/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/123/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/123/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/123/index.html | 123 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/123/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/123/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/123/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/123/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/123/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/123/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/123/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/123/index.html | 68 | fact census_recovered (research/launchmap.md:127) | ok |
-| out/groups/123/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/124/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/123/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/123/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/123/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/123/index.html | 68 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/124/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/124/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/124/index.html | $5,049 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/124/index.html | $7.89 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/124/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/124/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/124/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/124/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/124/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/124/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/124/index.html | 124 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/124/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/124/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/124/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/124/index.html | 20.0% | fact fee_other_after_under_1usd_share (research/reframe.md:127) | ok |
+| out/groups/124/index.html | 20.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/124/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/124/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/124/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/124/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/124/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/124/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/125/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/124/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/124/index.html | 34 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/124/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/124/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/125/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/125/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/125/index.html | $111.98 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/125/index.html | $2,770 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/125/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/125/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/125/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/125/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/125/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/125/index.html | 125 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/125/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/125/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/125/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/125/index.html | 20.0% | fact fee_other_after_under_1usd_share (research/reframe.md:127) | ok |
+| out/groups/125/index.html | 20.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/125/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/125/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/125/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/125/index.html | 40.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/125/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/125/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/125/index.html | 68 | fact census_recovered (research/launchmap.md:127) | ok |
-| out/groups/125/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/126/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/125/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/125/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/125/index.html | 68 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/126/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/126/index.html | $1,354 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/126/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/126/index.html | $53.07 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/126/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/126/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/126/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/126/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/126/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/126/index.html | 126 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/126/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/126/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/126/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/126/index.html | 20.0% | fact fee_other_after_under_1usd_share (research/reframe.md:127) | ok |
+| out/groups/126/index.html | 20.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/126/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/126/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/126/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/126/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/126/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/126/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/126/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/126/index.html | 60.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/126/index.html | 65 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/126/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/127/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/127/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/127/index.html | $1,440 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/127/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/127/index.html | $71.62 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/127/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/127/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/127/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/127/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/127/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/127/index.html | 127 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/127/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/127/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/127/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/127/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/127/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/127/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/127/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/127/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/127/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/127/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/127/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/127/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/127/index.html | 80.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/127/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/128/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/128/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/128/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/128/index.html | $17,238 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/128/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/128/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/128/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/128/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/128/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/128/index.html | 128 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/128/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/128/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/128/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/128/index.html | 20.0% | fact fee_other_after_under_1usd_share (research/reframe.md:127) | ok |
+| out/groups/128/index.html | 20.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/128/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/128/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/128/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/128/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/128/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/128/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/128/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/128/index.html | 80.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/128/index.html | 96 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/128/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/129/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/128/index.html | 96 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/129/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/129/index.html | $0.0027 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/129/index.html | $0.0071 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/129/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/129/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/129/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/129/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/129/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/129/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/129/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/129/index.html | 129 | fact rpc_calls (research/launchmap.md:5) | ok |
-| out/groups/129/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/129/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/129/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/129/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/129/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/129/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/129/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/129/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/129/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/13/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/129/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/129/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/129/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/129/index.html | 64 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/13/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/13/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/13/index.html | $0.22 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/13/index.html | $0.46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/13/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/13/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/13/index.html | $14.24 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/13/index.html | $3.11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/13/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/13/index.html | $8.68 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/13/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/13/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/13/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/13/index.html | 1.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/13/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/13/index.html | 100.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
 | out/groups/13/index.html | 13.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/groups/13/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/13/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/13/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/13/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/13/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/13/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/13/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/13/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/13/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/13/index.html | 235 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/13/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/13/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/13/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
 | out/groups/13/index.html | 271 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/13/index.html | 29.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/13/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/13/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/13/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/13/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/13/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/groups/13/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/13/index.html | 410 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/13/index.html | 47 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/13/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/13/index.html | 47 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/13/index.html | 489 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/13/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/13/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
 | out/groups/13/index.html | 52 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/13/index.html | 57.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
 | out/groups/13/index.html | 6.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/13/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/13/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/13/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/13/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/13/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/13/index.html | 87.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/13/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/130/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/13/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/130/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/130/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/130/index.html | $2,003 | year | ok |
-| out/groups/130/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/130/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/130/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/130/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/130/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/130/index.html | 130 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/130/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/130/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/130/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/130/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/130/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/130/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/130/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/130/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/130/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/130/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/130/index.html | 80.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/130/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/130/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/131/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/130/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/131/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/131/index.html | $10.62 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/131/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/131/index.html | $4.14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/131/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/131/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/131/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/131/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/131/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/131/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/131/index.html | 131 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/131/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/131/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/131/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/131/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/131/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/131/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/131/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/131/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/131/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/132/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/131/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/131/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/131/index.html | 58 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/131/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/132/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/132/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/132/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/132/index.html | $2.85 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/132/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/132/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/132/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/132/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/132/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/132/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/132/index.html | 132 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/132/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/132/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/132/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/132/index.html | 20.0% | fact fee_other_after_under_1usd_share (research/reframe.md:127) | ok |
+| out/groups/132/index.html | 20.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/132/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/132/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/132/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/132/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/132/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/132/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/133/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/132/index.html | 22 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/132/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/132/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/132/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/133/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/133/index.html | $0.86 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/133/index.html | $1.78 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/133/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/133/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/133/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/133/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/133/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/133/index.html | 133 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/133/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/133/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/133/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/133/index.html | 20.0% | fact fee_other_after_under_1usd_share (research/reframe.md:127) | ok |
+| out/groups/133/index.html | 20.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/133/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/133/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/133/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/133/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/133/index.html | 71 | fact pool_wallets_total (research/launchmap.md:81) | ok |
-| out/groups/133/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/134/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/133/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/133/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/133/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/133/index.html | 71 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/134/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/134/index.html | $0.55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/134/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/134/index.html | $340.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/134/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/134/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/134/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/134/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/134/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/134/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/134/index.html | 134 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/134/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/134/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/134/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/134/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/134/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/134/index.html | 20.0% | fact fee_other_after_under_1usd_share (research/reframe.md:127) | ok |
+| out/groups/134/index.html | 20.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/134/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/134/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/134/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/134/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/134/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/135/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/134/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/134/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/134/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/135/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/135/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/135/index.html | $4.73 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/135/index.html | $9.96 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/135/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/135/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/135/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/135/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/135/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/135/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/135/index.html | 135 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/135/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/135/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/135/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/135/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/135/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/135/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/135/index.html | 40.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/135/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/135/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/135/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/136/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/135/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/135/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/135/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/136/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/136/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/136/index.html | $3,034 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/136/index.html | $50,296 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/136/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/136/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/136/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/136/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/136/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/136/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/136/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/136/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/136/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/136/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/136/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/136/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/136/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/136/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/136/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/136/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/136/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/136/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/136/index.html | 60.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/136/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/137/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/137/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/137/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/137/index.html | $2.40 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/137/index.html | $4.61 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/137/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/137/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/137/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/137/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/137/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/137/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/137/index.html | 137 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/137/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/137/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/137/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/137/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/137/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/137/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/137/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/137/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
-| out/groups/137/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/14/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/137/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/137/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/137/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/137/index.html | 67 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/14/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/14/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/14/index.html | $0.22 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/14/index.html | $0.46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/14/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/14/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/14/index.html | $13.57 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/14/index.html | $2.73 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/14/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/14/index.html | $7.86 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/14/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/14/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/14/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/14/index.html | 1.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/14/index.html | 1.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/14/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/14/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/groups/14/index.html | 15.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/14/index.html | 16.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/14/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/14/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/14/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/14/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/14/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/14/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/14/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/14/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/14/index.html | 230 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/14/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/14/index.html | 246 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/14/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/14/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
 | out/groups/14/index.html | 29.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/14/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/14/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/14/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/14/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/14/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/14/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/14/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/14/index.html | 431 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | 47 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/14/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/14/index.html | 47 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/14/index.html | 487 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/14/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/14/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
 | out/groups/14/index.html | 53.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/14/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/14/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/14/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/14/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/14/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/14/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | 84.0 | fact oot_matched_share (research/mapproof.md:776) | ok |
+| out/groups/14/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/14/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/14/index.html | 72 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/14/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/14/index.html | 84.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/14/index.html | 93.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/14/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/15/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/14/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/15/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/15/index.html | $0.0028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/15/index.html | $0.016 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | $0.029 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | $0.049 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/15/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/15/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/15/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/15/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | $95.51 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/15/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/15/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/15/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/15/index.html | 1,787 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 10.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 10.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/groups/15/index.html | 11.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 12.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 13.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 14.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 14.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 14.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 14.7 | fact fee_other_before_under_1usd_share (research/reframe.md:126) | ok |
+| out/groups/15/index.html | 14.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 14.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 14.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
 | out/groups/15/index.html | 153.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/15/index.html | 16.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 16.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 16.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
 | out/groups/15/index.html | 18.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/15/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/15/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/15/index.html | 2.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/15/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/15/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/15/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/15/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/15/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/groups/15/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/15/index.html | 22 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/15/index.html | 23 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/15/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/15/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/15/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/15/index.html | 25.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 25.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/15/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/15/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/15/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/groups/15/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/15/index.html | 27 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/15/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 29.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/groups/15/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/15/index.html | 30.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/15/index.html | 32 | fact links (research/maprefine.md:752) | ok |
+| out/groups/15/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/15/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/15/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/15/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/15/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/15/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/15/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/15/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/15/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/15/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
+| out/groups/15/index.html | 35 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/15/index.html | 36 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/15/index.html | 37 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/15/index.html | 40 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/15/index.html | 43 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 47 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/15/index.html | 47 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 476 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/15/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/15/index.html | 49 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/15/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/15/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/15/index.html | 50 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/15/index.html | 50.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 54 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 56.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 560 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/15/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/15/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/15/index.html | 85 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
+| out/groups/15/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/15/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/15/index.html | 85 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 850 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 89 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 896 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/15/index.html | 9.2% | fact fee_other_before_under_1usd_lo (research/reframe.md:126) | ok |
+| out/groups/15/index.html | 9.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 9.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/15/index.html | 9.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/15/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/15/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/15/index.html | 99.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/16/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | $0.0030 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | $0.0031 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | $0.0038 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | $0.0055 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/16/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/16/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | $13.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/16/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/16/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/16/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/16/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | 1,384 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 1,710 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 1,955 | year | ok |
-| out/groups/16/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/16/index.html | 10 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | 10.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 107.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/groups/16/index.html | 11.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 12.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 12.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
@@ -1426,2117 +1134,1577 @@ Pages generated at build time from a data file (BUILD_TIME_DATA: /core/ and /dat
 | out/groups/16/index.html | 13.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 13.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 13.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 14.2 | fact fee_other_before_sub_cent_hi (research/reframe.md:126) | ok |
-| out/groups/16/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
+| out/groups/16/index.html | 14.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 15.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/16/index.html | 16.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/16/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/16/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/16/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/16/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | 2.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
+| out/groups/16/index.html | 20 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/16/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
+| out/groups/16/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 22.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/16/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/16/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/groups/16/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/16/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | 25.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
+| out/groups/16/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 26.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
+| out/groups/16/index.html | 27 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 27.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/16/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/16/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/16/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/16/index.html | 32 | fact links (research/maprefine.md:752) | ok |
+| out/groups/16/index.html | 28 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/16/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/16/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/16/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/16/index.html | 32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/groups/16/index.html | 34 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 346 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/16/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/16/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/groups/16/index.html | 36 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/16/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | 400 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/16/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/16/index.html | 417 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/groups/16/index.html | 41 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/16/index.html | 417 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/16/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/16/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 47.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/16/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/16/index.html | 49 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/16/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 53 | fact bots_age_p75 (research/launchmap.md:96) | ok |
+| out/groups/16/index.html | 53 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 55.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/16/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | 65.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 70 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/16/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
+| out/groups/16/index.html | 75 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 8.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 8.4 | fact bots_under_0001_sol (research/launchmap.md:93) | ok |
-| out/groups/16/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/16/index.html | 8.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/16/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/16/index.html | 812 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/16/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/16/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/16/index.html | 9.2 | fact fee_other_before_under_1usd_lo (research/reframe.md:126) | ok |
-| out/groups/16/index.html | 90.8% | fact funding_g16_top3 (research/funding2.md:94) | ok |
-| out/groups/16/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/16/index.html | 9.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/16/index.html | 90.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/16/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/16/index.html | 99.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/17/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/17/index.html | $0.0030 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | $0.0051 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/17/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/17/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/17/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/17/index.html | $24.97 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/17/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/17/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/17/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/17/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/17/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/17/index.html | 1,334 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 1,772 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 1,779 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 10.4 | fact core12_sellable (research/launchmap.md:118) | ok |
+| out/groups/17/index.html | 10.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 10.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/groups/17/index.html | 12.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 12.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 12.7 | fact fee_other_after_sub_cent_share (research/reframe.md:127) | ok |
+| out/groups/17/index.html | 12.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 13.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 13.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 13.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 133.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 14.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
-| out/groups/17/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/17/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 16.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/17/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/17/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/17/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/17/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/17/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/17/index.html | 2.7 | fact fee_other_after_sub_cent_share (research/reframe.md:127) | ok |
+| out/groups/17/index.html | 2.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/17/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/17/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/17/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/17/index.html | 22 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 22.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/17/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/17/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/groups/17/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/17/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/17/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/17/index.html | 25.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 25.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
+| out/groups/17/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 26.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/17/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/17/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/17/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/17/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/17/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/17/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
+| out/groups/17/index.html | 27 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/17/index.html | 28 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/17/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/17/index.html | 34 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/17/index.html | 35 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 357 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/17/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/17/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/17/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
+| out/groups/17/index.html | 37 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/17/index.html | 38 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/17/index.html | 39 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 400 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/17/index.html | 409 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
 | out/groups/17/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/17/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/17/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/17/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/17/index.html | 43 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/17/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/17/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 51.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 52.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 54 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/17/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/17/index.html | 61.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 63 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/17/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/17/index.html | 7.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 70 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/groups/17/index.html | 73 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 8.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 8.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/17/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 8.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 8.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/17/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/17/index.html | 93.5% | fact funding_g17_top3 (research/funding2.md:95) | ok |
+| out/groups/17/index.html | 93.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/17/index.html | 932 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/17/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/17/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/17/index.html | 99.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/18/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/18/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/18/index.html | $0.0026 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/18/index.html | $0.0046 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/18/index.html | $0.0071 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/18/index.html | $0.0098 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/18/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/18/index.html | $0.98 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/18/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/18/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/18/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/18/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/18/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/18/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/18/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/18/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/18/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/18/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/18/index.html | 1,194 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/18/index.html | 1,781 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/18/index.html | 1.3 | fact oot_band_days (research/mapproof.md:1005) | ok |
+| out/groups/18/index.html | 1.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/18/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/18/index.html | 118 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/18/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/18/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/18/index.html | 14.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/18/index.html | 172 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/18/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/18/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/18/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/18/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/18/index.html | 2.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/18/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/18/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/18/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/18/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/18/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
 | out/groups/18/index.html | 3,167 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/18/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/18/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
+| out/groups/18/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/18/index.html | 37.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/18/index.html | 375 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/18/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/18/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/18/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/18/index.html | 56.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/18/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/18/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/18/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/18/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/18/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/18/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/18/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/groups/18/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/18/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/18/index.html | 75.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/18/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/18/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/18/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/18/index.html | 8.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/18/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/18/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/18/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/18/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/18/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/18/index.html | 99.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/19/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/19/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/19/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/19/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/19/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/19/index.html | $1,609 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/19/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/19/index.html | $169.48 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/19/index.html | $21.14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/19/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/19/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/19/index.html | $59.05 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/19/index.html | $6.43 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/19/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/19/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/19/index.html | 1,756 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/19/index.html | 12.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/19/index.html | 162 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/19/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/19/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/19/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/19/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/19/index.html | 2.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/19/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/19/index.html | 21.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/19/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/19/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/19/index.html | 24.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/19/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/19/index.html | 3,276 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/19/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/groups/19/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/19/index.html | 371 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/19/index.html | 378 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/19/index.html | 4.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/19/index.html | 56.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/19/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/19/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/19/index.html | 8.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/19/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/19/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/20/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/19/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/20/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/20/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/20/index.html | $0.32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/20/index.html | $0.46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/20/index.html | $0.65 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/20/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/20/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/20/index.html | $1.72 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/20/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/20/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/20/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/20/index.html | $37.83 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/20/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/20/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/20/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/20/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/20/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/20/index.html | 11.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/20/index.html | 11.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/20/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/20/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/20/index.html | 14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/20/index.html | 148 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/20/index.html | 15.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/20/index.html | 16.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/20/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/20/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/20/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/20/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/20/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/20/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/20/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/20/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/20/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/20/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/20/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/20/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/20/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/20/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
+| out/groups/20/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/20/index.html | 29.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/20/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/20/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/20/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/20/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/20/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/20/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
+| out/groups/20/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/20/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/20/index.html | 363 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/20/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/20/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/20/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/groups/20/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/20/index.html | 41.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/20/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/20/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/20/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/20/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/20/index.html | 5.4 | fact fee_pump_after_under_1usd_hi (research/reframe.md:125) | ok |
-| out/groups/20/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/20/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/20/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/20/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/20/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/20/index.html | 5.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/20/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/20/index.html | 6.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/20/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/20/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/20/index.html | 7.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/20/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/20/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/20/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/20/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/20/index.html | 86.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/20/index.html | 893 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/20/index.html | 978 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/20/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/21/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/20/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/21/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/21/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/21/index.html | $0.32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/21/index.html | $0.67 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/21/index.html | $0.86 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/21/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/21/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/21/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/21/index.html | $2.52 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/21/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/21/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/21/index.html | $4.50 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/21/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/21/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/21/index.html | 1.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/21/index.html | 10.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/21/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/21/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/21/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/groups/21/index.html | 152 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/21/index.html | 169 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/21/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/21/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/21/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/21/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/21/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/21/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/21/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/21/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/21/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/21/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/21/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/21/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/21/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
 | out/groups/21/index.html | 29.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/21/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/21/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/21/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/21/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/21/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
+| out/groups/21/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/21/index.html | 356 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/21/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
+| out/groups/21/index.html | 37 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/21/index.html | 378 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/21/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/21/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/21/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/21/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
 | out/groups/21/index.html | 44.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/21/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/21/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/21/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/21/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/21/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/21/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/21/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/21/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/21/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/21/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/21/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/21/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/21/index.html | 85.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/21/index.html | 93.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/21/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/22/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/22/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/22/index.html | $0.0026 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | $0.0030 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/22/index.html | $0.15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | $0.45 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | $0.48 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/22/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/22/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/22/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/22/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/22/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/22/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/22/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/22/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/22/index.html | 1.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 10.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 10.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 101 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/22/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/groups/22/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
+| out/groups/22/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/22/index.html | 15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 15.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/22/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/22/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
+| out/groups/22/index.html | 17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/22/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/22/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 19.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | 194 | fact funding_g22_creator_any (research/funding2.md:168) | ok |
-| out/groups/22/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/22/index.html | 194 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/22/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/22/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/22/index.html | 2.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 2.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/22/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/22/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/22/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/22/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/22/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/groups/22/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/22/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/22/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/22/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/22/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/22/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/22/index.html | 297 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/22/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/22/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/22/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/22/index.html | 297 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/22/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/22/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/22/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/22/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/22/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
+| out/groups/22/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/22/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 396 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
 | out/groups/22/index.html | 400 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/22/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/22/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/22/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/22/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/22/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/22/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
+| out/groups/22/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/22/index.html | 534 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
 | out/groups/22/index.html | 6.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 6.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/22/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/22/index.html | 65.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 699 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/22/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/22/index.html | 7.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 7.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 71.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/22/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/22/index.html | 74.8% | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/22/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
-| out/groups/22/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/22/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/22/index.html | 74.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/22/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/22/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 821 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 827 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | 88 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/22/index.html | 88 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 97.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/22/index.html | 97.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/22/index.html | 98 | fact funding_g22_creator_first (research/funding2.md:168) | ok |
-| out/groups/22/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/23/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/22/index.html | 98 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/22/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/23/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/23/index.html | $0.0026 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | $0.0071 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/23/index.html | $0.020 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | $0.021 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/23/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/23/index.html | $1.25 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/23/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/23/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/23/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/23/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/23/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/23/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/23/index.html | 1.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 1.1 | fact fee_pump_after_under_1usd_lo (research/reframe.md:125) | ok |
-| out/groups/23/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/23/index.html | 1.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/23/index.html | 10 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/23/index.html | 10.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 10.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/groups/23/index.html | 11.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
+| out/groups/23/index.html | 15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 15.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/23/index.html | 16.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 16.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
 | out/groups/23/index.html | 18.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 19.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 19.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/23/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/23/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/23/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/23/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/23/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/23/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/23/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/23/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/groups/23/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/23/index.html | 22 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/23/index.html | 23 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/23/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/23/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/23/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/23/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/23/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/23/index.html | 291 | fact fee_pump_after_read (research/reframe.md:125) | ok |
-| out/groups/23/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/23/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/23/index.html | 32 | fact links (research/maprefine.md:752) | ok |
+| out/groups/23/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/23/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/23/index.html | 291 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/23/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/groups/23/index.html | 34 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 35.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/23/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/23/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
+| out/groups/23/index.html | 36 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/23/index.html | 37 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 39.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/23/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/23/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/23/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/23/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/23/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/23/index.html | 49 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/23/index.html | 50 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/23/index.html | 555 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/23/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/23/index.html | 6.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 6.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/23/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/23/index.html | 7.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 7.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 72.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 756 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 8.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/23/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/23/index.html | 87 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/23/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/23/index.html | 9.2 | fact fee_other_before_under_1usd_lo (research/reframe.md:126) | ok |
-| out/groups/23/index.html | 9.3 | fact fee_other_before_sub_cent_share (research/reframe.md:126) | ok |
+| out/groups/23/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/23/index.html | 87 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/23/index.html | 9.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/23/index.html | 9.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 9.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 9.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/23/index.html | 9.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/23/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/23/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/23/index.html | 99.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
-| out/groups/24/index.html | $0.0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/24/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/24/index.html | $0.015 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/24/index.html | $0.0₃80 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/24/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/24/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/24/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/24/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/24/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/24/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/24/index.html | 1.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/24/index.html | 10.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/24/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/groups/24/index.html | 11.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/24/index.html | 14.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
 | out/groups/24/index.html | 15.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/24/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/24/index.html | 16.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
 | out/groups/24/index.html | 17.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
+| out/groups/24/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/24/index.html | 18.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/24/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/24/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/24/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/24/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/24/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
+| out/groups/24/index.html | 20 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/24/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/24/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/24/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/24/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/24/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/24/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/24/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
+| out/groups/24/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/24/index.html | 22 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/24/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/24/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/24/index.html | 262 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/24/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/24/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/24/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/24/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/24/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/24/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/24/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/24/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/24/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/groups/24/index.html | 28 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/24/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/24/index.html | 36 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/24/index.html | 40 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/24/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/24/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/24/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/24/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/24/index.html | 5.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/24/index.html | 50 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/24/index.html | 547 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/24/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/24/index.html | 6.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/24/index.html | 6.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/24/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/24/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/24/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/24/index.html | 7.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/24/index.html | 8.0 | fact census_probe_share (research/launchmap.md:125) | ok |
-| out/groups/24/index.html | 8.4 | fact bots_under_0001_sol (research/launchmap.md:93) | ok |
+| out/groups/24/index.html | 8.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/24/index.html | 8.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/24/index.html | 8.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/24/index.html | 8.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/24/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/24/index.html | 9.3 | fact fee_other_before_sub_cent_share (research/reframe.md:126) | ok |
+| out/groups/24/index.html | 9.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/24/index.html | 9.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/24/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/24/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/24/index.html | 99.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/25/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/25/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/25/index.html | $0.0095 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | $0.014 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/25/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/25/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/25/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/25/index.html | 10.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | 10.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/25/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/25/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/25/index.html | 14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | 14.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/25/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
-| out/groups/25/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/25/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | 16.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | 16.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/25/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/25/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
+| out/groups/25/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | 18.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/25/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/25/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/25/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/25/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/25/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/25/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/25/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/25/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/25/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/25/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/groups/25/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/25/index.html | 23 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/25/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/25/index.html | 257 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/25/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/25/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/25/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/25/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/25/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/25/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/25/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/25/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/25/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
+| out/groups/25/index.html | 32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/25/index.html | 37 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | 394 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/25/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/25/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/25/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/25/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/25/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/25/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/25/index.html | 43 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/25/index.html | 48 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | 5.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | 5.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/25/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
+| out/groups/25/index.html | 51 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | 6.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/25/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/25/index.html | 7.0 | fact holdout_B_buyers (research/launchmap.md:138) | ok |
+| out/groups/25/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/25/index.html | 7.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | 7.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/25/index.html | 7.9 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/25/index.html | 8.4 | fact bots_under_0001_sol (research/launchmap.md:93) | ok |
+| out/groups/25/index.html | 7.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/25/index.html | 8.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/25/index.html | 8.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/25/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/25/index.html | 9 | fact links (research/maprefine.md:752) | ok |
 | out/groups/25/index.html | 9.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/25/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/25/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/25/index.html | 99.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/26/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/26/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/26/index.html | $0.0076 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/26/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/26/index.html | 0.7 | fact census_flagged_share (research/launchmap.md:127) | ok |
+| out/groups/26/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/26/index.html | 0.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/26/index.html | 1,064 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 1.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 1.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/26/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/26/index.html | 10 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/26/index.html | 10.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/26/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/groups/26/index.html | 13.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/26/index.html | 14.2 | fact fee_other_before_sub_cent_hi (research/reframe.md:126) | ok |
-| out/groups/26/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
-| out/groups/26/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/26/index.html | 14.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 16.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 16.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/26/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
 | out/groups/26/index.html | 17.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/26/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/26/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/26/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/26/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/26/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/26/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/26/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/26/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/26/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/26/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/26/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/26/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/26/index.html | 23 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/26/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/26/index.html | 242 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/26/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/26/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/26/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/26/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/26/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/26/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/26/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/26/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/26/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/26/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/26/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/26/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/26/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/26/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/26/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/26/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/26/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/26/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/26/index.html | 47 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/26/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/26/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/26/index.html | 27 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/26/index.html | 28 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/26/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/26/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/26/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/26/index.html | 32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/26/index.html | 36 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/26/index.html | 39 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/26/index.html | 40 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/26/index.html | 47 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/26/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/26/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 5.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 5.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 5.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/26/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/26/index.html | 7.0 | fact holdout_B_buyers (research/launchmap.md:138) | ok |
+| out/groups/26/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/26/index.html | 7.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 7.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/26/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/26/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 8.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 8.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 8.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 8.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 8.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/26/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/26/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/26/index.html | 9.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
+| out/groups/26/index.html | 9.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 9.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/26/index.html | 9.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/26/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/26/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/26/index.html | 99.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/27/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/27/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/27/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/27/index.html | $0.28 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/27/index.html | $0.40 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/27/index.html | $0.57 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/27/index.html | $0.76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/27/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/27/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/27/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/27/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/27/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/27/index.html | $4.20 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/27/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/27/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/27/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/27/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/27/index.html | 1.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/27/index.html | 10.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/27/index.html | 10.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/27/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/27/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/27/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/27/index.html | 11.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/27/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/27/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/groups/27/index.html | 17.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/27/index.html | 180 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/27/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/27/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/27/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/27/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/27/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/27/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/27/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/27/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/27/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/27/index.html | 227 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/27/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/27/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/27/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/27/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/27/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/27/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/27/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/27/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/27/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/27/index.html | 3.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/27/index.html | 32 | fact links (research/maprefine.md:752) | ok |
+| out/groups/27/index.html | 32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/27/index.html | 338 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/27/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/27/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/27/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/27/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/27/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/27/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/27/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/27/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/27/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/27/index.html | 5.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/27/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/27/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/27/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/27/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/27/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/27/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/27/index.html | 64.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/27/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/27/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/27/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/27/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/27/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/27/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/27/index.html | 84.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/27/index.html | 95.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/27/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/28/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/27/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/28/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/28/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/28/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/28/index.html | 0.7 | fact census_flagged_share (research/launchmap.md:127) | ok |
+| out/groups/28/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/28/index.html | 0.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/28/index.html | 1.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | 1.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/28/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/28/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/28/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | 13.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | 13.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | 14.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/28/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
+| out/groups/28/index.html | 15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | 15.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/28/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/28/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | 16.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/28/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/28/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/28/index.html | 17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/28/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/28/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/28/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/28/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
+| out/groups/28/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | 226 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/28/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/28/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/28/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/28/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/28/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/28/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/28/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/28/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/28/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/28/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/28/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/28/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/28/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/28/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/28/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/28/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/28/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/28/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/28/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/28/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/28/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/28/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/28/index.html | 28 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/28/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/28/index.html | 32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/28/index.html | 37 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/28/index.html | 39 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/28/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/28/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/28/index.html | 5.4 | fact fee_pump_after_under_1usd_hi (research/reframe.md:125) | ok |
-| out/groups/28/index.html | 5.5 | fact bots_top5_share (research/launchmap.md:91) | ok |
-| out/groups/28/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/28/index.html | 5.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/28/index.html | 5.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/28/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/28/index.html | 6.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | 6.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/28/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/28/index.html | 7.8 | fact bots_core1_sold_share (research/launchmap.md:99) | ok |
-| out/groups/28/index.html | 7.9 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/28/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/groups/28/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/28/index.html | 7.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/28/index.html | 7.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | 783 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/28/index.html | 8.4% | fact bots_under_0001_sol (research/launchmap.md:93) | ok |
+| out/groups/28/index.html | 8.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | 8.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/28/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/28/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/28/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/28/index.html | 9.3 | fact fee_other_before_sub_cent_share (research/reframe.md:126) | ok |
+| out/groups/28/index.html | 9.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | 9.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/28/index.html | 98.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/28/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/29/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/28/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/29/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/29/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/29/index.html | $0.25 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/29/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/29/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/29/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/29/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/29/index.html | 1,699 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/29/index.html | 1.3 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/29/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/29/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/29/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/29/index.html | 1.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/29/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/29/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/29/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/29/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/29/index.html | 225 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/29/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/29/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/groups/29/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/29/index.html | 3,167 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/29/index.html | 3.2 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/29/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/29/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/29/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/29/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/29/index.html | 3.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/29/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/29/index.html | 6.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/29/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/29/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/29/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/29/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/29/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/29/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/29/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/29/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/29/index.html | 9 | fact links (research/maprefine.md:752) | ok |
+| out/groups/29/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/29/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/29/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/29/index.html | 98.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/29/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/29/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/29/index.html | 99.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/3/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
-| out/groups/3/index.html | $0.0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/3/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/3/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/3/index.html | $0.030 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/3/index.html | $0.055 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/3/index.html | $0.084 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/3/index.html | $0.0₅15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/3/index.html | $0.26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/3/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/3/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/3/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/3/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/3/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/3/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/3/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/3/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/3/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/3/index.html | 1,077 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/3/index.html | 1,327 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/3/index.html | 1,452 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/3/index.html | 1,689 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/3/index.html | 118.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/3/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/3/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/3/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/3/index.html | 2,043 | year | ok |
 | out/groups/3/index.html | 20.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/3/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/3/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/3/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/groups/3/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/3/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/3/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/3/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/3/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/groups/3/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/3/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/3/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/3/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/3/index.html | 49 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/3/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/3/index.html | 5.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/3/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/3/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/3/index.html | 50 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/3/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/3/index.html | 74.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/3/index.html | 8.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/3/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/3/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/3/index.html | 94.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/3/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
 | out/groups/3/index.html | 99.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/3/index.html | 99.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/30/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/30/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/30/index.html | $0.0028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/30/index.html | $0.025 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/30/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/30/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/30/index.html | 0.8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/30/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/30/index.html | 0.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/30/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/30/index.html | 10.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/30/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/30/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/groups/30/index.html | 13.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/30/index.html | 13.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/30/index.html | 14.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/30/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
+| out/groups/30/index.html | 15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/30/index.html | 15.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/30/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/30/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/30/index.html | 16.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/30/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/30/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/30/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/30/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/30/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/30/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/30/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/30/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
+| out/groups/30/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/30/index.html | 225 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/30/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/30/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/30/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/30/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/30/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/30/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/30/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/30/index.html | 32 | fact links (research/maprefine.md:752) | ok |
+| out/groups/30/index.html | 23 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/30/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/30/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/30/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/30/index.html | 27 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/30/index.html | 32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/30/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/30/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/30/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/30/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/30/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/30/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/30/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/30/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/30/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/30/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/30/index.html | 39 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/30/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/30/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/30/index.html | 551 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/30/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/30/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/30/index.html | 7.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/30/index.html | 7.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/30/index.html | 7.9 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/30/index.html | 8.4 | fact bots_under_0001_sol (research/launchmap.md:93) | ok |
+| out/groups/30/index.html | 7.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/30/index.html | 8.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/30/index.html | 8.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/30/index.html | 8.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/30/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/30/index.html | 9 | fact links (research/maprefine.md:752) | ok |
 | out/groups/30/index.html | 9.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/30/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/31/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/30/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/31/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/31/index.html | $0.0031 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | $0.011 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/31/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/31/index.html | 0.9 | fact core1_share_under_1usd (research/launchmap.md:17) | ok |
-| out/groups/31/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/31/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/31/index.html | 0.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/31/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/31/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/31/index.html | 1.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/31/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 12.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/31/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 13.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 14.7 | fact fee_other_before_under_1usd_share (research/reframe.md:126) | ok |
+| out/groups/31/index.html | 14.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 14.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
 | out/groups/31/index.html | 15.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/31/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/31/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/31/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/31/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/31/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/31/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/31/index.html | 2.7 | fact fee_other_after_sub_cent_share (research/reframe.md:127) | ok |
-| out/groups/31/index.html | 2.9 | fact core12_sellable_under_100 (research/launchmap.md:118) | ok |
+| out/groups/31/index.html | 2.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/31/index.html | 2.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/31/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/31/index.html | 22 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 222 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/31/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/31/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/31/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
+| out/groups/31/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/31/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/31/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 26.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/31/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/31/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/groups/31/index.html | 27 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/31/index.html | 28 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/31/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 3,167 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 3.6 | fact bots_core1_top5_share (research/launchmap.md:91) | ok |
-| out/groups/31/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/31/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/31/index.html | 32 | fact links (research/maprefine.md:752) | ok |
+| out/groups/31/index.html | 3.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/31/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/31/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/31/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/31/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/31/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/31/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/31/index.html | 4.9 | fact fee_pump_before_under_1usd_hi (research/reframe.md:124) | ok |
-| out/groups/31/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/groups/31/index.html | 35 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/31/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/31/index.html | 4.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/31/index.html | 41 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/31/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/31/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/31/index.html | 5.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 5.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/31/index.html | 6.0 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
+| out/groups/31/index.html | 6.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 6.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/31/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/31/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/31/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/31/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/31/index.html | 7.0 | fact holdout_B_buyers (research/launchmap.md:138) | ok |
+| out/groups/31/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/31/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/31/index.html | 7.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 7.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
 | out/groups/31/index.html | 731 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 8.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 8.4 | fact bots_under_0001_sol (research/launchmap.md:93) | ok |
-| out/groups/31/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 9 | fact links (research/maprefine.md:752) | ok |
+| out/groups/31/index.html | 8.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/31/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 9.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/31/index.html | 97.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/31/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/32/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/31/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/32/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/32/index.html | $0.020 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/32/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/32/index.html | 0.8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/32/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/32/index.html | 0.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/32/index.html | 1.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/32/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/32/index.html | 10 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/32/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/32/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/32/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | 12.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/32/index.html | 12.7 | fact fee_other_after_sub_cent_share (research/reframe.md:127) | ok |
-| out/groups/32/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/32/index.html | 12.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/32/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | 14.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/32/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
 | out/groups/32/index.html | 15.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | 15.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/32/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/32/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/32/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/32/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/32/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/32/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/32/index.html | 17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/32/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/32/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/32/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/32/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/32/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/32/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
+| out/groups/32/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | 218 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/32/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/32/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/32/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/32/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/32/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/32/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/32/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/32/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/32/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/32/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/32/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/32/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/32/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/32/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/32/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/32/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/32/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/32/index.html | 4.8 | fact hero_regular_share (research/launchmap.md:79) | ok |
-| out/groups/32/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/32/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/32/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/32/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/32/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/32/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/32/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/32/index.html | 27 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/32/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/32/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/32/index.html | 35 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/32/index.html | 37 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/32/index.html | 39 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/32/index.html | 4.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/32/index.html | 41 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/32/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/32/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | 5.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | 5.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/32/index.html | 6.0 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
+| out/groups/32/index.html | 6.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | 6.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/32/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/32/index.html | 7.0 | fact holdout_B_buyers (research/launchmap.md:138) | ok |
+| out/groups/32/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/32/index.html | 7.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | 7.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | 7.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | 7.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/32/index.html | 7.8 | fact bots_core1_sold_share (research/launchmap.md:99) | ok |
-| out/groups/32/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/groups/32/index.html | 7.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | 8.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/32/index.html | 8.4 | fact bots_under_0001_sol (research/launchmap.md:93) | ok |
-| out/groups/32/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/32/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/32/index.html | 9 | fact links (research/maprefine.md:752) | ok |
+| out/groups/32/index.html | 8.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | 9.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/32/index.html | 921 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/32/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/32/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/32/index.html | 99.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/33/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/33/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/33/index.html | $0.014 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | $0.018 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/33/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/33/index.html | 0.7 | fact census_flagged_share (research/launchmap.md:127) | ok |
+| out/groups/33/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/33/index.html | 0.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/33/index.html | 1.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/33/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/groups/33/index.html | 12.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 12.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/33/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/33/index.html | 14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 14.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 14.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/33/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
 | out/groups/33/index.html | 15.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/33/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/33/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/33/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/33/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/33/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/33/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/33/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/33/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/33/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
+| out/groups/33/index.html | 20 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/33/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/33/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
+| out/groups/33/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 215 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/33/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/33/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/33/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/33/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/33/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/33/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/33/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/33/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/33/index.html | 32 | fact links (research/maprefine.md:752) | ok |
+| out/groups/33/index.html | 23 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/33/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/33/index.html | 28 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/33/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/33/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/33/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/33/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/33/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/33/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/33/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/33/index.html | 4.8 | fact hero_regular_share (research/launchmap.md:79) | ok |
-| out/groups/33/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/groups/33/index.html | 38 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/33/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/33/index.html | 4.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/33/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/33/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/33/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 485 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 5.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/33/index.html | 5.4 | fact fee_pump_after_under_1usd_hi (research/reframe.md:125) | ok |
+| out/groups/33/index.html | 5.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 5.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/33/index.html | 6.0 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
+| out/groups/33/index.html | 6.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 6.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 6.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/33/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/33/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/33/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/33/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/33/index.html | 7.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 7.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/33/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
 | out/groups/33/index.html | 8.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 8.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/33/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/33/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/33/index.html | 9.3 | fact fee_other_before_sub_cent_share (research/reframe.md:126) | ok |
+| out/groups/33/index.html | 9.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/33/index.html | 96.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/33/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/34/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/33/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/34/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/34/index.html | $0.0032 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/34/index.html | $0.0095 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/34/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/34/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/34/index.html | 0.7 | fact census_flagged_share (research/launchmap.md:127) | ok |
-| out/groups/34/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/34/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/34/index.html | 0.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/34/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/34/index.html | 1.3 | fact oot_band_days (research/mapproof.md:1005) | ok |
+| out/groups/34/index.html | 1.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/34/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/34/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/34/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
+| out/groups/34/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 12 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/34/index.html | 12.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/34/index.html | 12.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/34/index.html | 13.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/34/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/groups/34/index.html | 14.2 | fact fee_other_before_sub_cent_hi (research/reframe.md:126) | ok |
-| out/groups/34/index.html | 14.7 | fact fee_other_before_under_1usd_share (research/reframe.md:126) | ok |
-| out/groups/34/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
-| out/groups/34/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/34/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/34/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/34/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/34/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/34/index.html | 14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 14.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 14.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/34/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/34/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/34/index.html | 204 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/34/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/34/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/34/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/34/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/34/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/34/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/34/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/34/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/34/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/34/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/34/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/34/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/34/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/34/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
+| out/groups/34/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/34/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/34/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/34/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 38 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/34/index.html | 4.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/34/index.html | 4.8 | fact hero_regular_share (research/launchmap.md:79) | ok |
-| out/groups/34/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/34/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/34/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/34/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/34/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/34/index.html | 4.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/34/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/34/index.html | 5.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/34/index.html | 6.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/34/index.html | 6.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/34/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/34/index.html | 7.0 | fact holdout_B_buyers (research/launchmap.md:138) | ok |
+| out/groups/34/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/34/index.html | 7.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/34/index.html | 7.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/34/index.html | 7.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/34/index.html | 7.9 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/34/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/groups/34/index.html | 7.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/34/index.html | 785 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/34/index.html | 8.0 | fact census_probe_share (research/launchmap.md:125) | ok |
-| out/groups/34/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/34/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/34/index.html | 9.2 | fact fee_other_before_under_1usd_lo (research/reframe.md:126) | ok |
-| out/groups/34/index.html | 9.3% | fact fee_other_before_sub_cent_share (research/reframe.md:126) | ok |
-| out/groups/34/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/34/index.html | 8.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 9.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 9.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/34/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/34/index.html | 99.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/35/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/35/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/35/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/35/index.html | $0.33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/35/index.html | $0.68 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/35/index.html | $0.94 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/35/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/35/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/35/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/35/index.html | $18.25 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/35/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/35/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/35/index.html | $35.32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/35/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/35/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
-| out/groups/35/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/35/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/35/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/35/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/35/index.html | 1.3 | fact oot_band_days (research/mapproof.md:1005) | ok |
+| out/groups/35/index.html | 1.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/35/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/35/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/35/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/groups/35/index.html | 144 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/35/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
+| out/groups/35/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/35/index.html | 190 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/35/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/35/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/35/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/35/index.html | 2.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/35/index.html | 2.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/35/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/35/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/35/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/35/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/35/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/35/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/35/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/35/index.html | 26.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/35/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/35/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/35/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/35/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/35/index.html | 302 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/35/index.html | 31.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/35/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/35/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/35/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/35/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/35/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/35/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/35/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/35/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/35/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/35/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/35/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/35/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/35/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/35/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/35/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/35/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/35/index.html | 45 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/35/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/35/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/35/index.html | 70.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/35/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/35/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/35/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/35/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/35/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/35/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/35/index.html | 96.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/35/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/36/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/35/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/36/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/36/index.html | $0.0061 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | $0.0071 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/36/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/36/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/36/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/36/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/36/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/36/index.html | 1.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 10.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/36/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/36/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 11.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 12.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/36/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/36/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 13.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 13.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/36/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
-| out/groups/36/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/36/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/36/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
+| out/groups/36/index.html | 15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/36/index.html | 17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/36/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 186 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/36/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/36/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/36/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/36/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/36/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/36/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/36/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/36/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/36/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/36/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/36/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/36/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/36/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/36/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/36/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/36/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/36/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/36/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/36/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/36/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/36/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/36/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/36/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/36/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
+| out/groups/36/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/36/index.html | 22 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/36/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/36/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/36/index.html | 27 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/36/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/36/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/36/index.html | 34 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/36/index.html | 37 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/36/index.html | 39 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 4.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/36/index.html | 4.7 | fact holdout_A_pool_share (research/launchmap.md:141) | ok |
-| out/groups/36/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/36/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/36/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/36/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/36/index.html | 4.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/36/index.html | 41 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/36/index.html | 5.4 | fact fee_pump_after_under_1usd_hi (research/reframe.md:125) | ok |
+| out/groups/36/index.html | 5.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 6.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 6.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 6.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 6.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 6.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/36/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/36/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/36/index.html | 7.0 | fact holdout_B_buyers (research/launchmap.md:138) | ok |
-| out/groups/36/index.html | 7.0% | fact holdout_A_5plus (research/launchmap.md:140) | ok |
+| out/groups/36/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/36/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/36/index.html | 7.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/36/index.html | 7.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 7.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 7.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/36/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
 | out/groups/36/index.html | 8.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/36/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/36/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/36/index.html | 97.8% | fact bots_core1_sold_share (research/launchmap.md:99) | ok |
+| out/groups/36/index.html | 97.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/36/index.html | 988 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/36/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/37/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/36/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/37/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/37/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/37/index.html | $2.67 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/37/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/37/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/37/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/37/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/groups/37/index.html | 17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/37/index.html | 184 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/37/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/37/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/37/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/37/index.html | 2.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/37/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/37/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/37/index.html | 3.0 | fact holdout_A_pool_buyers (research/launchmap.md:139) | ok |
-| out/groups/37/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/37/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/groups/37/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/37/index.html | 3.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/37/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/37/index.html | 437 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/37/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/37/index.html | 54 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/37/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/37/index.html | 63 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/37/index.html | 69 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
+| out/groups/37/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/37/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/37/index.html | 770 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/37/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/37/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/37/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/37/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/37/index.html | 82.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/37/index.html | 9.2% | fact fee_other_before_under_1usd_lo (research/reframe.md:126) | ok |
-| out/groups/37/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/38/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/37/index.html | 9.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/37/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/38/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/38/index.html | $0.021 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/38/index.html | $0.023 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/38/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/38/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/38/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/38/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/38/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/38/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/38/index.html | 1.3 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/38/index.html | 10.4 | fact core12_sellable (research/launchmap.md:118) | ok |
+| out/groups/38/index.html | 1.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/38/index.html | 10.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/38/index.html | 10.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/38/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/38/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/groups/38/index.html | 11.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/38/index.html | 13.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/38/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
-| out/groups/38/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/38/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/groups/38/index.html | 15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/38/index.html | 17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/38/index.html | 176 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/38/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/38/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/38/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/38/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/38/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/38/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/38/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/38/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/38/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/38/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/38/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/38/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/38/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/38/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/38/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/38/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/38/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/38/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/38/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/38/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/38/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/38/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/38/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/38/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/38/index.html | 4.0 | fact oot_matched_share (research/mapproof.md:776) | ok |
-| out/groups/38/index.html | 4.2 | fact fee_other_before_sub_cent_hi (research/reframe.md:126) | ok |
-| out/groups/38/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/38/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/38/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/38/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/38/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/38/index.html | 23 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/38/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/38/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/38/index.html | 27 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/38/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/38/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/38/index.html | 32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/38/index.html | 37 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/38/index.html | 4.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/38/index.html | 4.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/38/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/38/index.html | 5.4 | fact fee_pump_after_under_1usd_hi (research/reframe.md:125) | ok |
+| out/groups/38/index.html | 5.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/38/index.html | 5.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/38/index.html | 6.0 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
+| out/groups/38/index.html | 6.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/38/index.html | 6.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/38/index.html | 6.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/38/index.html | 6.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/38/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/38/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/38/index.html | 604 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/38/index.html | 7.0 | fact holdout_B_buyers (research/launchmap.md:138) | ok |
+| out/groups/38/index.html | 7.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/38/index.html | 7.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/38/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/38/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/38/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/38/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/38/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/39/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/38/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/38/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/39/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/39/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/39/index.html | $0.19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/39/index.html | $0.33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/39/index.html | $0.57 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/39/index.html | $0.67 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/39/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/39/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/39/index.html | $1.10 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/39/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/39/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/39/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/39/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/39/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/39/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/39/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/39/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/39/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/39/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/groups/39/index.html | 145 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/39/index.html | 169 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/39/index.html | 188 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/39/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/39/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/39/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/39/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/39/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/39/index.html | 2.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/39/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/39/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/39/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
 | out/groups/39/index.html | 218 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/39/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/39/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/39/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/groups/39/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/39/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/39/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/39/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/39/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/39/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/39/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/39/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/39/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/39/index.html | 4.7% | fact holdout_A_pool_share (research/launchmap.md:141) | ok |
-| out/groups/39/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/39/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/39/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/39/index.html | 4.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/39/index.html | 45.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/39/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/39/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/39/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/39/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/39/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/39/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/39/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/39/index.html | 6.0% | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/39/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/39/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/39/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/39/index.html | 50 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/39/index.html | 6.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/39/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/39/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/39/index.html | 7.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/39/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/39/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
 | out/groups/39/index.html | 74.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/39/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/39/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/39/index.html | 85 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
+| out/groups/39/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/39/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/39/index.html | 85 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/39/index.html | 89.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/39/index.html | 91.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/39/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/4/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/39/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/4/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/4/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/4/index.html | $0.59 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/4/index.html | $0.99 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/4/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/4/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/4/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/4/index.html | $18.52 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/4/index.html | $3.48 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/4/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/4/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/4/index.html | $7.26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/4/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/4/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/4/index.html | 1,646 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/4/index.html | 1.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/4/index.html | 10.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/4/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
+| out/groups/4/index.html | 15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/4/index.html | 18.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/4/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/4/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/4/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/4/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/4/index.html | 233 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/4/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/4/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/groups/4/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/4/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/4/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/4/index.html | 28.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/4/index.html | 3,736 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/4/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/4/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/4/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/4/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/4/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/4/index.html | 7.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/4/index.html | 8.0 | fact census_probe_share (research/launchmap.md:125) | ok |
-| out/groups/4/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/4/index.html | 8.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/4/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/4/index.html | 97.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/4/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/40/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/40/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/40/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/40/index.html | $0.23 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/40/index.html | $0.47 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/40/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/40/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/40/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/40/index.html | $13.89 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/40/index.html | $2.17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/40/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/40/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/40/index.html | $8.31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/40/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/40/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
-| out/groups/40/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/40/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/40/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/40/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/40/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/40/index.html | 114.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/40/index.html | 121 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/40/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/40/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/groups/40/index.html | 156 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/40/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/groups/40/index.html | 17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/40/index.html | 17.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/40/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/40/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/40/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/40/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/40/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/40/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/40/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/40/index.html | 204 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/40/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/40/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/40/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/40/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/40/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/40/index.html | 260 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/40/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/40/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/40/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/40/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/40/index.html | 3.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/40/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/40/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/40/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/40/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/40/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/40/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/40/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/40/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/40/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/40/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/40/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
 | out/groups/40/index.html | 59.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/40/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/40/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/40/index.html | 7.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/40/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/40/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/40/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/40/index.html | 84.0% | fact oot_matched_share (research/mapproof.md:776) | ok |
-| out/groups/40/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/41/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/40/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/40/index.html | 84.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/40/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/41/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/41/index.html | $0.0087 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/41/index.html | $0.021 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/41/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/41/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/41/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/41/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/41/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/41/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/41/index.html | 1.1 | fact fee_pump_after_under_1usd_lo (research/reframe.md:125) | ok |
+| out/groups/41/index.html | 1.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/41/index.html | 10.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/41/index.html | 10.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/41/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/41/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/41/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/41/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/groups/41/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
+| out/groups/41/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/41/index.html | 14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/41/index.html | 152 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/41/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/41/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/41/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/41/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/41/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/41/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/41/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/41/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/41/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/41/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/41/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/41/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/41/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/41/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/41/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
+| out/groups/41/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/41/index.html | 23 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/41/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/41/index.html | 3.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/41/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/41/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/41/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/41/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/41/index.html | 333 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/41/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/41/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/41/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/41/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/41/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/41/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/41/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/41/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/41/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/41/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/41/index.html | 5.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/41/index.html | 5.4 | fact fee_pump_after_under_1usd_hi (research/reframe.md:125) | ok |
+| out/groups/41/index.html | 5.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/41/index.html | 5.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/41/index.html | 6.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/41/index.html | 6.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/41/index.html | 6.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/41/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/41/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/groups/41/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/41/index.html | 8.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/41/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/41/index.html | 9 | fact links (research/maprefine.md:752) | ok |
+| out/groups/41/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/41/index.html | 98.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/41/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/42/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/41/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/42/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/42/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/42/index.html | $0.47 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/42/index.html | $0.48 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/42/index.html | $0.98 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/42/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/42/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/42/index.html | $16.17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/42/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/42/index.html | $5.76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/42/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/42/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/42/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/42/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/42/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/groups/42/index.html | 14.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/42/index.html | 147 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
-| out/groups/42/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/42/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/42/index.html | 15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/42/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/42/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/42/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/42/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/42/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/42/index.html | 202 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/42/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/42/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/42/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/42/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/42/index.html | 25.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/42/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/42/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/42/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/42/index.html | 303 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
 | out/groups/42/index.html | 35.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/42/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/42/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/42/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/42/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/42/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/42/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
 | out/groups/42/index.html | 52 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/42/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/42/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/42/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/42/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/42/index.html | 7.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/42/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
 | out/groups/42/index.html | 8.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/42/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/42/index.html | 85.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/42/index.html | 93.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/42/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/43/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/42/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/43/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/43/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/43/index.html | $0.33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/43/index.html | $0.69 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/43/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/43/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/43/index.html | $15.09 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/43/index.html | $2.11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/43/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/43/index.html | $8.14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/43/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/43/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/43/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/43/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/43/index.html | 1.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/43/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
+| out/groups/43/index.html | 12 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/43/index.html | 127 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
 | out/groups/43/index.html | 135.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/groups/43/index.html | 145 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/43/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/43/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/43/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/43/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/43/index.html | 2.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/43/index.html | 20.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/43/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/43/index.html | 206 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/43/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/43/index.html | 238 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/43/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/43/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/43/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/43/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/43/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/43/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/43/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/43/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/43/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/43/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/43/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/43/index.html | 5.5% | fact bots_top5_share (research/launchmap.md:91) | ok |
-| out/groups/43/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/43/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
+| out/groups/43/index.html | 5.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/43/index.html | 53.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/43/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/43/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/43/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/43/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/43/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/43/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/43/index.html | 91.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/43/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/44/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/43/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/44/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/44/index.html | $0.025 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/44/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/44/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/44/index.html | 0.6 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/44/index.html | 0.9 | fact core1_share_under_1usd (research/launchmap.md:17) | ok |
-| out/groups/44/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/44/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/44/index.html | 0.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/44/index.html | 0.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/44/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/44/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/44/index.html | 10.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/44/index.html | 10.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/44/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/44/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/groups/44/index.html | 11.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/44/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/44/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/44/index.html | 144 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/44/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
-| out/groups/44/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/44/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/44/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/44/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/44/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/44/index.html | 17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/44/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/44/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/44/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/44/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/44/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/44/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/44/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/44/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/44/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/44/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
+| out/groups/44/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/44/index.html | 22 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/44/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/44/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/44/index.html | 275 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/44/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/44/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/44/index.html | 3.5 | fact bots_core1_under_0001_sol (research/launchmap.md:93) | ok |
-| out/groups/44/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/44/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/44/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/44/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/44/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/44/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/44/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/44/index.html | 4.0 | fact oot_matched_share (research/mapproof.md:776) | ok |
+| out/groups/44/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/44/index.html | 3.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/44/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/44/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/44/index.html | 4.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/44/index.html | 4.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/44/index.html | 4.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/44/index.html | 4.8 | fact hero_regular_share (research/launchmap.md:79) | ok |
-| out/groups/44/index.html | 4.9 | fact fee_pump_before_under_1usd_hi (research/reframe.md:124) | ok |
-| out/groups/44/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/44/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/44/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/44/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/44/index.html | 4.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/44/index.html | 4.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/44/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/44/index.html | 5.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/44/index.html | 5.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/44/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/44/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/44/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/44/index.html | 8.4 | fact bots_under_0001_sol (research/launchmap.md:93) | ok |
+| out/groups/44/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/44/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/44/index.html | 8.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/44/index.html | 8.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/44/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/44/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/44/index.html | 9 | fact links (research/maprefine.md:752) | ok |
 | out/groups/44/index.html | 9.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/44/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/44/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/44/index.html | 99.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/45/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/45/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/45/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/45/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/45/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/45/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/45/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/45/index.html | 1.1 | fact fee_pump_after_under_1usd_lo (research/reframe.md:125) | ok |
+| out/groups/45/index.html | 1.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/45/index.html | 10.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/45/index.html | 10.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/45/index.html | 10.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/45/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/45/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/45/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
-| out/groups/45/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/45/index.html | 12 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/45/index.html | 143 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/45/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
-| out/groups/45/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/45/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/45/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/45/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/45/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/45/index.html | 15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/45/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/45/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
+| out/groups/45/index.html | 20 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/45/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/45/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/45/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/45/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/45/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/45/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/45/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/45/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/45/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/45/index.html | 3.5 | fact bots_core1_under_0001_sol (research/launchmap.md:93) | ok |
+| out/groups/45/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 22 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/45/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 3.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/45/index.html | 3.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/45/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/45/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/45/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/45/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/45/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/45/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/45/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/45/index.html | 4.2 | fact fee_other_before_sub_cent_hi (research/reframe.md:126) | ok |
-| out/groups/45/index.html | 4.7 | fact holdout_A_pool_share (research/launchmap.md:141) | ok |
-| out/groups/45/index.html | 4.8 | fact hero_regular_share (research/launchmap.md:79) | ok |
-| out/groups/45/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/45/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/45/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/45/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/45/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 4.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 4.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 4.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/45/index.html | 474 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/45/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/45/index.html | 5.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/45/index.html | 5.5 | fact bots_top5_share (research/launchmap.md:91) | ok |
+| out/groups/45/index.html | 5.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/45/index.html | 5.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/45/index.html | 5.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/45/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/45/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/45/index.html | 6.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/45/index.html | 6.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/45/index.html | 6.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/45/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/45/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/groups/45/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/45/index.html | 8.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/45/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/45/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/45/index.html | 9.2 | fact fee_other_before_under_1usd_lo (research/reframe.md:126) | ok |
-| out/groups/45/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/45/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 9.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/45/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/45/index.html | 99.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/46/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/46/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/46/index.html | $0.022 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/46/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/46/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/46/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/46/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/46/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/46/index.html | 10.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/46/index.html | 10.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/46/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/46/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/46/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/46/index.html | 14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/46/index.html | 142 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/46/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
-| out/groups/46/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/46/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/46/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/46/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/46/index.html | 15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/46/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/46/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/46/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/46/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/46/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/46/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/46/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/46/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/46/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/46/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/46/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/46/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/46/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/46/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/46/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/46/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/46/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
+| out/groups/46/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/46/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/46/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/46/index.html | 396 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/46/index.html | 4.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/46/index.html | 4.8 | fact hero_regular_share (research/launchmap.md:79) | ok |
-| out/groups/46/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/46/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/46/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/46/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/46/index.html | 4.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/46/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/46/index.html | 5.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/46/index.html | 5.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/46/index.html | 6.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/46/index.html | 6.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/46/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/46/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/46/index.html | 8.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/46/index.html | 8.4 | fact bots_under_0001_sol (research/launchmap.md:93) | ok |
-| out/groups/46/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/46/index.html | 8.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/46/index.html | 88.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/46/index.html | 9 | fact links (research/maprefine.md:752) | ok |
 | out/groups/46/index.html | 9.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/46/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/46/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/46/index.html | 99.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/47/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/47/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/47/index.html | $1,742 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/47/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/47/index.html | $98.57 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/47/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/47/index.html | 0.7% | fact census_flagged_share (research/launchmap.md:127) | ok |
+| out/groups/47/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/47/index.html | 0.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/47/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/47/index.html | 1.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/47/index.html | 142 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/47/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/47/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/47/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/47/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/47/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/47/index.html | 47 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/47/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/47/index.html | 50.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/47/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/47/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/47/index.html | 746 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/47/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/48/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/48/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/48/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/48/index.html | $0.21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/48/index.html | $0.34 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/48/index.html | $0.69 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/48/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/48/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/48/index.html | $1.83 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/48/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/48/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/48/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/48/index.html | $8.01 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/48/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/48/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/48/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/48/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/48/index.html | 11.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/48/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/48/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/groups/48/index.html | 140 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/48/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
+| out/groups/48/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/48/index.html | 19.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/48/index.html | 194 | fact funding_g22_creator_any (research/funding2.md:168) | ok |
-| out/groups/48/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/48/index.html | 194 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/48/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/48/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/48/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/48/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/48/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/48/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/48/index.html | 227 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/48/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/48/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/48/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/48/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
 | out/groups/48/index.html | 27.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/48/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/48/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/48/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/48/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/48/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/48/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/48/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/48/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
 | out/groups/48/index.html | 44.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/48/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/48/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/48/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/48/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
 | out/groups/48/index.html | 54 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/48/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/48/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/48/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/48/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/48/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/48/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/48/index.html | 84.0 | fact oot_matched_share (research/mapproof.md:776) | ok |
+| out/groups/48/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/48/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/48/index.html | 84.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/48/index.html | 90.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/48/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/49/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/49/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/49/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/49/index.html | $0.33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/49/index.html | $0.55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/49/index.html | $0.69 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/49/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/49/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/49/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/49/index.html | $18.68 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/49/index.html | $2.30 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/49/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/49/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/49/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/49/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/49/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/49/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/49/index.html | 1.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/49/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/49/index.html | 11.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/49/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/49/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/49/index.html | 138 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/49/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/groups/49/index.html | 17.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/49/index.html | 176 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/49/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/49/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/49/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/49/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/49/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/49/index.html | 2.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/49/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/49/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/49/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/49/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/49/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/49/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/49/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/49/index.html | 254 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/49/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/49/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/49/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/49/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/49/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/49/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
+| out/groups/49/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/49/index.html | 37.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/49/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/49/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/49/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/49/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/49/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/49/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/49/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/49/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/49/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/49/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/49/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/49/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/49/index.html | 6.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/49/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/49/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/49/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/49/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/49/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/49/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/49/index.html | 94.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/49/index.html | 95.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/49/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/5/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
-| out/groups/5/index.html | $0.0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/49/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/5/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/5/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/5/index.html | $0.039 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/5/index.html | $0.081 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/5/index.html | $0.0₅11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/5/index.html | $0.22 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/5/index.html | $0.38 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/5/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/5/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/5/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/5/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/5/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/5/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/5/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/5/index.html | 1,201 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/5/index.html | 1,334 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
@@ -3544,2032 +2712,1447 @@ Pages generated at build time from a data file (BUILD_TIME_DATA: /core/ and /dat
 | out/groups/5/index.html | 1,956 | year | ok |
 | out/groups/5/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/5/index.html | 128.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/5/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/5/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/5/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/5/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/5/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/5/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/groups/5/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/5/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/5/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/5/index.html | 28.0% | fact funding_spread_top3_hi (research/funding2.md:113) | ok |
-| out/groups/5/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/5/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/5/index.html | 4.9% | fact fee_pump_before_under_1usd_hi (research/reframe.md:124) | ok |
-| out/groups/5/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/5/index.html | 28.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/5/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/5/index.html | 39 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/5/index.html | 4.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/5/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/5/index.html | 5.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/5/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/5/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/5/index.html | 50 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/5/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/5/index.html | 63.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/5/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/5/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/5/index.html | 852 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/5/index.html | 94.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/5/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
 | out/groups/5/index.html | 99.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/50/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/50/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/50/index.html | $0.39 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/50/index.html | $0.80 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/50/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/50/index.html | $1.24 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/50/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/50/index.html | $18.41 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/50/index.html | $3.65 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/50/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
-| out/groups/50/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/50/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/50/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/50/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/50/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
 | out/groups/50/index.html | 135 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/50/index.html | 14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/50/index.html | 165 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/50/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/50/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/50/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/50/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/50/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/50/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/50/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
 | out/groups/50/index.html | 21.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/50/index.html | 233 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/50/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/50/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/50/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/50/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/50/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/50/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/50/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/50/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/50/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/50/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
 | out/groups/50/index.html | 48.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
 | out/groups/50/index.html | 5.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/50/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/50/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/50/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/50/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/50/index.html | 7.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/50/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/50/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/50/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/50/index.html | 80 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/50/index.html | 88.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/50/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/50/index.html | 97.0 | fact holdout_A_5plus (research/launchmap.md:140) | ok |
-| out/groups/50/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/51/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/50/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/50/index.html | 97.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/50/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/51/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/51/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/51/index.html | $0.24 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/51/index.html | $0.50 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/51/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/51/index.html | $1.76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/51/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/51/index.html | $12.45 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/51/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/51/index.html | $6.78 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/51/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
-| out/groups/51/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/51/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/51/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/51/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/51/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/51/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/51/index.html | 117.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
 | out/groups/51/index.html | 132 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/groups/51/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/51/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
+| out/groups/51/index.html | 18 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/51/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/51/index.html | 19.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/51/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/51/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/51/index.html | 2.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/51/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/51/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
 | out/groups/51/index.html | 212 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/51/index.html | 224 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/51/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/51/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/51/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/51/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/51/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/51/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/51/index.html | 33.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/51/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/51/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/51/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/51/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/51/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
 | out/groups/51/index.html | 5.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/51/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/51/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/51/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/51/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/51/index.html | 6.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/51/index.html | 71 | fact pool_wallets_total (research/launchmap.md:81) | ok |
-| out/groups/51/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/51/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/51/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/51/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/51/index.html | 71 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/51/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/51/index.html | 87.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/51/index.html | 9.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
-| out/groups/51/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/52/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/51/index.html | 9.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/51/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/52/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/52/index.html | $0.00068 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/52/index.html | $0.0017 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/52/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/52/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/52/index.html | 0.9% | fact core1_share_under_1usd (research/launchmap.md:17) | ok |
+| out/groups/52/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/52/index.html | 0.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/52/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/52/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/52/index.html | 114 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/52/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/52/index.html | 114 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/52/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/52/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/52/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/52/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/52/index.html | 52 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/52/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/52/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/52/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/52/index.html | 683 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/52/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/53/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/53/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/53/index.html | $0.0045 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/53/index.html | $0.021 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/53/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/53/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/53/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/53/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/53/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/53/index.html | 111 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/53/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/53/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/53/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/53/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/53/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/53/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/53/index.html | 256 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/53/index.html | 53 | fact bots_age_p75 (research/launchmap.md:96) | ok |
-| out/groups/53/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/53/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/53/index.html | 8.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/53/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
 | out/groups/53/index.html | 99.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/54/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/54/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/54/index.html | $1,625 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/54/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/54/index.html | $109.59 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/54/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/54/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/54/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/54/index.html | 1.3 | fact oot_band_days (research/mapproof.md:1005) | ok |
+| out/groups/54/index.html | 1.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/54/index.html | 1.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/54/index.html | 103 | fact holdout_A_pool_buyers (research/launchmap.md:139) | ok |
-| out/groups/54/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
-| out/groups/54/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/54/index.html | 103 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/54/index.html | 12 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/54/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/54/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/54/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/54/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/54/index.html | 3.0 | fact holdout_A_pool_buyers (research/launchmap.md:139) | ok |
-| out/groups/54/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/54/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/groups/54/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/54/index.html | 3.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/54/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/54/index.html | 437 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/54/index.html | 47.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/54/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/54/index.html | 54 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/54/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/54/index.html | 6.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/54/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/54/index.html | 63 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/54/index.html | 69 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/groups/54/index.html | 7.8% | fact bots_core1_sold_share (research/launchmap.md:99) | ok |
-| out/groups/54/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/54/index.html | 9 | fact links (research/maprefine.md:752) | ok |
+| out/groups/54/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/54/index.html | 7.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/54/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/54/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/54/index.html | 931 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/54/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/55/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/54/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/55/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/55/index.html | $0.0026 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/55/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/55/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/55/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/55/index.html | 0.8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/55/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/55/index.html | 0.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/55/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/55/index.html | 1.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/55/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/55/index.html | 101 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/55/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/55/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/55/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/55/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/55/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/55/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/55/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/55/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/55/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/55/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/55/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/groups/55/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/55/index.html | 3,167 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/55/index.html | 3.6 | fact bots_core1_top5_share (research/launchmap.md:91) | ok |
-| out/groups/55/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
+| out/groups/55/index.html | 3.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/55/index.html | 32.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/55/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/55/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/55/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/55/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/55/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/55/index.html | 594 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/55/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/55/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/55/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/55/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/55/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/55/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/55/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/55/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/55/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/55/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/55/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/56/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/55/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/55/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/55/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/56/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/56/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/56/index.html | $0.033 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/56/index.html | $0.33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/56/index.html | $0.49 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/56/index.html | $0.68 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/56/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/56/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/56/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/56/index.html | $2.79 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/56/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/56/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/56/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/56/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/56/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/56/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/56/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/56/index.html | 114.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/56/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/56/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/56/index.html | 14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/56/index.html | 176 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/56/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/56/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/56/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/56/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/56/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/56/index.html | 2.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/56/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/56/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/56/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
 | out/groups/56/index.html | 210 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/56/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/56/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/56/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/groups/56/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/56/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/56/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/56/index.html | 261 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/56/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/56/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/56/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/56/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/56/index.html | 3.1% | fact fee_pump_after_under_1usd_share (research/reframe.md:125) | ok |
+| out/groups/56/index.html | 3.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/56/index.html | 34.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/56/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/56/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/56/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/56/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/56/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/56/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/56/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/56/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/56/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/56/index.html | 5.4 | fact fee_pump_after_under_1usd_hi (research/reframe.md:125) | ok |
-| out/groups/56/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/56/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/56/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/56/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/56/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/56/index.html | 6.0% | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/56/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/56/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/56/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/56/index.html | 5.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/56/index.html | 50 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/56/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/56/index.html | 6.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/56/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/56/index.html | 60.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/56/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/56/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/56/index.html | 7.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/56/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/56/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/56/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/56/index.html | 72 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/56/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/56/index.html | 91.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/56/index.html | 98 | fact funding_g22_creator_first (research/funding2.md:168) | ok |
-| out/groups/56/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/57/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/56/index.html | 98 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/56/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/57/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/57/index.html | $0.0028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/57/index.html | $0.0071 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/57/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/57/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/57/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/57/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/57/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/57/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/57/index.html | 1.3 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/57/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/57/index.html | 1.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/57/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/57/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/57/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/57/index.html | 22,152 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/57/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/57/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/57/index.html | 5.2% | fact fee_other_before_sub_cent_lo (research/reframe.md:126) | ok |
-| out/groups/57/index.html | 57 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/57/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/57/index.html | 65 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/57/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
-| out/groups/57/index.html | 68 | fact census_recovered (research/launchmap.md:127) | ok |
-| out/groups/57/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/57/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
+| out/groups/57/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/57/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/57/index.html | 5.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/57/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/57/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/57/index.html | 793 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/57/index.html | 82 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
 | out/groups/57/index.html | 90.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/57/index.html | 96 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/57/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/57/index.html | 96 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/57/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/57/index.html | 99.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/58/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/58/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/58/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/58/index.html | $0.32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/58/index.html | $0.66 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/58/index.html | $0.93 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/58/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/58/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/58/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/58/index.html | $3.84 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/58/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/58/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/58/index.html | $8.34 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/58/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/58/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/58/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/58/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/58/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/58/index.html | 10.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/58/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/58/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
-| out/groups/58/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/58/index.html | 12 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/58/index.html | 130 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/58/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/groups/58/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/58/index.html | 196 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/58/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/58/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/58/index.html | 196 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/58/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/58/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/58/index.html | 2.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/58/index.html | 2.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/58/index.html | 2.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/58/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/58/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/58/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/58/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/58/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/58/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/58/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/58/index.html | 25.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/58/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/58/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/58/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/58/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/58/index.html | 3.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/58/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
 | out/groups/58/index.html | 35.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/58/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/58/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/58/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/58/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
 | out/groups/58/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/58/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/58/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/58/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/58/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/58/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/58/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/58/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/58/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/58/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/58/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/58/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/58/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/58/index.html | 88.0 | fact census_probe_share (research/launchmap.md:125) | ok |
-| out/groups/58/index.html | 90 | fact links (research/maprefine.md:752) | ok |
+| out/groups/58/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/58/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/58/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/58/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/58/index.html | 88.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/58/index.html | 90 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/58/index.html | 90.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/58/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/59/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/58/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/59/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/59/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/59/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/59/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/59/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/59/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/59/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/59/index.html | 18.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/59/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/59/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/59/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/59/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/59/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/59/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/59/index.html | 253 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/59/index.html | 59 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/59/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/59/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/59/index.html | 89 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/59/index.html | 98.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/59/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/6/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/6/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/6/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/6/index.html | $0.011 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/6/index.html | $0.022 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/6/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/6/index.html | $0.044 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/6/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/6/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/6/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/6/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/6/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/6/index.html | $5.01 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/6/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/6/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/6/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/6/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/6/index.html | 1,095 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/6/index.html | 1,394 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/6/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/6/index.html | 10 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/6/index.html | 10.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/6/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/6/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/6/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/6/index.html | 14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/6/index.html | 16.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/6/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/6/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/6/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/6/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/6/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/6/index.html | 226 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/6/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/6/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/6/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/6/index.html | 26.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/6/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
 | out/groups/6/index.html | 3,167 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/6/index.html | 3.1 | fact fee_pump_after_under_1usd_share (research/reframe.md:125) | ok |
-| out/groups/6/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/6/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/6/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/groups/6/index.html | 3.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/6/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/6/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/6/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/6/index.html | 4.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/6/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/6/index.html | 5.5 | fact bots_top5_share (research/launchmap.md:91) | ok |
-| out/groups/6/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/6/index.html | 41 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/6/index.html | 5.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/6/index.html | 59.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/6/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/6/index.html | 6,668 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/6/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/6/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/6/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/6/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/6/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/6/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/6/index.html | 70.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/6/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/6/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/6/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/6/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/6/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/6/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/6/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/6/index.html | 9.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/6/index.html | 94.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/6/index.html | 97.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/6/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/60/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/6/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/60/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/60/index.html | $0.0071 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/60/index.html | $0.020 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/60/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/60/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/60/index.html | 0.7 | fact census_flagged_share (research/launchmap.md:127) | ok |
+| out/groups/60/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/60/index.html | 0.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/60/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/60/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/60/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/60/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/60/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/60/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/60/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/60/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/60/index.html | 20.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/60/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/60/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/60/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/groups/60/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/60/index.html | 3,167 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/60/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/60/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/60/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/60/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/60/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/60/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/60/index.html | 593 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/60/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/60/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/60/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/60/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/60/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/60/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/60/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/60/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/60/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/60/index.html | 88 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/60/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/61/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/60/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/60/index.html | 88 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/60/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/61/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/61/index.html | $0.0014 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/61/index.html | $0.0017 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/61/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/61/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/61/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/61/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/61/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/61/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/61/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/61/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/61/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/61/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/61/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/61/index.html | 3.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/61/index.html | 420 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/61/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/61/index.html | 61 | fact hubs (research/maprefine.md:38) | ok |
-| out/groups/61/index.html | 87 | fact ari_500_1000 (research/maprefine.md:764) | ok |
+| out/groups/61/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/61/index.html | 87 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/61/index.html | 97.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/61/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/62/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
-| out/groups/62/index.html | $0.0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/62/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/62/index.html | $0.00000095 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/62/index.html | $0.0₃36 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/62/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/62/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/62/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/62/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/62/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/62/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/62/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
+| out/groups/62/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/62/index.html | 19.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/62/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/62/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/62/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/62/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/62/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/62/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/groups/62/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/62/index.html | 3,167 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/62/index.html | 3.2 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/62/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/62/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/62/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/62/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/62/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/62/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/62/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/62/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/62/index.html | 3.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/62/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/62/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/62/index.html | 688 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/62/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/62/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/62/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/62/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/62/index.html | 86 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/62/index.html | 9 | fact links (research/maprefine.md:752) | ok |
+| out/groups/62/index.html | 86 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/62/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/62/index.html | 98.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/62/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/63/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/62/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/63/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/63/index.html | $1,561 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/63/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/63/index.html | $61.90 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/63/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/63/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/63/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/63/index.html | 1.1 | fact fee_pump_after_under_1usd_lo (research/reframe.md:125) | ok |
+| out/groups/63/index.html | 1.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/63/index.html | 1.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/63/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/63/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/63/index.html | 17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/63/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/63/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/63/index.html | 2.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/63/index.html | 2.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/63/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/63/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/63/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/63/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/groups/63/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/63/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/63/index.html | 437 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/63/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/63/index.html | 54 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/63/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/63/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/63/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/63/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/63/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/63/index.html | 60.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/63/index.html | 63 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/63/index.html | 69 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/groups/63/index.html | 7.0% | fact holdout_A_5plus (research/launchmap.md:140) | ok |
+| out/groups/63/index.html | 7.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/63/index.html | 856 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/63/index.html | 86 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/63/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/63/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/64/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/63/index.html | 86 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/63/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/63/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/64/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/64/index.html | $0.000041 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/64/index.html | $0.0030 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/64/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/64/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/64/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/64/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/64/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/64/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/64/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/64/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/64/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/64/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/64/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/64/index.html | 2.9 | fact core12_sellable_under_100 (research/launchmap.md:118) | ok |
+| out/groups/64/index.html | 2.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/64/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/64/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/64/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/groups/64/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/64/index.html | 3,167 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/64/index.html | 30.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/64/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/64/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/groups/64/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/64/index.html | 440 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/64/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/64/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/64/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/64/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/64/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/64/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/64/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/64/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/64/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/64/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/64/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/64/index.html | 79 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/64/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/64/index.html | 98.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/64/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/65/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/64/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/65/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/65/index.html | $0.0066 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/65/index.html | $0.014 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/65/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/65/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/65/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/65/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/65/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/65/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/65/index.html | 1.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/65/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/65/index.html | 189 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/65/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/65/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/65/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/65/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/65/index.html | 22,152 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/65/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/65/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/65/index.html | 39.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/65/index.html | 57 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/65/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/65/index.html | 65 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/65/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
-| out/groups/65/index.html | 68 | fact census_recovered (research/launchmap.md:127) | ok |
-| out/groups/65/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/65/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/65/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/65/index.html | 7.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/65/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
 | out/groups/65/index.html | 79 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/65/index.html | 82 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/groups/65/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/66/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/65/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/66/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/66/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/66/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/66/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/66/index.html | 0.6 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/66/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/66/index.html | 0.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/66/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/66/index.html | 1.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/66/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/66/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/66/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/66/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/66/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/66/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/66/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/66/index.html | 2.7 | fact fee_other_after_sub_cent_share (research/reframe.md:127) | ok |
+| out/groups/66/index.html | 2.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/66/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/66/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/66/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/66/index.html | 25.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/66/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
 | out/groups/66/index.html | 3,167 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/66/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/66/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/groups/66/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/66/index.html | 472 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/66/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/66/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/66/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/66/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/66/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/66/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/66/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/66/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/66/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
-| out/groups/66/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/66/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/66/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/66/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/67/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/66/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/66/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/66/index.html | 75 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/66/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/66/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/67/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/67/index.html | $0.61 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/67/index.html | $1.08 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/67/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/67/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/67/index.html | 0.6 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/67/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/67/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/67/index.html | 0.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/67/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/67/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/67/index.html | 1.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/67/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/67/index.html | 18.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/67/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/67/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/67/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/67/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/67/index.html | 22,152 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/67/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/67/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/67/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/67/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/67/index.html | 37.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/67/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/67/index.html | 57 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/67/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/67/index.html | 49 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/67/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/67/index.html | 6.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/67/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/67/index.html | 65 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/67/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
-| out/groups/67/index.html | 68 | fact census_recovered (research/launchmap.md:127) | ok |
-| out/groups/67/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/67/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/67/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/67/index.html | 724 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/67/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
-| out/groups/67/index.html | 82 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/groups/67/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/68/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/67/index.html | 75 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/67/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/68/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/68/index.html | $1.85 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/68/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/68/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/68/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/68/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/68/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/68/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/68/index.html | 1.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/68/index.html | 1.3 | fact oot_band_days (research/mapproof.md:1005) | ok |
+| out/groups/68/index.html | 1.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/68/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/68/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/68/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/68/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/68/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/68/index.html | 22,152 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/68/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/68/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/68/index.html | 5.5% | fact bots_top5_share (research/launchmap.md:91) | ok |
-| out/groups/68/index.html | 57 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/68/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/68/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/68/index.html | 65 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/68/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
-| out/groups/68/index.html | 68 | fact census_recovered (research/launchmap.md:127) | ok |
-| out/groups/68/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/68/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/68/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
+| out/groups/68/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/68/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/68/index.html | 5.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/68/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/68/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/68/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/68/index.html | 73 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/68/index.html | 771 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/68/index.html | 8.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/68/index.html | 82 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/groups/68/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/69/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/68/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/69/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/69/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/69/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/69/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/69/index.html | $1.48 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/69/index.html | $1.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/69/index.html | $1.72 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/69/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/69/index.html | $269.09 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/69/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/69/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/69/index.html | $782.93 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/69/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/69/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
-| out/groups/69/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/69/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/69/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/69/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/69/index.html | 1.1 | fact fee_pump_after_under_1usd_lo (research/reframe.md:125) | ok |
-| out/groups/69/index.html | 1.3 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/69/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
+| out/groups/69/index.html | 1.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/69/index.html | 1.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/69/index.html | 12 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/69/index.html | 15.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/69/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/69/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/69/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/69/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/69/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/69/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/69/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/69/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/69/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/69/index.html | 29.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/69/index.html | 3.1% | fact fee_pump_after_under_1usd_share (research/reframe.md:125) | ok |
+| out/groups/69/index.html | 3.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/69/index.html | 340 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/69/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/69/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/groups/69/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/69/index.html | 437 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/69/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/69/index.html | 54 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/69/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/69/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/69/index.html | 63 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/69/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/69/index.html | 69 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/groups/69/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/69/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/69/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/69/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/69/index.html | 64 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/69/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/69/index.html | 9.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/69/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/7/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/69/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/7/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/7/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/7/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/7/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/7/index.html | $1,570 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/7/index.html | $1.58 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/7/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/7/index.html | $21.80 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/7/index.html | $26.59 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/7/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/7/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/7/index.html | $7.89 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/7/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/7/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/7/index.html | 0.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/7/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/7/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/7/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/groups/7/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/7/index.html | 10 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/7/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/7/index.html | 13.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/7/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/7/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/7/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/7/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/7/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
+| out/groups/7/index.html | 20 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/7/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/7/index.html | 21.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/7/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/7/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/7/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/7/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
 | out/groups/7/index.html | 3,167 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/7/index.html | 3.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/7/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/7/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/7/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/groups/7/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/7/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/7/index.html | 4,486 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/7/index.html | 5.5% | fact bots_top5_share (research/launchmap.md:91) | ok |
-| out/groups/7/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/7/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/7/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/7/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/7/index.html | 5.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/7/index.html | 50 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/7/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/7/index.html | 617 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/7/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/7/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/7/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/7/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
 | out/groups/7/index.html | 723 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/7/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/7/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/7/index.html | 8.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/7/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/7/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/7/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/7/index.html | 86.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/7/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/70/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/7/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/70/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/70/index.html | $1,643 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/70/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/70/index.html | $161.96 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/70/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/70/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/70/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/70/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/70/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/70/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/70/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/70/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/70/index.html | 2.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/70/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/70/index.html | 202 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/70/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/70/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/70/index.html | 29.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/70/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/70/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/70/index.html | 70 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/70/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/71/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/70/index.html | 48 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/70/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/71/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/71/index.html | $1,939 | year | ok |
 | out/groups/71/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/71/index.html | $5.87 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/71/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/71/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/71/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/71/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/71/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/71/index.html | 183 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/71/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/71/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/71/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/71/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/71/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/71/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/71/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/71/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/71/index.html | 71 | fact pool_wallets_total (research/launchmap.md:81) | ok |
-| out/groups/71/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/71/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/71/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/71/index.html | 91.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/71/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/72/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/72/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/72/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/72/index.html | $0.15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/72/index.html | $0.33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/72/index.html | $0.50 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/72/index.html | $0.67 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/72/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/72/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/72/index.html | $1.13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/72/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/72/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/72/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/72/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
-| out/groups/72/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/72/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/72/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/72/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/72/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/72/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/72/index.html | 1.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/72/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/72/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
 | out/groups/72/index.html | 13.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/72/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
 | out/groups/72/index.html | 14.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/72/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/72/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/72/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/72/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/72/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/72/index.html | 2.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/72/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/72/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/72/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
 | out/groups/72/index.html | 21.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/72/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/72/index.html | 224 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/72/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/72/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/72/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/72/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/72/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/72/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/72/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/72/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/72/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/72/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
 | out/groups/72/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/72/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/72/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/72/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/72/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/72/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/72/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/72/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/72/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/72/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/72/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/72/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
+| out/groups/72/index.html | 45 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/72/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/72/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/72/index.html | 72.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/72/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/72/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/72/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/72/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/72/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/72/index.html | 93.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/72/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/73/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/72/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/73/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/73/index.html | $0.0017 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/73/index.html | $0.0071 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/73/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/73/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/73/index.html | 0.2 | fact related_pairs_chance (research/mapproof.md:476) | ok |
-| out/groups/73/index.html | 0.6 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/73/index.html | 0.7 | fact census_flagged_share (research/launchmap.md:127) | ok |
-| out/groups/73/index.html | 0.8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/73/index.html | 0.9 | fact core1_share_under_1usd (research/launchmap.md:17) | ok |
-| out/groups/73/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/73/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/73/index.html | 0.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/73/index.html | 0.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/73/index.html | 0.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/73/index.html | 0.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/73/index.html | 0.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/73/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/73/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/73/index.html | 1.1 | fact fee_pump_after_under_1usd_lo (research/reframe.md:125) | ok |
-| out/groups/73/index.html | 1.3 | fact oot_band_days (research/mapproof.md:1005) | ok |
+| out/groups/73/index.html | 1.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/73/index.html | 1.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/73/index.html | 1.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/73/index.html | 1.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/73/index.html | 1.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/73/index.html | 1.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/73/index.html | 1.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/73/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/73/index.html | 10 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/73/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/73/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/73/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/73/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/groups/73/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/73/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/groups/73/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/73/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/73/index.html | 14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/73/index.html | 177 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/73/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/73/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/73/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/73/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/73/index.html | 2.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/73/index.html | 2.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/73/index.html | 2.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/73/index.html | 2.7 | fact fee_other_after_sub_cent_share (research/reframe.md:127) | ok |
+| out/groups/73/index.html | 2.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/73/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/73/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/73/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/73/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/73/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/groups/73/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/73/index.html | 3,167 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/73/index.html | 3.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/73/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/73/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/73/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/73/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/73/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/73/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/73/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/73/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/73/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/73/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/73/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/73/index.html | 5.5 | fact bots_top5_share (research/launchmap.md:91) | ok |
-| out/groups/73/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/73/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/73/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/73/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/73/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/73/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/73/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/73/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/73/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/73/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/73/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/73/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/73/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/74/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/73/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/73/index.html | 41 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/73/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/73/index.html | 5.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/73/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/73/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/73/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/73/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/73/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/73/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/74/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/74/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/74/index.html | $0.33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/74/index.html | $0.57 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/74/index.html | $0.67 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/74/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/74/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/74/index.html | $1.21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/74/index.html | $1.89 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/74/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/74/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/74/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/74/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
-| out/groups/74/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/74/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/74/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/74/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/74/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/74/index.html | 1.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/74/index.html | 1.3 | fact oot_band_days (research/mapproof.md:1005) | ok |
+| out/groups/74/index.html | 1.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/74/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/74/index.html | 114 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/74/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/74/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/groups/74/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/74/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/74/index.html | 114 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/74/index.html | 19 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/74/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/74/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/74/index.html | 2.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/74/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
 | out/groups/74/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/74/index.html | 206 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/74/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/74/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/74/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/74/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/74/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/74/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/74/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/74/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/74/index.html | 3,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/74/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/74/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/74/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/74/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/74/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/74/index.html | 41 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/74/index.html | 42.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/74/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/74/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/74/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/74/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/74/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/74/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/74/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/74/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/74/index.html | 57.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/74/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/74/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/74/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/74/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/74/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/74/index.html | 7.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/74/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/groups/74/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/74/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/74/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/74/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/74/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/74/index.html | 92.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/74/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/75/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/74/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/75/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/75/index.html | $1,490 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/75/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/75/index.html | $123.71 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/75/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/75/index.html | 0.6 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/75/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/75/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/75/index.html | 0.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/75/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/75/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/75/index.html | 1.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/75/index.html | 18.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/75/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/75/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/75/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/75/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/75/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/75/index.html | 22,152 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/75/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/75/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/75/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/75/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/75/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/75/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/75/index.html | 33.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/75/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/75/index.html | 36 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/75/index.html | 396 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/75/index.html | 5.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/75/index.html | 57 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/75/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/75/index.html | 65 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/75/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
-| out/groups/75/index.html | 68 | fact census_recovered (research/launchmap.md:127) | ok |
-| out/groups/75/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/75/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
-| out/groups/75/index.html | 82 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/groups/75/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/76/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/75/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/75/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/75/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/76/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/76/index.html | $1,299 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/76/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/76/index.html | $24.62 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/76/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/76/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/76/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/76/index.html | 1.3 | fact oot_band_days (research/mapproof.md:1005) | ok |
+| out/groups/76/index.html | 1.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/76/index.html | 1.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/76/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/groups/76/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/76/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/76/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/76/index.html | 10 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/76/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/76/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/76/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/76/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/76/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/76/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
+| out/groups/76/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/76/index.html | 278 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/76/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
 | out/groups/76/index.html | 29.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/76/index.html | 3,167 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/76/index.html | 3.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/76/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/76/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/76/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/groups/76/index.html | 34 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/76/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/76/index.html | 4.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/76/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/76/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/76/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/76/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/76/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/76/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/76/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/76/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/76/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/76/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/76/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/76/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/76/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/76/index.html | 8.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/76/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/76/index.html | 94.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/76/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/77/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/76/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/77/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/77/index.html | $1,495 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/77/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/77/index.html | $98.58 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/77/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/77/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/77/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/77/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/77/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/77/index.html | 12.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/77/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/77/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/77/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/77/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/77/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/77/index.html | 32 | fact links (research/maprefine.md:752) | ok |
+| out/groups/77/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/77/index.html | 32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/77/index.html | 50.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/77/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/77/index.html | 77 | fact launch_tokens_read (research/launchmap.md:9) | ok |
-| out/groups/77/index.html | 83 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/77/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/78/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/77/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/77/index.html | 83 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/78/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/78/index.html | $0.41 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/78/index.html | $0.70 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/78/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/78/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/78/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/78/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/78/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/78/index.html | 15.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/78/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/78/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/78/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/78/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/78/index.html | 216 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/78/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/78/index.html | 32 | fact links (research/maprefine.md:752) | ok |
+| out/groups/78/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/78/index.html | 32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/78/index.html | 46.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/78/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/78/index.html | 78 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/78/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/79/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/78/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/79/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/79/index.html | $1,925 | year | ok |
 | out/groups/79/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/79/index.html | $326.55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/79/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/79/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/79/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/79/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/79/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/79/index.html | 110 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/79/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/79/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/79/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/79/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/79/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/79/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/groups/79/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/79/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/79/index.html | 3.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/79/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/79/index.html | 79 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/79/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/8/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/79/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/8/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/8/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/8/index.html | $0.017 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/8/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/8/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/8/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/8/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/8/index.html | $13.65 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/8/index.html | $173.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/8/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/8/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/8/index.html | $397.29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/8/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/8/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
-| out/groups/8/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/8/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/8/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/8/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/8/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/8/index.html | 14.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/8/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/8/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/8/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/8/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/8/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/8/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/8/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/8/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/groups/8/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/8/index.html | 322 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/8/index.html | 53.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/8/index.html | 55.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/8/index.html | 577 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/8/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/8/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/8/index.html | 700 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/8/index.html | 757 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/8/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/8/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/8/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/8/index.html | 8.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/8/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
 | out/groups/8/index.html | 99.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/80/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/80/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/80/index.html | $1,122 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/80/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/80/index.html | $4.68 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/80/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/80/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/80/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/80/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/80/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/80/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/80/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/80/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/80/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
+| out/groups/80/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/80/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/80/index.html | 6.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/80/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/80/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/80/index.html | 72.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/80/index.html | 80 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/80/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/81/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/81/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/81/index.html | $0.000065 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/81/index.html | $0.0032 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/81/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/81/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/81/index.html | 0.2 | fact related_pairs_chance (research/mapproof.md:476) | ok |
-| out/groups/81/index.html | 0.6 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/81/index.html | 0.8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/81/index.html | 0.9 | fact core1_share_under_1usd (research/launchmap.md:17) | ok |
+| out/groups/81/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/81/index.html | 0.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/81/index.html | 0.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/81/index.html | 0.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/81/index.html | 0.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/81/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/81/index.html | 1.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/81/index.html | 1.1 | fact fee_pump_after_under_1usd_lo (research/reframe.md:125) | ok |
-| out/groups/81/index.html | 1.3 | fact oot_band_days (research/mapproof.md:1005) | ok |
+| out/groups/81/index.html | 1.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/81/index.html | 1.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/81/index.html | 1.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/81/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/81/index.html | 115 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/81/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/81/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/81/index.html | 13.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/81/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/groups/81/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/81/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/81/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/81/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/81/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/81/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/81/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/81/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/81/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/81/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/81/index.html | 23 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/81/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/81/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/81/index.html | 3,167 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/81/index.html | 3.1 | fact fee_pump_after_under_1usd_share (research/reframe.md:125) | ok |
-| out/groups/81/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/81/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/81/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/81/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/81/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/81/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/81/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/81/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/81/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/81/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/81/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/81/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/81/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/81/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/81/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/81/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/81/index.html | 3.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/81/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/81/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/81/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/81/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/81/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/81/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/81/index.html | 95.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/81/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/82/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/81/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/82/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/82/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/82/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/82/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/82/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/82/index.html | $3.49 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/82/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/82/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/82/index.html | $35.40 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/82/index.html | $403.65 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/82/index.html | $60.58 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/82/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/82/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
-| out/groups/82/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/82/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/82/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/82/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/82/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/82/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/82/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/82/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/82/index.html | 115 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/82/index.html | 18.2% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/82/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/82/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/82/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/82/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/82/index.html | 22,152 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/82/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/82/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/82/index.html | 23 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/82/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/82/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/82/index.html | 30.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/82/index.html | 5.5 | fact bots_top5_share (research/launchmap.md:91) | ok |
-| out/groups/82/index.html | 57 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/82/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/82/index.html | 65 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/82/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
-| out/groups/82/index.html | 68 | fact census_recovered (research/launchmap.md:127) | ok |
-| out/groups/82/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/82/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
-| out/groups/82/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/82/index.html | 82 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/groups/82/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/83/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/82/index.html | 5.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/82/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/82/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/82/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/83/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/83/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/83/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/83/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/83/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/83/index.html | $180.36 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/83/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/83/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/83/index.html | $364,617,032 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/83/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/83/index.html | 0.0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
-| out/groups/83/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
-| out/groups/83/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/83/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/83/index.html | 0.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/83/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/83/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/83/index.html | 110 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/83/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/83/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/83/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/83/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/83/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/83/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/83/index.html | 22 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/83/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/83/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/groups/83/index.html | 31.8% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/83/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/83/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
-| out/groups/83/index.html | 83 | fact related_pairs_raw (research/mapproof.md:474) | ok |
+| out/groups/83/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/83/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/83/index.html | 95.5% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/83/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/84/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/84/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/84/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/84/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/84/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/84/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
-| out/groups/84/index.html | 0.7 | fact census_flagged_share (research/launchmap.md:127) | ok |
-| out/groups/84/index.html | 0.8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/84/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/84/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/84/index.html | 0.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/84/index.html | 0.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/84/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/84/index.html | 1.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/84/index.html | 1.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/84/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/84/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/groups/84/index.html | 118 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/84/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
-| out/groups/84/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/84/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/84/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/84/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/84/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/84/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
+| out/groups/84/index.html | 20 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/84/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/84/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/84/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/84/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/84/index.html | 25 | fact links (research/maprefine.md:752) | ok |
-| out/groups/84/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/84/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/84/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/84/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/84/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/84/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/84/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/84/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/84/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/84/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/84/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/84/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/84/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/84/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/84/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/84/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/84/index.html | 4 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/84/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/84/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/84/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/84/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/84/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/84/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/84/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/85/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/84/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/84/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/84/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/85/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/85/index.html | $1,317 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/85/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/85/index.html | $27.39 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/85/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/85/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/85/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/85/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/85/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/85/index.html | 17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/85/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/85/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/85/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/85/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/85/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/85/index.html | 5.9% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/85/index.html | 57 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/85/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/85/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/85/index.html | 82.4% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/85/index.html | 85 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/85/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/86/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/86/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/86/index.html | $1,606 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/86/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/86/index.html | $7.23 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/86/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/86/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/86/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/86/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/86/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/86/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/86/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/86/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/86/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/86/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/86/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/86/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/86/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/86/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/86/index.html | 54 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/86/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/86/index.html | 86 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/86/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/87/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/86/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/87/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/87/index.html | $0.000011 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/87/index.html | $0.0029 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/87/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/87/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/87/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/87/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/87/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/87/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/87/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/87/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
-| out/groups/87/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/87/index.html | 15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/87/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/87/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/87/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/87/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/87/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/87/index.html | 54 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/87/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/87/index.html | 87 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/87/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/88/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/87/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/88/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/88/index.html | $0.35 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/88/index.html | $0.67 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/88/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/88/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/88/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/88/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/88/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/88/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/88/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/88/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
+| out/groups/88/index.html | 15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/88/index.html | 197 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/88/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/88/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/88/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/88/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/88/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/88/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/88/index.html | 26.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/88/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/88/index.html | 88 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/88/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/89/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/88/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/89/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/89/index.html | $1,778 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/89/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/89/index.html | $233.15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/89/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/89/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/89/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/89/index.html | 106 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/89/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/89/index.html | 14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/89/index.html | 14.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/89/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/89/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/89/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/89/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/89/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/89/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/89/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/89/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/89/index.html | 7.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/89/index.html | 89 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/89/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/9/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/9/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/9/index.html | $0.0031 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | $0.0073 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | $0.01 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/9/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | $0.049 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | $1 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/9/index.html | $1 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/9/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/9/index.html | $30.60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/9/index.html | $30.60 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | $75.41 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/9/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/9/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/9/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/9/index.html | 1,871 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 10.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 10.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
 | out/groups/9/index.html | 11.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 13.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 13.4 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 14.7 | fact fee_other_before_under_1usd_share (research/reframe.md:126) | ok |
-| out/groups/9/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
+| out/groups/9/index.html | 14.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 15.2 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 15.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 15.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 158.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/9/index.html | 16.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 16.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
 | out/groups/9/index.html | 17.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 18.0 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 18.7 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 19.9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/9/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/9/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/9/index.html | 2.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/9/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
-| out/groups/9/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/9/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/9/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/groups/9/index.html | 21 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/9/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/9/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/9/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
-| out/groups/9/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
+| out/groups/9/index.html | 26 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 26.6 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 27.1 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
 | out/groups/9/index.html | 3.3 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
+| out/groups/9/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/9/index.html | 30.5 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
+| out/groups/9/index.html | 31 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 31.8 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 32 | fact links (research/maprefine.md:752) | ok |
+| out/groups/9/index.html | 32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/9/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/9/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/groups/9/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/9/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/9/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/groups/9/index.html | 37 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/9/index.html | 39 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/9/index.html | 41 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/9/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/groups/9/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 47 | fact linked_tokens (research/mapproof.md:1080) | ok |
+| out/groups/9/index.html | 47 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 47.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/9/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/9/index.html | 5,421 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/9/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
+| out/groups/9/index.html | 50 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/9/index.html | 51 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 521 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 56.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 6.0% | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/groups/9/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/9/index.html | 6.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/9/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/9/index.html | 602 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 61 | fact hubs (research/maprefine.md:38) | ok |
+| out/groups/9/index.html | 61 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 63 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/9/index.html | 77 | fact launch_tokens_read (research/launchmap.md:9) | ok |
-| out/groups/9/index.html | 8.7% | fact core1_share_recurring (research/launchmap.md:17) | ok |
+| out/groups/9/index.html | 77 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/9/index.html | 8.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 836 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/9/index.html | 85 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
+| out/groups/9/index.html | 85 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/9/index.html | 891 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/9/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/9/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/groups/9/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/9/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/9/index.html | 99.6% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/90/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/90/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/90/index.html | $0.32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/90/index.html | $0.64 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/90/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/90/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/90/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/90/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/90/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/90/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/90/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/90/index.html | 138 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/90/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/90/index.html | 14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/90/index.html | 14.3% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/90/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/90/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/90/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/90/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/90/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/90/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/90/index.html | 90 | fact links (research/maprefine.md:752) | ok |
-| out/groups/90/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/91/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/90/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/90/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/91/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/91/index.html | $0.028 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/91/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/91/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/91/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/91/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/91/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/91/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/91/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/91/index.html | 165 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/91/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/91/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/91/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/91/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/91/index.html | 23.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/91/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/91/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/91/index.html | 91 | fact fee_pump_after_read (research/reframe.md:125) | ok |
-| out/groups/91/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/92/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/91/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/91/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/92/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/92/index.html | $1,707 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/92/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/92/index.html | $223.90 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/92/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/92/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/92/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/92/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/92/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/92/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
+| out/groups/92/index.html | 12 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/92/index.html | 16.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/92/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/92/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/92/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/92/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/92/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/92/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/92/index.html | 41.7% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/92/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/92/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
-| out/groups/92/index.html | 92 | fact core12_sellable_under_100 (research/launchmap.md:118) | ok |
-| out/groups/92/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/93/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
-| out/groups/93/index.html | $0.0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/92/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/92/index.html | 67 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/93/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/93/index.html | $0.00000020 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/93/index.html | $0.0₆37 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/93/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/93/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/93/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/93/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/93/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/93/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/93/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/93/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/93/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/93/index.html | 153 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/93/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/93/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/93/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/93/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/93/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/93/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/93/index.html | 93 | fact funding_g17_top3 (research/funding2.md:95) | ok |
-| out/groups/93/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/94/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/93/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/93/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/94/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/94/index.html | $1,818 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/94/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/94/index.html | $270.29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/94/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/94/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/94/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/94/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/94/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/94/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/94/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/94/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/94/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/94/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/94/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/94/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/94/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/94/index.html | 82 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/groups/94/index.html | 9.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
-| out/groups/94/index.html | 94 | fact funding_g22_creator_any (research/funding2.md:168) | ok |
-| out/groups/94/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/95/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/94/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/94/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/94/index.html | 82 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/94/index.html | 9.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/95/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/95/index.html | $0.0020 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/95/index.html | $0.0071 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/95/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/95/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/95/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/95/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/95/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/95/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/95/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/95/index.html | 147 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/95/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/95/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/95/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/95/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/95/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/95/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/95/index.html | 9.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
-| out/groups/95/index.html | 95 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/95/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/96/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/95/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/95/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/95/index.html | 9.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/96/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/96/index.html | $0.0024 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/96/index.html | $0.0031 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/96/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/96/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/96/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/96/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/96/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/96/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
+| out/groups/96/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/96/index.html | 146 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/96/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/96/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/96/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/96/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/96/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/96/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/96/index.html | 9.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
-| out/groups/96/index.html | 96 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/96/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/97/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/96/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/96/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/96/index.html | 9.1% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/97/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/97/index.html | $1,845 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/97/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/97/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/97/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/97/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/97/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/97/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/97/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/97/index.html | 10 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/97/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/97/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/97/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/97/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/97/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/97/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/97/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/97/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/97/index.html | 97 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/97/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/98/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/97/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/97/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/97/index.html | 74 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/98/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/98/index.html | $1,611 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/98/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/98/index.html | $3.24 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/98/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/98/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
+| out/groups/98/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/98/index.html | 0.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/98/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/98/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/groups/98/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/98/index.html | 10 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/98/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/98/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/98/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/98/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/98/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/98/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/98/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/98/index.html | 48 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/98/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/98/index.html | 60.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/98/index.html | 98 | fact funding_g22_creator_first (research/funding2.md:168) | ok |
-| out/groups/98/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/99/index.html | $0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
+| out/groups/99/index.html | $0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/99/index.html | $0.0034 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/99/index.html | $0.0071 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/99/index.html | $100 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/99/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/99/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/99/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/99/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/99/index.html | 10 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/99/index.html | 10.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/99/index.html | 100.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/99/index.html | 132 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/99/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/99/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/99/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/99/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/99/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/99/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
+| out/groups/99/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/99/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/99/index.html | 70.0% | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/99/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/groups/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
 | out/groups/index.html | 1,095 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 1,505 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 1,646 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 1,689 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/groups/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
+| out/groups/index.html | 10 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/index.html | 101 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 102 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 103 | fact holdout_A_pool_buyers (research/launchmap.md:139) | ok |
-| out/groups/index.html | 104 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 105 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 106 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 107 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 108 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 109 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 11 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/index.html | 110 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 103 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 11 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 111 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 112 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 113 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 114 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/groups/index.html | 115 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 116 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 117 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 118 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 119 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
-| out/groups/index.html | 120 | fact core1_tokens_read (research/launchmap.md:17) | ok |
-| out/groups/index.html | 121 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 122 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 123 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 124 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/groups/index.html | 125 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 126 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 127 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 128 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 129 | fact rpc_calls (research/launchmap.md:5) | ok |
-| out/groups/index.html | 13 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/index.html | 130 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 131 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 114 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 12 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 13 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 132 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 133 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 134 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 135 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/index.html | 137 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 138 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 14 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/groups/index.html | 14 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 140 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 142 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 143 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 144 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 145 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 147 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 15 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
+| out/groups/index.html | 15 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 152 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 156 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/index.html | 16 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 169 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
+| out/groups/index.html | 17 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 176 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 18 | fact oot_matched (research/mapproof.md:776) | ok |
 | out/groups/index.html | 184 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 186 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
 | out/groups/index.html | 190 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
+| out/groups/index.html | 20 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/index.html | 204 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 21 | fact hero_wallet_second (research/launchmap.md:79) | ok |
 | out/groups/index.html | 21,770 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 215 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 218 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/groups/index.html | 22 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 222 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 225 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 226 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 227 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 23 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/groups/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
+| out/groups/index.html | 23 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 242 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 25 | fact links (research/maprefine.md:752) | ok |
 | out/groups/index.html | 257 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 26 | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
 | out/groups/index.html | 262 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 27 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/groups/index.html | 29 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/index.html | 291 | fact fee_pump_after_read (research/reframe.md:125) | ok |
-| out/groups/index.html | 297 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
-| out/groups/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/groups/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/groups/index.html | 33 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 34 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/index.html | 35 | fact related_pairs_raw (research/mapproof.md:474) | ok |
+| out/groups/index.html | 29 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 291 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 297 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 32 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 34 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 356 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 36 | fact cores (research/mapproof.md:1082) | ok |
+| out/groups/index.html | 36 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 363 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 37 | fact bots_age_median (research/launchmap.md:95) | ok |
 | out/groups/index.html | 371 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 375 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 38 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/groups/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/groups/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/groups/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
 | out/groups/index.html | 409 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 41 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/index.html | 417 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/groups/index.html | 42 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 43 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/groups/index.html | 45 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
+| out/groups/index.html | 41 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 417 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 45 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 46 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 47 | fact linked_tokens (research/mapproof.md:1080) | ok |
 | out/groups/index.html | 476 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 48 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/index.html | 48 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 487 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 489 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
 | out/groups/index.html | 493 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 495 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/groups/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/groups/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/index.html | 505 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 51 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/groups/index.html | 52 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 521 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 53 | fact bots_age_p75 (research/launchmap.md:96) | ok |
-| out/groups/index.html | 54 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 55 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 56 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 57 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 58 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/index.html | 59 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 6 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/groups/index.html | 61 | fact hubs (research/maprefine.md:38) | ok |
-| out/groups/index.html | 62 | fact oot_matched (research/mapproof.md:776) | ok |
-| out/groups/index.html | 63 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/index.html | 65 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 66 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/groups/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
-| out/groups/index.html | 68 | fact census_recovered (research/launchmap.md:127) | ok |
-| out/groups/index.html | 69 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/groups/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/groups/index.html | 70 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 6 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/index.html | 64 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/index.html | 700 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 71 | fact pool_wallets_total (research/launchmap.md:81) | ok |
-| out/groups/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
 | out/groups/index.html | 723 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 73 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/index.html | 74 | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/groups/index.html | 75 | fact launch_tokens_read (research/launchmap.md:9) | ok |
-| out/groups/index.html | 76 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 77 | fact launch_tokens_read (research/launchmap.md:9) | ok |
-| out/groups/index.html | 78 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 73 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 75 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 79 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/index.html | 80 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/index.html | 81 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 82 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/groups/index.html | 83 | fact related_pairs_raw (research/mapproof.md:474) | ok |
-| out/groups/index.html | 84 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/groups/index.html | 85 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/groups/index.html | 86 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/groups/index.html | 87 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/groups/index.html | 88 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/groups/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/index.html | 86 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 87 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 88 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 89 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
-| out/groups/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/groups/index.html | 90 | fact links (research/maprefine.md:752) | ok |
-| out/groups/index.html | 91 | fact fee_pump_after_read (research/reframe.md:125) | ok |
-| out/groups/index.html | 92 | fact core12_sellable_under_100 (research/launchmap.md:118) | ok |
-| out/groups/index.html | 93 | fact funding_g17_top3 (research/funding2.md:95) | ok |
-| out/groups/index.html | 94 | fact funding_g22_creator_any (research/funding2.md:168) | ok |
-| out/groups/index.html | 95 | rule constant (web/lib/rules.ts) | ok |
-| out/groups/index.html | 96 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/groups/index.html | 97 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/groups/index.html | 98 | fact funding_g22_creator_first (research/funding2.md:168) | ok |
-| out/groups/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/methods/index.html | $0.0047 | fact regular_top_median_buy (research/launchmap.md:77) | ok |
-| out/methods/index.html | $0.03 | fact nov25_median_usd (research/mapfix.md:45) | ok |
-| out/methods/index.html | $10.40 | fact core12_sellable (research/launchmap.md:118) | ok |
-| out/methods/index.html | $114,299,012 | fact core12_reported_reserve (research/launchmap.md:118) | ok |
-| out/methods/index.html | +1.39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/methods/index.html | -$31,851 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/methods/index.html | -$82,690 | fact oot_band_lifetime (research/mapproof.md:1035) | ok |
-| out/methods/index.html | 0 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/methods/index.html | 0.0 | fact nov25_median_usd (research/mapfix.md:45) | ok |
-| out/methods/index.html | 0.0% | fact holdout_B_5plus (research/launchmap.md:140) | ok |
-| out/methods/index.html | 0.00062 | fact bots_median_sol (research/launchmap.md:92) | ok |
+| out/groups/index.html | 9 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 90 | rule constant (web/lib/rules.ts) | ok |
+| out/groups/index.html | 96 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/groups/index.html | 98 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/methods/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 0.001 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 0.01 | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 0.3% | fact fee_pump_before_sub_cent_share (research/reframe.md:124) | ok |
-| out/methods/index.html | 0.350 | fact bots_core1_median_sol (research/launchmap.md:92) | ok |
-| out/methods/index.html | 0.7% | fact census_flagged_share (research/launchmap.md:127) | ok |
-| out/methods/index.html | 0.8734 | fact ari_500_1000 (research/maprefine.md:764) | ok |
-| out/methods/index.html | 0.8848 | fact ari_500_250 (research/maprefine.md:763) | ok |
-| out/methods/index.html | 1 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/methods/index.html | 1 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 1,000 | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 1,343 | fact launch_skipped (research/launchmap.md:9) | ok |
-| out/methods/index.html | 1.1% | fact fee_pump_after_under_1usd_lo (research/reframe.md:125) | ok |
-| out/methods/index.html | 1.2% | fact bots_age_under_1d (research/launchmap.md:97) | ok |
-| out/methods/index.html | 10 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
+| out/methods/index.html | 10 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 10,000 | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 10,450 | fact pool_wallets_distinct (research/launchmap.md:81) | ok |
-| out/methods/index.html | 10,718 | fact pool_wallets_total (research/launchmap.md:81) | ok |
-| out/methods/index.html | 100 | fact holdout_read_A (research/launchmap.md:137) | ok |
-| out/methods/index.html | 103.0 | fact holdout_A_pool_buyers (research/launchmap.md:139) | ok |
-| out/methods/index.html | 12 | fact borrowed_core (research/mapfix.md:78) | ok |
-| out/methods/index.html | 12.7% | fact fee_other_after_sub_cent_share (research/reframe.md:127) | ok |
-| out/methods/index.html | 124.0 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/methods/index.html | 13.9% | fact fee_other_after_under_1usd_lo (research/reframe.md:127) | ok |
-| out/methods/index.html | 136 | fact cores (research/mapproof.md:1082) | ok |
-| out/methods/index.html | 14,610 | fact age_80_90_tokens (research/review-2026-12-05-fix-round.md:10) | ok |
-| out/methods/index.html | 14.2% | fact fee_other_before_sub_cent_hi (research/reframe.md:126) | ok |
-| out/methods/index.html | 14.7% | fact fee_other_before_under_1usd_share (research/reframe.md:126) | ok |
-| out/methods/index.html | 150 | fact fee_other_before_sampled (research/reframe.md:126) | ok |
-| out/methods/index.html | 16 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/methods/index.html | 16, | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 17 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/methods/index.html | 17, | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 17.9% | fact fee_other_after_sub_cent_hi (research/reframe.md:127) | ok |
-| out/methods/index.html | 19 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/methods/index.html | 19,196 | fact vol24_stale (research/mapfix.md:53) | ok |
-| out/methods/index.html | 194 | fact funding_g22_creator_any (research/funding2.md:168) | ok |
-| out/methods/index.html | 2 | fact tokens_30d (research/mapproof.md:1079) | ok |
+| out/methods/index.html | 100 | rule constant (web/lib/rules.ts) | ok |
+| out/methods/index.html | 2 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 2,000 | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 2,682 | fact census_recovered (research/launchmap.md:127) | ok |
-| out/methods/index.html | 2.8% | fact fee_pump_before_under_1usd_share (research/reframe.md:124) | ok |
-| out/methods/index.html | 20 | fact related_pairs_chance (research/mapproof.md:476) | ok |
-| out/methods/index.html | 20.0% | fact fee_other_after_under_1usd_share (research/reframe.md:127) | ok |
-| out/methods/index.html | 20.2 | fact related_pairs_chance (research/mapproof.md:476) | ok |
-| out/methods/index.html | 20.7% | fact fee_other_before_under_1usd_hi (research/reframe.md:126) | ok |
+| out/methods/index.html | 20 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 200 | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 22 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/methods/index.html | 22, | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/methods/index.html | 22,166 | fact tokens_30d (research/mapproof.md:1079) | ok |
-| out/methods/index.html | 22,499 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/methods/index.html | 23.2 | fact bots_age_p25 (research/launchmap.md:96) | ok |
-| out/methods/index.html | 24 | fact holdout_A_buyers (research/launchmap.md:138) | ok |
-| out/methods/index.html | 25 | fact links (research/maprefine.md:752) | ok |
+| out/methods/index.html | 24 | rule constant (web/lib/rules.ts) | ok |
+| out/methods/index.html | 25 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 25% | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 250 | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 251 | fact related_pairs (research/mapproof.md:476) | ok |
-| out/methods/index.html | 26.0% | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/methods/index.html | 27,586 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/methods/index.html | 28 | fact funding_g17_funders (research/funding2.md:95) | ok |
-| out/methods/index.html | 28.0% | fact funding_spread_top3_hi (research/funding2.md:113) | ok |
-| out/methods/index.html | 290 | fact fee_pump_before_read (research/reframe.md:124) | ok |
-| out/methods/index.html | 291 | fact fee_pump_after_read (research/reframe.md:125) | ok |
-| out/methods/index.html | 3 | fact cores (research/mapproof.md:1082) | ok |
-| out/methods/index.html | 3,901,325 | fact links (research/maprefine.md:752) | ok |
-| out/methods/index.html | 3.1% | fact fee_pump_after_under_1usd_share (research/reframe.md:125) | ok |
-| out/methods/index.html | 3.5% | fact bots_core1_under_0001_sol (research/launchmap.md:93) | ok |
-| out/methods/index.html | 3.6% | fact bots_core1_top5_share (research/launchmap.md:91) | ok |
-| out/methods/index.html | 30 | fact launch_not_confirmed (research/launchmap.md:11) | ok |
-| out/methods/index.html | 300 | fact fee_pump_before_sampled (research/reframe.md:124) | ok |
-| out/methods/index.html | 31 | fact oot_band_vol24 (research/mapproof.md:1025) | ok |
-| out/methods/index.html | 32 | fact links (research/maprefine.md:752) | ok |
-| out/methods/index.html | 34.1 | fact bots_core1_age_median (research/launchmap.md:95) | ok |
-| out/methods/index.html | 35,022 | fact families_tokens (research/launchmap.md:65) | ok |
-| out/methods/index.html | 361 | fact hubs (research/maprefine.md:38) | ok |
-| out/methods/index.html | 37.9 | fact bots_age_median (research/launchmap.md:95) | ok |
-| out/methods/index.html | 39 | fact oot_band_days (research/mapproof.md:1005) | ok |
-| out/methods/index.html | 390 | fact nov25_chain_trades (research/mapproof.md:240) | ok |
-| out/methods/index.html | 4 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
-| out/methods/index.html | 4.9% | fact fee_pump_before_under_1usd_hi (research/reframe.md:124) | ok |
-| out/methods/index.html | 40 | fact cores_zero_30d (research/mapproof.md:1082) | ok |
+| out/methods/index.html | 3 | rule constant (web/lib/rules.ts) | ok |
+| out/methods/index.html | 30 | rule constant (web/lib/rules.ts) | ok |
+| out/methods/index.html | 40 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 400 | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 417 | fact borrowed_core_count (research/mapfix.md:78) | ok |
-| out/methods/index.html | 44 | fact census_probe_recovered (research/launchmap.md:125) | ok |
-| out/methods/index.html | 49 | fact nov25_tokens (research/mapfix.md:43) | ok |
-| out/methods/index.html | 49.1% | fact bots_sold_share (research/launchmap.md:99) | ok |
-| out/methods/index.html | 5 | fact dataset_tokens (research/mapproof.md:1075) | ok |
-| out/methods/index.html | 5.2% | fact fee_other_before_sub_cent_lo (research/reframe.md:126) | ok |
-| out/methods/index.html | 5.4% | fact fee_pump_after_under_1usd_hi (research/reframe.md:125) | ok |
-| out/methods/index.html | 5.5% | fact bots_top5_share (research/launchmap.md:91) | ok |
-| out/methods/index.html | 50 | fact dataset_tokens (research/mapproof.md:1075) | ok |
+| out/methods/index.html | 5 | rule constant (web/lib/rules.ts) | ok |
+| out/methods/index.html | 50 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 50% | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 50,000 | fact dataset_tokens (research/mapproof.md:1075) | ok |
 | out/methods/index.html | 500 | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 53.6 | fact bots_age_p75 (research/launchmap.md:96) | ok |
-| out/methods/index.html | 58.4% | fact bots_under_0001_sol (research/launchmap.md:93) | ok |
-| out/methods/index.html | 6.0% | fact fee_other_after_under_1usd_hi (research/reframe.md:127) | ok |
-| out/methods/index.html | 60 | fact core1_median_buy (research/launchmap.md:17) | ok |
-| out/methods/index.html | 61 | fact hubs (research/maprefine.md:38) | ok |
-| out/methods/index.html | 64 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/methods/index.html | 64.8% | fact hero_regular_share (research/launchmap.md:79) | ok |
-| out/methods/index.html | 67 | fact regular_top_launches (research/launchmap.md:77) | ok |
-| out/methods/index.html | 7 | fact linked_tokens (research/mapproof.md:1080) | ok |
-| out/methods/index.html | 7,171 | fact hero_buys (research/launchmap.md:79) | ok |
-| out/methods/index.html | 7,386 | fact pool_wallets_seen_at_launch (research/launchmap.md:81) | ok |
-| out/methods/index.html | 7.0 | fact holdout_B_buyers (research/launchmap.md:138) | ok |
-| out/methods/index.html | 7.4% | fact fee_other_after_sub_cent_lo (research/reframe.md:127) | ok |
-| out/methods/index.html | 72 | fact funding_g22_creator_token_buyers (research/funding2.md:174) | ok |
-| out/methods/index.html | 73,129 | fact rpc_calls (research/launchmap.md:5) | ok |
-| out/methods/index.html | 74.8% | fact funding_g22_top3 (research/funding2.md:96) | ok |
-| out/methods/index.html | 775 | fact launch_tokens_read (research/launchmap.md:9) | ok |
-| out/methods/index.html | 8 | fact ari_500_250 (research/maprefine.md:763) | ok |
+| out/methods/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
+| out/methods/index.html | 7 | rule constant (web/lib/rules.ts) | ok |
+| out/methods/index.html | 8 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 80 | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 84% | fact oot_matched_share_round (research/mapproof.md:776) | ok |
-| out/methods/index.html | 84.7% | fact holdout_A_pool_share (research/launchmap.md:141) | ok |
-| out/methods/index.html | 86 | fact vol24_positive (research/mapfix.md:52) | ok |
-| out/methods/index.html | 88.0% | fact census_probe_share (research/launchmap.md:125) | ok |
-| out/methods/index.html | 9 | fact links (research/maprefine.md:752) | ok |
-| out/methods/index.html | 9.2% | fact fee_other_before_under_1usd_lo (research/reframe.md:126) | ok |
-| out/methods/index.html | 9.3% | fact fee_other_before_sub_cent_share (research/reframe.md:126) | ok |
-| out/methods/index.html | 90 | fact links (research/maprefine.md:752) | ok |
-| out/methods/index.html | 90.8% | fact funding_g16_top3 (research/funding2.md:94) | ok |
-| out/methods/index.html | 92.9% | fact core12_sellable_under_100 (research/launchmap.md:118) | ok |
-| out/methods/index.html | 93.5% | fact funding_g17_top3 (research/funding2.md:95) | ok |
+| out/methods/index.html | 90 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 95 | rule constant (web/lib/rules.ts) | ok |
-| out/methods/index.html | 97 | fact borrowed_tokens (research/mapfix.md:73) | ok |
-| out/methods/index.html | 97.0% | fact holdout_A_5plus (research/launchmap.md:140) | ok |
-| out/methods/index.html | 97.8% | fact bots_core1_sold_share (research/launchmap.md:99) | ok |
-| out/methods/index.html | 98 | fact funding_g22_creator_first (research/funding2.md:168) | ok |
-| out/methods/index.html | 99 | fact nov25_tokens (research/mapfix.md:43) | ok |
+| out/methods/index.html | 99 | rule constant (web/lib/rules.ts) | ok |
 
 ## 5. Rendered pages (headless Chrome, web/out served on a free local port)
 
@@ -5577,21 +4160,24 @@ Chrome: `C:/Program Files/Google/Chrome/Application/chrome.exe`. Pages are opene
 
 ### 5a. Numbers in the rendered text
 
-Each number must be a fact text (web/lib/facts.json), a rule constant (web/lib/rules.ts), a date, a value in a data file the page loaded (cores.json, launch.json, lookup_examples.json, core1_launches.json, token_static / wallet_static shards, ...) in one of the site's formats, or derived from those files the way the page derives it (map legend and view counts from points.bin, the card's sub-cent and sellable shares, regulars of other cores, buyer-list filter counts, the pool-free summary's places among core 1's launches, the wallet page's launch counts; recomputed here).
+A number inside an element marked data-fact must be that fact's text (web/lib/facts.json); any other number must be a rule constant (an exported value in web/lib/rules.ts), a date, a value in a data file the page loaded (cores.json, launch.json, lookup_examples.json, core1_launches.json, token_static / wallet_static shards, ...) in one of the site's formats, or derived from those files the way the page derives it (map legend and view counts from points.bin, the card's sub-cent and sellable shares, regulars of other cores, buyer-list filter counts, the pool-free summary's places among core 1's launches, the wallet page's launch counts; recomputed here).
 
 | page | numbers | fact | rule constant | date | data file | derived | FAIL | browser errors |
 |---|---|---|---|---|---|---|---|---|
-| landing | 3 | 0 | 1 | 0 | 2 | 0 | 0 | none |
-| lookup-example-1 | 90 | 15 | 18 | 10 | 50 | 5 | 0 | none |
-| lookup-example-2 | 26 | 8 | 8 | 9 | 9 | 0 | 0 | none |
-| lookup-example-3 | 72 | 11 | 13 | 8 | 43 | 5 | 0 | none |
-| token-shell | 94 | 15 | 18 | 9 | 57 | 3 | 0 | none |
-| core1 | 44 | 9 | 14 | 3 | 21 | 0 | 0 | none |
-| core3 | 40 | 8 | 13 | 4 | 18 | 0 | 0 | none |
-| groups | 182 | 29 | 16 | 0 | 137 | 0 | 0 | none |
-| map | 25 | 6 | 7 | 2 | 9 | 3 | 0 | none |
-| methods | 202 | 109 | 36 | 25 | 48 | 8 | 0 | none |
-| wallet | 48 | 11 | 11 | 4 | 23 | 0 | 0 | none |
+| landing | 4 | 0 | 1 | 0 | 3 | 0 | 0 | none |
+| lookup-example-1 | 87 | 1 | 16 | 6 | 69 | 1 | 0 | none |
+| lookup-example-2 | 76 | 1 | 20 | 6 | 52 | 3 | 0 | none |
+| lookup-example-3 | 84 | 1 | 22 | 6 | 57 | 4 | 0 | none |
+| lookup-example-4 | 19 | 0 | 9 | 5 | 10 | 0 | 0 | none |
+| lookup-example-5 | 65 | 1 | 17 | 5 | 43 | 5 | 0 | none |
+| token-traced | 90 | 1 | 20 | 5 | 69 | 1 | 0 | none |
+| token-shell | 90 | 1 | 20 | 5 | 69 | 1 | 0 | none |
+| core1 | 39 | 0 | 16 | 3 | 23 | 0 | 0 | none |
+| core3 | 38 | 0 | 16 | 4 | 21 | 0 | 0 | none |
+| groups | 87 | 0 | 7 | 0 | 80 | 0 | 0 | none |
+| map | 19 | 3 | 7 | 2 | 10 | 2 | 0 | none |
+| methods | 105 | 141 | 40 | 25 | 56 | 8 | 0 | none |
+| wallet | 37 | 1 | 4 | 1 | 33 | 0 | 0 | none |
 
 ### 5b. Launch figures against research/launchmap.md
 
@@ -5599,32 +4185,25 @@ Every element marked data-fig (core 1's and the confirmed cores' launch figures 
 
 | page | figure | core | shown | research/launchmap.md | result |
 |---|---|---|---|---|---|
-| lookup-example-1 | pool_launches_seen | 3 | 30 | line 18: 30 | ok |
-| lookup-example-1 | share_buys_under_1usd | 1 | 10.9% | line 17: 10.9% | ok |
-| lookup-example-1 | share_sub_cent_buys | 1 | 2.0% | line 17: 2.0% | ok |
-| lookup-example-1 | pool_wallets | 3 | 2,043 | line 18: 2,043 | ok |
+| lookup-example-1 | pool_launches_seen | 17 | 30 | line 32: 30 | ok |
 | lookup-example-1 | tokens_read | 1 | 120 | line 17: 120 | ok |
-| lookup-example-1 | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
 | lookup-example-1 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
-| lookup-example-2 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
-| lookup-example-2 | share_buys_under_1usd | 1 | 10.9% | line 17: 10.9% | ok |
-| lookup-example-2 | pool_wallets | 3 | 2,043 | line 18: 2,043 | ok |
-| lookup-example-2 | pool_launches_seen | 3 | 30 | line 18: 30 | ok |
+| lookup-example-2 | pool_launches_seen | 22 | 29 | line 37: 29 | ok |
 | lookup-example-2 | tokens_read | 1 | 120 | line 17: 120 | ok |
-| lookup-example-3 | share_buys_under_1usd | 1 | 10.9% | line 17: 10.9% | ok |
-| lookup-example-3 | share_sub_cent_buys | 1 | 2.0% | line 17: 2.0% | ok |
+| lookup-example-2 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
+| lookup-example-3 | pool_launches_seen | 3 | 30 | line 18: 30 | ok |
 | lookup-example-3 | tokens_read | 1 | 120 | line 17: 120 | ok |
-| lookup-example-3 | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
 | lookup-example-3 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
+| lookup-example-4 | tokens_read | 1 | 120 | line 17: 120 | ok |
+| lookup-example-4 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
+| lookup-example-5 | tokens_read | 1 | 120 | line 17: 120 | ok |
+| lookup-example-5 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
+| token-traced | pool_launches_seen | 16 | 30 | line 31: 30 | ok |
+| token-traced | tokens_read | 1 | 120 | line 17: 120 | ok |
+| token-traced | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
 | token-shell | pool_launches_seen | 16 | 30 | line 31: 30 | ok |
-| token-shell | share_buys_under_1usd | 1 | 10.9% | line 17: 10.9% | ok |
-| token-shell | share_sub_cent_buys | 1 | 2.0% | line 17: 2.0% | ok |
-| token-shell | pool_wallets | 16 | 1,955 | line 31: 1,955 | ok |
 | token-shell | tokens_read | 1 | 120 | line 17: 120 | ok |
-| token-shell | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
 | token-shell | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
-| token-shell | pool_wallets | 9 | 836 | line 24: 836 | ok |
-| token-shell | pool_launches_seen | 9 | 30 | line 24: 30 | ok |
 | core1 | tokens | 1 | 21,770 | line 17: 21,770 | ok |
 | core1 | share_buyers_recurring | 1 | 8.7% | line 17: 8.7% | ok |
 | core1 | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
@@ -5664,12 +4243,7 @@ Every element marked data-fig (core 1's and the confirmed cores' launch figures 
 | methods | median_buy_usd | 3 | $0.055 | line 18: $0.055 | ok |
 | methods | tokens | 1 | 21,770 | line 17: 21,770 | ok |
 | methods | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
-| wallet | pool_wallets | 3 | 2,043 | line 18: 2,043 | ok |
-| wallet | pool_wallets | 5 | 1,956 | line 20: 1,956 | ok |
-| wallet | pool_wallets | 9 | 836 | line 24: 836 | ok |
-| wallet | pool_wallets | 16 | 1,955 | line 31: 1,955 | ok |
 | wallet | pool_wallets | 17 | 1,772 | line 32: 1,772 | ok |
-| wallet | pool_wallets | 22 | 827 | line 37: 827 | ok |
 
 ## 6. Share-image URLs in the built pages (web/out)
 
@@ -6245,16 +4819,24 @@ Hosts: https://cutouts-henna.vercel.app.
 | out/share/22xagf1TAoyHSiQ32qGK6NC7LeYhtMYZPLTfMAcAgRUX/index.html | twitter:image: https://cutouts-henna.vercel.app/og/22xagf1TAoyHSiQ32qGK6NC7LeYhtMYZPLTfMAcAgRUX.png | ok |
 | out/share/4h5LwnV248hPw1Z9qUxnyxxKfHQkfheyocx1JLWxpump/index.html | og:image: https://cutouts-henna.vercel.app/og/4h5LwnV248hPw1Z9qUxnyxxKfHQkfheyocx1JLWxpump.png | ok |
 | out/share/4h5LwnV248hPw1Z9qUxnyxxKfHQkfheyocx1JLWxpump/index.html | twitter:image: https://cutouts-henna.vercel.app/og/4h5LwnV248hPw1Z9qUxnyxxKfHQkfheyocx1JLWxpump.png | ok |
+| out/share/61bf6EKDCEZ7ZStTpPo5vaB49qcUPmGJSXHnWX538zUt/index.html | og:image: https://cutouts-henna.vercel.app/og/61bf6EKDCEZ7ZStTpPo5vaB49qcUPmGJSXHnWX538zUt.png | ok |
+| out/share/61bf6EKDCEZ7ZStTpPo5vaB49qcUPmGJSXHnWX538zUt/index.html | twitter:image: https://cutouts-henna.vercel.app/og/61bf6EKDCEZ7ZStTpPo5vaB49qcUPmGJSXHnWX538zUt.png | ok |
 | out/share/EQH5VbPHY83gG6Y1ZY9A5cQh8CFrjrHywj3ZCeDr7J1N/index.html | og:image: https://cutouts-henna.vercel.app/og/EQH5VbPHY83gG6Y1ZY9A5cQh8CFrjrHywj3ZCeDr7J1N.png | ok |
 | out/share/EQH5VbPHY83gG6Y1ZY9A5cQh8CFrjrHywj3ZCeDr7J1N/index.html | twitter:image: https://cutouts-henna.vercel.app/og/EQH5VbPHY83gG6Y1ZY9A5cQh8CFrjrHywj3ZCeDr7J1N.png | ok |
+| out/share/MZGMQoqgkYDWUTdkj8DtDPMsXv8vpVQJ8ZcYqXN3tzk/index.html | og:image: https://cutouts-henna.vercel.app/og/MZGMQoqgkYDWUTdkj8DtDPMsXv8vpVQJ8ZcYqXN3tzk.png | ok |
+| out/share/MZGMQoqgkYDWUTdkj8DtDPMsXv8vpVQJ8ZcYqXN3tzk/index.html | twitter:image: https://cutouts-henna.vercel.app/og/MZGMQoqgkYDWUTdkj8DtDPMsXv8vpVQJ8ZcYqXN3tzk.png | ok |
 | out/token/22xagf1TAoyHSiQ32qGK6NC7LeYhtMYZPLTfMAcAgRUX/index.html | og:image: https://cutouts-henna.vercel.app/og/22xagf1TAoyHSiQ32qGK6NC7LeYhtMYZPLTfMAcAgRUX.png | ok |
 | out/token/22xagf1TAoyHSiQ32qGK6NC7LeYhtMYZPLTfMAcAgRUX/index.html | twitter:image: https://cutouts-henna.vercel.app/og/22xagf1TAoyHSiQ32qGK6NC7LeYhtMYZPLTfMAcAgRUX.png | ok |
 | out/token/4h5LwnV248hPw1Z9qUxnyxxKfHQkfheyocx1JLWxpump/index.html | og:image: https://cutouts-henna.vercel.app/og/4h5LwnV248hPw1Z9qUxnyxxKfHQkfheyocx1JLWxpump.png | ok |
 | out/token/4h5LwnV248hPw1Z9qUxnyxxKfHQkfheyocx1JLWxpump/index.html | twitter:image: https://cutouts-henna.vercel.app/og/4h5LwnV248hPw1Z9qUxnyxxKfHQkfheyocx1JLWxpump.png | ok |
+| out/token/61bf6EKDCEZ7ZStTpPo5vaB49qcUPmGJSXHnWX538zUt/index.html | og:image: https://cutouts-henna.vercel.app/og/61bf6EKDCEZ7ZStTpPo5vaB49qcUPmGJSXHnWX538zUt.png | ok |
+| out/token/61bf6EKDCEZ7ZStTpPo5vaB49qcUPmGJSXHnWX538zUt/index.html | twitter:image: https://cutouts-henna.vercel.app/og/61bf6EKDCEZ7ZStTpPo5vaB49qcUPmGJSXHnWX538zUt.png | ok |
 | out/token/_/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
 | out/token/_/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
 | out/token/EQH5VbPHY83gG6Y1ZY9A5cQh8CFrjrHywj3ZCeDr7J1N/index.html | og:image: https://cutouts-henna.vercel.app/og/EQH5VbPHY83gG6Y1ZY9A5cQh8CFrjrHywj3ZCeDr7J1N.png | ok |
 | out/token/EQH5VbPHY83gG6Y1ZY9A5cQh8CFrjrHywj3ZCeDr7J1N/index.html | twitter:image: https://cutouts-henna.vercel.app/og/EQH5VbPHY83gG6Y1ZY9A5cQh8CFrjrHywj3ZCeDr7J1N.png | ok |
+| out/token/MZGMQoqgkYDWUTdkj8DtDPMsXv8vpVQJ8ZcYqXN3tzk/index.html | og:image: https://cutouts-henna.vercel.app/og/MZGMQoqgkYDWUTdkj8DtDPMsXv8vpVQJ8ZcYqXN3tzk.png | ok |
+| out/token/MZGMQoqgkYDWUTdkj8DtDPMsXv8vpVQJ8ZcYqXN3tzk/index.html | twitter:image: https://cutouts-henna.vercel.app/og/MZGMQoqgkYDWUTdkj8DtDPMsXv8vpVQJ8ZcYqXN3tzk.png | ok |
 | out/wallet/index.html | og:image: https://cutouts-henna.vercel.app/og/default.png | ok |
 | out/wallet/index.html | twitter:image: https://cutouts-henna.vercel.app/og/default.png | ok |
 

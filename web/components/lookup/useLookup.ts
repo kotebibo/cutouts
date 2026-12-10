@@ -108,6 +108,12 @@ export function useTokenLookup(address: string | null) {
           set({ kind: "result", result: { ...e.result, origin: "example" }, snapshot: true });
           return;
         }
+        // a dataset token whose first minute is saved: the saved answer at once (no live read; "Surprise me" lands here)
+        const st = await staticLookup(address);
+        if (st && st.first_minute.status === "ok") {
+          set({ kind: "result", result: st, snapshot: true });
+          return;
+        }
         const status = await callRoute(null, ctl.signal);
         const live = status.route && (status.body as { live?: unknown } | null)?.live === true;
         if (live) {
@@ -118,7 +124,6 @@ export function useTokenLookup(address: string | null) {
             return;
           }
         }
-        const st = await staticLookup(address);
         if (st) set({ kind: "result", result: st, snapshot: true });
         else set({ kind: "error", message: STATIC_MISSING, retry: false });
       } catch {

@@ -349,3 +349,20 @@
   margin: var(--s-4) 0 0;
   color: var(--text-2);
 }
+
+/* the result page's own section (WalletHistory page): aligned with the page column, a section-level heading */
+.sectionPage {
+  padding: 0;
+  border-bottom: 0;
+}
+.pageHead {
+  margin-bottom: var(--s-3);
+}
+.pageHead h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}

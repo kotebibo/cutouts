@@ -137,9 +137,22 @@ const shellToken = (() => {
     return null;
   }
 })();
+/** tokens with a "Who funded them" view (web/out/data/token_funding.json, bubbles: true): their pages wait for it */
+const traced = (() => {
+  try {
+    const t = JSON.parse(readFileSync(join(outDir, "data", "token_funding.json"), "utf-8")).tokens ?? {};
+    return new Set(Object.keys(t).filter((k) => t[k].bubbles));
+  } catch {
+    return new Set();
+  }
+})();
+const readyFor = (tok) => (traced.has(tok) ? `${LOOKUP_READY} && !!document.querySelector('#panel-funding svg')` : LOOKUP_READY);
+/** a traced token outside the examples, answered through the shell */
+const tracedShell = [...traced].sort().find((t) => !examples.some((e) => e.token === t)) ?? null;
 const PAGES = [
   { name: "landing", path: "/", ready: "!!document.querySelector('#lk-prev-sum .dotplot')" },
-  ...examples.map((e, i) => ({ name: `lookup-example-${i + 1}`, path: `/token/${e.token}/`, ready: LOOKUP_READY, token: e.token })),
+  ...examples.map((e, i) => ({ name: `lookup-example-${i + 1}`, path: `/token/${e.token}/`, ready: readyFor(e.token), token: e.token })),
+  ...(tracedShell ? [{ name: "token-traced", path: `/token/${tracedShell}/`, ready: readyFor(tracedShell), token: tracedShell }] : []),
   ...(shellToken ? [{ name: "token-shell", path: `/token/${shellToken}/`, ready: LOOKUP_READY, token: shellToken }] : []),
   { name: "core1", path: "/groups/1/", ready: GROUP_READY },
   { name: "core3", path: "/groups/3/", ready: GROUP_READY },
@@ -155,10 +168,15 @@ else report.error = "no wallet to open: the first example has no first-minute bu
 const CAPTURE = `(() => {
   // folded rows hold the detail: open them so their figures are read too
   document.querySelectorAll('details').forEach((d) => { d.open = true; });
+  // hidden tab panels ("Who funded them") and table alternatives are opened too, so every number in them is read
+  document.querySelectorAll('[role=tabpanel][hidden], [data-verify-show][hidden]').forEach((el) => { el.hidden = false; });
   // chart axis ticks are read apart from the text (they are scale marks, not figures)
   const axis = [...document.querySelectorAll('svg text')].filter((t) => t.getClientRects().length > 0).map((t) => t.textContent.trim()).filter(Boolean);
+  // facts are read apart: each element marked data-fact must show that fact (web/lib/facts.json)
+  const facts = [...document.querySelectorAll('[data-fact]')].filter((el) => el.getClientRects().length > 0)
+    .map((el) => ({ fact: el.getAttribute('data-fact'), text: el.textContent.trim() }));
   const hide = document.createElement('style');
-  hide.textContent = '[data-name], code, [class*="mono"], [class*="addr"], svg { display: none !important; }';
+  hide.textContent = '[data-name], code, [class*="mono"], [class*="addr"], svg, [data-fact] { display: none !important; }';
   document.head.appendChild(hide);
   const text = document.body.innerText;
   hide.remove();
@@ -166,7 +184,7 @@ const CAPTURE = `(() => {
     .filter((el) => el.getClientRects().length > 0)
     .map((el) => ({ fig: el.getAttribute('data-fig'), core: el.getAttribute('data-core'), text: el.innerText.trim(), full: el.getAttribute('data-full') || null }));
   const res = performance.getEntriesByType('resource').map((e) => e.name).filter((u) => u.startsWith(location.origin));
-  return { text, axis, figs, resources: [...new Set(res.map((u) => new URL(u).pathname))].sort(), url: location.href };
+  return { text, axis, figs, facts, resources: [...new Set(res.map((u) => new URL(u).pathname))].sort(), url: location.href };
 })()`;
 
 async function freePortChrome() {

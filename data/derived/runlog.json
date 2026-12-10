@@ -226,5 +226,23 @@
   "peak_mb": 211.9,
   "finished_at": "2026-12-09 17:22:42 UTC",
   "ok": true
+ },
+ "n20_token_funding": {
+  "seconds": 11.5,
+  "peak_mb": 248.7,
+  "finished_at": "2026-12-10 20:15:10 UTC",
+  "ok": true
+ },
+ "n21_bubbles_trace": {
+  "seconds": 847.4,
+  "peak_mb": 188.5,
+  "finished_at": "2026-12-10 20:14:31 UTC",
+  "ok": true
+ },
+ "n21b_bubbles_site": {
+  "seconds": 35.2,
+  "peak_mb": 142.7,
+  "finished_at": "2026-12-10 20:16:46 UTC",
+  "ok": true
  }
 }

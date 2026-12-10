@@ -5,11 +5,11 @@
 // confirmed groups), its first buy (linked to the transaction on Solscan) and a link to the wallet on Solscan and on the
 // wallet page. Sorted by other tokens, most first. Rows come from <EvidenceProvider> (./evidence.ts).
 import { useMemo, useState } from "react";
-import { fact } from "@/lib/facts";
 import { mapCore, solscanAccount, solscanTx, walletPage, type BuyerRow } from "./evidence";
 import { useEvidence, type BuyerFilter } from "./EvidenceLink";
 import { Int, Money, intText } from "./fmt";
 import { SUB_CENT_USD } from "@/lib/rules";
+import { F } from "@/lib/Fact";
 import x from "./extras.module.css";
 
 const FIRST_ROWS = 20;
@@ -62,7 +62,8 @@ function OtherCell({ b }: { b: BuyerRow }) {
 }
 
 /** The card's list of first-minute buyers. Hidden until the evidence has loaded; says why when there is none. */
-export default function WalletHistory() {
+/** page: the result page's own section (no inset, a section-level heading); default: inside a card. */
+export default function WalletHistory({ page = false }: { page?: boolean }) {
   const ctx = useEvidence();
   const [all, setAll] = useState<string | null>(null); // token whose full list is open
   const active = ctx?.filter ?? "all";
@@ -73,14 +74,18 @@ export default function WalletHistory() {
   );
   if (!ctx) return null;
   const head = (
-    <div className={x.lineHead}>
-      <h3 id={`${ctx.listId}-h`}>First-minute buyers and their other tokens</h3>
+    <div className={`${x.lineHead} ${page ? x.pageHead : ""}`}>
+      {page ? (
+        <h2 id={`${ctx.listId}-h`}>First-minute buyers</h2>
+      ) : (
+        <h3 id={`${ctx.listId}-h`}>First-minute buyers and their other tokens</h3>
+      )}
       <span className={x.source}>Saved top-trader and top-holder lists · regulars of confirmed groups</span>
     </div>
   );
   if (ctx.loading) {
     return (
-      <section className={x.section} aria-labelledby={`${ctx.listId}-h`} aria-busy="true" id={ctx.listId} tabIndex={-1}>
+      <section className={`${x.section} ${page ? x.sectionPage : ""}`} aria-labelledby={`${ctx.listId}-h`} aria-busy="true" id={ctx.listId} tabIndex={-1}>
         {head}
         <div className={x.skRow} />
         <div className={x.skRow} />
@@ -90,7 +95,7 @@ export default function WalletHistory() {
   }
   if (ctx.failed || !buyers) {
     return (
-      <section className={x.section} aria-labelledby={`${ctx.listId}-h`} id={ctx.listId} tabIndex={-1}>
+      <section className={`${x.section} ${page ? x.sectionPage : ""}`} aria-labelledby={`${ctx.listId}-h`} id={ctx.listId} tabIndex={-1}>
         {head}
         <p className={x.nedLine}>
           <strong>Not enough data</strong>: {ctx.failed ? "the evidence file could not be loaded" : ctx.ev?.buyersWhy ?? "no buyer list for this read"}.
@@ -109,10 +114,10 @@ export default function WalletHistory() {
   const open = all === token;
   const shown = open ? rows : rows.slice(0, FIRST_ROWS);
   return (
-    <section className={x.section} aria-labelledby={`${ctx.listId}-h`} id={ctx.listId} tabIndex={-1}>
+    <section className={`${x.section} ${page ? x.sectionPage : ""}`} aria-labelledby={`${ctx.listId}-h`} id={ctx.listId} tabIndex={-1}>
       {head}
       <p className={x.lead}>
-        Other dataset tokens: how many of the {fact("dataset_tokens")} tokens list the wallet among their saved top traders or
+        Other dataset tokens: how many of the <F k="dataset_tokens" /> tokens list the wallet among their saved top traders or
         holders, this token left out. Each first buy links to its transaction on Solscan.
       </p>
       <div className={x.chips} role="group" aria-label="Show buyers">

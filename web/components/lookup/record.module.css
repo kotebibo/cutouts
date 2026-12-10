@@ -103,3 +103,44 @@
     border-top: 1px solid var(--rule);
   }
 }
+
+/* the result page's "Token record": no heading of its own, a 3-column ruled grid (1 column on phones) */
+.bare {
+  margin: 0;
+  border: 0;
+}
+.bare .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+}
+.bare .field,
+.bare .field + .field {
+  padding: var(--s-4) var(--s-4) var(--s-4) 0;
+  border-left: 0;
+  border-bottom: 1px solid var(--border);
+}
+.bare .field:not(:nth-child(3n + 1)) {
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--border);
+}
+.bare .field dt {
+  font-size: 13px;
+  color: var(--text-3);
+}
+.bare .field dd {
+  font-size: 20px;
+  font-weight: 700;
+}
+.bare .field dd a:hover {
+  color: var(--text);
+  text-decoration-color: var(--text-2);
+}
+@media (max-width: 760px) {
+  .bare .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bare .field:not(:nth-child(3n + 1)) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}

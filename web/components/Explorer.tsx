@@ -16,7 +16,7 @@ import { resolveCoreId } from "@/lib/groups";
 import { recentInGroup, viewCounts, type AgeMode } from "@/lib/age";
 import { ATTRIBUTION, COINGECKO_URL, DATASET_CAVEAT, DATASET_DESC, DISCLAIMER } from "@/lib/dataset";
 import { BADGE_LABEL, confirmedCoreIds, familyColumn } from "@/lib/launch";
-import { fact } from "@/lib/facts";
+import { F, Tagged } from "@/lib/Fact";
 import {
   COLOUR_SLOTS,
   CORE_MIN_RUNS,
@@ -416,7 +416,9 @@ export default function Explorer() {
       <aside className="sidebar" aria-label="Map key and controls">
         <header className="side-head">
           <h1 className="atlas-h1">Map</h1>
-          <p className="atlas-sub">{MAP_LEDE}</p>
+          <p className="atlas-sub">
+            <Tagged text={MAP_LEDE} keys={["dataset_tokens"]} />
+          </p>
         </header>
         {ds && coloring && view ? (
           <>
@@ -435,7 +437,7 @@ export default function Explorer() {
                 <p className="legend-confirmed">
                   <span className="swatch swatch-ring" aria-hidden="true" />
                   <span className="legend-label">{BADGE_LABEL.confirmed}</span>
-                  <span className="legend-num">{fact("launch_confirmed")} groups</span>
+                  <span className="legend-num"><F k="launch_confirmed" /> groups</span>
                 </p>
               )}
               {effMode !== "core" && (
@@ -496,7 +498,7 @@ export default function Explorer() {
         <footer className="side-foot">
           <p>{DISCLAIMER}</p>
           <p>
-            {DATASET_DESC}. {DATASET_CAVEAT}
+            <Tagged text={DATASET_DESC} keys={["dataset_tokens"]} />. {DATASET_CAVEAT}
           </p>
         </footer>
       </aside>
