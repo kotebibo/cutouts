@@ -11,6 +11,7 @@ import { Int, Money, intText } from "./fmt";
 import { SUB_CENT_USD } from "@/lib/rules";
 import { F } from "@/lib/Fact";
 import x from "./extras.module.css";
+import HowToRead from "@/components/ui/HowToRead";
 
 const FIRST_ROWS = 20;
 const SUB = `$${SUB_CENT_USD}`;
@@ -116,10 +117,19 @@ export default function WalletHistory({ page = false }: { page?: boolean }) {
   return (
     <section className={`${x.section} ${page ? x.sectionPage : ""}`} aria-labelledby={`${ctx.listId}-h`} id={ctx.listId} tabIndex={-1}>
       {head}
-      <p className={x.lead}>
-        Other dataset tokens: how many of the <F k="dataset_tokens" /> tokens list the wallet among their saved top traders or
-        holders, this token left out. Each first buy links to its transaction on Solscan.
-      </p>
+      {page ? (
+        <HowToRead>
+          <p>
+            Other dataset tokens: how many of the <F k="dataset_tokens" /> tokens list the wallet among their saved top
+            traders or holders, this token left out. Each first buy links to its transaction on Solscan.
+          </p>
+        </HowToRead>
+      ) : (
+        <p className={x.lead}>
+          Other dataset tokens: how many of the <F k="dataset_tokens" /> tokens list the wallet among their saved top traders
+          or holders, this token left out. Each first buy links to its transaction on Solscan.
+        </p>
+      )}
       <div className={x.chips} role="group" aria-label="Show buyers">
         {FILTERS.map((d) => (
           <button

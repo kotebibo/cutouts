@@ -107,7 +107,7 @@ Tokens in the site's funding file without a bubble file: 0.
 | Voice Memos (3F2Q...MM2v) | 22 | 78 | 78 | 59 | 19 | 2 | 1 | 1 | 0 | 59 of 78 buyers got their first SOL from one wallet. |
 | Anakin Skywalker (AjYf...imad) | 22 | 78 | 78 | 61 | 17 | 2 | 1 | 1 | 0 | 61 of 78 buyers got their first SOL from one wallet. |
 | Peace Coin (Ap1f...tRWy) | 22 | 77 | 77 | 63 | 14 | 2 | 1 | 1 | 0 | 63 of 77 buyers got their first SOL from one wallet. |
-| Nigga Its Over (BoK5...W5r8) | 22 | 76 | 76 | 59 | 17 | 2 | 1 | 1 | 0 | 59 of 76 buyers got their first SOL from one wallet. |
+| NIO (name hidden) (BoK5...W5r8) | 22 | 76 | 76 | 59 | 17 | 2 | 1 | 1 | 0 | 59 of 76 buyers got their first SOL from one wallet. |
 | FLOAT (4FFV...Z3c9) | 22 | 75 | 75 | 59 | 16 | 2 | 1 | 1 | 0 | 59 of 75 buyers got their first SOL from one wallet. |
 | Nuclear War Is Bad For Kittens (4HRQ...pump) | 22 | 75 | 75 | 59 | 16 | 2 | 1 | 1 | 0 | 59 of 75 buyers got their first SOL from one wallet. |
 | Just Stealth It (FGPY...bonk) | 22 | 75 | 75 | 59 | 16 | 2 | 1 | 1 | 0 | 59 of 75 buyers got their first SOL from one wallet. |

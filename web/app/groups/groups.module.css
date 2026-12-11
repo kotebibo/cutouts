@@ -426,10 +426,13 @@
 .band {
   display: grid;
   gap: var(--s-5);
-  margin: calc(-1 * var(--s-7)) calc(50% - 50vw) 0;
-  padding: var(--s-7) calc(50vw - 50%) var(--s-7);
+  margin: calc(-1 * var(--s-7)) 0 0;
+  padding: var(--s-7) 0;
   background: var(--field);
-  border-bottom: var(--ink-line) solid var(--text);
+  /* full-bleed without 100vw (which counts the scrollbar and scrolled the page sideways on Windows): the cyan and the
+     ink rule under it are flat, unblurred spreads clipped to the band's height; paint like this adds no scroll width */
+  box-shadow: 0 0 0 100vmax var(--field), 0 var(--ink-line) 0 100vmax var(--text);
+  clip-path: inset(0 -100vmax calc(-1 * var(--ink-line)));
 }
 .band .sentence,
 .band .back,

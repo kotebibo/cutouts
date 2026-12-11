@@ -1133,3 +1133,54 @@ svg[tabindex]:focus-visible {
     padding: 10px 0;
   }
 }
+
+/* ---------- "How to read this": a small sticker beside a chart that opens its explanation */
+.howto {
+  display: inline-block;
+  max-width: 100%;
+}
+.howto-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  color: var(--text);
+  font: 800 16px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+.howto-btn::-webkit-details-marker {
+  display: none;
+}
+.howto-btn:hover {
+  background: var(--raised);
+}
+.howto[open] > .howto-btn {
+  background: var(--cover);
+  border-color: var(--cover);
+  color: var(--amber);
+}
+.howto-body {
+  margin-top: var(--s-2);
+  max-width: 62ch;
+  padding: var(--s-3) var(--s-4);
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.howto-body p {
+  margin: 0 0 var(--s-2);
+}
+.howto-body p:last-child {
+  margin-bottom: 0;
+}

@@ -814,10 +814,13 @@
 .band {
   display: grid;
   gap: var(--s-5);
-  margin: calc(-1 * var(--s-7)) calc(50% - 50vw) 0;
-  padding: var(--s-7) calc(50vw - 50%) var(--s-7);
+  margin: calc(-1 * var(--s-7)) 0 0;
+  padding: var(--s-7) 0;
   background: var(--field);
-  border-bottom: var(--ink-line) solid var(--text);
+  /* full-bleed without 100vw (which counts the scrollbar and scrolled the page sideways on Windows): the cyan and the
+     ink rule under it are flat, unblurred spreads clipped to the band's height; paint like this adds no scroll width */
+  box-shadow: 0 0 0 100vmax var(--field), 0 var(--ink-line) 0 100vmax var(--text);
+  clip-path: inset(0 -100vmax calc(-1 * var(--ink-line)));
 }
 .ident {
   gap: var(--s-2) var(--s-3);
@@ -1222,4 +1225,54 @@
 }
 .fvDetails {
   background: var(--raised);
+}
+
+/* ================= fix round (owner, 11 Dec): stat cards =================
+   3 cards: three across (phones: one full width, then two). 4 cards: four across on wide screens, two by two below,
+   never three plus one. 5 cards: five across on wide screens, three plus two on tablets, two by two plus one on
+   phones. Every card keeps its full ink edge (older rules from the stats-page version stripped some edges). */
+.stats,
+.stats[data-cells="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.stats[data-cells="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.stats[data-cells="5"] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.stats .stat.stat:nth-child(n) {
+  grid-column: auto;
+  padding: var(--s-4) var(--s-4) var(--s-5);
+  border: var(--ink-line) solid var(--text);
+}
+@media (max-width: 1080px) {
+  .stats[data-cells="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stats[data-cells="5"] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .stats[data-cells="5"] .stat.stat:nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+  .stats[data-cells="5"] .stat.stat:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 760px) {
+  .stats,
+  .stats[data-cells="3"],
+  .stats[data-cells="4"],
+  .stats[data-cells="5"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stats[data-cells] .stat.stat:nth-child(n) {
+    grid-column: auto;
+    padding: var(--s-3);
+  }
+  .stats[data-cells="5"] .stat.stat:last-child,
+  .stats[data-cells="3"] .stat.stat:first-child {
+    grid-column: span 2;
+  }
 }

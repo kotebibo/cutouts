@@ -172,6 +172,12 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-11 | Confirmed groups magenta foil on the map too (chips, rings); group colours unchanged | Print-ink group colours (reviewer's suggestion); yellow chips | One meaning per colour across the site; print inks would collide with yellow (regulars) and magenta (confirmed) | A re-validated palette without a magenta slot |
 | 2026-12-11 | The checked token's own album page on the result page, following "Play the minute" | The album only on Home | Finish review fix 1: the thesis ("which stickers you have already got") was only shown for the example | — |
 | 2026-12-11 | Exponential ease-out for the sticker press | An overshooting "snap" easing | The design detector flags bounce easing; the press still reads | — |
+| 2026-12-11 | Full-width cyan bands painted by a clipped box-shadow spread (adds no scroll width) | Negative margins of 50% - 50vw | 100vw counts the Windows scrollbar: the band stuck out 8px and the result and group pages scrolled sideways at 800 and 1440 (793 > 785, 1433 > 1425) | A browser whose vw excludes the scrollbar |
+| 2026-12-11 | Stat cards: 4 as four across or two by two; 5 as five, three plus two, or two plus two plus one; 3 as three, or one plus two | Three columns below 1080px for every count | Owner: four numbers are never three plus one | — |
+| 2026-12-11 | Long explanations on the result page inside a "How to read this" details element beside each chart | A hover tooltip; deleting the sentences | Works without script and by keyboard; npm run verify opens details elements, so every number inside stays checked | Owner wanting the sentences gone outright |
+| 2026-12-11 | Reports print token names as the site shows them (masked, analysis/site_names.py) | Raw names from data/derived/tokens.parquet | Two reports (bubbles.md, token-funding.md) printed a slur the site masks; one source of names for both | — |
+| 2026-12-11 | Map: one outline per patch of a confirmed group (patches under 3% of the group dropped) | One outline per group | Group 22 sits in four patches; one outline around it would cover half the map | Confirmed groups each sitting in one patch |
+| 2026-12-11 | Map's intro sentence moved into More, under "About this map" (still the canvas's screen-reader description) | Keeping it on screen | Owner: map fills the window, one floating card | Owner wanting it back on screen |
 
 ## Log
 
@@ -596,3 +602,58 @@ dfn and skeleton gradients removed; round 1px chips and badges made die-cut, con
 loaded; Home's address box focus in ink; the funder card's yellow wash replaced). DESIGN.md: 53 tokens, 15 named rules;
 known gaps kept in it: the stale PRODUCT.md (it describes the dark redesign), the groups table, the map's eight slots
 (weakest 3.22:1 on the navy canvas), tilts kept under reduced motion on Home's album.
+
+### 2026-12-11 19:30  Fix round on the redesign branch (owner's eight items), before deploy
+What was done: the owner's fix list on branch redesign-soul, one fix per item; no number or analysis changed.
+1. Sideways scroll. The cyan bands on the result page and the group pages reached full width with margins of
+   50% - 50vw. On Windows 100vw counts the scrollbar, so the band stuck out by the scrollbar's width and the page scrolled
+   sideways (at 800: scroll width 793 against a window of 785; at 1440: 1433 against 1425). The band is now painted
+   full width by a flat box-shadow spread clipped to its height (token.module.css, groups.module.css), which adds no
+   scroll width. Found with a scanner that loads each page with real scrollbars and lists the deepest elements past the
+   window's edge; the earlier scans hid scrollbars, which is why they missed it.
+2. Stat cards. 4 cards: four across above 1080px, two by two below (never three plus one). 5 cards: five across, three
+   plus two from 761 to 1080px, two plus two plus one on phones. 3 cards: three across, one plus two on phones. A phone
+   rule lost to the more specific tablet span rules (MarsCoin's five cards stacked one per row at 390) until its
+   specificity was raised.
+3. Legend. The handwritten "got" and "need" beside Regular and New face removed from Home's album and the token's album.
+4. "Pattern confirmed" on the map. Now a row of the map's new legend (item 7); measured whole, not cut, at 360, 390, 768,
+   800, 1024 and 1440.
+5. Buyer table filters. Checked against data/derived/launch_buys.parquet (sub-cent: a buy under $0.01) and
+   wallet_pools.parquet (regulars): both filters count what their labels say; no fix needed. Port: all 369, regulars
+   296, sub-cent buyers 296, both 231, regulars without a sub-cent buy 65, sub-cent buyers who are not regulars 65 (the
+   two counts match by coincidence; the regulars who bought over $100 are among the 65). MarsCoin: 80, 66, 10 (both 2).
+   Goku: 395, 379, 12 (both 2).
+6. Offensive names. The site already masked every name on the block list (build_data.py, scripts/mask-names.mjs): result
+   pages, the map, group pages, the buyer and funding views, share images and downloads showed none. Two research
+   reports did: research/bubbles.md and research/token-funding.md printed the raw name of one traced token in group 22
+   (BoK5...W5r8), shown on the site as "NIO (name hidden)". Masked by this pass: that one name. The report scripts
+   (n19c_report.py, n20_token_funding.py, n21b_bubbles_site.py) now read names through analysis/site_names.py, the
+   masked names the site ships, and were rerun (figures unchanged). npm run verify gained section 10: every string in
+   the shipped data files and downloads, the built pages' text and everything visible on the rendered pages (chart text,
+   tooltips and labels included) goes through the same matcher; any hit fails. A self-test makes sure the check bites
+   (7 of 7 block-list words written as token names flagged; the 7 entries the masker skips on purpose are left out).
+   Addresses and signatures (base58 runs of 32 or more characters, alone or inside a label) are identifiers and are left
+   out: the first full run flagged one wallet address inside a "<wallet> on Solscan" link label, read through the
+   matcher's leetspeak rules.
+7. Map, full screen (built by a subagent, files listed in its report): no side list; the map fills the window under the
+   masthead. Group 1 dim (#404a73, 2.04:1 on the navy). The 9 confirmed groups outlined in foil, one outline per patch
+   (link distance 6 layout units; patches under 3% of a group dropped), with clickable foil chips that fly to the group.
+   One floating card (name, badge, three figures from cores.json, "Open group"; a bottom sheet on phones). "Find a token"
+   floats at the top. Legend bottom left: Pattern confirmed, Largest group, Other groups. Play control by creation date
+   with month ticks: full at rest, Play runs from empty in about 8 s (12 steps of 700 ms under reduced motion). Other
+   colour modes, toggles and "About this map" under one "More". verify's map ready condition: the legend and the canvas.
+8. Less text on the result page. Explanations longer than about ten words moved behind a "How to read this" control
+   beside their chart (components/ui/HowToRead.tsx, a details element): the minute chart, "Against a typical launch",
+   the funding graph, the buyer table and "How these figures were read". Headings, numbers and short labels stay.
+Result (with numbers): no page scrolls sideways at 360, 390, 768, 800, 1024 or 1440: on the build, home, Port, MarsCoin,
+Goku, the groups index, group 22, How it works and the map (48 checks); group 17 on the dev server (6 checks). Wide
+tables scroll inside their own boxes.
+npm run verify PASS (facts 0, data files 0, launch rows 0, page numbers 0, rendered pages 0, share images 0, drafts 0,
+random list 0, profiles 0, names 0 failing). Names check: 52,394 strings, 14 rendered pages, 0 shown; self-test 7 of 7.
+Screenshots: research/screens/fix-round-2026-12-11/ (home, Port, MarsCoin, Goku, the map and group 22, at 390 and 1440).
+Headless Chrome stopped starting on this PC today (it exits at once); every check and capture ran in headless Edge
+(CHROME set to msedge.exe for npm run og and npm run verify).
+Decision and why: see the six rows of 11 Dec on stat cards, bands, explanations, report names and the map in
+"Decisions at a glance".
+Worth keeping for the write-up: the sideways scroll only showed with real scrollbars; every earlier capture hid them.
+The offensive name was masked on the site from day one but leaked into two reports written straight from the raw data.

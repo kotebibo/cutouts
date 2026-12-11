@@ -13,6 +13,7 @@ import { intText } from "@/components/lookup/fmt";
 import { solscanAccount } from "@/components/lookup/evidence";
 import type { BubbleFile, BubbleNode } from "./useFunding";
 import { FUNDING_FIRST_TXS } from "@/lib/rules";
+import HowToRead from "@/components/ui/HowToRead";
 import s from "./token.module.css";
 
 const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
@@ -194,9 +195,14 @@ export default function FundingView({ data }: { data: BubbleFile }) {
               </li>
             )}
           </ul>
-          <p className={s.fvNote}>
-            Bubble area: the buyer&apos;s first-minute buy in USD. Funders of a single buyer are not drawn.
-          </p>
+          <HowToRead>
+            <p>Each small bubble is a first-minute buyer; its area is the buyer&apos;s first-minute buy in USD.</p>
+            <p>
+              A larger bubble is a wallet that sent the first SOL to two or more of them, with a line to each; funders of a
+              single buyer are not drawn. A first SOL is the first incoming SOL in the wallet&apos;s first {FUNDING_FIRST_TXS}{" "}
+              transactions.
+            </p>
+          </HowToRead>
         </aside>
       </div>
       <button type="button" className={`btn btn-quiet ${s.fvToggle}`} aria-expanded={table} onClick={() => setTable((v) => !v)}>

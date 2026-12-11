@@ -13,6 +13,7 @@ import { dotRadius } from "@/components/ui/DotChart";
 import { intText } from "@/components/lookup/fmt";
 import type { TimelineBuy } from "@/components/lookup/types";
 import { LAUNCH_WINDOW_S } from "@/lib/rules";
+import HowToRead from "@/components/ui/HowToRead";
 import s from "./token.module.css";
 
 const T = LAUNCH_WINDOW_S; // 60
@@ -231,7 +232,12 @@ export default function MinuteChart({ timeline, label, onAt }: { timeline: Timel
             <dd data-derive="timeline_new_buys">{intText(neu)}</dd>
           </div>
         </dl>
-        <p className={s.mcHint}>Drag the slider, or point at the chart, to read any second.</p>
+        <div className={s.mcHint}>
+          <HowToRead>
+            <p>One dot per first-minute buy at its second; its size is the buy in USD. Solid yellow: a regular. Hollow blue: a new face.</p>
+            <p>The two lines count buys so far by regulars and by new faces. Drag the slider, click or point at the chart to read any second; Play steps through the minute.</p>
+          </HowToRead>
+        </div>
       </div>
     </div>
   );

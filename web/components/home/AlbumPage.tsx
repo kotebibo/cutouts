@@ -126,11 +126,11 @@ export default function AlbumPage() {
           <ul className={s.key}>
             <li>
               <span className={s.keyGot} aria-hidden="true" />
-              Regular <span className="scrawl">got</span>
+              Regular
             </li>
             <li>
               <span className={s.keyNeed} aria-hidden="true" />
-              New face <span className="scrawl">need</span>
+              New face
             </li>
           </ul>
           <a className="btn btn-quiet" href={tokenHref(e.token)}>

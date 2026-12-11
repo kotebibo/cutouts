@@ -3,21 +3,22 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import DeckGL from "@deck.gl/react";
 import { OrthographicView, type OrthographicViewState, type PickingInfo } from "@deck.gl/core";
-import { ScatterplotLayer, TextLayer } from "@deck.gl/layers";
+import { PathLayer, ScatterplotLayer, TextLayer } from "@deck.gl/layers";
 import { CollisionFilterExtension, DataFilterExtension } from "@deck.gl/extensions";
 import type { Dataset, GroupRow } from "@/lib/data";
-import { hex, SURFACE, type ColorMode, type Coloring } from "@/lib/colors";
+import { hex, LARGEST_GROUP_LIT, type ColorMode, type Coloring } from "@/lib/colors";
 import type { ViewCounts } from "@/lib/age";
 import { shortAddr } from "@/lib/format";
 import { groupName, mergedInto } from "@/lib/groups";
 import { activityText } from "@/lib/tokens";
 import { activityTitle } from "@/lib/activity";
 import { BADGE_LABEL, familyOf } from "@/lib/launch";
+import { LABEL_PART_SHARE, padHull, type GroupShape } from "./map/hulls";
 
 /** Group label; in family mode it also names the group's family (the second identity cue next to the colour). */
 function coreLabel(d: GroupRow, mode: ColorMode) {
   const f = mode === "family" ? familyOf(d) : null;
-  return f ? `${groupName(d, "core")} · family ${f.id}` : groupName(d, "core");
+  return (f ? `${groupName(d, "core")} · family ${f.id}` : groupName(d, "core")).toUpperCase();
 }
 
 export type MapViewState = OrthographicViewState & { nonce?: number };
@@ -34,43 +35,66 @@ type Props = {
   highlight: number[] | null;
   highlightGroup: GroupRow | null;
   selectedToken: number | null;
-  /** groups with the "Pattern confirmed" badge: a magenta (foil) ring under their points and magenta label chips */
+  /** groups with the "Pattern confirmed" badge: a thin foil outline around their tokens and foil label chips */
   confirmed: Set<number>;
+  /** the confirmed groups' outlined parts (components/map/hulls.ts) */
+  shapes: Map<number, GroupShape>;
+  /** the largest group, drawn dim when colouring by group; lit in slot 1 when it is the one highlighted */
+  largestId: number | null;
+  /** the key's "Pattern confirmed" is pressed: all nine confirmed groups are highlighted, every outline stays bright */
+  focusConfirmed: boolean;
+  /** each token's creation day after the earliest (components/map/time.ts); null without creation times */
+  days: Float32Array | null;
+  /** play control: tokens created up to this day are drawn; null = all */
+  cut: number | null;
+  /** the play control is running: the newest tokens fade and grow in */
+  playing: boolean;
   initialViewState: MapViewState;
   fitZoom: number;
   width: number;
   onViewChange: (vs: { target: number[]; zoom: number }) => void;
-  onPick: (index: number | null, screenX?: number) => void;
-  /** a group or sub-group label was clicked: select it and fly to it */
+  onPick: (index: number | null, screenX?: number, screenY?: number) => void;
+  /** a group or sub-group label (or a confirmed group's outline) was clicked: select it and fly to it */
   onPickGroup?: (kind: "core" | "sub", id: number) => void;
 };
 
 type C4 = [number, number, number, number];
+type LabelItem = { g: GroupRow; x: number; y: number; conf: boolean; sel: boolean };
 
 const VIEW = new OrthographicView({ id: "ortho", flipY: false });
-// two filter values per point: linked (0/1) and in the 30-day age view (0/1)
-const FILTER2 = new DataFilterExtension({ filterSize: 2 });
+// three filter values per point: linked (0/1), in the 30-day age view (0/1), creation day after the earliest
+const FILTER3 = new DataFilterExtension({ filterSize: 3 });
 const COLLIDE = new CollisionFilterExtension();
-// Cut paper on the dark ground (brand tokens in app/globals.css): labels are flat panel-coloured chips with light text
-// (14.3:1) and a 1px edge; a confirmed group's label is an amber chip with near-black text (9.1:1), because amber
-// always means "regular". No shadows, no glows.
-const TEXT: C4 = [232, 234, 237, 255]; // --text
-const TEXT_2: C4 = [182, 190, 201, 255]; // --text-2
-const LABEL_BG: C4 = [22, 27, 35, 235]; // --panel
-const LABEL_EDGE: C4 = [58, 66, 80, 255]; // --border-2
-const AMBER: C4 = [214, 0, 111, 255]; // --foil: a confirmed group carries the foil sticker on the map too (chips, rings)
-const ON_AMBER: C4 = [255, 255, 255, 255]; // --on-foil, 5.1:1 on the foil
-const GROUND_TEXT: C4 = [14, 17, 22, 255]; // --bg, as text on a light chip (15.7:1)
+// The night pitch (app/globals.css tokens): the canvas is the cover navy. Group labels are navy chips a step lighter
+// with on-cover lettering (13.3:1) and a 1px edge; a confirmed group's chips are foil with white lettering (5.1:1);
+// the selected group's chip is white paper with ink lettering (or foil with a white die-cut edge when confirmed).
+const COVER: C4 = [18, 22, 56, 255]; // --cover
+const ON_COVER: C4 = [233, 236, 255, 255]; // --on-cover
+const ON_COVER_2: C4 = [185, 192, 230, 255]; // --on-cover-2
+const CHIP_BG: C4 = [30, 37, 86, 240];
+const CHIP_EDGE: C4 = [84, 94, 150, 255];
+const FOIL: C4 = [214, 0, 111, 255]; // --foil
+const ON_FOIL: C4 = [255, 255, 255, 255]; // --on-foil
+const PAPER: C4 = [255, 255, 255, 255]; // --panel
+const INK: C4 = [18, 22, 56, 255]; // --text
+// the confirmed groups' outline: a thin foil line (3.4:1 on the navy), fainter for the other groups while one is selected
+const HULL: C4 = [214, 0, 111, 255];
+const HULL_FAINT: C4 = [214, 0, 111, 90];
+const HULL_W = 1.6; // px
+const HULL_GAP = 4; // px between the outermost dots and the line
 const POINT_RADIUS = 0.7; // layout units; scales with zoom, clamped in pixels below
+const POINT_MIN_PX = 1.3;
+const POINT_MAX_PX = 7;
 const DIM = 0.22; // share of its own colour a point outside the highlighted group keeps (the rest is the ground)
-const BG = hex(SURFACE);
-// the confirmed groups' ring: a flat magenta (foil) disc drawn under each of their points, a little larger than the point
-const CONF_RING: C4 = [214, 0, 111, 200]; // --foil
-const CONF_RING_DIM: C4 = [214, 0, 111, 60];
-/** The site's text face (Inter) for map labels: next/font's family name, read from the root's custom property. */
-const labelFont = () =>
-  (typeof window !== "undefined" && getComputedStyle(document.documentElement).getPropertyValue("--font-face-body").trim()) ||
-  "Inter, system-ui, sans-serif";
+/** Days over which a token fades and grows in while the play control runs. */
+const FADE_SHARE = 0.035;
+const ALL_DAYS = 1e6;
+
+/** A font face of the site for map labels: next/font's family name, read from the root's custom property. */
+const siteFont = (prop: string, fallback: string) =>
+  (typeof window !== "undefined" && getComputedStyle(document.documentElement).getPropertyValue(prop).trim()) || fallback;
+const labelFont = () => siteFont("--font-face-display", "'Big Shoulders', 'Arial Narrow', sans-serif");
+const textFont = () => siteFont("--font-face-body", "system-ui, sans-serif");
 
 /** Labels shown: the `base` largest at the fit zoom, 4x more per zoom level in, then the collision filter thins overlaps. */
 function labelCount(zoom: number, fitZoom: number, total: number, base: number) {
@@ -81,8 +105,14 @@ function priority(rank: number, count: number) {
   return Math.round(1000 - (2000 * rank) / Math.max(1, count - 1));
 }
 
+/** Outline padding in layout units at zoom z: a few pixels past the outermost dot's edge. */
+function hullPad(z: number) {
+  const s = Math.pow(2, z);
+  return (HULL_GAP + Math.min(POINT_MAX_PX, Math.max(POINT_MIN_PX, POINT_RADIUS * s))) / s;
+}
+
 export default function MapView(p: Props) {
-  const { ds, coloring, showUnlinked, ageKeep, view, highlight, selectedToken, confirmed } = p;
+  const { ds, coloring, showUnlinked, ageKeep, view, highlight, selectedToken, confirmed, shapes, days, cut, playing } = p;
   const [hover, setHover] = useState<{ i: number; x: number; y: number } | null>(null);
   const [zoomQ, setZoomQ] = useState(() => Math.round(Number(p.initialViewState.zoom ?? 0) * 2) / 2);
 
@@ -95,40 +125,33 @@ export default function MapView(p: Props) {
   }
 
   // The label layers (text, label backgrounds, collision filter) link several WebGL programs: over a second on an
-  // integrated GPU. The points are drawn first and the labels join a frame later, so the map shows without waiting.
+  // integrated GPU. The points are drawn first and the labels join once the display face has loaded (the label atlas is
+  // drawn with it), so the map shows without waiting.
   const [labelsOn, setLabelsOn] = useState(false);
   const firstFrame = useRef(false);
   const onAfterRender = useCallback(() => {
     if (firstFrame.current) return;
     firstFrame.current = true;
-    requestAnimationFrame(() => setTimeout(() => setLabelsOn(true), 0));
+    const face = typeof document !== "undefined" && document.fonts ? document.fonts.load(`800 14px ${labelFont()}`) : Promise.resolve();
+    Promise.race([face, new Promise((r) => setTimeout(r, 1500))])
+      .catch(() => undefined)
+      .then(() => requestAnimationFrame(() => setLabelsOn(true)));
   }, []);
 
-  const filterVals = useMemo(() => {
-    const f = new Float32Array(ds.n * 2);
-    for (let i = 0; i < ds.n; i++) {
-      f[2 * i] = ds.linked[i];
-      f[2 * i + 1] = ds.recent ? ds.recent[i] : 1;
-    }
-    return f;
-  }, [ds]);
+  const filterOf = useCallback(
+    (i: number, out: Float32Array, k: number) => {
+      out[3 * k] = ds.linked[i];
+      out[3 * k + 1] = ds.recent ? ds.recent[i] : 1;
+      out[3 * k + 2] = days ? days[i] : 0;
+    },
+    [ds, days],
+  );
 
-  // the confirmed groups' points, with the same two filter values as the map's points (linked, 30-day view)
-  const confData = useMemo(() => {
-    if (!ds.core || !confirmed.size) return null;
-    const rows: number[] = [];
-    for (let i = 0; i < ds.n; i++) if (confirmed.has(ds.core[i])) rows.push(i);
-    if (!rows.length) return null;
-    const pos = new Float32Array(rows.length * 2);
-    const filt = new Float32Array(rows.length * 2);
-    rows.forEach((i, k) => {
-      pos[2 * k] = ds.positions[2 * i];
-      pos[2 * k + 1] = ds.positions[2 * i + 1];
-      filt[2 * k] = ds.linked[i];
-      filt[2 * k + 1] = ds.recent ? ds.recent[i] : 1;
-    });
-    return { length: rows.length, attributes: { getPosition: { value: pos, size: 2 }, getFilterValue: { value: filt, size: 2 } } };
-  }, [ds, confirmed]);
+  const filterVals = useMemo(() => {
+    const f = new Float32Array(ds.n * 3);
+    for (let i = 0; i < ds.n; i++) filterOf(i, f, i);
+    return f;
+  }, [ds, filterOf]);
 
   const hlData = useMemo(() => {
     if (!highlight || !highlight.length) return null;
@@ -136,14 +159,26 @@ export default function MapView(p: Props) {
     if (!rows.length) return null;
     const pos = new Float32Array(rows.length * 2);
     const col = new Uint8Array(rows.length * 4);
+    const filt = new Float32Array(rows.length * 3);
+    const lit = hex(LARGEST_GROUP_LIT);
+    const lightUp = p.mode === "core" && p.largestId !== null && ds.core;
     rows.forEach((i, k) => {
       pos[2 * k] = ds.positions[2 * i];
       pos[2 * k + 1] = ds.positions[2 * i + 1];
-      col.set(coloring.colors.subarray(4 * i, 4 * i + 4), 4 * k);
+      if (lightUp && ds.core![i] === p.largestId) col.set(lit, 4 * k);
+      else col.set(coloring.colors.subarray(4 * i, 4 * i + 4), 4 * k);
       col[4 * k + 3] = 255;
+      filterOf(i, filt, k);
     });
-    return { length: rows.length, attributes: { getPosition: { value: pos, size: 2 }, getFillColor: { value: col, size: 4, normalized: true } } };
-  }, [ds, highlight, coloring, showUnlinked, ageKeep]);
+    return {
+      length: rows.length,
+      attributes: {
+        getPosition: { value: pos, size: 2 },
+        getFillColor: { value: col, size: 4, normalized: true },
+        getFilterValue: { value: filt, size: 3 },
+      },
+    };
+  }, [ds, highlight, coloring, showUnlinked, ageKeep, filterOf, p.mode, p.largestId]);
 
   // While a group is highlighted the other points are pulled toward the ground colour, and the highlighted points
   // are redrawn on top at full strength. (Lowering opacity alone left dense areas such as group 1 looking solid,
@@ -152,9 +187,9 @@ export default function MapView(p: Props) {
     if (!hlData) return coloring.colors;
     const c = new Uint8Array(coloring.colors);
     for (let q = 0; q < c.length; q += 4) {
-      c[q] = Math.round(BG[0] + (c[q] - BG[0]) * DIM);
-      c[q + 1] = Math.round(BG[1] + (c[q + 1] - BG[1]) * DIM);
-      c[q + 2] = Math.round(BG[2] + (c[q + 2] - BG[2]) * DIM);
+      c[q] = Math.round(COVER[0] + (c[q] - COVER[0]) * DIM);
+      c[q + 1] = Math.round(COVER[1] + (c[q + 1] - COVER[1]) * DIM);
+      c[q + 2] = Math.round(COVER[2] + (c[q + 2] - COVER[2]) * DIM);
     }
     return c;
   }, [coloring, hlData]);
@@ -165,20 +200,24 @@ export default function MapView(p: Props) {
       attributes: {
         getPosition: { value: ds.positions, size: 2 },
         getFillColor: { value: fillColors, size: 4, normalized: true },
-        getFilterValue: { value: filterVals, size: 2 },
+        getFilterValue: { value: filterVals, size: 3 },
       },
     }),
     [ds, fillColors, filterVals],
   );
 
-  // labels only for groups with tokens in the current view: the confirmed groups first (always labelled, amber), then
-  // the largest (in view)
+  // the selected group (a core, not a sub-group): its chip is drawn in the selected style, first
+  const hg = p.highlightGroup;
+  const selCore = hg && ds.coreById.get(hg.id) === hg ? hg.id : null;
+  const selSub = hg && selCore === null && ds.subById.get(hg.id) === hg ? hg : null;
+
+  // labels only for groups with tokens in the current view: the confirmed groups first (always labelled, foil, one chip
+  // over each sizeable part), then the largest (in view)
   const coreLabels = useMemo(() => {
     const n = (c: GroupRow) => view.core.get(c.id) ?? 0;
-    const conf = (c: GroupRow) => (confirmed.has(c.id) ? 1 : 0);
     return [...ds.cores]
-      .filter((c) => Number.isFinite(c.cx) && Number.isFinite(c.cy) && n(c) > 0 && mergedInto(c) === null)
-      .sort((a, b) => conf(b) - conf(a) || n(b) - n(a) || a.id - b.id);
+      .filter((c) => Number.isFinite(c.cx) && Number.isFinite(c.cy) && n(c) > 0 && mergedInto(c) === null && !confirmed.has(c.id))
+      .sort((a, b) => n(b) - n(a) || a.id - b.id);
   }, [ds, view, confirmed]);
   const subLabels = useMemo(() => {
     const n = (c: GroupRow) => view.sub.get(c.id) ?? 0;
@@ -187,48 +226,84 @@ export default function MapView(p: Props) {
       .sort((a, b) => n(b) - n(a) || a.id - b.id);
   }, [ds, view]);
 
-  const layers = useMemo(() => {
+  const coreItems = useMemo(() => {
     const px = 1 / Math.pow(2, zoomQ); // layout units per screen pixel at this zoom step
-    const above = (d: GroupRow): [number, number] => [d.cx, d.cy + 13 * px];
+    const pad = hullPad(zoomQ);
+    const conf: LabelItem[] = [];
+    for (const id of confirmed) {
+      const g = ds.coreById.get(id);
+      if (!g || !(view.core.get(id) ?? 0)) continue;
+      const sh = shapes.get(id);
+      if (!sh) {
+        if (Number.isFinite(g.cx)) conf.push({ g, x: g.cx, y: g.cy + 13 * px, conf: true, sel: id === selCore });
+        continue;
+      }
+      sh.parts.forEach((part, k) => {
+        // the largest part always; the other sizeable parts once the map is zoomed in (their outlines show them before)
+        if (k > 0 && (part.share < LABEL_PART_SHARE || zoomQ < p.fitZoom + 1.5)) return;
+        conf.push({ g, x: (part.box[0] + part.box[2]) / 2, y: part.box[3] + pad + 12 * px, conf: true, sel: id === selCore });
+      });
+    }
+    conf.sort((a, b) => (b.g.points ?? 0) - (a.g.points ?? 0) || a.g.id - b.g.id);
+    // the other groups' chips stay few at the fit zoom (fewer on small screens), so the nine foil chips are read first
+    const base = p.width <= 760 ? 3 : p.width < 1200 ? 6 : 10;
+    const shown = coreLabels.slice(0, labelCount(zoomQ, p.fitZoom, coreLabels.length, base));
+    if (selCore !== null && !confirmed.has(selCore) && !shown.some((g) => g.id === selCore)) {
+      const g = ds.coreById.get(selCore);
+      if (g && Number.isFinite(g.cx)) shown.unshift(g);
+    }
+    // a navy chip that would touch a foil chip gives way (a box test on screen at this zoom step; the foil chips have
+    // their own collision group, so the collision filter does not weigh them against the navy ones)
+    const s = Math.pow(2, zoomQ);
+    const big = (d: LabelItem) => d.conf || d.sel;
+    const wide = (d: LabelItem) => coreLabel(d.g, p.mode).length * (big(d) ? 7.6 : 6.6) + 14;
+    const tall = (d: LabelItem) => (big(d) ? 22 : 20);
+    const touches = (a: LabelItem, b: LabelItem) =>
+      Math.abs(a.x - b.x) * s < (wide(a) + wide(b)) / 2 + 4 && Math.abs(a.y - b.y) * s < (tall(a) + tall(b)) / 2 + 4;
+    const rest: LabelItem[] = shown
+      .map((g) => ({ g, x: g.cx, y: g.cy + 13 * px, conf: false, sel: g.id === selCore }))
+      .filter((d) => d.sel || !conf.some((c) => touches(c, d)));
+    // the selected group's chips lead (highest collision priority)
+    const lead = (a: LabelItem[]) => [...a.filter((d) => d.sel), ...a.filter((d) => !d.sel)];
+    return { conf: lead(conf), rest: lead(rest) };
+  }, [ds, view, confirmed, shapes, coreLabels, zoomQ, p.fitZoom, p.width, p.mode, selCore]);
+
+  // the confirmed groups' outlines: each part's hull, padded for the current zoom step
+  const hullPaths = useMemo(() => {
+    const pad = hullPad(zoomQ);
+    const out: { id: number; path: [number, number][] }[] = [];
+    for (const sh of shapes.values()) for (const part of sh.parts) out.push({ id: sh.id, path: padHull(part.hull, pad) });
+    return out;
+  }, [shapes, zoomQ]);
+
+  const span = useMemo(() => (days ? Math.max(1, days.reduce((m, v) => (v > m ? v : m), 0)) : 1), [days]);
+
+  const layers = useMemo(() => {
+    const px = 1 / Math.pow(2, zoomQ);
     const below = (d: GroupRow): [number, number] => [d.cx, d.cy - 12 * px];
+    const upTo = cut === null ? ALL_DAYS : cut;
     const filterRange = [
       [showUnlinked ? 0 : 1, 1],
       [ageKeep ? 1 : 0, 1],
+      [-1, upTo],
     ];
+    // while playing, tokens created in the last few days of the scale fade and grow in
+    const filterSoftRange = playing && cut !== null ? [filterRange[0], filterRange[1], [-1, Math.max(-1, upTo - span * FADE_SHARE)]] : null;
+    const filter = { extensions: [FILTER3], filterRange, filterSoftRange, filterTransformSize: true, filterTransformColor: true };
     const out: unknown[] = [];
-    if (confData) {
-      // drawn first, so each confirmed point sits on a slightly larger magenta disc: a ring that hides no other dot
-      out.push(
-        new ScatterplotLayer({
-          id: "confirmed-outline",
-          data: confData,
-          radiusUnits: "common",
-          getRadius: POINT_RADIUS * 1.9,
-          radiusMinPixels: 2.6,
-          radiusMaxPixels: 11,
-          stroked: false,
-          getFillColor: hlData ? CONF_RING_DIM : CONF_RING,
-          updateTriggers: { getFillColor: !!hlData },
-          pickable: false,
-          extensions: [FILTER2],
-          filterRange,
-        } as never),
-      );
-    }
     out.push(
       new ScatterplotLayer({
         id: "points",
         data: pointsData,
         radiusUnits: "common",
         getRadius: POINT_RADIUS,
-        radiusMinPixels: 1.3,
-        radiusMaxPixels: 7,
+        radiusMinPixels: POINT_MIN_PX,
+        radiusMaxPixels: POINT_MAX_PX,
         stroked: false,
         pickable: true,
         autoHighlight: true,
-        highlightColor: TEXT,
-        extensions: [FILTER2],
-        filterRange,
+        highlightColor: ON_COVER,
+        ...filter,
       } as never),
     );
     if (hlData) {
@@ -242,7 +317,26 @@ export default function MapView(p: Props) {
           radiusMaxPixels: 8,
           stroked: false,
           pickable: false,
+          ...filter,
         } as never),
+      );
+    }
+    if (hullPaths.length) {
+      // thin foil outlines over the points; while one group is highlighted the others' outlines step back
+      const faint = !!hlData && !p.focusConfirmed;
+      out.push(
+        new PathLayer<{ id: number; path: [number, number][] }>({
+          id: "confirmed-hulls",
+          data: hullPaths,
+          getPath: (d) => d.path,
+          getColor: (d) => (faint && d.id !== selCore ? HULL_FAINT : HULL),
+          getWidth: HULL_W,
+          widthUnits: "pixels",
+          jointRounded: true,
+          capRounded: true,
+          pickable: true,
+          updateTriggers: { getColor: [faint, selCore] },
+        }),
       );
     }
     if (labelsOn && showUnlinked && ds.unlinkedBounds) {
@@ -253,11 +347,11 @@ export default function MapView(p: Props) {
           data: [{ p: [x0, y1 + 4], t: `Not linked: ${view.unlinkedInAge.toLocaleString("en-US")} tokens` }],
           getPosition: (d: { p: [number, number] }) => d.p,
           getText: (d: { t: string }) => d.t,
-          getSize: 12,
-          getColor: TEXT_2,
+          getSize: 13,
+          getColor: ON_COVER_2,
           getTextAnchor: "start",
           getAlignmentBaseline: "bottom",
-          fontFamily: labelFont(),
+          fontFamily: textFont(),
         }),
       );
     }
@@ -268,16 +362,17 @@ export default function MapView(p: Props) {
           pickable: true,
           data: subLabels.slice(0, labelCount(zoomQ, p.fitZoom + 1, subLabels.length, 20)),
           getPosition: below,
-          getText: (d: GroupRow) => groupName(d, "sub"),
-          getSize: 11,
-          getColor: TEXT_2,
+          getText: (d: GroupRow) => groupName(d, "sub").toUpperCase(),
+          getSize: 12,
+          getColor: ON_COVER_2,
           updateTriggers: { getPosition: zoomQ },
           background: true,
-          getBackgroundColor: LABEL_BG,
-          backgroundPadding: [4, 2],
+          getBackgroundColor: CHIP_BG,
+          backgroundPadding: [5, 2],
+          backgroundBorderRadius: 4,
           collisionTestProps: { sizeScale: 2 },
           fontFamily: labelFont(),
-          fontWeight: 500,
+          fontWeight: 700,
           characterSet: "auto",
           extensions: [COLLIDE],
           collisionGroup: "subs",
@@ -285,57 +380,54 @@ export default function MapView(p: Props) {
         } as never),
       );
     }
-    if (labelsOn && coreLabels.length) {
-      const isConf = (d: GroupRow) => confirmed.has(d.id);
-      out.push(
-        new TextLayer<GroupRow>({
-          id: "core-labels",
+    if (labelsOn) {
+      // Two chip layers: the confirmed groups' foil chips (a tight collision footprint, so two close foil chips both
+      // stay) and the other groups' navy chips (a wide footprint; those touching a foil chip were left out above).
+      const chips = (id: string, data: LabelItem[], scale: number) =>
+        new TextLayer<LabelItem>({
+          id,
           pickable: true,
-          data: coreLabels.slice(0, labelCount(zoomQ, p.fitZoom, coreLabels.length, 24)),
-          getPosition: above,
-          getText: (d: GroupRow) => coreLabel(d, p.mode),
-          getSize: 12,
-          // a confirmed group's label is an amber chip (the legend's "Pattern confirmed" line)
-          getColor: (d: GroupRow) => (isConf(d) ? ON_AMBER : TEXT),
-          getBackgroundColor: (d: GroupRow) => (isConf(d) ? AMBER : LABEL_BG),
-          getBorderColor: LABEL_EDGE,
-          getBorderWidth: (d: GroupRow) => (isConf(d) ? 0 : 1),
-          updateTriggers: {
-            getPosition: zoomQ,
-            getText: p.mode,
-            getColor: confirmed,
-            getBackgroundColor: confirmed,
-            getBorderWidth: confirmed,
-          },
+          data,
+          getPosition: (d: LabelItem) => [d.x, d.y],
+          getText: (d: LabelItem) => coreLabel(d.g, p.mode),
+          getSize: (d: LabelItem) => (d.conf || d.sel ? 15 : 13),
+          getColor: (d: LabelItem) => (d.conf ? ON_FOIL : d.sel ? INK : ON_COVER_2),
+          getBackgroundColor: (d: LabelItem) => (d.conf ? FOIL : d.sel ? PAPER : CHIP_BG),
+          getBorderColor: (d: LabelItem) => (d.sel ? PAPER : CHIP_EDGE),
+          getBorderWidth: (d: LabelItem) => (d.sel ? 2 : d.conf ? 0 : 1),
+          updateTriggers: { getText: p.mode },
           background: true,
-          backgroundPadding: [5, 3],
-          collisionTestProps: { sizeScale: 2 },
+          backgroundPadding: [6, 3],
+          backgroundBorderRadius: 4,
+          collisionTestProps: { sizeScale: scale },
           fontFamily: labelFont(),
-          fontWeight: 600,
+          fontWeight: 800,
           characterSet: "auto",
           extensions: [COLLIDE],
-          collisionGroup: "cores",
-          getCollisionPriority: (_d: GroupRow, { index }: { index: number }) => priority(index, coreLabels.length),
-        } as never),
-      );
+          collisionGroup: id,
+          getCollisionPriority: (_d: LabelItem, { index }: { index: number }) => priority(index, data.length),
+        } as never);
+      if (coreItems.rest.length) out.push(chips("core-labels", coreItems.rest, 2));
+      if (coreItems.conf.length) out.push(chips("conf-labels", coreItems.conf, 1.15));
     }
-    if (labelsOn && p.highlightGroup && Number.isFinite(p.highlightGroup.cx)) {
-      // the selected group: a light chip, apart from both the panel chips and the amber ones
+    if (labelsOn && selSub && Number.isFinite(selSub.cx)) {
+      // the selected sub-group: a white paper chip, apart from the navy and foil ones
       out.push(
         new TextLayer<GroupRow>({
           id: "selected-label",
           pickable: true,
-          data: [p.highlightGroup],
+          data: [selSub],
           getPosition: (d: GroupRow) => [d.cx, d.cy],
-          getText: (d: GroupRow) => groupName(d, ds.subById.get(d.id) === d ? "sub" : "core"),
-          getSize: 13,
-          getColor: GROUND_TEXT,
+          getText: (d: GroupRow) => groupName(d, "sub").toUpperCase(),
+          getSize: 15,
+          getColor: INK,
           getPixelOffset: [0, -14],
           background: true,
-          getBackgroundColor: TEXT,
-          backgroundPadding: [6, 4],
+          getBackgroundColor: PAPER,
+          backgroundPadding: [6, 3],
+          backgroundBorderRadius: 4,
           fontFamily: labelFont(),
-          fontWeight: 600,
+          fontWeight: 800,
           characterSet: "auto",
         }),
       );
@@ -350,7 +442,7 @@ export default function MapView(p: Props) {
           getRadius: 9,
           filled: false,
           stroked: true,
-          getLineColor: TEXT,
+          getLineColor: ON_COVER,
           lineWidthUnits: "pixels",
           getLineWidth: 2,
           updateTriggers: { getPosition: selectedToken },
@@ -358,7 +450,7 @@ export default function MapView(p: Props) {
       );
     }
     return out;
-  }, [ds, pointsData, hlData, confData, confirmed, showUnlinked, ageKeep, view, coreLabels, subLabels, p.mode, p.fitZoom, p.highlightGroup, zoomQ, selectedToken, labelsOn]);
+  }, [ds, span, cut, playing, pointsData, hlData, hullPaths, selCore, selSub, showUnlinked, ageKeep, view, coreItems, subLabels, p.mode, p.fitZoom, p.focusConfirmed, zoomQ, selectedToken, labelsOn]);
 
   const onHover = useCallback((info: PickingInfo) => {
     setHover(info.layer?.id === "points" && info.index >= 0 ? { i: info.index, x: info.x, y: info.y } : null);
@@ -368,15 +460,14 @@ export default function MapView(p: Props) {
   const onClick = useCallback(
     (info: PickingInfo) => {
       const lid = info.layer?.id;
-      if ((lid === "core-labels" || lid === "sub-labels" || lid === "selected-label") && info.object && onPickGroup) {
-        const g = info.object as GroupRow;
-        const sub = lid === "sub-labels" || (lid === "selected-label" && ds.subById.get(g.id) === g);
-        onPickGroup(sub ? "sub" : "core", g.id);
-        return;
+      if (info.object && onPickGroup) {
+        if (lid === "core-labels" || lid === "conf-labels") return onPickGroup("core", (info.object as LabelItem).g.id);
+        if (lid === "confirmed-hulls") return onPickGroup("core", (info.object as { id: number }).id);
+        if (lid === "sub-labels" || lid === "selected-label") return onPickGroup("sub", (info.object as GroupRow).id);
       }
-      onPick(lid === "points" && info.index >= 0 ? info.index : null, info.x);
+      onPick(lid === "points" && info.index >= 0 ? info.index : null, info.x, info.y);
     },
-    [onPick, onPickGroup, ds],
+    [onPick, onPickGroup],
   );
 
   const onViewStateChange = useCallback(
@@ -440,7 +531,9 @@ function Tooltip({ ds, i, x, y, mode, confirmed }: { ds: Dataset; i: number; x: 
   }
   return (
     <div className="tooltip" style={{ left: x + 14, top: y + 14, width: TIP_W }}>
-      <div className="tt-name">{ds.name(i) || "…"}</div>
+      <div className="tt-name" data-name="">
+        {ds.name(i) || "…"}
+      </div>
       <div className="tt-addr">{addr ? shortAddr(addr) : "…"}</div>
       <div className="tt-line">
         {core ? groupName(undefined, "core", core) : ds.linked[i] ? "No group" : "Not linked to other tokens"}

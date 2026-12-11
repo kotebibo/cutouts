@@ -15,6 +15,7 @@ import n16_funding as F16  # noqa: E402
 import n19_funding2 as N  # noqa: E402
 import r3_core_outcomes as R3  # noqa: E402
 from n7_facts import fint, fpct  # noqa: E402
+from site_names import site_names  # noqa: E402
 
 ROOT = C.ROOT
 REPORT = ROOT / "research" / "funding2.md"
@@ -47,7 +48,7 @@ def main():
     lc = pd.read_parquet(C.DER / "launch_cores.parquet")
     conf = lc.loc[lc["launch_badge"] == "confirmed", "core_id"].astype(int).tolist()
     tok = pd.read_parquet(C.DER / "tokens.parquet", columns=["token_address", "stable_core_id", "name"])
-    names = dict(zip(tok["token_address"], tok["name"]))
+    names = site_names()   # masked as on the site
     cfix = F16.jload(C.DER / "creator_fix.json") or {}
     rng = random.Random(16)
     s16 = {}

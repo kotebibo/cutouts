@@ -20,7 +20,10 @@ type Props = {
   onShowAllAges: () => void;
 };
 
-/** Token search on the map: a labelled combobox; arrow keys move through the list, Enter picks. */
+/**
+ * Token search on the map, a name-plate floating at the top (a white sticker with a navy "Find a token" tab): a labelled
+ * combobox; arrow keys move through the list, Enter picks, Escape closes the list.
+ */
 export default function SearchBox({ ds, ready, onPick, ageKeep, onShowAllAges }: Props) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
@@ -59,8 +62,8 @@ export default function SearchBox({ ds, ready, onPick, ageKeep, onShowAllAges }:
   const activeId = listOpen && results.length ? `${uid}-r${Math.min(active, results.length - 1)}` : undefined;
 
   return (
-    <div className="search">
-      <label className="section-title" htmlFor={inputId}>
+    <div className="search mx-search">
+      <label className="mx-search-label" htmlFor={inputId}>
         Find a token
       </label>
       <input
@@ -91,7 +94,10 @@ export default function SearchBox({ ds, ready, onPick, ageKeep, onShowAllAges }:
             e.preventDefault();
             setActive((a) => Math.max(a - 1, 0));
           } else if (e.key === "Enter" && results.length) pick(results[Math.min(active, results.length - 1)]);
-          else if (e.key === "Escape") setOpen(false);
+          else if (e.key === "Escape" && listOpen) {
+            e.stopPropagation();
+            setOpen(false);
+          }
         }}
       />
       <ul className="results" id={listId} role="listbox" aria-label="Matching tokens" hidden={!listOpen}>

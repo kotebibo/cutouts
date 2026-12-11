@@ -283,7 +283,7 @@ Four process brights (yellow, blue, magenta, cyan) printed with one navy ink on 
 - **New-Face Blue** (`blue`): new faces, as hollow rings, dashed slots and the new faces' running line; also inline links. 6.3:1 on the tint, 7.1:1 on white. It is never a solid fill for a buyer.
 
 ### Tertiary
-- **Foil Magenta** (`foil`): in the data, a confirmed group: the "Pattern confirmed" foil pill and launch badges, the map's label chips for confirmed groups and the flat ring drawn under their points, the "Pattern confirmed" key on the map, and the bold "Pattern confirmed" note in the map's tooltip. White on foil (`on-foil`) is 5.1:1. Outside the data, the same magenta is the album owner's marker ink (Gochi Hand notes), the text caret and the edge of an error message.
+- **Foil Magenta** (`foil`): in the data, a confirmed group: the "Pattern confirmed" foil pill and launch badges, the map's label chips for confirmed groups, the thin outline drawn around each patch of their tokens, the "Pattern confirmed" row of the map's legend, and the bold "Pattern confirmed" note in the map's tooltip. White on foil (`on-foil`) is 5.1:1. Outside the data, the same magenta is the album owner's marker ink (Gochi Hand notes), the text caret and the edge of an error message.
 
 ### Neutral
 - **Cover Navy** (`cover`): the album cover. Masthead, footer, the team header on an album page, the token's name plate, the selected index tab, and the map canvas. Text on it is `on-cover` (14.9:1) and `on-cover-2` (9.8:1).
@@ -301,13 +301,13 @@ Four process brights (yellow, blue, magenta, cyan) printed with one navy ink on 
 
 **The Empty Slot Rule.** New faces are hollow or dashed blue: a dashed `blue` outline on a `bg` slot in the album, a hollow 1.5px ring in the minute chart and the funding graph, a thin blue running line. Solid against hollow carries the meaning, so a new face is never drawn as a solid shape.
 
-**The Foil Rule.** In the data, magenta foil means a confirmed group, everywhere it appears: the tilted "Pattern confirmed" pill and launch badges, and on the map the label chips, the ring under each point and the tooltip's note. No other data state takes foil: the token's creator, "this token" and the playhead are ink.
+**The Foil Rule.** In the data, magenta foil means a confirmed group, everywhere it appears: the tilted "Pattern confirmed" pill and launch badges, and on the map the label chips, the outline around each patch of a confirmed group and the tooltip's note. No other data state takes foil: the token's creator, "this token" and the playhead are ink.
 
 **The Ink on Cyan Rule.** Only `text` (ink, 6.4:1) sits on the printed cyan. `text-2` is 3.7:1 there and white is 2.75:1, so secondary text goes only on the tint or white. On a cyan band the sentence, the back link and the address switch to ink; anything quieter rides on a white sticker.
 
 **The Ink Playhead Rule.** "This token" marks, the scrubber and the playhead are ink, never foil: the 5px ink mark on the typical-launch scale, the 2px ink playhead in the minute chart, the slider's ink accent, and in the funding graph the creator's ink disc, its dashed ink links and its legend swatch. Foil stays the confirmed group's colour.
 
-**The Night Pitch Rule.** The map canvas is the navy cover, so its eight categorical group colours keep their contrast. They were validated on the earlier dark ground `#0e1116` (3.48:1 at worst, per `lib/colors.ts`); measured on the navy they run from 3.22:1 to 6.01:1. Group labels on the map are dark chips with light text, and the confirmed groups' chips are foil with white text.
+**The Night Pitch Rule.** The map canvas is the navy cover, so its eight categorical group colours keep their contrast. They were validated on the earlier dark ground `#0e1116` (3.48:1 at worst, per `lib/colors.ts`); measured on the navy they run from 3.22:1 to 6.01:1. Group labels on the map are dark chips with light text, and the confirmed groups' chips are foil with white text. Group 1, the largest, is drawn dim (`#404a73`, 2.04:1 on the navy) so the smaller groups read first; it takes its normal colour back when selected.
 
 ## Typography
 
@@ -344,7 +344,7 @@ One content column of 1120px plus 24px gutters (16px under 760px); the masthead 
 
 Spacing follows the 4 to 112px scale (`s-1` to `s-9`): 8 and 12px inside controls, 16 and 24px inside stickers and panels, 32px panel padding, 48 and 72px between sections. Breakpoints: 760px (phones: single column, stacked forms, smaller display sizes, buyer table rows stack as labelled blocks), 1080px (the album pages drop below the text and lose their tilt), 1100px and 1180px (How it works' sticky contents rail, 216px wide), and `pointer: coarse` (dense controls grow to 44px).
 
-The map fills the window below the masthead: a 312px white key panel on the tint beside the navy canvas; on phones the map comes first at 62svh with the key below. How it works is a long reading page (a sticky rail beside 68ch prose) and opens on the tint, not on a cyan band. The Groups index stays a sortable table of 136 rows inside a white box with an ink edge; it was not rebuilt as album pages.
+The map fills the window below the masthead with no side panel. Floating on the navy: Fit and More (the other colour modes, toggles and "About this map") at the top left, the "Find a token" name plate at the top, one white card for the selected group or token (name, badge, three figures, "Open group" or "Check this token"; a bottom sheet on phones), a small legend at the bottom left (Pattern confirmed, Largest group, Other groups) and a play control by creation date with month ticks at the bottom (full at rest; Play runs from empty). The disclaimer and the CoinGecko line sit bottom right on wide screens and on a navy strip under the map below 1200px. How it works is a long reading page (a sticky rail beside 68ch prose) and opens on the tint, not on a cyan band. The Groups index stays a sortable table of 136 rows inside a white box with an ink edge; it was not rebuilt as album pages.
 
 ### Named Rules
 **The 44 Pixel Rule.** Every touch target is at least 44px: nav links 44px, buttons 48px, the address box and Check 62px, index tabs 52px, fold rows 64px, example and group chips 44px, the "funded by" and creator wallet links 44px, map legend rows 44px. A few dense controls on a fine pointer (the How it works rail at 30px, the map's Fit button at 36px) grow to 44px under `pointer: coarse`.

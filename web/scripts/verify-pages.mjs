@@ -157,7 +157,7 @@ const PAGES = [
   { name: "core1", path: "/groups/1/", ready: GROUP_READY },
   { name: "core3", path: "/groups/3/", ready: GROUP_READY },
   { name: "groups", path: "/groups/", ready: "!!document.querySelector('main h1') && !!document.querySelector('main a[href^=\"/groups/\"]')" },
-  { name: "map", path: "/map/", ready: "!!document.querySelector('.sidebar') && !!document.querySelector('canvas')" },
+  { name: "map", path: "/map/", ready: "!!document.querySelector('.mx-legend') && !!document.querySelector('canvas')" },
   { name: "methods", path: "/methods/", ready: "!!document.querySelector('main h1')" },
 ];
 const wallet = pickWallet();
@@ -175,6 +175,11 @@ const CAPTURE = `(() => {
   // facts are read apart: each element marked data-fact must show that fact (web/lib/facts.json)
   const facts = [...document.querySelectorAll('[data-fact]')].filter((el) => el.getClientRects().length > 0)
     .map((el) => ({ fact: el.getAttribute('data-fact'), text: el.textContent.trim() }));
+  // everything the reader can see, names included, plus chart text, tooltips and labels: n8_verify section 10 runs it
+  // through the block list (web/scripts/mask-names.mjs)
+  const NL = String.fromCharCode(10);
+  const shown = [document.body.innerText, ...axis,
+    ...[...document.querySelectorAll('[title], [aria-label]')].flatMap((el) => [el.getAttribute('title') || '', el.getAttribute('aria-label') || ''])].join(NL);
   const hide = document.createElement('style');
   hide.textContent = '[data-name], code, [class*="mono"], [class*="addr"], svg, [data-fact] { display: none !important; }';
   document.head.appendChild(hide);
@@ -184,7 +189,7 @@ const CAPTURE = `(() => {
     .filter((el) => el.getClientRects().length > 0)
     .map((el) => ({ fig: el.getAttribute('data-fig'), core: el.getAttribute('data-core'), text: el.innerText.trim(), full: el.getAttribute('data-full') || null }));
   const res = performance.getEntriesByType('resource').map((e) => e.name).filter((u) => u.startsWith(location.origin));
-  return { text, axis, figs, facts, resources: [...new Set(res.map((u) => new URL(u).pathname))].sort(), url: location.href };
+  return { text, shown, axis, figs, facts, resources: [...new Set(res.map((u) => new URL(u).pathname))].sort(), url: location.href };
 })()`;
 
 async function freePortChrome() {

@@ -9,6 +9,7 @@ import { intText, shareText } from "@/components/lookup/fmt";
 import type { LookupResult } from "@/components/lookup/types";
 import { fixedPy } from "@/lib/format";
 import { BADGE_MEDIAN_BUY_MAX_USD } from "@/lib/rules";
+import HowToRead from "@/components/ui/HowToRead";
 import s from "./token.module.css";
 
 const med1 = (v: number) => fixedPy(v, 1);
@@ -68,10 +69,12 @@ export default function Typical({ r, core1 }: { r: LookupResult; core1: Core1Lau
         <h2 id="lk-typ" className={s.h2}>
           Against a typical launch
         </h2>
-        <p className={s.secNote}>
-          Group 1&apos;s {intText(core1.launches)} launches read from the chain: the band is the middle half, the tick the
-          median, the heavy ink mark this token.
-        </p>
+        <HowToRead>
+          <p>
+            Group 1&apos;s {intText(core1.launches)} launches read from the chain: the band is the middle half, the tick the
+            median, the heavy ink mark this token.
+          </p>
+        </HowToRead>
       </div>
       <Row
         title={`First-minute buyers: ${intText(buyers)}`}

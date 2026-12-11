@@ -8,12 +8,14 @@ import { prefetchDataset } from "@/lib/data";
 if (typeof window !== "undefined") void prefetchDataset().catch(() => undefined);
 
 // deck.gl needs the browser (WebGL), so the explorer renders client-side only. map.css is imported here as well, so the
-// loading frame already sits on the map's dark ground.
+// loading frame already fills the window on the map's navy ground.
 const Explorer = dynamic(() => import("@/components/Explorer"), {
   ssr: false,
   loading: () => (
-    <div className="app">
-      <div className="loading">Loading the map…</div>
+    <div className="mx">
+      <div className="mx-stage">
+        <div className="loading">Loading the map…</div>
+      </div>
     </div>
   ),
 });

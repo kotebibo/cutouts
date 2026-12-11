@@ -1,7 +1,9 @@
-/* The map page (components/Explorer.tsx imports this): a slim key panel, the map filling the rest of the window, and
-   a slim card over the map for the selection. Cut paper on the dark ground: flat fills, hard edges, no shadows, no
-   glows, no gradients. Colours and type come from the tokens in app/globals.css; amber appears only for the confirmed
-   groups ("Pattern confirmed"), because amber always means "regular". */
+/* The map page (components/Explorer.tsx imports this; ExplorerLoader too, so the loading frame is already the night
+   pitch). Owner's brief, 11 Dec 2026, "MAP, FULL SCREEN": the map fills the window under the masthead and everything
+   else floats on it as stickers: the "Find a token" name-plate at the top, Fit and More beside it, the key bottom left,
+   the play control at the foot, the attribution bottom right, and one card for the selection (top right; a bottom sheet
+   on phones). Flat fills and ink edges: no shadows, glows or gradients. Colours and type come from app/globals.css.
+   The sizes here are the ones components/map/view.ts keeps the map's fits clear of. */
 
 /* ---------- frame: the masthead, then the map filling the window */
 .page-atlas {
@@ -10,121 +12,144 @@
   height: 100dvh;
   overflow: hidden;
 }
-.atlas-page {
-  flex: 1 1 auto;
+.page-atlas > main.atlas-page {
+  flex: 1 1 0;
   min-height: 0;
-}
-/* wide windows: the map area is exactly the window below the masthead. globals.css gives `.page > main` flex 1 0 auto,
-   which let the area grow to the key panel's full height, so the map's starting fit was computed for a box taller than
-   the window and its lower part sat below the fold. */
-@media (min-width: 761px) {
-  .page-atlas > main.atlas-page {
-    flex: 1 1 0;
-    min-height: 0;
-  }
-}
-.app {
-  position: relative;
-  display: grid;
-  grid-template-columns: 312px minmax(0, 1fr);
-  height: 100vh;
-  overflow: hidden;
-  background: var(--bg);
-  font: 400 14px/1.45 var(--font-sans);
-  color: var(--text);
-}
-.atlas .app {
-  height: 100%;
-}
-
-/* ---------- the key panel: a 300px sheet laid on the ground beside the map */
-.sidebar {
   display: flex;
   flex-direction: column;
-  gap: var(--s-5);
+}
+.mx {
+  position: relative;
+  flex: 1 1 auto;
   min-height: 0;
-  margin: var(--s-3) 0 var(--s-3) var(--s-3);
-  padding: var(--s-5) var(--s-4) var(--s-4);
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow-x: hidden;
-  overflow-y: auto; /* short windows: the panel scrolls */
+  display: flex;
+  flex-direction: column;
+  background: var(--cover);
+  color: var(--on-cover);
+  font: 400 15px/1.45 var(--font-sans);
 }
-.side-head {
+.mx-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.mx .loading,
+.mx .error {
+  position: absolute;
+  inset: 0;
   display: grid;
-  gap: var(--s-2);
-}
-.atlas-h1 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 32px;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--text);
-}
-.atlas-sub {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--text-2);
-  text-wrap: pretty;
-}
-.side-loading {
-  margin: 0;
-  color: var(--text-3);
-}
-.section-title {
-  display: block;
-  margin: 0;
-  font: 600 12px/1.3 var(--font-sans);
-  letter-spacing: 0.08em;
+  place-items: center;
+  padding: var(--s-4);
+  text-align: center;
+  color: var(--on-cover-2);
+  font: 800 22px/1.2 var(--font-display);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--text-3);
 }
-.help {
-  margin: var(--s-2) 0 0;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--text-2);
+.mx .error {
+  font: 400 16px/1.45 var(--font-sans);
+  text-transform: none;
+  letter-spacing: 0;
 }
 
-/* ---------- search */
-.search {
-  position: relative;
+/* stickers sitting straight on the navy take the yellow focus ring (the ink one would vanish there) */
+.mx-btn:focus-visible,
+.mx-foot a:focus-visible {
+  outline-color: var(--amber);
+}
+
+/* ---------- top: the name-plate search, Fit and More */
+.mx-top {
+  position: absolute;
+  z-index: 6;
+  top: var(--s-3);
+  left: var(--s-3);
+  right: var(--s-3);
   display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-3);
+  pointer-events: none;
+}
+.mx-top > * {
+  pointer-events: auto;
+}
+.mx-tools {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  display: flex;
   gap: var(--s-2);
 }
-.search input {
-  width: 100%;
-  min-height: 44px;
-  padding: 0 var(--s-3);
-  background: var(--bg);
-  border: 1px solid var(--control);
+.mx-search {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 52px;
+  padding: 4px;
+  background: var(--panel);
+  border: var(--ink-line) solid var(--text);
   border-radius: var(--radius-control);
   color: var(--text);
-  font: 400 15px var(--font-sans);
 }
-.search input::placeholder {
+/* the plate's tab: printed on navy, lettered in yellow (the token name plate's colours) */
+.mx-search-label {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px;
+  background: var(--cover);
+  color: var(--amber);
+  border-radius: 7px;
+  font: 800 16px/1 var(--font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: text;
+}
+.mx-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 8px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text);
+  font: 400 14px/1.3 var(--font-mono);
+}
+.mx-search input::placeholder {
   color: var(--text-3);
+  font: 400 15px/1.3 var(--font-sans);
 }
-.search input:focus {
-  border-color: var(--text-2);
+.mx-search input:focus-visible {
+  outline-offset: 0;
 }
+.mx-search-wait {
+  pointer-events: none;
+}
+/* the results hang under the plate, inside the map's height */
 .results {
   position: absolute;
-  z-index: 20;
-  left: 0;
-  right: 0;
-  top: calc(100% + 4px);
-  max-height: 50vh;
+  z-index: 1;
+  left: calc(-1 * var(--ink-line));
+  right: calc(-1 * var(--ink-line));
+  top: calc(100% + 6px);
+  max-height: min(60vh, 440px);
   overflow: auto;
   list-style: none;
   margin: 0;
-  padding: var(--s-1);
+  padding: 4px;
   background: var(--panel);
-  border: 1px solid var(--border-2);
+  color: var(--text);
+  border: var(--ink-line) solid var(--text);
   border-radius: var(--radius-control);
 }
 .results[hidden] {
@@ -137,7 +162,7 @@
   gap: 2px var(--s-2);
   min-height: 44px;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: 7px;
   cursor: pointer;
 }
 .results li.active {
@@ -147,7 +172,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--text);
 }
 .r-addr {
@@ -157,8 +182,8 @@
 }
 .r-meta {
   grid-column: 1 / -1;
-  font-size: 12.5px;
-  color: var(--text-3);
+  font-size: 13px;
+  color: var(--text-2);
 }
 .r-name .r-meta {
   font-weight: 400;
@@ -166,7 +191,7 @@
 .results li.r-note {
   display: block;
   cursor: default;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--text-2);
 }
 .r-more {
@@ -177,187 +202,127 @@
   background: none;
   border: 0;
   color: var(--blue);
-  font: 500 13px var(--font-sans);
+  font: 700 13.5px var(--font-sans);
   text-decoration: underline;
   text-underline-offset: 2.5px;
   cursor: pointer;
 }
 
-/* ---------- legend */
-.legend-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--s-2);
-  padding: 0 var(--s-2);
-  margin-bottom: var(--s-1);
-}
-.legend-unit {
-  font: 600 12px/1.3 var(--font-sans);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-3);
-}
-.legend {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 2px;
-}
-.legend-row,
-.legend-confirmed {
-  display: grid;
-  grid-template-columns: 14px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 44px;
-  margin: 0;
-  padding: 0 var(--s-2);
-  border-radius: 8px;
-  font: 500 15px/1.3 var(--font-sans);
-  color: var(--text);
-  text-align: left;
-}
-.legend-btn {
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-}
-.legend-btn:hover {
-  background: var(--raised);
-}
-.legend-btn.on {
-  background: var(--raised);
-  box-shadow: inset 0 0 0 1px var(--text-3);
-}
-.legend-label {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.legend-num {
-  font-variant-numeric: tabular-nums;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--text-2);
-}
-.swatch {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-}
-/* the confirmed groups' ring on the map (MapView "confirmed-outline"): an amber disc under each point */
-.swatch-ring {
-  width: 14px;
-  height: 14px;
-  background: var(--text-3);
-  border: 3px solid var(--foil);
-}
-.legend-confirmed {
-  margin-top: var(--s-1);
-  border-top: 1px solid var(--border);
-  border-radius: 0;
-  padding-top: var(--s-1);
-}
-.text-btn {
+/* Fit and More: white die-cut stickers on the navy; More open is the yellow index tab, as the current page on the cover */
+.mx-btn {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  margin-top: var(--s-1);
-  padding: 0 var(--s-2);
-  background: none;
-  border: 0;
-  color: var(--blue);
-  font: 500 14px var(--font-sans);
-  text-decoration: underline;
-  text-underline-offset: 2.5px;
-  cursor: pointer;
-}
-.text-btn:hover {
+  gap: 6px;
+  min-height: 52px;
+  padding: 0 16px;
+  background: var(--panel);
   color: var(--text);
-}
-
-/* ---------- More: the other colourings, the age and the unlinked strip */
-.more {
-  border-top: 1px solid var(--border);
-}
-.more > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 48px;
-  padding: 0 var(--s-2);
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+  font: 800 18px/1 var(--font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   cursor: pointer;
-  list-style: none;
-  font: 600 15px var(--font-sans);
-  color: var(--text);
+  transition: transform 160ms var(--snap), background-color 140ms var(--ease);
 }
-.more > summary::-webkit-details-marker {
-  display: none;
+.mx-btn:hover {
+  transform: rotate(-1.5deg);
+  background: var(--raised);
 }
-.more > summary:hover {
-  color: var(--text-2);
+.mx-btn:active {
+  transform: translate(1px, 2px);
+  transition-duration: 60ms;
 }
-.more-chev {
-  flex: none;
-  color: var(--text-3);
+.mx-btn.on {
+  background: var(--amber);
+  color: var(--on-amber);
+  transform: rotate(-2deg);
+}
+.mx-chev {
   transition: transform 160ms var(--ease);
 }
-.more[open] .more-chev {
+.mx-btn.on .mx-chev {
   transform: rotate(180deg);
 }
-.more-body {
+
+/* ---------- More: the other colourings, the age, the unlinked strip, about the map. The panel hangs from the tools
+   row's left edge (under Fit), so it never runs off a narrow screen. */
+.mx-more-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 380px;
+  max-width: calc(100vw - 2 * var(--s-3));
+  max-height: min(72vh, 600px);
+  overflow: auto;
   display: grid;
   gap: var(--s-5);
-  padding: var(--s-1) 0 var(--s-4);
+  padding: var(--s-5);
+  background: var(--panel);
+  color: var(--text);
+  border: 3px solid var(--text);
+  border-radius: var(--radius);
+  scrollbar-width: thin;
 }
-.more-set {
+.mx-more-panel[hidden] {
+  display: none;
+}
+.mx-set {
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
-.more-set > legend {
+.mx-set-title {
+  display: block;
+  margin: 0 0 var(--s-3);
   padding: 0;
-  margin-bottom: var(--s-2);
+  font: 900 22px/1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text);
 }
-.seg {
+.mx-seg {
   display: flex;
   gap: 4px;
-  padding: 3px;
-  background: var(--bg);
-  border: 1px solid var(--border-2);
+  padding: 4px;
+  background: var(--panel);
+  border: var(--ink-line) solid var(--text);
   border-radius: var(--radius-control);
 }
-.sidebar .seg button {
+.mx-seg button {
   flex: 1;
   min-height: 44px;
   padding: 0 6px;
   background: transparent;
   border: 0;
-  border-radius: 9px;
+  border-radius: 7px;
   color: var(--text-2);
-  font: 500 14px/1.2 var(--font-sans);
-  white-space: normal;
+  font: 800 15px/1.1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   cursor: pointer;
   transition: background-color 140ms var(--ease), color 140ms var(--ease);
 }
-.sidebar .seg button:hover {
+.mx-seg button:hover {
+  background: var(--raised);
   color: var(--text);
 }
-.sidebar .seg button.on {
-  background: var(--text);
-  color: var(--bg);
+.mx-seg button.on {
+  background: var(--cover);
+  color: var(--amber);
 }
-.sidebar .seg-modes {
+.mx-seg-modes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.toggle {
+.mx-help {
+  margin: var(--s-2) 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.mx-toggle {
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -367,54 +332,518 @@
   color: var(--text-2);
   cursor: pointer;
 }
-.toggle input {
+.mx-toggle input {
   flex: none;
   width: 20px;
   height: 20px;
   margin: 0;
   accent-color: var(--text);
 }
-
-/* ---------- the panel's foot: the disclaimer and the dataset note, quiet */
-.side-foot {
-  margin-top: auto;
-  padding-top: var(--s-3);
-  border-top: 1px solid var(--border);
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--text-3);
+.mx-about {
+  padding-top: var(--s-4);
+  border-top: 1.5px dashed var(--border-2);
 }
-.side-foot p {
-  margin: 0 0 6px;
+.mx-about .mx-set-title {
+  font-size: 19px;
 }
-.side-foot p:last-child {
-  margin: 0;
+.mx-about .mx-help:first-of-type {
+  margin-top: 0;
 }
 
-/* ---------- the map */
-.map-wrap {
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-  background: var(--cover);
-}
-.loading,
-.error {
+/* ---------- foot: the key (left), the play control (middle); the attribution sits bottom right (.mx-foot) */
+.mx-dock {
   position: absolute;
-  inset: 0;
+  z-index: 4;
+  left: var(--s-3);
+  right: var(--s-3);
+  bottom: var(--s-3);
   display: grid;
-  place-items: center;
-  padding: var(--s-4);
-  text-align: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--s-3);
+  pointer-events: none;
+}
+.mx-dock > * {
+  pointer-events: auto;
+}
+
+/* the key: a small white sticker, slightly askew */
+.mx-legend {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  max-width: 100%;
+  padding: 6px;
+  background: var(--panel);
+  color: var(--text);
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+  transform: rotate(-1deg);
+}
+.mx-key {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.mx-key-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px 0 6px;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  color: var(--text);
+  font: 800 16px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+}
+button.mx-key-row {
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+button.mx-key-row:hover {
+  background: var(--raised);
+}
+button.mx-key-row[aria-pressed="true"] {
+  background: var(--cover);
+  color: var(--amber);
+}
+.mx-key-quiet {
   color: var(--text-2);
 }
+.mx-tile {
+  flex: none;
+  display: block;
+}
+/* another colouring's key: a list with counts */
+.mx-legend-list {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  max-height: min(46vh, 380px);
+  transform: none;
+}
+.mx-key-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: 4px 4px 6px 6px;
+}
+.mx-key-title {
+  margin: 0;
+  font: 900 20px/1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.mx-key-back {
+  flex: none;
+  min-height: 36px;
+  padding: 0 10px;
+  background: var(--panel);
+  color: var(--text);
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+  font: 800 14px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.mx-key-back:hover {
+  background: var(--raised);
+}
+.mx-key-items {
+  min-height: 0;
+  overflow: auto;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1.5px dashed var(--border-2);
+  scrollbar-width: thin;
+}
+.mx-key-item {
+  min-height: 34px;
+  font: 500 14px/1.25 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+}
+.mx-key-item .mx-key-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mx-key-num {
+  margin-left: auto;
+  font: 500 12.5px/1 var(--font-mono);
+  color: var(--text-2);
+}
+button.mx-key-row[aria-pressed="true"] .mx-key-num {
+  color: var(--on-cover-2);
+}
+.mx-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text);
+}
+button.mx-key-row[aria-pressed="true"] .mx-dot {
+  border-color: var(--on-cover);
+}
+
+/* the play control: a white sticker with an ink scrubber (the playhead is ink, never foil) */
+.mx-play {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: 8px 12px 6px 8px;
+  background: var(--panel);
+  color: var(--text);
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+}
+.mx-play-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 104px;
+  min-height: 48px;
+  padding: 0 16px 0 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+  font: 800 18px/1 var(--font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.mx-play-btn:hover {
+  background: var(--raised);
+}
+.mx-play-btn.on {
+  background: var(--cover);
+  color: var(--amber);
+}
+.mx-scale {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mx-scale-read {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 0 10px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mx-scale-title {
+  font: 800 14px/1 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.mx-scale-date {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: 700 14px/1.3 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+/* the bar is inset by the thumb's radius so its fill ends where the thumb's centre is */
+.mx-track {
+  position: relative;
+  height: 26px;
+}
+.mx-track-bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 8px;
+  height: 10px;
+  background: var(--raised);
+  border: var(--ink-line) solid var(--text);
+  border-radius: 3px;
+}
+.mx-track-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--text);
+}
+.mx-track-tick {
+  position: absolute;
+  top: -7px;
+  bottom: -7px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+}
+.mx-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.mx-range::-webkit-slider-runnable-track {
+  height: 26px;
+  background: transparent;
+  border: 0;
+}
+.mx-range::-moz-range-track {
+  height: 26px;
+  background: transparent;
+  border: 0;
+}
+.mx-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  background: var(--panel);
+  border: 3px solid var(--text);
+  border-radius: 50%;
+}
+.mx-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--panel);
+  border: 3px solid var(--text);
+  border-radius: 50%;
+}
+.mx-range:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 1px;
+  border-radius: 6px;
+}
+.mx-months {
+  position: relative;
+  height: 15px;
+  margin: 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.mx-months li {
+  position: absolute;
+  top: 0;
+  text-align: center;
+  font: 800 12px/15px var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+/* the attribution, bottom right: a white sticker */
+.mx-foot {
+  position: absolute;
+  z-index: 4;
+  right: var(--s-3);
+  bottom: var(--s-3);
+  display: grid;
+  gap: 2px;
+  max-width: 260px;
+  padding: 8px 12px 6px;
+  background: var(--panel);
+  color: var(--text-2);
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.mx-disclaimer {
+  margin: 0;
+}
+.mx-attr {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.mx-attr:hover {
+  color: var(--text);
+}
+
+/* ---------- the selection card: a white album page, top right */
+.mx-card {
+  position: absolute;
+  z-index: 5;
+  top: var(--s-3);
+  right: var(--s-3);
+  width: 360px;
+  max-width: calc(100% - 2 * var(--s-3));
+  max-height: calc(100% - 2 * var(--s-3) - 100px);
+  overflow: auto;
+  padding: var(--s-5);
+  background: var(--panel);
+  color: var(--text);
+  border: 3px solid var(--text);
+  border-radius: var(--radius);
+  scrollbar-width: thin;
+}
+.mx-card:focus {
+  outline: none;
+}
+.mx-card:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+.mx-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--panel);
+  color: var(--text);
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+  font-size: 18px;
+  cursor: pointer;
+}
+.mx-close:hover {
+  background: var(--raised);
+}
+.mx-det-kicker {
+  margin: 0 52px 6px 0;
+  font: 800 14px/1 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.mx-det-title {
+  margin: 0 52px 12px 0;
+  font: 900 46px/0.9 var(--font-display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+/* a token's own name keeps its case */
+.mx-det-token {
+  font: 800 32px/1 var(--font-display);
+  text-transform: none;
+}
+.mx-det-sym {
+  font-weight: 700;
+  color: var(--text-3);
+}
+.mx-det-addr {
+  margin: 0 0 var(--s-3);
+  font: 400 13px var(--font-mono);
+  color: var(--text-3);
+}
+.mx-det-badge {
+  margin: 0 0 var(--s-4);
+}
+.mx-figs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3) var(--s-2);
+  margin: 0 0 var(--s-4);
+  padding: var(--s-3) 0;
+  border-top: var(--ink-line) solid var(--text);
+  border-bottom: 1.5px dashed var(--border-2);
+}
+.mx-figs-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mx-figs-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mx-fig {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+.mx-fig dd {
+  margin: 0;
+  font: 900 32px/0.95 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+.mx-fig-word dd {
+  font-size: 21px;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.mx-fig dt {
+  font: 700 13px/1.25 var(--font-sans);
+  color: var(--text-2);
+}
+.mx-det-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-4);
+}
+.mx-det-in {
+  color: var(--text-2);
+  font-size: 15px;
+}
+.mx-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--panel);
+  color: var(--text);
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+  font: 800 19px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.mx-chip:hover {
+  background: var(--amber);
+}
+.mx-det-action {
+  width: 100%;
+}
+.mx-det-text {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+/* ---------- hover card over a dot */
 .tooltip {
   position: absolute;
-  z-index: 10;
+  z-index: 7;
   pointer-events: none;
   padding: 10px 12px;
   background: var(--panel);
-  border: 1px solid var(--border-2);
+  color: var(--text);
+  border: var(--ink-line) solid var(--text);
   border-radius: var(--radius-control);
   font-size: 13.5px;
   line-height: 1.4;
@@ -423,14 +852,13 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 600;
-  color: var(--text);
+  font-weight: 700;
 }
 .tt-addr {
+  margin-bottom: 4px;
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text-3);
-  margin-bottom: 4px;
 }
 .tt-line {
   color: var(--text-2);
@@ -439,503 +867,209 @@
   color: var(--foil);
   font-weight: 700;
 }
-.map-controls {
-  position: absolute;
-  z-index: 2;
-  top: var(--s-3);
-  left: var(--s-3);
-  display: flex;
-  gap: var(--s-1);
-}
-.map-btn {
-  min-height: 36px;
-  padding: 0 14px;
-  background: var(--panel);
-  border: 1px solid var(--control);
-  border-radius: var(--radius-control);
-  color: var(--text);
-  font: 600 14px var(--font-sans);
-  cursor: pointer;
-}
-.map-btn:hover {
-  background: var(--raised);
-}
-.attribution {
-  position: absolute;
-  z-index: 2;
-  left: var(--s-3);
-  bottom: var(--s-3);
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  padding: 0 12px;
-  background: var(--panel);
-  border: 1px solid var(--border-2);
-  border-radius: 999px;
-  font-size: 13px;
-  color: var(--text-2);
-  text-decoration: none;
-}
-.attribution:hover {
-  color: var(--text);
-  text-decoration: underline;
-}
-
-/* ---------- the selection card over the map */
-.details {
-  position: absolute;
-  z-index: 3;
-  top: var(--s-4);
-  right: var(--s-4);
-  width: 320px;
-  max-height: calc(100% - 2 * var(--s-4));
-  overflow: auto;
-  padding: var(--s-5) var(--s-5) var(--s-5);
-  background: var(--panel);
-  border: 1px solid var(--border-2);
-  border-radius: var(--radius);
-}
-/* focus moves here when a group or token is opened from the panel's controls */
-.details:focus {
-  outline: none;
-}
-.details:focus-visible {
-  outline: 3px solid var(--text);
-  outline-offset: 2px;
-}
-.close {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: var(--radius-control);
-  color: var(--text-2);
-  font-size: 18px;
-  cursor: pointer;
-}
-.close:hover {
-  background: var(--raised);
-  color: var(--text);
-}
-.det-title {
-  margin: 0 40px var(--s-2) 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 26px;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-.det-sym {
-  font-weight: 500;
-  color: var(--text-3);
-}
-.det-addr {
-  margin: 0 0 var(--s-3);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-3);
-}
-.det-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-2) var(--s-3);
-  margin: 0 0 var(--s-3);
-}
-.det-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-2);
-  margin: 0 0 var(--s-4);
-}
-.det-in {
-  color: var(--text-2);
-  font-size: 15px;
-}
-.det-grouplink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 14px;
-  background: transparent;
-  border: 1px solid var(--control);
-  border-radius: var(--radius-control);
-  color: var(--text);
-  font: 600 15px var(--font-sans);
-  cursor: pointer;
-}
-.det-grouplink:hover {
-  background: var(--raised);
-}
-.det-num {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s-2);
-  margin: 0;
-}
-.det-big {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 40px;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-}
-.det-label {
-  font-size: 15px;
-  color: var(--text-2);
-}
-.det-text {
-  margin: 0 0 var(--s-4);
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--text-2);
-}
-.details .det-action {
-  width: 100%;
-  border-color: var(--control);
-}
-.details .det-action:hover {
-  background: var(--raised);
-}
 
 /* ---------- touch screens: every control at least 44px */
 @media (pointer: coarse) {
-  .legend-row,
-  .legend-confirmed,
-  .map-btn,
-  .attribution {
+  .mx-key-row,
+  .mx-key-back,
+  .mx-attr {
     min-height: 44px;
+  }
+  .mx-key-quiet {
+    min-height: 32px;
   }
 }
 
-/* ---------- phones and narrow windows: the map first (about 62% of the screen), the panel below */
+/* ---------- narrower windows: the key and the play control share the foot of the map, the attribution moves to a
+   navy strip under it (the back cover's colours), the card sits under the search row */
+@media (max-width: 1199px) {
+  .mx-top {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .mx-tools {
+    grid-column: 1;
+  }
+  .mx-search {
+    grid-column: 2;
+    justify-self: center;
+    width: 100%;
+    max-width: 420px;
+  }
+  .mx-dock {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .mx-legend {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .mx-play {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: stretch;
+    max-width: 640px;
+  }
+  .mx-card {
+    top: 76px;
+    max-height: calc(100% - 88px);
+  }
+  .mx-foot {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--s-3);
+    max-width: none;
+    padding: 0 var(--s-3);
+    background: var(--cover);
+    color: var(--on-cover-2);
+    border: 0;
+    border-radius: 0;
+    font-size: 13px;
+  }
+  .mx-attr {
+    min-height: 40px;
+    color: var(--amber);
+  }
+  .mx-attr:hover {
+    color: var(--on-cover);
+  }
+}
+
+/* ---------- phones: search across the top, the key and the play control stacked at the foot, the attribution on a
+   navy strip under the map, the card a bottom sheet */
 @media (max-width: 760px) {
-  .page-atlas {
-    height: auto;
-    overflow: visible;
-  }
-  .app,
-  .atlas .app {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: max(320px, 62vh) auto;
-    grid-template-rows: max(320px, 62svh) auto;
-    height: auto;
-    overflow: visible;
-  }
-  .sidebar {
-    order: 2;
-    margin: var(--s-3);
-    padding: var(--s-5) var(--s-4) var(--s-4);
-    overflow: visible;
-  }
-  .map-controls {
+  .mx-top {
     top: var(--s-2);
     left: var(--s-2);
-  }
-  .attribution {
-    top: var(--s-2);
     right: var(--s-2);
-    left: auto;
-    bottom: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-2);
   }
-  .details {
-    top: auto;
+  .mx-search {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+  }
+  .mx-tools {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .mx-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 17px;
+  }
+  .mx-more-panel {
+    width: calc(100vw - 2 * var(--s-2));
+    max-width: none;
+    max-height: calc(100svh - 290px);
+    padding: var(--s-4);
+    gap: var(--s-4);
+  }
+  .mx-dock {
     left: var(--s-2);
     right: var(--s-2);
     bottom: var(--s-2);
-    width: auto;
-    max-height: calc(100% - 2 * var(--s-2));
-    padding: var(--s-4);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-2);
   }
-  .det-title {
-    font-size: 22px;
+  .mx-play {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+    gap: var(--s-2);
+    padding: 6px 8px 4px 6px;
   }
-  .det-big {
-    font-size: 30px;
+  .mx-play-btn {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 12px 0 10px;
+    font-size: 17px;
   }
-  .det-text {
-    margin-bottom: var(--s-3);
-    font-size: 14px;
+  .mx-scale-read {
+    padding: 0 4px;
+    gap: 6px;
   }
-}
-
-/* sticker album: the key panel's title is banner lettering; the map itself is the night pitch (the cover's navy) */
-.atlas-h1 {
-  font-weight: 900;
-  font-size: 44px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-/* review fix: the disclaimer stays in view at the foot of the key panel, however far its list scrolls (wide windows) */
-@media (min-width: 761px) {
-  .side-foot {
-    position: sticky;
-    bottom: calc(-1 * var(--s-4));
-    margin-bottom: calc(-1 * var(--s-4));
-    padding-bottom: var(--s-4);
-    background: var(--panel);
-    color: var(--text-2);
+  .mx-scale-title,
+  .mx-scale-date {
+    font-size: 13px;
   }
-}
-
-/* review round 2: the dataset note scrolls with the list; only the disclaimer is pinned, one short line */
-.side-note {
-  margin: auto 0 0;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--text-3);
-}
-.side-foot {
-  margin-top: 0;
-}
-
-/* the "Pattern confirmed" key now opens the legend: no rule above it, a rule below */
-.side-sec > .legend-confirmed:first-child {
-  margin: 0 0 var(--s-2);
-  padding-bottom: var(--s-2);
-  border-top: 0;
-  border-bottom: 1px solid var(--border);
-}
-
-/* documenter's gaps: the attribution chip is a die-cut sticker like every other control */
-.attribution {
-  border-radius: var(--radius-control);
-  border: var(--ink-line) solid var(--text);
-  color: var(--text);
-}
-
-/* ================= the map's side panel as an album page (owner, 11 Dec 2026: "the sidebar is subpar") =================
-   The panel is a white page laid on the cyan field: banner title, the name-plate search, the confirmed key as a tilted
-   foil sticker, the groups as a team roster (die-cut colour stickers, condensed names, mono counts on dashed rules),
-   "More" and the segmented choices as index tabs (the chosen one navy with yellow, as on the result page). */
-.app {
-  grid-template-columns: 352px minmax(0, 1fr);
-  background: var(--field);
-}
-.sidebar {
-  gap: var(--s-5);
-  margin: var(--s-4) var(--s-3) var(--s-4) var(--s-4);
-  padding: var(--s-5) var(--s-5) var(--s-4);
-  border: 3px solid var(--text);
-  border-radius: var(--radius);
-  background: var(--panel);
-}
-.atlas-h1 {
-  font-size: 60px;
-  line-height: 0.88;
-}
-.atlas-sub {
-  font-size: 15.5px;
-  line-height: 1.5;
-  color: var(--text-2);
-}
-.sidebar .section-title {
-  margin: 0;
-  font: 900 24px/1 var(--font-display);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-.legend-unit {
-  font: 400 21px/1 var(--font-hand);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--foil);
-  transform: rotate(-3deg);
-}
-.search input {
-  min-height: 52px;
-  border: 3px solid var(--text);
-  border-radius: var(--radius-control);
-  background: var(--panel);
-  font: 400 14px/1.3 var(--font-mono);
-}
-.search input::placeholder {
-  font: 400 16px/1.3 var(--font-sans);
-  color: var(--text-3);
-}
-/* the confirmed key: a tilted foil sticker */
-.side-sec > .legend-confirmed:first-child,
-.legend-confirmed {
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  min-height: 48px;
-  margin: 0 0 var(--s-4);
-  padding: 0 var(--s-3);
-  background: var(--foil);
-  color: var(--on-foil);
-  border: var(--ink-line) solid var(--text);
-  border-radius: var(--radius-control);
-  transform: rotate(-1.5deg);
-  font: 800 18px/1 var(--font-display);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.legend-confirmed .legend-num {
-  color: var(--on-foil);
-  font: 700 14px/1 var(--font-sans);
-  letter-spacing: 0;
-  text-transform: none;
-}
-.legend-confirmed .swatch-ring {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--on-foil);
-  border: 3px solid var(--text);
-  transform: none;
-}
-.legend-head {
-  margin-bottom: var(--s-2);
-}
-/* the roster */
-.legend {
-  gap: 0;
-  border-top: var(--ink-line) solid var(--text);
-}
-.legend-row {
-  grid-template-columns: 18px minmax(0, 1fr) auto;
-  gap: 12px;
-  min-height: 46px;
-  padding: 0 var(--s-2);
-  border-radius: 0;
-  border-bottom: 1.5px dashed var(--border-2);
-  font: 800 19px/1 var(--font-display);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-.legend-num {
-  font: 500 13.5px/1 var(--font-mono);
-  color: var(--text-2);
-}
-.swatch {
-  width: 15px;
-  height: 19px;
-  border-radius: 3px;
-  border: 1.5px solid var(--text);
-  transform: rotate(-4deg);
-}
-.legend li:nth-child(even) .swatch {
-  transform: rotate(3deg);
-}
-.legend-btn:hover {
-  background: var(--raised);
-}
-.legend-btn.on {
-  background: var(--cover);
-  color: var(--amber);
-  box-shadow: none;
-}
-.legend-btn.on .legend-num {
-  color: var(--on-cover-2);
-}
-.legend-btn.on .swatch {
-  border-color: var(--on-cover);
-}
-/* More: an index tab */
-.more {
-  border-top: 0;
-}
-.more > summary {
-  min-height: 48px;
-  padding: 0 var(--s-3);
-  border: var(--ink-line) solid var(--text);
-  border-radius: var(--radius-control);
-  background: var(--bg);
-  font: 800 19px/1 var(--font-display);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-.more > summary:hover {
-  color: var(--text);
-  background: var(--raised);
-}
-.more[open] > summary {
-  background: var(--cover);
-  border-color: var(--cover);
-  color: var(--amber);
-}
-.more-chev {
-  color: currentColor;
-}
-.more-body {
-  padding: var(--s-4) 0 var(--s-2);
-}
-.more-set > legend {
-  margin-bottom: var(--s-3);
-}
-.seg {
-  gap: 4px;
-  padding: 4px;
-  background: var(--panel);
-  border: var(--ink-line) solid var(--text);
-  border-radius: var(--radius-control);
-}
-.sidebar .seg button {
-  border-radius: 7px;
-  font: 800 16px/1.1 var(--font-display);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--text-2);
-}
-.sidebar .seg button:hover {
-  background: var(--raised);
-  color: var(--text);
-}
-.sidebar .seg button.on {
-  background: var(--cover);
-  color: var(--amber);
-}
-.sidebar .help {
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--text-2);
-}
-.side-foot {
-  border-top: 1.5px dashed var(--border-2);
-}
-@media (max-width: 760px) {
-  .sidebar {
-    margin: var(--s-3);
-  }
-  .atlas-h1 {
-    font-size: 52px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .legend-confirmed,
-  .swatch,
-  .legend li:nth-child(even) .swatch,
-  .legend-unit {
+  .mx-legend {
+    grid-column: 1;
+    grid-row: 1;
     transform: none;
   }
+  /* the key's three rows wrap side by side */
+  .mx-legend:not(.mx-legend-list) .mx-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2px;
+  }
+  .mx-legend:not(.mx-legend-list) .mx-key-row {
+    width: auto;
+    padding: 0 8px 0 4px;
+    font-size: 15px;
+    gap: 8px;
+  }
+  .mx-legend-list {
+    width: 100%;
+    max-height: 30svh;
+  }
+  /* the bottom sheet and the open More panel cover the foot of the map: the key and the play control step aside */
+  .mx-stage.has-card .mx-dock,
+  .mx-stage.more-open .mx-dock {
+    visibility: hidden;
+  }
+  .mx-foot {
+    padding: 2px var(--s-3);
+    font-size: 12.5px;
+  }
+  .mx-disclaimer {
+    flex: 1 1 170px;
+  }
+  .mx-attr {
+    min-height: 44px;
+  }
+  /* the bottom sheet: full width, pinned to the foot of the map */
+  .mx-card {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    max-height: 62%;
+    padding: var(--s-4) var(--s-4) var(--s-4);
+    border-width: 3px 0 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .mx-det-title {
+    font-size: 38px;
+  }
+  .mx-det-token {
+    font-size: 28px;
+  }
+  .mx-fig dd {
+    font-size: 27px;
+  }
+  .mx-figs {
+    margin-bottom: var(--s-3);
+  }
 }
-.side-sec > .legend-confirmed:first-child,
-.legend-confirmed {
-  font-size: 17px;
-  letter-spacing: 0.02em;
-}
-.legend-confirmed .legend-label {
-  overflow: visible;
-  text-overflow: clip;
-}
-.search .section-title {
-  font-size: 20px;
-}
-.sidebar .seg-modes button {
-  font-size: 15px;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-legend,
+  .mx-btn,
+  .mx-btn:hover,
+  .mx-btn:active,
+  .mx-btn.on,
+  .mx-chev {
+    transform: none;
+    transition: none;
+  }
+  .mx-btn.on .mx-chev {
+    transform: rotate(180deg);
+  }
 }

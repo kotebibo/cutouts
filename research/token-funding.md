@@ -82,7 +82,7 @@ Traced = every first-minute buyer has a saved read of its first 25 transactions.
 | Voice Memos (3F2Q...MM2v) | 22 | 78 | 59 (75.6%) | 96dx...61ss | 19 | 1 | 1 |
 | Anakin Skywalker (AjYf...imad) | 22 | 78 | 61 (78.2%) | 96dx...61ss | 17 | 1 | 1 |
 | Peace Coin (Ap1f...tRWy) | 22 | 77 | 63 (81.8%) | 96dx...61ss | 14 | 1 | 1 |
-| Nigga Its Over (BoK5...W5r8) | 22 | 76 | 59 (77.6%) | 96dx...61ss | 17 | 1 | 1 |
+| NIO (name hidden) (BoK5...W5r8) | 22 | 76 | 59 (77.6%) | 96dx...61ss | 17 | 1 | 1 |
 | FLOAT (4FFV...Z3c9) | 22 | 75 | 59 (78.7%) | cYCW...xtMK | 16 | 1 | 1 |
 | Nuclear War Is Bad For Kittens (4HRQ...pump) | 22 | 75 | 59 (78.7%) | H8Sw...5czx | 16 | 1 | 1 |
 | Just Stealth It (FGPY...bonk) | 22 | 75 | 59 (78.7%) | H8Sw...5czx | 16 | 1 | 1 |

@@ -14,6 +14,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ConfirmedPill } from "@/components/ui/ui";
+import HowToRead from "@/components/ui/HowToRead";
 import { CopyButton, CreatorLine, Title } from "@/components/lookup/LookupCard";
 import Core1Range, { type Core1Launches } from "@/components/lookup/Core1Range";
 import WalletHistory from "@/components/lookup/WalletHistory";
@@ -326,6 +327,7 @@ export default function TokenResult({ r, core1 }: { r: LookupResult; core1: Core
             How these figures were read
           </h2>
           <div className={s.how}>
+            <HowToRead>
             <div className={s.howText}>
               <Core1Range r={r} dist={core1} bare />
               {fm.status === "ok" && <CreatorLine fm={fm} token={r.token} />}
@@ -346,6 +348,7 @@ export default function TokenResult({ r, core1 }: { r: LookupResult; core1: Core
                 controls a wallet.
               </p>
             </div>
+            </HowToRead>
             <div className={s.share}>
               <ShareCard result={r} />
             </div>

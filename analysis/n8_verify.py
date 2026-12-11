@@ -22,6 +22,7 @@
 Writes research/numbers-audit.md: every number with its source file and line and the check result.
 """
 import filecmp
+import html
 import json
 import math
 import pathlib
@@ -660,6 +661,9 @@ def plain_from_subscript(t):
     return m.group(1)[:-1] + "0" * z + m.group(3)
 
 
+RENDERED_SHOWN = []   # (page, everything visible on it, names included), filled by check_rendered for check_names
+
+
 def check_rendered(lines, facts):
     out = WEB / "out"
     lines += ["## 5. Rendered pages (headless Chrome, web/out served on a free local port)", ""]
@@ -718,6 +722,8 @@ def check_rendered(lines, facts):
     mapf = None
     for pg in doc["pages"]:
         name = pg["name"]
+        if pg.get("shown"):
+            RENDERED_SHOWN.append((name, pg["shown"]))
         if not pg.get("ok"):
             bad += 1
             summary.append(f"| {name} | not captured | | | | | | FAIL | {'; '.join(pg.get('errors', []))[:300]} |")
@@ -990,6 +996,91 @@ def check_profiles(lines):
     return bad
 
 
+B58_ID = re.compile(r"^[1-9A-HJ-NP-Za-km-z]{32,90}$")
+B58_IN = re.compile(r"(?<![1-9A-HJ-NP-Za-km-z])[1-9A-HJ-NP-Za-km-z]{32,90}(?![1-9A-HJ-NP-Za-km-z])")
+
+
+def check_names(lines):
+    """10. No name from the block list is shown anywhere: every string the site ships or renders (the JSON data files and
+    downloads under web/out/data, and the visible text of every built page) goes through web/scripts/mask-names.mjs, the
+    same matcher build_data.py masks names with (the obscenity English preset plus the LDNOOBW English list). Addresses
+    and signatures (base58 runs of 32 or more characters, alone or inside a label) are identifiers, not names, and are
+    left out."""
+    out = WEB / "out"
+    lines += ["## 10. Names on the block list (web/scripts/mask-names.mjs) shown anywhere", "",
+              ""]
+    if not out.exists():
+        lines += ["web/out missing: run `npm run build` first.", ""]
+        return 1
+    where = {}
+
+    def add(sv, src):
+        sv = B58_IN.sub(" ", sv).strip()   # addresses inside a label ("<wallet> on Solscan") are identifiers too
+        if sv and len(sv) <= 300 and not B58_ID.match(sv):
+            where.setdefault(sv, src)
+
+    def walk_strings(x, src):
+        if isinstance(x, str):
+            add(x, src)
+        elif isinstance(x, dict):
+            for k, v in x.items():
+                walk_strings(k, src)
+                walk_strings(v, src)
+        elif isinstance(x, list):
+            for v in x:
+                walk_strings(v, src)
+    for p in (out / "data").rglob("*"):
+        rel = p.relative_to(out).as_posix()
+        if p.suffix == ".json":
+            walk_strings(json.loads(p.read_text(encoding="utf-8")), rel)
+        elif p.suffix == ".csv":
+            for row in p.read_text(encoding="utf-8").splitlines():
+                for cell in row.split(","):
+                    add(cell.strip('"'), rel)
+    for p in out.rglob("*.html"):
+        txt = re.sub(r"<script\b.*?</script>", " ", p.read_text(encoding="utf-8", errors="replace"), flags=re.S | re.I)
+        txt = re.sub(r"<style\b.*?</style>", " ", txt, flags=re.S | re.I)
+        for part in re.sub(r"<[^>]+>", "\n", txt).split("\n"):
+            add(html.unescape(part), p.relative_to(out).as_posix())
+    for page, shown in RENDERED_SHOWN:
+        for part in shown.splitlines():
+            add(part, f"rendered page: {page}")
+    # the check must bite: every 40th single-word entry of the vendored list, written as a token name, must be flagged
+    # (entries the masker skips on purpose, its SKIP set, are left out: they match ordinary names)
+    mjs = (WEB / "scripts" / "mask-names.mjs").read_text(encoding="utf-8")
+    skip = set(re.findall(r'"([^"]+)"', re.search(r"const SKIP = new Set\(\[(.*?)\]\)", mjs).group(1)))
+    lst = [w.strip() for w in (WEB / "scripts" / "vendor" / "ldnoobw" / "en.txt").read_text(encoding="utf-8").splitlines()]
+    canaries = [f"{w.title()} Coin" for w in lst if w.isalpha() and w.lower() not in skip][::40]
+    r = subprocess.run(["node", str(WEB / "scripts" / "mask-names.mjs")], input=json.dumps(canaries), capture_output=True,
+                       text=True, encoding="utf-8")
+    caught = sum(1 for f in json.loads(r.stdout or "[]") if f) if r.returncode == 0 else 0
+    lines += [f"Self-test: {caught} of {len(canaries)} block-list words written as token names were flagged "
+              f"({'PASS' if canaries and caught == len(canaries) else 'FAIL'}).", ""]
+    if not canaries or caught != len(canaries):
+        return 1
+    strings = sorted(where)
+    flagged = []
+    for i in range(0, len(strings), 20000):
+        chunk = strings[i:i + 20000]
+        r = subprocess.run(["node", str(WEB / "scripts" / "mask-names.mjs")], input=json.dumps(chunk), capture_output=True,
+                           text=True, encoding="utf-8")
+        if r.returncode != 0:
+            lines += [f"mask-names.mjs failed (exit {r.returncode}): FAIL", ""]
+            return 1
+        flagged += [sv for sv, f in zip(chunk, json.loads(r.stdout)) if f]
+    lines += [f"Strings checked: {len(strings):,} (data files, downloads, built page text, and everything visible on the "
+              f"{len(RENDERED_SHOWN)} pages rendered in section 5, chart text, tooltips and labels included). Names on the "
+              f"block list shown: {len(flagged)}.", ""]
+    if not RENDERED_SHOWN:
+        lines += ["No rendered page text reached this check (section 5 did not run or captured nothing): FAIL.", ""]
+        return 1
+    if flagged:
+        lines += ["| string (first 6 letters) | where | result |", "|---|---|---|"]
+        lines += [f"| {sv[:6]}... | {where[sv]} | FAIL |" for sv in flagged]
+        lines.append("")
+    return len(flagged)
+
+
 def main():
     lines = ["# Numbers audit", "", "Written by analysis/n8_verify.py (`npm run verify` in web/). Every number the site shows, "
              "where it comes from, and whether it recomputes from data/derived.", ""]
@@ -1002,9 +1093,10 @@ def main():
     b7 = check_drafts(lines)
     b8 = check_random(lines)
     b9 = check_profiles(lines)
-    total = b1 + b2 + b3 + b4 + b5 + b6 + b7 + b8 + b9
+    b10 = check_names(lines)
+    total = b1 + b2 + b3 + b4 + b5 + b6 + b7 + b8 + b9 + b10
     res = (f"facts {b1}, data files {b2}, launch rows {b3}, page numbers {b4}, rendered pages {b5}, share images {b6}, "
-           f"drafts {b7}, random list {b8}, profiles {b9} failing")
+           f"drafts {b7}, random list {b8}, profiles {b9}, names {b10} failing")
     lines.insert(4, f"Result: {'PASS' if not total else 'FAIL'}: {res}.")
     lines.insert(5, "")
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")

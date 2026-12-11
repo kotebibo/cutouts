@@ -37,6 +37,15 @@ export const SLOTS = ["#406bce", "#b3329d", "#8c9510", "#137c5d", "#a970fc", "#c
 export const NONE = "#5d6573";
 /** In a group but in no sub-group / no family: a lighter neutral (6.49:1), apart from "no group". */
 export const IN_CORE_NO_SUB = "#8f98a6";
+/**
+ * The largest group (group 1, about 22,000 tokens, not confirmed) when colouring by group: a dim slate, OKLCH L 0.42,
+ * chroma 0.07, hue 272, 2.04:1 on the map's navy (#121638), so the nine confirmed groups are seen first (owner, 11 Dec:
+ * "Group 1 is drawn in a dim, low-contrast tone"). Its points still show the shape of the crowd. The map's key and
+ * its "Largest group" swatch use the same tone. When the group itself is selected it is redrawn in slot 1
+ * (LARGEST_GROUP_LIT), its validated colour.
+ */
+export const LARGEST_GROUP = "#404a73";
+export const LARGEST_GROUP_LIT = SLOTS[0];
 
 export type RGBA = [number, number, number, number];
 export type ColorMode = "core" | "family" | "sub" | "hub" | "activity";
@@ -108,12 +117,14 @@ function groupColoring(ds: Dataset, kind: GroupKind, keep: Uint8Array | null): C
   // sub-group mode: a token with no sub-group can still be in a group (common in group 1); keep that apart from "no group"
   const inCoreNoSub = hex(IN_CORE_NO_SUB, 200);
   const cache = new Map<number, RGBA>();
+  // colouring by group, the largest group (rank 0) takes the dim tone; sub-groups keep every slot
+  const tone = (r: number) => (kind === "core" && r === 0 ? hex(LARGEST_GROUP) : groupColor(r));
   const colorOf = (i: number) => {
     const id = ids[i];
     if (id <= 0) return kind === "sub" && core && core[i] > 0 ? inCoreNoSub : hex(NONE);
     let c = cache.get(id);
     if (!c) {
-      c = groupColor(ranks.get(id) ?? 10_000 + id);
+      c = tone(ranks.get(id) ?? 10_000 + id);
       cache.set(id, c);
     }
     return c;
@@ -127,7 +138,7 @@ function groupColoring(ds: Dataset, kind: GroupKind, keep: Uint8Array | null): C
   }
   const present = [...ranks.entries()].filter(([id]) => (byId.get(id)?.points ?? 0) > 0);
   const top = present.filter(([, r]) => r < SLOTS.length).sort((a, b) => a[1] - b[1]);
-  const legend: LegendItem[] = top.map(([id, r]) => ({ color: groupColor(r), label: groupName(byId.get(id), kind, id), count: counts.get(id) ?? 0, id }));
+  const legend: LegendItem[] = top.map(([id, r]) => ({ color: tone(r), label: groupName(byId.get(id), kind, id), count: counts.get(id) ?? 0, id }));
   const rest = present.filter(([, r]) => r >= SLOTS.length);
   if (rest.length) {
     const restCount = rest.reduce((s, [id]) => s + (counts.get(id) ?? 0), 0);

@@ -2,7 +2,7 @@
 
 Written by analysis/n8_verify.py (`npm run verify` in web/). Every number the site shows, where it comes from, and whether it recomputes from data/derived.
 
-Result: PASS: facts 0, data files 0, launch rows 0, page numbers 0, rendered pages 0, share images 0, drafts 0, random list 0, profiles 0 failing.
+Result: PASS: facts 0, data files 0, launch rows 0, page numbers 0, rendered pages 0, share images 0, drafts 0, random list 0, profiles 0, names 0 failing.
 
 ## 1. Facts (web/lib/facts.json)
 
@@ -4156,7 +4156,7 @@ Pages generated at build time from a data file (BUILD_TIME_DATA: /core/ and /dat
 
 ## 5. Rendered pages (headless Chrome, web/out served on a free local port)
 
-Chrome: `C:/Program Files/Google/Chrome/Application/chrome.exe`. Pages are opened one at a time, each in a fresh headless Chrome, with every request outside the local server blocked. Visible text only: names, symbols, coin labels and addresses are left out (elements marked data-name, code); chart text is read apart as axis marks.
+Chrome: `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`. Pages are opened one at a time, each in a fresh headless Chrome, with every request outside the local server blocked. Visible text only: names, symbols, coin labels and addresses are left out (elements marked data-name, code); chart text is read apart as axis marks.
 
 ### 5a. Numbers in the rendered text
 
@@ -4175,7 +4175,7 @@ A number inside an element marked data-fact must be that fact's text (web/lib/fa
 | core1 | 39 | 0 | 16 | 3 | 23 | 0 | 0 | none |
 | core3 | 38 | 0 | 16 | 4 | 21 | 0 | 0 | none |
 | groups | 87 | 0 | 7 | 0 | 80 | 0 | 0 | none |
-| map | 19 | 3 | 7 | 2 | 10 | 2 | 0 | none |
+| map | 0 | 1 | 0 | 2 | 0 | 0 | 0 | none |
 | methods | 105 | 141 | 40 | 25 | 56 | 8 | 0 | none |
 | wallet | 37 | 1 | 4 | 1 | 33 | 0 | 0 | none |
 
@@ -4862,4 +4862,11 @@ Profile pages: 136 built for 136 report rows (research/profiles.md); figures che
 - out\data\downloads\wallet_pools_dictionary.md identical to data\derived\wallet_pools_dictionary.md: ok
 
 Card record fields: 50,000 tokens in lookup_static, 19,196 flagged stale (research/profiles.md: 19,196); core sizes for 136 cores; mismatches against token_flags: 0. ok
+
+## 10. Names on the block list (web/scripts/mask-names.mjs) shown anywhere
+
+
+Self-test: 7 of 7 block-list words written as token names were flagged (PASS).
+
+Strings checked: 52,394 (data files, downloads, built page text, and everything visible on the 14 pages rendered in section 5, chart text, tooltips and labels included). Names on the block list shown: 0.
 

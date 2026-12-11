@@ -7,16 +7,22 @@ import { LinearInterpolator } from "@deck.gl/core";
 import MapView, { type MapViewState } from "./MapView";
 import SearchBox from "./SearchBox";
 import DetailsPanel from "./DetailsPanel";
+import MapLegend from "./map/MapLegend";
+import MorePanel from "./map/MorePanel";
+import PlayControl from "./map/PlayControl";
+import { groupShapes } from "./map/hulls";
+import { timeDomain } from "./map/time";
+import { centreOn, fitView, insetsFor, type Bounds } from "./map/view";
 import { loadDataset, loadStrings, type Dataset, type GroupRow } from "@/lib/data";
-import { computeColoring, css, type ColorMode, type LegendItem } from "@/lib/colors";
+import { computeColoring, css, LARGEST_GROUP, type ColorMode } from "@/lib/colors";
 import { activityTitle } from "@/lib/activity";
 import { int } from "@/lib/format";
 import { readUrl, writeUrl, type UrlState } from "@/lib/url";
 import { resolveCoreId } from "@/lib/groups";
 import { recentInGroup, viewCounts, type AgeMode } from "@/lib/age";
 import { ATTRIBUTION, COINGECKO_URL, DATASET_CAVEAT, DATASET_DESC, DISCLAIMER } from "@/lib/dataset";
-import { BADGE_LABEL, confirmedCoreIds, familyColumn } from "@/lib/launch";
-import { F, Tagged } from "@/lib/Fact";
+import { confirmedCoreIds, familyColumn, referenceCore } from "@/lib/launch";
+import { Tagged } from "@/lib/Fact";
 import {
   COLOUR_SLOTS,
   CORE_MIN_RUNS,
@@ -32,23 +38,12 @@ import {
 
 const INTERP = new LinearInterpolator({ transitionProps: ["target", "zoom"] });
 
-type Bounds = [number, number, number, number];
-
-/** Width the details card covers on the right of the map (0 on narrow maps, where the card sits at the bottom). */
-const panelW = (w: number) => (w >= 640 ? 352 : 0);
-
-function fitZoomFor(b: Bounds, w: number, h: number, pad = 1.08) {
-  const dx = Math.max(b[2] - b[0], 0.05) * pad;
-  const dy = Math.max(b[3] - b[1], 0.05) * pad;
-  return Math.log2(Math.min(w / dx, h / dy));
-}
-
-// On screen a core is a "group" and a sub-core a "sub-group" (owner, 9 Dec). The default view shows groups only;
-// sub-groups, hub groups and the other colourings sit inside "More".
+// On screen a core is a "group" and a sub-core a "sub-group" (owner, 9 Dec). The default view colours by group; the
+// other colourings, the age filter and the unlinked strip sit inside "More" (owner, 11 Dec).
 const MODE_NAME: Record<ColorMode, string> = { core: "Group", family: "Family", sub: "Sub-group", hub: "Hub group", activity: "Activity" };
 const MODE_ORDER: ColorMode[] = ["core", "family", "sub", "hub", "activity"];
 const MODE_HELP: Record<ColorMode, string> = {
-  core: `A group is ${CORE_MIN_TOKENS} or more tokens that stay together in at least ${CORE_MIN_RUNS} of ${LOUVAIN_RUNS} clustering runs. The ${COLOUR_SLOTS} largest get their own colour; the rest share muted tones.`,
+  core: `A group is ${CORE_MIN_TOKENS} or more tokens that stay together in at least ${CORE_MIN_RUNS} of ${LOUVAIN_RUNS} clustering runs. The largest is drawn dim; the next largest get their own colour; the rest share muted tones.`,
   family: `Families join groups that share token names beyond chance, or first-minute buyers (${FAMILY_BUYER_OVERLAP_MIN_PCT}%+ overlap). Light grey: a group in no family.`,
   sub: `Sub-groups split each group into finer clusters. The ${COLOUR_SLOTS} largest get their own colour.`,
   hub: "Hubs are wallets spread across many tokens, grouped by the tokens they share; a token takes the hub group with the most hubs among its traders or holders.",
@@ -60,11 +55,16 @@ function modeAvailable(ds: Dataset, m: ColorMode) {
   return m === "core" ? !!ds.core : m === "sub" ? !!ds.sub : m === "hub" ? !!ds.hub : ds.has("activity_status_1usd") || ds.has("activity_status");
 }
 
+const calm = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/**
+ * The map page (owner's brief, 11 Dec: "MAP, FULL SCREEN"): the map fills the window under the masthead, with a
+ * floating "Find a token" plate at the top, Fit and More beside it, the key bottom left, the play control at the foot,
+ * the attribution bottom right and one card for the selection (a bottom sheet on phones).
+ */
 export default function Explorer() {
   // the URL hash as it was on load (this component renders in the browser only, so it can read it during the first render)
   const [url0] = useState<UrlState>(readUrl);
-  // "More" starts open when a link asks for something only it controls
-  const [moreOpen0] = useState(() => (url0.mode !== undefined && url0.mode !== "core") || !!url0.unlinked || url0.age === "recent");
   const [ds, setDs] = useState<Dataset | null>(null);
   const [stage, setStage] = useState("starting");
   const [error, setError] = useState<string | null>(null);
@@ -76,8 +76,14 @@ export default function Explorer() {
   const [selToken, setSelToken] = useState<number | null>(null);
   const [selCore, setSelCore] = useState<number | null>(null);
   const [selSub, setSelSub] = useState<number | null>(null);
-  // a family highlighted from the family legend (not kept in the URL)
+  // a family highlighted from the family key (not kept in the URL)
   const [selFamily, setSelFamily] = useState<number | null>(null);
+  // the key's "Pattern confirmed": the nine confirmed groups highlighted together (not kept in the URL)
+  const [focusConf, setFocusConf] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  // play control: tokens created up to `cut` days after the earliest are drawn (null = all, the map at rest)
+  const [cut, setCut] = useState<number | null>(null);
+  const [playing, setPlaying] = useState(false);
   const [initialView, setInitialView] = useState<MapViewState | null>(null);
   const [fitZoom, setFitZoom] = useState(0);
   const [size, setSize] = useState({ w: 1000, h: 800 });
@@ -97,7 +103,8 @@ export default function Explorer() {
       const el = mapRef.current;
       const w = el?.clientWidth || 1000;
       const h = el?.clientHeight || 800;
-      const fz = fitZoomFor(u.unlinked ? d.fullBounds : d.bounds, w, h);
+      const fit = fitView(u.unlinked ? d.fullBounds : d.bounds, w, h, insetsFor(w, h, false));
+      const fz = fit.zoom;
       setFitZoom(fz);
       if (u.mode && !modeAvailable(d, u.mode)) setMode("core");
       if (u.sub && d.subById.has(u.sub)) {
@@ -112,16 +119,17 @@ export default function Explorer() {
         const n = u.sub ? recentInGroup(d, d.sub, u.sub) : u.core ? recentInGroup(d, d.core, u.core) : null;
         if (n === 0) setAge("all");
       }
-      const b = u.unlinked ? d.fullBounds : d.bounds;
       const hasView = u.x !== undefined && u.y !== undefined && u.z !== undefined;
-      const target: [number, number, number] = hasView ? [u.x!, u.y!, 0] : [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 0];
+      let target: [number, number, number] = hasView ? [u.x!, u.y!, 0] : fit.target;
+      let zoom = hasView ? u.z! : fz;
       const g = !hasView && !u.token ? ((u.sub ? d.subById.get(u.sub) : undefined) ?? (u.core ? d.coreById.get(u.core) : undefined)) : undefined;
       if (g && Number.isFinite(g.x0)) {
-        target[0] = (g.x0 + g.x1) / 2;
-        target[1] = (g.y0 + g.y1) / 2;
+        // a confirmed group: the box around its outlined parts (components/map/hulls.ts), as flyToGroup does
+        const shape = d.coreById.get(g.id) === g && confirmedCoreIds(d).has(g.id) ? groupShapes(d, new Set([g.id])).get(g.id) : undefined;
+        const v = fitView(shape?.box ?? [g.x0, g.y0, g.x1, g.y1], w, h, insetsFor(w, h, true), 1.4, fz + 8);
+        target = v.target;
+        zoom = v.zoom;
       }
-      const zoom = g && Number.isFinite(g.x0) ? Math.min(fitZoomFor([g.x0, g.y0, g.x1, g.y1], w - panelW(w), h, 1.4), fz + 8) : hasView ? u.z! : fz;
-      if (g && Number.isFinite(g.x0)) target[0] += panelW(w) / 2 / Math.pow(2, zoom);
       setInitialView({ target, zoom, minZoom: fz - 2, maxZoom: fz + 11 });
       viewRef.current = { target, zoom };
       setDs(d);
@@ -137,8 +145,7 @@ export default function Explorer() {
           if (d.recent && !d.recent[i]) setAge("all"); // a linked token outside the 30-day view: show all ages
           if (!hasView) {
             nonce.current++;
-            const tx = d.positions[2 * i] + panelW(w) / 2 / Math.pow(2, fz + 5);
-            const tgt: [number, number, number] = [tx, d.positions[2 * i + 1], 0];
+            const tgt = centreOn(d.positions[2 * i], d.positions[2 * i + 1], fz + 5, insetsFor(w, h, true));
             setInitialView((prev) => ({ ...prev, target: tgt, zoom: fz + 5, nonce: nonce.current }));
             viewRef.current = { target: tgt, zoom: fz + 5 };
           }
@@ -163,8 +170,11 @@ export default function Explorer() {
   }, []);
 
   const effMode: ColorMode = ds && !modeAvailable(ds, mode) ? "core" : mode;
-  // groups with the "Pattern confirmed" badge: ringed in amber on the map in every colour mode
+  // groups with the "Pattern confirmed" badge: outlined in foil on the map in every colour mode
   const confirmed = useMemo(() => (ds ? confirmedCoreIds(ds) : new Set<number>()), [ds]);
+  const shapes = useMemo(() => (ds ? groupShapes(ds, confirmed) : new Map()), [ds, confirmed]);
+  const largestId = useMemo(() => (ds ? (referenceCore(ds)?.id ?? null) : null), [ds]);
+  const time = useMemo(() => (ds ? timeDomain(ds) : null), [ds]);
   // age filter as a row mask (1 = in view); null when showing all ages or the data has no creation_time
   const ageKeep = ds && ds.recent && age === "recent" ? ds.recent : null;
   const coloring = useMemo(() => (ds ? computeColoring(ds, effMode, ageKeep) : null), [ds, effMode, ageKeep]);
@@ -177,21 +187,26 @@ export default function Explorer() {
     const fam = selFamily ? familyColumn(ds) : null;
     if (fam && selFamily) return ds.rowsWhere(fam, selFamily);
     if (selCore && ds.core) return ds.rowsWhere(ds.core, selCore);
+    if (focusConf && ds.core && confirmed.size) {
+      const rows: number[] = [];
+      for (let i = 0; i < ds.n; i++) if (confirmed.has(ds.core[i])) rows.push(i);
+      return rows;
+    }
     return null;
-  }, [ds, selCore, selSub, selFamily]);
+  }, [ds, selCore, selSub, selFamily, focusConf, confirmed]);
   const highlightGroup: GroupRow | null = ds ? ((selSub ? ds.subById.get(selSub) : selCore ? ds.coreById.get(selCore) : null) ?? null) : null;
 
   // ---- camera
-  const flyTo = useCallback((x: number, y: number, zoom: number) => {
+  const flyTo = useCallback((target: [number, number, number], zoom: number) => {
     nonce.current++;
     setInitialView((prev) => {
       const minZ = prev?.minZoom ?? -10;
       const maxZ = prev?.maxZoom ?? 20;
       return {
         ...prev,
-        target: [x, y, 0],
+        target,
         zoom: Math.min(maxZ, Math.max(minZ, zoom)),
-        transitionDuration: 650,
+        transitionDuration: calm() ? 0 : 650,
         transitionInterpolator: INTERP,
         nonce: nonce.current,
       };
@@ -199,10 +214,9 @@ export default function Explorer() {
   }, []);
 
   const flyToBounds = useCallback(
-    (b: Bounds, maxExtra = 8, withPanel = true) => {
-      const pw = withPanel ? panelW(size.w) : 0;
-      const z = Math.min(fitZoomFor(b, size.w - pw, size.h, 1.4), fitZoom + maxExtra);
-      flyTo((b[0] + b[2]) / 2 + pw / 2 / Math.pow(2, z), (b[1] + b[3]) / 2, z);
+    (b: Bounds, maxExtra = 8, withCard = true) => {
+      const v = fitView(b, size.w, size.h, insetsFor(size.w, size.h, withCard), withCard ? 1.4 : 1.08, fitZoom + maxExtra);
+      flyTo(v.target, v.zoom);
     },
     [flyTo, size, fitZoom],
   );
@@ -210,34 +224,28 @@ export default function Explorer() {
   const flyToGroup = useCallback(
     (g: GroupRow | undefined) => {
       if (!g || !Number.isFinite(g.x0)) return;
-      flyToBounds([g.x0, g.y0, g.x1, g.y1]);
+      // a confirmed group: the box around its outlined parts (stray tokens elsewhere left out)
+      const sh = ds && ds.coreById.get(g.id) === g ? shapes.get(g.id) : undefined;
+      flyToBounds(sh?.box ?? [g.x0, g.y0, g.x1, g.y1]);
     },
-    [flyToBounds],
+    [ds, shapes, flyToBounds],
   );
-
-  // phones stack the panel under the map: bring the map back into view when a pick in the panel changes it
-  const revealMap = useCallback(() => {
-    const el = mapRef.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > window.innerHeight + 2) {
-      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: r.height > window.innerHeight ? "start" : "end" });
-    }
-  }, []);
 
   // ---- selection
   const selectToken = useCallback(
     (i: number) => {
       if (!ds) return;
       setSelToken(i);
+      setFocusConf(false);
       if (!ds.linked[i]) setShowUnlinked(true);
       if (ds.recent && !ds.recent[i]) setAge("all");
+      // a picked token is always drawn: the play control stops and the map is full again
+      setPlaying(false);
+      setCut(null);
       const z = Math.max(viewRef.current?.zoom ?? 0, fitZoom + 5);
-      flyTo(ds.positions[2 * i] + panelW(size.w) / 2 / Math.pow(2, z), ds.positions[2 * i + 1], z);
-      revealMap();
+      flyTo(centreOn(ds.positions[2 * i], ds.positions[2 * i + 1], z, insetsFor(size.w, size.h, true)), z);
     },
-    [ds, fitZoom, flyTo, size, revealMap],
+    [ds, fitZoom, flyTo, size],
   );
 
   // a group with no token in the 30-day view would show as an empty patch: switch to all ages, as links to it do
@@ -254,6 +262,7 @@ export default function Explorer() {
       setSelToken(null);
       setSelSub(null);
       setSelFamily(null);
+      setFocusConf(false);
       setSelCore(id);
       if (id && ds) {
         showGroupAges(ds.core, id);
@@ -266,6 +275,7 @@ export default function Explorer() {
   const selectSub = useCallback(
     (id: number | null, fly = true) => {
       setSelToken(null);
+      setFocusConf(false);
       setSelSub(id);
       if (id && ds) {
         const g = ds.subById.get(id);
@@ -284,6 +294,7 @@ export default function Explorer() {
     setSelCore(null);
     setSelSub(null);
     setSelFamily(null);
+    setFocusConf(false);
   }, []);
 
   // links that change only the hash ("#c=<group>") open their target without a reload
@@ -309,32 +320,40 @@ export default function Explorer() {
         if (!u.age && recentInGroup(ds, ds.core, resolveCoreId(ds, u.core) ?? u.core) === 0) setAge("all");
         selectCore(u.core, !hasView);
       } else if (!hasView) return;
-      if (hasView) flyTo(u.x!, u.y!, u.z!);
-      revealMap();
+      if (hasView) flyTo([u.x!, u.y!, 0], u.z!);
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
-  }, [ds, selectCore, selectSub, selectToken, flyTo, revealMap]);
+  }, [ds, selectCore, selectSub, selectToken, flyTo]);
 
-  // map click: select; if the token sits under the details card, pan it into the visible part (zoom unchanged)
+  // map click: select; if the token sits under the card (right) or the bottom sheet (phones), pan it into the free part
   const onPick = useCallback(
-    (i: number | null, screenX?: number) => {
+    (i: number | null, sx?: number, sy?: number) => {
       setSelToken(i);
-      const pw = panelW(size.w);
-      if (i === null || !ds || screenX === undefined || pw === 0 || screenX < size.w - pw - 24) return;
+      if (i !== null) setFocusConf(false);
+      if (i === null || !ds || sx === undefined || sy === undefined) return;
+      const ins = insetsFor(size.w, size.h, true);
+      if (sx < size.w - ins.right - 24 && sy < size.h - ins.bottom - 24) return;
       const z = viewRef.current?.zoom ?? fitZoom;
-      flyTo(ds.positions[2 * i] + pw / 2 / Math.pow(2, z), ds.positions[2 * i + 1], z);
+      flyTo(centreOn(ds.positions[2 * i], ds.positions[2 * i + 1], z, ins), z);
     },
     [ds, size, fitZoom, flyTo],
   );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !(e.target instanceof HTMLInputElement)) closeAll();
+      if (e.key !== "Escape") return;
+      if (moreOpen) {
+        setMoreOpen(false);
+        const btn = document.querySelector<HTMLButtonElement>(".mx-more-btn");
+        if (btn && document.activeElement && btn.parentElement?.contains(document.activeElement)) btn.focus();
+        return;
+      }
+      if (!(e.target instanceof HTMLInputElement)) closeAll();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [closeAll]);
+  }, [closeAll, moreOpen]);
 
   // ---- URL
   const writeNow = useCallback(() => {
@@ -359,7 +378,8 @@ export default function Explorer() {
     writeNow();
   }, [writeNow]);
 
-  // a click on a group label on the map: select the group and fly to it (a second click flies there again, it does not clear)
+  // a click on a group label (or a confirmed group's outline): select the group and fly to it (a second click flies
+  // there again, it does not clear)
   const onPickGroup = useCallback(
     (kind: "core" | "sub", id: number) => {
       if (kind === "sub") selectSub(id);
@@ -374,135 +394,69 @@ export default function Explorer() {
     urlTimer.current = setTimeout(() => writeRef.current(), 300);
   }, []);
 
-  const showPanel = selToken !== null || selCore !== null || selSub !== null;
+  const showCard = selToken !== null || selCore !== null || selSub !== null;
 
   const fitAll = () => {
-    if (ds) flyToBounds(showUnlinked ? ds.fullBounds : ds.bounds, 0, showPanel);
+    if (ds) flyToBounds(showUnlinked ? ds.fullBounds : ds.bounds, 0, showCard);
   };
 
-  // the legend's picks: a group or sub-group is highlighted and opens its card (a second press clears the selection);
-  // a family is highlighted
+  const closeMore = useCallback(() => setMoreOpen(false), []);
+  const onPlaying = useCallback((on: boolean) => setPlaying(on), []);
+
+  // the key's picks in the other colourings: a sub-group opens its card (a second press clears it); a family is
+  // highlighted
   const legendPick =
-    effMode === "core"
+    effMode === "sub"
       ? (id: number) => {
-          if (selCore === id && !selSub) return closeAll();
-          selectCore(id);
-          revealMap();
+          if (selSub === id) return closeAll();
+          selectSub(id);
         }
-      : effMode === "sub"
-        ? (id: number) => {
-            if (selSub === id) return closeAll();
-            selectSub(id);
-            revealMap();
-          }
-        : effMode === "family"
-          ? toggleFamily
-          : undefined;
-  const legendActive = effMode === "core" ? (selSub ? null : selCore) : effMode === "sub" ? selSub : effMode === "family" ? selFamily : null;
+      : effMode === "family"
+        ? toggleFamily
+        : undefined;
+  const legendActive = effMode === "sub" ? selSub : effMode === "family" ? selFamily : null;
   const legendTitle = !ds
     ? ""
-    : effMode === "core"
-      ? "Largest groups"
-      : effMode === "family"
-        ? "Families"
-        : effMode === "sub"
-          ? "Largest sub-groups"
-          : effMode === "hub"
-            ? "Hub groups"
-            : activityTitle((c) => ds.has(c));
+    : effMode === "family"
+      ? "Families"
+      : effMode === "sub"
+        ? "Largest sub-groups"
+        : effMode === "hub"
+          ? "Hub groups"
+          : effMode === "activity"
+            ? activityTitle((c) => ds.has(c))
+            : "Groups";
+
+  // the key's little tiles: dots in the confirmed groups' colours, and in a few other groups' colours
+  const runs = useMemo(() => {
+    if (!ds || !ds.core || !coloring || effMode !== "core") return { conf: [] as string[], other: [] as string[] };
+    const items = coloring.legend.filter((it) => it.id !== undefined);
+    const conf = items.filter((it) => confirmed.has(it.id!)).map((it) => css(it.color));
+    const other = items.filter((it) => !confirmed.has(it.id!) && it.id !== largestId).map((it) => css(it.color));
+    return { conf: conf.length ? conf.slice(0, 3) : ["#d6006f"], other: other.slice(0, 4) };
+  }, [ds, coloring, effMode, confirmed, largestId]);
+
+  const pickLargest = useCallback(() => {
+    if (largestId === null) return;
+    if (selCore === largestId && !selSub && selToken === null) return closeAll();
+    selectCore(largestId);
+  }, [largestId, selCore, selSub, selToken, closeAll, selectCore]);
+
+  const toggleConfirmed = useCallback(() => {
+    setSelToken(null);
+    setSelCore(null);
+    setSelSub(null);
+    setSelFamily(null);
+    setFocusConf((f) => !f);
+  }, []);
 
   return (
-    <div className="app">
-      <aside className="sidebar" aria-label="Map key and controls">
-        <header className="side-head">
-          <h1 className="atlas-h1">Map</h1>
-          <p className="atlas-sub">
-            <Tagged text={MAP_LEDE} keys={["dataset_tokens"]} />
-          </p>
-        </header>
-        {ds && coloring && view ? (
-          <>
-            <SearchBox ds={ds} ready={sv > 0} onPick={selectToken} ageKeep={ageKeep} onShowAllAges={showAllAges} />
-            <section className="side-sec" aria-labelledby="legend-h">
-              {confirmed.size > 0 && (
-                <p className="legend-confirmed">
-                  <span className="swatch swatch-ring" aria-hidden="true" />
-                  <span className="legend-label">{BADGE_LABEL.confirmed}</span>
-                  <span className="legend-num"><F k="launch_confirmed" /> groups</span>
-                </p>
-              )}
-              <div className="legend-head">
-                <h2 id="legend-h" className="section-title">
-                  {legendTitle}
-                </h2>
-                <span className="legend-unit" aria-hidden="true">
-                  Tokens
-                </span>
-              </div>
-              <Legend items={coloring.legend} onPick={legendPick} active={legendActive} />
-              {effMode !== "core" && (
-                <button type="button" className="text-btn" onClick={() => setMode("core")}>
-                  Colour by group again
-                </button>
-              )}
-            </section>
-            <details className="more" open={moreOpen0 || undefined}>
-              <summary>
-                <span>More</span>
-                <svg className="more-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-                  <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" />
-                </svg>
-              </summary>
-              <div className="more-body">
-                <fieldset className="more-set">
-                  <legend className="section-title">Colour by</legend>
-                  <div className="seg seg-modes">
-                    {MODE_ORDER.filter((m) => modeAvailable(ds, m)).map((m) => (
-                      <button key={m} type="button" className={effMode === m ? "on" : ""} aria-pressed={effMode === m} onClick={() => setMode(m)}>
-                        {MODE_NAME[m]}
-                      </button>
-                    ))}
-                  </div>
-                  <p className="help">{MODE_HELP[effMode]}</p>
-                </fieldset>
-                {ds.recent && (
-                  <fieldset className="more-set">
-                    <legend className="section-title">Token age at the pull</legend>
-                    <div className="seg">
-                      <button type="button" className={age === "all" ? "on" : ""} aria-pressed={age === "all"} onClick={() => setAge("all")}>
-                        All ages
-                      </button>
-                      <button type="button" className={age === "recent" ? "on" : ""} aria-pressed={age === "recent"} onClick={() => setAge("recent")}>
-                        {RECENT_DAYS} days or less
-                      </button>
-                    </div>
-                    <p className="help">
-                      {age === "recent"
-                        ? `${int(ds.recentCount)} of ${int(ds.n)} tokens, created on or after ${RECENT_FROM_TEXT}. Group sizes cover all ages.`
-                        : `All ${int(ds.n)} tokens, created ${SAMPLE_MIN_DAYS} to ${SAMPLE_MAX_DAYS} days before the pull (${PULL_DATE_TEXT}).`}
-                    </p>
-                  </fieldset>
-                )}
-                <label className="toggle">
-                  <input type="checkbox" checked={showUnlinked} onChange={(e) => setShowUnlinked(e.target.checked)} />
-                  <span>
-                    Show tokens not linked to others ({int(view.unlinkedInAge)}), in a strip below the map
-                  </span>
-                </label>
-              </div>
-            </details>
-          </>
-        ) : (
-          !error && <p className="side-loading">Loading the map…</p>
-        )}
-        <p className="side-note">
-          <Tagged text={DATASET_DESC} keys={["dataset_tokens"]} />. {DATASET_CAVEAT}
-        </p>
-        <footer className="side-foot">
-          <p>{DISCLAIMER}</p>
-        </footer>
-      </aside>
-      <div className="map-wrap" ref={mapRef} role="region" aria-label="Map of the tokens">
+    <div className="mx">
+      <h1 className="sr-only">Map</h1>
+      <p id="mx-lede" className="sr-only">
+        <Tagged text={MAP_LEDE} keys={["dataset_tokens"]} />
+      </p>
+      <div className={`mx-stage${showCard ? " has-card" : ""}${moreOpen ? " more-open" : ""}`} ref={mapRef} role="region" aria-label="Map of the tokens" aria-describedby="mx-lede">
         {ds && coloring && view && initialView && (
           <MapView
             ds={ds}
@@ -516,6 +470,12 @@ export default function Explorer() {
             highlightGroup={highlightGroup}
             selectedToken={selToken}
             confirmed={confirmed}
+            shapes={shapes}
+            largestId={largestId}
+            focusConfirmed={focusConf}
+            days={time?.days ?? null}
+            cut={cut}
+            playing={playing}
             initialViewState={initialView}
             fitZoom={fitZoom}
             width={size.w}
@@ -524,50 +484,100 @@ export default function Explorer() {
             onPickGroup={onPickGroup}
           />
         )}
-        {!ds && !error && <div className="loading">Loading {stage}…</div>}
+        {!ds && !error && <div className="loading">Loading the map ({stage})…</div>}
         {error && <div className="error">Could not load data: {error}. Run `npm run build-data`.</div>}
-        <div className="map-controls">
-          <button type="button" className="map-btn" onClick={fitAll} aria-label="Fit the whole map">
-            Fit
-          </button>
+
+        <div className="mx-top">
+          {ds ? (
+            <SearchBox ds={ds} ready={sv > 0} onPick={selectToken} ageKeep={ageKeep} onShowAllAges={showAllAges} />
+          ) : (
+            <div className="mx-search mx-search-wait" aria-hidden="true">
+              <span className="mx-search-label">Find a token</span>
+            </div>
+          )}
+          <div className="mx-tools">
+            <button type="button" className="mx-btn" onClick={fitAll} aria-label="Fit the whole map">
+              Fit
+            </button>
+            {ds && view && (
+              <MorePanel open={moreOpen} onToggle={() => setMoreOpen((o) => !o)} onClose={closeMore}>
+                <fieldset className="mx-set">
+                  <legend className="mx-set-title">Colour by</legend>
+                  <div className="mx-seg mx-seg-modes">
+                    {MODE_ORDER.filter((m) => modeAvailable(ds, m)).map((m) => (
+                      <button key={m} type="button" className={effMode === m ? "on" : ""} aria-pressed={effMode === m} onClick={() => setMode(m)}>
+                        {MODE_NAME[m]}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="mx-help">{MODE_HELP[effMode]}</p>
+                </fieldset>
+                {ds.recent && (
+                  <fieldset className="mx-set">
+                    <legend className="mx-set-title">Token age at the pull</legend>
+                    <div className="mx-seg">
+                      <button type="button" className={age === "all" ? "on" : ""} aria-pressed={age === "all"} onClick={() => setAge("all")}>
+                        All ages
+                      </button>
+                      <button type="button" className={age === "recent" ? "on" : ""} aria-pressed={age === "recent"} onClick={() => setAge("recent")}>
+                        {RECENT_DAYS} days or less
+                      </button>
+                    </div>
+                    <p className="mx-help">
+                      {age === "recent"
+                        ? `${int(ds.recentCount)} of ${int(ds.n)} tokens, created on or after ${RECENT_FROM_TEXT}. Group sizes cover all ages.`
+                        : `All ${int(ds.n)} tokens, created ${SAMPLE_MIN_DAYS} to ${SAMPLE_MAX_DAYS} days before the pull (${PULL_DATE_TEXT}).`}
+                    </p>
+                  </fieldset>
+                )}
+                <label className="mx-toggle">
+                  <input type="checkbox" checked={showUnlinked} onChange={(e) => setShowUnlinked(e.target.checked)} />
+                  <span>Show tokens not linked to others ({int(view.unlinkedInAge)}), in a strip below the map</span>
+                </label>
+                <div className="mx-set mx-about">
+                  <h2 className="mx-set-title">About this map</h2>
+                  <p className="mx-help">
+                    <Tagged text={MAP_LEDE} keys={["dataset_tokens"]} />
+                  </p>
+                  <p className="mx-help">
+                    <Tagged text={DATASET_DESC} keys={["dataset_tokens"]} />. {DATASET_CAVEAT}
+                  </p>
+                </div>
+              </MorePanel>
+            )}
+          </div>
         </div>
-        <a className="attribution" href={COINGECKO_URL} target="_blank" rel="noopener noreferrer">
+
+        {ds && coloring && (
+          <div className="mx-dock">
+            <MapLegend
+              mode={effMode}
+              hasConfirmed={confirmed.size > 0}
+              focusConfirmed={focusConf}
+              onToggleConfirmed={toggleConfirmed}
+              confirmedRun={runs.conf}
+              otherRun={runs.other}
+              largestTone={LARGEST_GROUP}
+              largestActive={largestId !== null && selCore === largestId && !selSub && selToken === null}
+              onPickLargest={largestId !== null ? pickLargest : null}
+              title={legendTitle}
+              items={coloring.legend}
+              onPick={legendPick}
+              active={legendActive}
+              onBackToGroups={() => setMode("core")}
+            />
+            {time && <PlayControl t0={time.t0} t1={time.t1} cut={cut} onCut={setCut} playing={playing} onPlaying={onPlaying} />}
+          </div>
+        )}
+
+        {ds && showCard && <DetailsPanel ds={ds} v={sv} token={selToken} core={selCore} sub={selSub} onSelectCore={selectCore} onClose={closeAll} />}
+      </div>
+      <footer className="mx-foot">
+        <p className="mx-disclaimer">{DISCLAIMER}</p>
+        <a className="mx-attr" href={COINGECKO_URL} target="_blank" rel="noopener noreferrer">
           {ATTRIBUTION}
         </a>
-        {ds && showPanel && <DetailsPanel ds={ds} v={sv} token={selToken} core={selCore} sub={selSub} onSelectCore={selectCore} onClose={closeAll} />}
-      </div>
+      </footer>
     </div>
-  );
-}
-
-function Legend({ items, onPick, active = null }: { items: LegendItem[]; onPick?: (id: number) => void; active?: number | null }) {
-  return (
-    <ul className="legend">
-      {items.map((it, k) => {
-        const body = (
-          <>
-            <span className="swatch" style={{ background: css(it.color) }} aria-hidden="true" />
-            <span className="legend-label">{it.label}</span>
-            <span className="legend-num">{int(it.count)}</span>
-          </>
-        );
-        return (
-          <li key={k}>
-            {onPick && it.id !== undefined ? (
-              <button
-                type="button"
-                className={`legend-row legend-btn${active !== null && it.id === active ? " on" : ""}`}
-                onClick={() => onPick(it.id!)}
-                aria-pressed={it.id === active}
-              >
-                {body}
-              </button>
-            ) : (
-              <div className="legend-row">{body}</div>
-            )}
-          </li>
-        );
-      })}
-    </ul>
   );
 }

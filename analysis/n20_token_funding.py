@@ -22,6 +22,7 @@ import common as C  # noqa: E402
 import n16_funding as F16  # noqa: E402
 import n19_funding2 as N  # noqa: E402
 from n7_facts import fint, fpct  # noqa: E402
+from site_names import site_names  # noqa: E402
 
 SITE = C.ROOT / "web" / "public" / "data" / "token_funding.json"
 REPORT = C.ROOT / "research" / "token-funding.md"
@@ -31,7 +32,7 @@ def main():
     with C.Step("n20_token_funding"):
         lt = pd.read_parquet(C.DER / "launch_tokens.parquet")
         lb = pd.read_parquet(C.DER / "launch_buys.parquet")
-        names = dict(zip(*pd.read_parquet(C.DER / "tokens.parquet", columns=["token_address", "name"]).T.values))
+        names = site_names()   # masked as on the site
         buyers = lb.groupby("token")["wallet"].apply(lambda s: sorted(set(s))).to_dict()
         out, partial = {}, 0
         for row in lt.itertuples():

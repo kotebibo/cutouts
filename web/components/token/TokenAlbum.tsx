@@ -18,10 +18,10 @@ export default function TokenAlbum({ token, upTo, label }: { token: string; upTo
       <AlbumGrid cells={cells} label={label} upTo={upTo >= LAUNCH_WINDOW_S ? null : upTo} cols={cols} />
       <figcaption className={s.albumCap}>
         <span className={s.albumKey}>
-          <span className={s.keyGot} aria-hidden="true" /> Regular <span className="scrawl">got</span>
+          <span className={s.keyGot} aria-hidden="true" /> Regular
         </span>
         <span className={s.albumKey}>
-          <span className={s.keyNeed} aria-hidden="true" /> New face <span className="scrawl">need</span>
+          <span className={s.keyNeed} aria-hidden="true" /> New face
         </span>
         <span className={s.albumOrder}>one slot per first-minute buyer, in buy order</span>
       </figcaption>

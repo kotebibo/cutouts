@@ -27,6 +27,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 import n19_funding2 as N  # noqa: E402
 from n7_facts import fint, fpct  # noqa: E402
+from site_names import site_names  # noqa: E402
 
 WEB = C.ROOT / "web" / "public" / "data"
 OUTDIR = WEB / "bubbles"
@@ -112,13 +113,7 @@ def layout(nodes, links, seed):
 def main():
     with C.Step("n21b_bubbles_site"):
         tr = json.loads((C.DER / "bubbles_trace.json").read_text(encoding="utf-8"))
-        names = {}
-        try:
-            import pandas as pd
-            t = pd.read_parquet(C.DER / "tokens.parquet", columns=["token_address", "name"])
-            names = dict(zip(t["token_address"], t["name"]))
-        except Exception:
-            pass
+        names = site_names()   # masked as on the site
         # regulars each funder funded across all traced tokens (distinct wallets)
         reg_by_funder = collections.defaultdict(set)
         for tok in tr["tokens"]:

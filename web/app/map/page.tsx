@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: `${MAP_LEDE} ${DATASET_DESC}. ${DATASET_CAVEAT}`,
 };
 
-/** The map on its own page: the masthead, then the map filling the window with a slim key panel beside it. */
+/** The map on its own page: the masthead, then the map filling the rest of the window, its controls floating on it. */
 export default function MapPage() {
   return (
     <div className="page page-atlas">
