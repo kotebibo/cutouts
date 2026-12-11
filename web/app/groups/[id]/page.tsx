@@ -217,6 +217,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
     <div className="page">
       <SiteHeader current="groups" />
       <main className={`wrap ${s.main}`}>
+        <div className={s.band}>
         <header className={s.head}>
           <a className={s.back} href="/groups/">
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
@@ -260,6 +261,8 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
             Open on the map
           </a>
         </p>
+
+        </div>
 
         <div className={s.folds}>
           <Fold title="First minute" id="first-minute">

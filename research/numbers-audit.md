@@ -4207,7 +4207,7 @@ Every element marked data-fig (core 1's and the confirmed cores' launch figures 
 | core1 | tokens | 1 | 21,770 | line 17: 21,770 | ok |
 | core1 | share_buyers_recurring | 1 | 8.7% | line 17: 8.7% | ok |
 | core1 | median_buy_usd | 1 | $30.60 | line 17: $30.60 | ok |
-| core1 | launch_badge | 1 | Not confirmed | line 17: not confirmed | ok |
+| core1 | launch_badge | 1 | NOT CONFIRMED | line 17: not confirmed | ok |
 | core1 | buyers_recurring | 1 | 156 | line 17: 156 | ok |
 | core1 | first_minute_buyers | 1 | 1,789 | line 17: 1,789 | ok |
 | core1 | median_first_minute_buyers | 1 | 8.0 | line 17: 8.0 | ok |
@@ -4219,7 +4219,7 @@ Every element marked data-fig (core 1's and the confirmed cores' launch figures 
 | core1 | median_reported_reserve | 1 | $1,734 | line 119: $1,734 | ok |
 | core1 | median_sellable | 1 | $0.69 | line 119: $0.69 | ok |
 | core1 | share_sellable_under_100 | 1 | 70.3% | line 119: 70.3% | ok |
-| core3 | launch_badge | 3 | Pattern confirmed | line 18: confirmed | ok |
+| core3 | launch_badge | 3 | PATTERN CONFIRMED | line 18: confirmed | ok |
 | core3 | tokens | 3 | 1,689 | line 18: 1,689 | ok |
 | core3 | pool_wallets | 3 | 2,043 | line 18: 2,043 | ok |
 | core3 | median_buy_usd | 3 | $0.055 | line 18: $0.055 | ok |

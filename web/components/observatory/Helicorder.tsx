@@ -154,7 +154,7 @@ export default function Helicorder() {
     }
   };
 
-  const label = `Chart of first minutes: one row for each of the ${fact("regular_top_launches")} launches where one regular was among the first-minute buyers, the first ${LAUNCH_WINDOW_S} seconds of each read from the Solana chain; $<F k="hero_buys" /> first-minute buys, $<F k="hero_regular_share" /> of them by regulars (solid amber dots).`;
+  const label = `Chart of first minutes: one row for each of the ${fact("regular_top_launches")} launches where one regular was among the first-minute buyers, the first ${LAUNCH_WINDOW_S} seconds of each read from the Solana chain; ${fact("hero_buys")} first-minute buys, ${fact("hero_regular_share")} of them by regulars (solid yellow dots).`;
   const ar = active !== null && sheet ? sheet.rows[active] : null;
 
   return (
@@ -225,15 +225,15 @@ export default function Helicorder() {
         <ul className={s.key} aria-label="Key">
           <li>
             <svg width="28" height="12" viewBox="0 0 28 12" aria-hidden="true">
-              <line x1="5" x2="23" y1="6" y2="6" stroke="var(--amber)" strokeWidth="1.5" />
-              <circle cx="5" cy="6" r="4.5" fill="var(--amber)" />
-              <circle cx="23" cy="6" r="4.5" fill="var(--amber)" />
+              <line x1="5" x2="23" y1="6" y2="6" stroke="var(--text)" strokeWidth="1.5" />
+              <circle cx="5" cy="6" r="4.5" fill="var(--text)" />
+              <circle cx="23" cy="6" r="4.5" fill="var(--text)" />
             </svg>
             the one wallet, row to row
           </li>
           <li>
             <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-              <circle cx="6" cy="6" r="4.5" fill="var(--amber)" />
+              <circle cx="6" cy="6" r="4.5" fill="var(--amber)" stroke="var(--text)" strokeWidth="0.8" />
             </svg>
             other regulars
           </li>

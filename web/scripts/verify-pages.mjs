@@ -150,7 +150,7 @@ const readyFor = (tok) => (traced.has(tok) ? `${LOOKUP_READY} && !!document.quer
 /** a traced token outside the examples, answered through the shell */
 const tracedShell = [...traced].sort().find((t) => !examples.some((e) => e.token === t)) ?? null;
 const PAGES = [
-  { name: "landing", path: "/", ready: "!!document.querySelector('#lk-prev-sum .dotplot')" },
+  { name: "landing", path: "/", ready: "!!document.querySelector('#lk-prev-sum svg')" },
   ...examples.map((e, i) => ({ name: `lookup-example-${i + 1}`, path: `/token/${e.token}/`, ready: readyFor(e.token), token: e.token })),
   ...(tracedShell ? [{ name: "token-traced", path: `/token/${tracedShell}/`, ready: readyFor(tracedShell), token: tracedShell }] : []),
   ...(shellToken ? [{ name: "token-shell", path: `/token/${shellToken}/`, ready: LOOKUP_READY, token: shellToken }] : []),

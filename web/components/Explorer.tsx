@@ -424,6 +424,13 @@ export default function Explorer() {
           <>
             <SearchBox ds={ds} ready={sv > 0} onPick={selectToken} ageKeep={ageKeep} onShowAllAges={showAllAges} />
             <section className="side-sec" aria-labelledby="legend-h">
+              {confirmed.size > 0 && (
+                <p className="legend-confirmed">
+                  <span className="swatch swatch-ring" aria-hidden="true" />
+                  <span className="legend-label">{BADGE_LABEL.confirmed}</span>
+                  <span className="legend-num"><F k="launch_confirmed" /> groups</span>
+                </p>
+              )}
               <div className="legend-head">
                 <h2 id="legend-h" className="section-title">
                   {legendTitle}
@@ -433,13 +440,6 @@ export default function Explorer() {
                 </span>
               </div>
               <Legend items={coloring.legend} onPick={legendPick} active={legendActive} />
-              {confirmed.size > 0 && (
-                <p className="legend-confirmed">
-                  <span className="swatch swatch-ring" aria-hidden="true" />
-                  <span className="legend-label">{BADGE_LABEL.confirmed}</span>
-                  <span className="legend-num"><F k="launch_confirmed" /> groups</span>
-                </p>
-              )}
               {effMode !== "core" && (
                 <button type="button" className="text-btn" onClick={() => setMode("core")}>
                   Colour by group again
@@ -495,11 +495,11 @@ export default function Explorer() {
         ) : (
           !error && <p className="side-loading">Loading the map…</p>
         )}
+        <p className="side-note">
+          <Tagged text={DATASET_DESC} keys={["dataset_tokens"]} />. {DATASET_CAVEAT}
+        </p>
         <footer className="side-foot">
           <p>{DISCLAIMER}</p>
-          <p>
-            <Tagged text={DATASET_DESC} keys={["dataset_tokens"]} />. {DATASET_CAVEAT}
-          </p>
         </footer>
       </aside>
       <div className="map-wrap" ref={mapRef} role="region" aria-label="Map of the tokens">

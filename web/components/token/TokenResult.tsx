@@ -30,6 +30,7 @@ import { BADGE_MEDIAN_BUY_MAX_USD, FUNDING_KEY_SHARE_MIN_PCT, FUNDING_SAME_WALLE
 import MinuteChart from "./MinuteChart";
 import Typical from "./Typical";
 import FundingView from "./FundingView";
+import TokenAlbum from "./TokenAlbum";
 import { useFunding, type TokenFunding } from "./useFunding";
 import { VERDICTS, verdictOf } from "./verdict";
 import s from "./token.module.css";
@@ -64,9 +65,9 @@ function useRecord(r: LookupResult): TokenRecord | null | undefined {
 }
 
 /** One figure of the strip: label above, the value, one line of context under it. */
-function Stat({ label, value, of, context, fig }: { label: string; value: ReactNode; of?: ReactNode; context?: ReactNode; fig?: Record<string, string | number> }) {
+function Stat({ label, value, of, context, fig, got = false }: { label: string; value: ReactNode; of?: ReactNode; context?: ReactNode; fig?: Record<string, string | number>; got?: boolean }) {
   return (
-    <div className={s.stat}>
+    <div className={`${s.stat} ${got ? s.statGot : ""}`}>
       <dt className={s.statLabel}>{label}</dt>
       <dd className={s.statValue}>
         <span {...fig}>{value}</span>
@@ -94,6 +95,7 @@ function MinuteStats({ r, core1, funding }: { r: LookupResult; core1: Core1Launc
   return (
     <dl className={s.stats} data-cells={3 + Number(showFunder) + Number(showCreator)}>
       <Stat
+        got
         label="Regulars among first-minute buyers"
         value={intText(fm.pool_wallets ?? 0)}
         of={`of ${intText(fm.buyers ?? 0)}`}
@@ -158,11 +160,11 @@ function RecordStats({ r, rec }: { r: LookupResult; rec: TokenRecord | null | un
 }
 
 /** Tabs for the first-minute panel: arrow keys move between them; both panels stay in the page (one hidden). */
-function MinutePanel({ r, bubbles }: { r: LookupResult; bubbles: ReturnType<typeof useFunding>["bubbles"] }) {
+function MinutePanel({ r, bubbles, onAt }: { r: LookupResult; bubbles: ReturnType<typeof useFunding>["bubbles"]; onAt: (sec: number) => void }) {
   const fm = r.first_minute;
   const [tab, setTab] = useState<"minute" | "funding">("minute");
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const label = `${intText(fm.buys ?? 0)} first-minute buys by ${intText(fm.buyers ?? 0)} wallets, placed by second; regulars solid amber, new faces hollow blue.`;
+  const label = `${intText(fm.buys ?? 0)} first-minute buys by ${intText(fm.buyers ?? 0)} wallets, placed by second; regulars solid yellow, new faces hollow blue.`;
   const list = bubbles
     ? ([
         ["minute", `The first ${LAUNCH_WINDOW_S} seconds`],
@@ -205,7 +207,7 @@ function MinutePanel({ r, bubbles }: { r: LookupResult; bubbles: ReturnType<type
         </h2>
       )}
       <div role={list ? "tabpanel" : undefined} id="panel-minute" aria-labelledby={list ? "tab-minute" : undefined} hidden={tab !== "minute"}>
-        <MinuteChart timeline={fm.timeline ?? []} label={label} />
+        <MinuteChart timeline={fm.timeline ?? []} label={label} onAt={onAt} />
       </div>
       {bubbles && (
         <div role="tabpanel" id="panel-funding" aria-labelledby="tab-funding" hidden={tab !== "funding"}>
@@ -229,6 +231,7 @@ export default function TokenResult({ r, core1 }: { r: LookupResult; core1: Core
   const { funding, bubbles } = useFunding(r.token);
   const showMinute = fm.status === "ok" && (fm.buyers ?? 0) > 0;
   const ds = r.dataset;
+  const [at, setAt] = useState(LAUNCH_WINDOW_S);
   const tl = r.top_lists?.status === "ok" ? r.top_lists : null;
   const traders = listValue(tl?.traders);
   const holders = listValue(tl?.holders);
@@ -236,6 +239,8 @@ export default function TokenResult({ r, core1 }: { r: LookupResult; core1: Core
   return (
     <EvidenceProvider result={r}>
       <article className={s.result} aria-labelledby="lk-verdict">
+        <div className={s.band}>
+        <div className={s.bandTop}>
         <header className={s.head}>
           <div className={s.ident}>
             <p id="lk-title" className={s.name}>
@@ -263,10 +268,19 @@ export default function TokenResult({ r, core1 }: { r: LookupResult; core1: Core
             {VERDICTS[v]}
           </h1>
         </header>
+        {showMinute && ds.in_dataset && (
+          <TokenAlbum
+            token={r.token}
+            upTo={at}
+            label={`${intText(fm.pool_wallets ?? 0)} of ${intText(fm.buyers ?? 0)} first-minute buyers were regulars, one slot each in buy order.`}
+          />
+        )}
+        </div>
 
         {showMinute ? <MinuteStats r={r} core1={core1} funding={funding} /> : <RecordStats r={r} rec={rec} />}
+        </div>
 
-        {showMinute && <MinutePanel r={r} bubbles={bubbles} />}
+        {showMinute && <MinutePanel r={r} bubbles={bubbles} onAt={setAt} />}
 
         {showMinute && <Typical r={r} core1={core1} />}
 
@@ -313,7 +327,7 @@ export default function TokenResult({ r, core1 }: { r: LookupResult; core1: Core
           </h2>
           <div className={s.how}>
             <div className={s.howText}>
-              <Core1Range r={r} dist={core1} />
+              <Core1Range r={r} dist={core1} bare />
               {fm.status === "ok" && <CreatorLine fm={fm} token={r.token} />}
               {r.notes.length > 0 && (
                 <ul className={s.notes}>

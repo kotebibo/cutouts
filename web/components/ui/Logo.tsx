@@ -12,7 +12,7 @@ export default function Logo({ className, title }: { className?: string; title?:
       aria-hidden={title ? undefined : true}
       focusable="false"
     >
-      <g fill="#F5A623">
+      <g fill="var(--amber, #FFD31A)">
         <rect x="0.5" y="7.2" width="43" height="2.6" rx="1.3" />
         {[7, 22, 37].map((cx) => (
           <g key={cx}>

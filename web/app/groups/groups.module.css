@@ -411,3 +411,70 @@
     padding: 0 var(--s-3);
   }
 }
+
+/* sticker album: page titles are banner lettering */
+.title {
+  font-weight: 900;
+  font-size: clamp(56px, 7.4vw, 100px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* review fixes (sticker album): each page opens on a printed cyan band (only ink on it); the figures are die-cut
+   stickers like the result page's; the groups table runs full width with the printed ink edge */
+.band {
+  display: grid;
+  gap: var(--s-5);
+  margin: calc(-1 * var(--s-7)) calc(50% - 50vw) 0;
+  padding: var(--s-7) calc(50vw - 50%) var(--s-7);
+  background: var(--field);
+  border-bottom: var(--ink-line) solid var(--text);
+}
+.band .sentence,
+.band .back,
+.band .back:hover {
+  color: var(--text);
+}
+.band .sentence {
+  font-weight: 500;
+}
+.numbers {
+  gap: var(--s-4);
+}
+.numbers > * {
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+}
+.numbers > :nth-child(odd) {
+  transform: rotate(-1deg);
+}
+.numbers > :nth-child(even) {
+  transform: rotate(0.8deg);
+}
+.tableBox {
+  max-width: none;
+  border: var(--ink-line) solid var(--text);
+}
+@media (max-width: 760px) {
+  .band {
+    margin-top: calc(-1 * var(--s-6));
+    padding-top: var(--s-6);
+    padding-bottom: var(--s-6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .numbers > * {
+    transform: none;
+  }
+}
+
+/* documenter's gaps: chips and rule marks are die-cut, not round, with the ink edge */
+.rule,
+.chip {
+  border-radius: var(--radius-control);
+}
+.chip {
+  border: var(--ink-line) solid var(--text);
+}

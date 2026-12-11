@@ -366,3 +366,69 @@
   letter-spacing: -0.01em;
   color: var(--text);
 }
+.pageHead h2 {
+  font: 900 34px/1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* review fix: on phones each buyer is a stacked row (every column readable, no hidden sideways scroll) */
+@media (max-width: 760px) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+  .table tr {
+    padding: var(--s-3) 0;
+    border-bottom: var(--ink-line) dashed var(--border-2);
+  }
+  .table th,
+  .table td {
+    padding: 2px 0;
+    border: 0;
+    text-align: left;
+  }
+  .table td {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 12px;
+  }
+  .table td::before {
+    content: attr(data-label);
+    font-size: 13px;
+    color: var(--text-3);
+  }
+}
+@media (max-width: 760px) {
+  .table td {
+    display: block;
+  }
+  .table td::before {
+    display: inline-block;
+    min-width: 11em;
+    margin-right: 8px;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+@media (max-width: 760px) {
+  .table td.right,
+  .table th.right,
+  .table .right {
+    text-align: left;
+  }
+}

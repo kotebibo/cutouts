@@ -255,7 +255,7 @@
   width: 14px;
   height: 14px;
   background: var(--text-3);
-  border: 3px solid var(--amber);
+  border: 3px solid var(--foil);
 }
 .legend-confirmed {
   margin-top: var(--s-1);
@@ -396,7 +396,7 @@
   position: relative;
   min-width: 0;
   overflow: hidden;
-  background: var(--bg);
+  background: var(--cover);
 }
 .loading,
 .error {
@@ -436,7 +436,8 @@
   color: var(--text-2);
 }
 .tt-conf {
-  color: var(--amber);
+  color: var(--foil);
+  font-weight: 700;
 }
 .map-controls {
   position: absolute;
@@ -499,7 +500,7 @@
   outline: none;
 }
 .details:focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 3px solid var(--text);
   outline-offset: 2px;
 }
 .close {
@@ -667,4 +668,274 @@
     margin-bottom: var(--s-3);
     font-size: 14px;
   }
+}
+
+/* sticker album: the key panel's title is banner lettering; the map itself is the night pitch (the cover's navy) */
+.atlas-h1 {
+  font-weight: 900;
+  font-size: 44px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+/* review fix: the disclaimer stays in view at the foot of the key panel, however far its list scrolls (wide windows) */
+@media (min-width: 761px) {
+  .side-foot {
+    position: sticky;
+    bottom: calc(-1 * var(--s-4));
+    margin-bottom: calc(-1 * var(--s-4));
+    padding-bottom: var(--s-4);
+    background: var(--panel);
+    color: var(--text-2);
+  }
+}
+
+/* review round 2: the dataset note scrolls with the list; only the disclaimer is pinned, one short line */
+.side-note {
+  margin: auto 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+.side-foot {
+  margin-top: 0;
+}
+
+/* the "Pattern confirmed" key now opens the legend: no rule above it, a rule below */
+.side-sec > .legend-confirmed:first-child {
+  margin: 0 0 var(--s-2);
+  padding-bottom: var(--s-2);
+  border-top: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* documenter's gaps: the attribution chip is a die-cut sticker like every other control */
+.attribution {
+  border-radius: var(--radius-control);
+  border: var(--ink-line) solid var(--text);
+  color: var(--text);
+}
+
+/* ================= the map's side panel as an album page (owner, 11 Dec 2026: "the sidebar is subpar") =================
+   The panel is a white page laid on the cyan field: banner title, the name-plate search, the confirmed key as a tilted
+   foil sticker, the groups as a team roster (die-cut colour stickers, condensed names, mono counts on dashed rules),
+   "More" and the segmented choices as index tabs (the chosen one navy with yellow, as on the result page). */
+.app {
+  grid-template-columns: 352px minmax(0, 1fr);
+  background: var(--field);
+}
+.sidebar {
+  gap: var(--s-5);
+  margin: var(--s-4) var(--s-3) var(--s-4) var(--s-4);
+  padding: var(--s-5) var(--s-5) var(--s-4);
+  border: 3px solid var(--text);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.atlas-h1 {
+  font-size: 60px;
+  line-height: 0.88;
+}
+.atlas-sub {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.sidebar .section-title {
+  margin: 0;
+  font: 900 24px/1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.legend-unit {
+  font: 400 21px/1 var(--font-hand);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--foil);
+  transform: rotate(-3deg);
+}
+.search input {
+  min-height: 52px;
+  border: 3px solid var(--text);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  font: 400 14px/1.3 var(--font-mono);
+}
+.search input::placeholder {
+  font: 400 16px/1.3 var(--font-sans);
+  color: var(--text-3);
+}
+/* the confirmed key: a tilted foil sticker */
+.side-sec > .legend-confirmed:first-child,
+.legend-confirmed {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 48px;
+  margin: 0 0 var(--s-4);
+  padding: 0 var(--s-3);
+  background: var(--foil);
+  color: var(--on-foil);
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+  transform: rotate(-1.5deg);
+  font: 800 18px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.legend-confirmed .legend-num {
+  color: var(--on-foil);
+  font: 700 14px/1 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.legend-confirmed .swatch-ring {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--on-foil);
+  border: 3px solid var(--text);
+  transform: none;
+}
+.legend-head {
+  margin-bottom: var(--s-2);
+}
+/* the roster */
+.legend {
+  gap: 0;
+  border-top: var(--ink-line) solid var(--text);
+}
+.legend-row {
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 var(--s-2);
+  border-radius: 0;
+  border-bottom: 1.5px dashed var(--border-2);
+  font: 800 19px/1 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.legend-num {
+  font: 500 13.5px/1 var(--font-mono);
+  color: var(--text-2);
+}
+.swatch {
+  width: 15px;
+  height: 19px;
+  border-radius: 3px;
+  border: 1.5px solid var(--text);
+  transform: rotate(-4deg);
+}
+.legend li:nth-child(even) .swatch {
+  transform: rotate(3deg);
+}
+.legend-btn:hover {
+  background: var(--raised);
+}
+.legend-btn.on {
+  background: var(--cover);
+  color: var(--amber);
+  box-shadow: none;
+}
+.legend-btn.on .legend-num {
+  color: var(--on-cover-2);
+}
+.legend-btn.on .swatch {
+  border-color: var(--on-cover);
+}
+/* More: an index tab */
+.more {
+  border-top: 0;
+}
+.more > summary {
+  min-height: 48px;
+  padding: 0 var(--s-3);
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  font: 800 19px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.more > summary:hover {
+  color: var(--text);
+  background: var(--raised);
+}
+.more[open] > summary {
+  background: var(--cover);
+  border-color: var(--cover);
+  color: var(--amber);
+}
+.more-chev {
+  color: currentColor;
+}
+.more-body {
+  padding: var(--s-4) 0 var(--s-2);
+}
+.more-set > legend {
+  margin-bottom: var(--s-3);
+}
+.seg {
+  gap: 4px;
+  padding: 4px;
+  background: var(--panel);
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+}
+.sidebar .seg button {
+  border-radius: 7px;
+  font: 800 16px/1.1 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.sidebar .seg button:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+.sidebar .seg button.on {
+  background: var(--cover);
+  color: var(--amber);
+}
+.sidebar .help {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.side-foot {
+  border-top: 1.5px dashed var(--border-2);
+}
+@media (max-width: 760px) {
+  .sidebar {
+    margin: var(--s-3);
+  }
+  .atlas-h1 {
+    font-size: 52px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .legend-confirmed,
+  .swatch,
+  .legend li:nth-child(even) .swatch,
+  .legend-unit {
+    transform: none;
+  }
+}
+.side-sec > .legend-confirmed:first-child,
+.legend-confirmed {
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+.legend-confirmed .legend-label {
+  overflow: visible;
+  text-overflow: clip;
+}
+.search .section-title {
+  font-size: 20px;
+}
+.sidebar .seg-modes button {
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }

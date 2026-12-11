@@ -909,7 +909,7 @@ const ORIGIN: Record<string, string> = { live: "Live lookup", static: "Saved sna
 export function Title({ r }: { r: LookupResult }) {
   const ti = r.token_info;
   const name = decoded(ti.name) || decoded(ti.symbol);
-  const sym = ti.name && ti.symbol && ti.symbol !== ti.name ? decoded(ti.symbol) : null;
+  const sym = ti.name && ti.symbol && ti.symbol.toLowerCase() !== ti.name.toLowerCase() ? decoded(ti.symbol) : null;
   if (name) {
     return (
       <span data-name="">

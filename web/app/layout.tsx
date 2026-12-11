@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Big_Shoulders, Gochi_Hand, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { DATASET_CAVEAT, DATASET_DESC, SITE_NAME, SITE_DESCRIPTION } from "@/lib/dataset";
 
@@ -8,11 +8,28 @@ import { DATASET_CAVEAT, DATASET_DESC, SITE_NAME, SITE_DESCRIPTION } from "@/lib
 // The default image is web/public/og/default.png; the three examples have their own (scripts/og-images.mjs).
 const SITE_URL = process.env.SITE_URL;
 
-// Type (owner's brand brief, 9 Dec 2026; DESIGN.md): Space Grotesk for headlines and big numbers, Inter for everything
-// else, JetBrains Mono only for addresses and axis ticks. Self-hosted by next/font at build.
-const display = Space_Grotesk({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-grotesk", display: "swap" });
-const text = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" });
+// Type (sticker-album redesign, branch redesign-soul, 11 Dec 2026): Big Shoulders, condensed sports-signage lettering,
+// for headlines, team names and big numbers; Atkinson Hyperlegible Next for all text; Gochi Hand, a kid's marker, only
+// for the album owner's notes ("got!", "x67"); JetBrains Mono only for addresses and axis ticks. Self-hosted by next/font.
+const display = Big_Shoulders({ subsets: ["latin"], weight: ["600", "700", "800", "900"], variable: "--font-face-display", display: "swap" });
+const text = Atkinson_Hyperlegible_Next({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-face-body", display: "swap" });
+const hand = Gochi_Hand({ subsets: ["latin"], weight: ["400"], variable: "--font-face-hand", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-face-mono", display: "swap" });
+
+const CONTRACT = `<!--
+DIRECTION CONTRACT (owner: "be bolder, build something more human, give it a soul"; branch redesign-soul)
+THESIS: a token's first minute is a packet of stickers, and the page shows which ones you have already got. Refuses
+  the dark trading dashboard with a neon accent.
+OWN-WORLD: a schoolyard sticker album printed in process brights: cyan pages, a navy cover, die-cut stickers with ink
+  outlines, yellow "got" stickers for regulars, empty dashed slots for new faces, a magenta foil sticker for a confirmed
+  group, a kid's marker for the owner's notes. Depth only by overlap; no shadows, glows or gradients.
+STORY: paste a token, open its packet, see how many were already in the album and who funded them; then the team pages
+  (groups), the map and the rules (how it works).
+FIRST VIEWPORT: navy cover strip; a cyan page with the question in condensed sports lettering, the name-plate address
+  box and a yellow Check sticker; beside it Port's page of 369 slots, 296 stuck.
+FORM: candidate 5 of 7, the sticker album; seed 277a4905.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->`;
 
 export const metadata: Metadata = {
   ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
@@ -22,27 +39,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/og/default.png"] },
 };
 
-export const viewport: Viewport = { themeColor: "#0E1116" };
+export const viewport: Viewport = { themeColor: "#121638" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${text.variable} ${hand.variable} ${mono.variable}`}>
       <body>
-        {/*
-          DIRECTION CONTRACT (owner-pinned brand brief, 9 Dec 2026; replaces the observatory record)
-          THESIS: one question per screen, the answer before the explanation; ease of use over showing everything.
-          OWN-WORLD: cut paper. Flat, hard-edged, single-colour shapes on a dark ground; a paper-doll chain as the mark;
-            amber always means "regular" (solid), light blue is everyone else (hollow outline). No gradients, glows,
-            drop shadows or emoji.
-          STORY: Home asks one question (paste a token) and shows one worked answer (Goku's first minute); the result
-            page answers with a verdict, three numbers and the minute itself, and keeps all detail in three folded rows;
-            the map, the groups and how it works each have their own page.
-          FIRST VIEWPORT: "Who bought in the first minute?", one sentence, one large address box with Check, four
-            examples, then the Goku panel with its dot chart.
-          FORM: Space Grotesk headlines and big numbers, Inter text, JetBrains Mono only for addresses and ticks;
-            16px-radius panels on #0E1116, 1040px content column, generous spacing.
-          FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
-        */}
+        <template id="direction-contract" dangerouslySetInnerHTML={{ __html: CONTRACT }} />
         {children}
       </body>
     </html>

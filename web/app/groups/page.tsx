@@ -28,10 +28,12 @@ export default function GroupsPage() {
     <div className="page">
       <SiteHeader current="groups" />
       <main className={`wrap ${s.main}`}>
-        <header className={s.head}>
-          <h1 className={s.title}>Groups</h1>
-          <p className={s.sentence}>Each group is a set of tokens tied together by the same wallets.</p>
-        </header>
+        <div className={s.band}>
+          <header className={s.head}>
+            <h1 className={s.title}>Groups</h1>
+            <p className={s.sentence}>Each group is a set of tokens tied together by the same wallets.</p>
+          </header>
+        </div>
         <GroupTable rows={rows} />
       </main>
       <SiteFooter />

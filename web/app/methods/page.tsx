@@ -241,7 +241,7 @@ export default function Methods() {
               <H id="sizes" />
               <p>
                 Buys in the first {LAUNCH_WINDOW_S} seconds of tokens read from the chain, by size in USD on a log scale: the
-                confirmed groups pooled, in solid amber, against the largest group, in light-blue outlines. Each bar is a share
+                confirmed groups pooled, in solid yellow, against the largest group, in blue outlines. Each bar is a share
                 of its own side&apos;s buys, so the two compare whatever their sizes. The dashed line marks $
                 {BADGE_MEDIAN_BUY_MAX_USD}, the <a href="#badge">launch badge</a>&apos;s cut-off for a group&apos;s median buy.
               </p>

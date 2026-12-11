@@ -85,7 +85,8 @@ export default function StartGroups() {
         <li className={s.record}>
           <div className={s.recordTop}>
             <a href={groupHref(borrowedId)} className={s.recordName}>
-              Group <F k="borrowed_core" />
+              Group{" "}
+              <F k="borrowed_core" />
             </a>
             <span className="pill pill-quiet">borrowed names, reported vs sellable</span>
           </div>

@@ -806,3 +806,420 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ================= sticker album (branch redesign-soul) =================
+   The identity and the figures sit on a printed cyan band (the team page); the name is a navy team header, the
+   figures are die-cut stickers (the regulars' one yellow: a "got" sticker), the minute is a white album page with
+   index tabs. Only ink on the cyan. Depth only by overlap. */
+.band {
+  display: grid;
+  gap: var(--s-5);
+  margin: calc(-1 * var(--s-7)) calc(50% - 50vw) 0;
+  padding: var(--s-7) calc(50vw - 50%) var(--s-7);
+  background: var(--field);
+  border-bottom: var(--ink-line) solid var(--text);
+}
+.ident {
+  gap: var(--s-2) var(--s-3);
+}
+.name {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 8px 16px 6px;
+  background: var(--cover);
+  color: var(--amber);
+  border-radius: var(--radius);
+  font: 900 40px/1 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+}
+.name :global([data-name]) > span {
+  margin-left: 10px;
+  font: 600 22px/1 var(--font-display);
+  color: var(--on-cover-2);
+}
+.group {
+  border: var(--ink-line) solid var(--text);
+  background: var(--panel);
+  border-radius: var(--radius-control);
+  font: 800 19px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.group:hover {
+  background: var(--amber);
+  border-color: var(--text);
+}
+.groupNone {
+  color: var(--text);
+}
+.addr {
+  color: var(--text);
+}
+.ext {
+  color: var(--text);
+  font-weight: 700;
+}
+.verdict {
+  margin-top: var(--s-2);
+  max-width: 16ch;
+  font: 900 clamp(56px, 7.2vw, 96px) / 0.9 var(--font-display);
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+.stats,
+.stats[data-cells="4"],
+.stats[data-cells="5"] {
+  margin: var(--s-2) 0 0;
+  gap: var(--s-4);
+  border: 0;
+}
+.stat,
+.stat:first-child,
+.stat + .stat {
+  padding: var(--s-4) var(--s-4) var(--s-5);
+  border: var(--ink-line) solid var(--text);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+}
+.stat:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+.stat:nth-child(even) {
+  transform: rotate(0.8deg);
+}
+.statGot {
+  background: var(--amber);
+}
+.statGot .statLabel,
+.statGot .statContext,
+.statGot .statOf {
+  color: var(--text);
+}
+.statLabel {
+  font-weight: 700;
+  color: var(--text-2);
+}
+.statValue {
+  font: 900 56px/0.95 var(--font-display);
+  letter-spacing: 0.01em;
+}
+.statOf {
+  font: 600 24px/1 var(--font-display);
+}
+.walletLink code {
+  color: var(--blue);
+}
+.h2,
+.tyTitle {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.h2 {
+  font-size: 34px;
+  line-height: 1;
+}
+.tyTitle {
+  font-size: 24px;
+}
+.minute {
+  border: 3px solid var(--text);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.tabs {
+  gap: var(--s-2);
+  border-bottom: 3px solid var(--text);
+}
+.tab {
+  min-height: 52px;
+  padding: 0 var(--s-4);
+  border: var(--ink-line) solid var(--text);
+  border-bottom: 0;
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  margin-bottom: 0;
+  background: var(--bg);
+  color: var(--text-2);
+  font: 900 22px/1 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.tab:hover {
+  color: var(--text);
+  background: var(--raised);
+}
+.tab[aria-selected="true"] {
+  background: var(--cover);
+  color: var(--amber);
+  border-color: var(--cover);
+}
+.mcRunCase {
+  stroke: var(--text);
+  stroke-width: 5;
+}
+.mcRunReg {
+  stroke-width: 2.75;
+}
+.mcHead {
+  stroke: var(--foil);
+  stroke-width: 2;
+}
+.mcWhen {
+  font: 900 24px/1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.mcCounts dd {
+  font: 900 46px/1 var(--font-display);
+}
+.mcCounts > div {
+  border-bottom: var(--ink-line) dashed var(--border-2);
+}
+.swReg {
+  border: 1.5px solid var(--text);
+}
+.mcSlider input {
+  accent-color: var(--foil);
+}
+.tyBand {
+  fill: var(--amber-wash);
+  stroke: var(--text);
+}
+.tyMedian {
+  stroke: var(--text-2);
+}
+.tyMark {
+  stroke: var(--foil);
+  stroke-width: 5;
+}
+.tyRow {
+  border-bottom: var(--ink-line) dashed var(--border-2);
+}
+.fvPlot {
+  border: var(--ink-line) solid var(--text);
+  background: var(--bg);
+}
+.fvLink {
+  stroke: var(--text-2);
+  opacity: 0.45;
+}
+.fvLinkCreator {
+  stroke: var(--foil);
+  opacity: 0.8;
+}
+.fvOn {
+  stroke: var(--text);
+}
+.fvBuyerReg {
+  stroke: var(--text);
+  stroke-width: 1;
+}
+.fvFunder circle {
+  fill: var(--panel);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.fvCreator > circle:first-child {
+  fill: var(--foil);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.fvCreatorInner {
+  stroke: var(--on-foil);
+}
+.fvHubLabel {
+  fill: var(--text);
+  stroke: var(--bg);
+}
+.swFunder {
+  background: var(--panel);
+  border: 2px solid var(--text);
+}
+.swCreatorDisc {
+  fill: var(--foil);
+}
+.swCreatorRing {
+  stroke: var(--on-foil);
+}
+.fvCaption {
+  font: 900 28px/1.05 var(--font-display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.fvDetails {
+  border: var(--ink-line) solid var(--text);
+  background: var(--amber-wash);
+}
+.share {
+  border: var(--ink-line) dashed var(--border-2);
+}
+@media (max-width: 760px) {
+  .band {
+    margin-top: calc(-1 * var(--s-6));
+    padding-top: var(--s-6);
+    padding-bottom: var(--s-6);
+  }
+  .name {
+    font-size: 32px;
+  }
+  .verdict {
+    font-size: 48px;
+  }
+  .statValue {
+    font-size: 42px;
+  }
+  .stats .stat:nth-child(n),
+  .stats .stat:nth-child(even) {
+    padding: var(--s-3);
+    border: var(--ink-line) solid var(--text);
+  }
+  .h2 {
+    font-size: 28px;
+  }
+  .tab {
+    font-size: 17px;
+    padding: 0 var(--s-3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .name,
+  .stat:nth-child(odd),
+  .stat:nth-child(even) {
+    transform: none;
+  }
+}
+.stats .stat.statGot {
+  background: var(--amber);
+}
+.tyBand {
+  fill: var(--raised);
+}
+
+/* review fixes: "this token" and the scrubber in ink (magenta means a confirmed group only) */
+.mcSlider input {
+  accent-color: var(--text);
+}
+.mcHead {
+  stroke: var(--text);
+}
+.tyMark {
+  stroke: var(--text);
+  stroke-width: 5;
+}
+/* the funder's count is its main figure: body size, beside the bubble */
+.fvHubLabel {
+  font: 700 15px var(--font-sans);
+  fill: var(--text);
+}
+/* review fix: the share block sits in this page's own dashed frame: no second rule, its heading in the page's voice */
+.share :global([data-share]) {
+  padding: 0;
+  border-bottom: 0;
+}
+.share :global([data-share] h3) {
+  font: 900 24px/1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* review fix 1: the token's own album page beside the verdict (below it on phones), following "Play the minute" */
+.bandTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: var(--s-6);
+  align-items: start;
+}
+.album {
+  margin: 0;
+  padding: var(--s-4);
+  background: var(--panel);
+  border: 3px solid var(--text);
+  border-radius: var(--radius);
+  transform: rotate(1.2deg);
+}
+.album svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.albumCap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  margin-top: var(--s-3);
+  font-size: 14px;
+  color: var(--text-2);
+}
+.albumKey {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.albumKey :global(.scrawl) {
+  font-size: 20px;
+  transform: rotate(-4deg);
+}
+.albumOrder {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--text-3);
+}
+.keyGot,
+.keyNeed {
+  display: inline-block;
+  width: 13px;
+  height: 16px;
+  border-radius: 2px;
+}
+.keyGot {
+  background: var(--amber);
+  border: 1.5px solid var(--text);
+  transform: rotate(-5deg);
+}
+.keyNeed {
+  background: var(--bg);
+  border: 1.5px dashed var(--blue);
+}
+@media (max-width: 1080px) {
+  .bandTop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .album {
+    transform: none;
+    max-width: 520px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .album {
+    transform: none;
+  }
+}
+
+/* documenter's gaps: the creator is ink, not foil (magenta means a confirmed group only); focus on a hub is a dashed ink
+   ring; the "funded by" link is a 44px target */
+.fvCreator > circle:first-child {
+  fill: var(--text);
+  stroke: var(--text);
+}
+.fvLinkCreator {
+  stroke: var(--text);
+  opacity: 0.7;
+}
+.swCreatorDisc {
+  fill: var(--text);
+}
+.fvHub:focus-visible circle:first-child {
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-dasharray: 4 3;
+}
+.walletLink {
+  min-height: 44px;
+}
+.fvDetails {
+  background: var(--raised);
+}

@@ -634,3 +634,35 @@
     font-size: 22px;
   }
 }
+
+/* sticker album: page titles are banner lettering */
+.title {
+  font-weight: 900;
+  font-size: clamp(56px, 7.4vw, 100px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.h2 {
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+/* review fixes: no numeral eyebrow above section headings (the rail keeps the numbers); the rail fits all 23 entries
+   at a 900px window */
+.h2::before {
+  content: none;
+}
+@media (min-width: 1180px) {
+  .rail .tocList a {
+    min-height: 30px;
+    padding: 3px 0;
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+}
+@media (min-width: 1180px) and (pointer: coarse) {
+  .rail .tocList a {
+    min-height: 44px;
+  }
+}

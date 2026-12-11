@@ -70,7 +70,7 @@ export default function Typical({ r, core1 }: { r: LookupResult; core1: Core1Lau
         </h2>
         <p className={s.secNote}>
           Group 1&apos;s {intText(core1.launches)} launches read from the chain: the band is the middle half, the tick the
-          median, the white mark this token.
+          median, the heavy ink mark this token.
         </p>
       </div>
       <Row

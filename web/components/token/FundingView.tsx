@@ -156,7 +156,7 @@ export default function FundingView({ data }: { data: BubbleFile }) {
               >
                 <circle cx={n.x} cy={n.y} r={n.r} />
                 {n.k === "c" && <circle cx={n.x} cy={n.y} r={Math.max(3, n.r - 5)} className={s.fvCreatorInner} />}
-                <text x={n.x} y={n.y + n.r + 13} textAnchor="middle" className={s.fvHubLabel}>
+                <text x={n.x + n.r + 6} y={n.y + 5} textAnchor="start" className={s.fvHubLabel}>
                   {n.k === "c" ? "creator" : n.n}
                 </text>
               </g>

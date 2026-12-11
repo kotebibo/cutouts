@@ -1,374 +1,398 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T11:56:56Z",
+  "generatedAt": "2026-12-11T00:01:37.292Z",
   "title": "Design System: Cutouts",
   "extensions": {
     "colorMeta": {
-      "amber": {
-        "role": "primary",
-        "displayName": "Signal Amber",
-        "canonical": "#f5a623",
-        "oklch": "oklch(78.4% 0.159 73.0)",
+      "cover": {
+        "role": "neutral",
+        "displayName": "Cover Navy",
+        "canonical": "#121638",
+        "purpose": "The album cover: masthead, footer, team header, name plate, selected tab, map canvas.",
         "tonalRamp": [
-          "oklch(15.0% 0.159 73.0)",
-          "oklch(26.4% 0.159 73.0)",
-          "oklch(37.9% 0.159 73.0)",
-          "oklch(49.3% 0.159 73.0)",
-          "oklch(60.7% 0.159 73.0)",
-          "oklch(72.1% 0.159 73.0)",
-          "oklch(83.6% 0.159 73.0)",
-          "oklch(95.0% 0.159 73.0)"
-        ],
-        "purpose": "Regulars, the primary action, Pattern confirmed, confirmed groups on the map, the mark, keyboard attention.",
-        "contrast": "9.33:1 on bg, 8.53:1 on panel, 7.88:1 on raised"
+          "oklch(15.0% 0.066 274.6)",
+          "oklch(26.4% 0.066 274.6)",
+          "oklch(37.9% 0.066 274.6)",
+          "oklch(49.3% 0.066 274.6)",
+          "oklch(60.7% 0.066 274.6)",
+          "oklch(72.1% 0.066 274.6)",
+          "oklch(83.6% 0.066 274.6)",
+          "oklch(95.0% 0.024 274.6)"
+        ]
       },
-      "on-amber": {
-        "role": "primary",
-        "displayName": "Ink on Amber",
-        "canonical": "#141413",
-        "oklch": "oklch(19.1% 0.002 106.6)",
+      "field": {
+        "role": "neutral",
+        "displayName": "Printed Cyan",
+        "canonical": "#19a7de",
+        "purpose": "Full-bleed opening bands only; only ink sits on it (6.4:1).",
         "tonalRamp": [
-          "oklch(15.0% 0.002 106.6)",
-          "oklch(26.4% 0.002 106.6)",
-          "oklch(37.9% 0.002 106.6)",
-          "oklch(49.3% 0.002 106.6)",
-          "oklch(60.7% 0.002 106.6)",
-          "oklch(72.1% 0.002 106.6)",
-          "oklch(83.6% 0.002 106.6)",
-          "oklch(95.0% 0.002 106.6)"
-        ],
-        "purpose": "Text on amber fills.",
-        "contrast": "9.10:1 on amber, 10.54:1 on the button hover fill"
-      },
-      "blue": {
-        "role": "secondary",
-        "displayName": "Paper Blue",
-        "canonical": "#9fc2ff",
-        "oklch": "oklch(81.1% 0.095 261.3)",
-        "tonalRamp": [
-          "oklch(15.0% 0.095 261.3)",
-          "oklch(26.4% 0.095 261.3)",
-          "oklch(37.9% 0.095 261.3)",
-          "oklch(49.3% 0.095 261.3)",
-          "oklch(60.7% 0.095 261.3)",
-          "oklch(72.1% 0.095 261.3)",
-          "oklch(83.6% 0.095 261.3)",
-          "oklch(95.0% 0.095 261.3)"
-        ],
-        "purpose": "Everyone else, always as a hollow outline; links.",
-        "contrast": "10.48:1 on bg, 9.57:1 on panel, 8.85:1 on raised"
+          "oklch(15.0% 0.032 231.8)",
+          "oklch(26.4% 0.054 231.8)",
+          "oklch(37.9% 0.077 231.8)",
+          "oklch(49.3% 0.100 231.8)",
+          "oklch(60.7% 0.124 231.8)",
+          "oklch(72.1% 0.135 231.8)",
+          "oklch(83.6% 0.100 231.8)",
+          "oklch(95.0% 0.029 231.8)"
+        ]
       },
       "bg": {
         "role": "neutral",
-        "displayName": "Night Ground",
-        "canonical": "#0e1116",
-        "oklch": "oklch(17.7% 0.011 260.6)",
+        "displayName": "Page Tint",
+        "canonical": "#e4f4fb",
+        "purpose": "Reading ground of every page; the fill of an empty slot.",
         "tonalRamp": [
-          "oklch(15.0% 0.011 260.6)",
-          "oklch(26.4% 0.011 260.6)",
-          "oklch(37.9% 0.011 260.6)",
-          "oklch(49.3% 0.011 260.6)",
-          "oklch(60.7% 0.011 260.6)",
-          "oklch(72.1% 0.011 260.6)",
-          "oklch(83.6% 0.011 260.6)",
-          "oklch(95.0% 0.011 260.6)"
-        ],
-        "purpose": "Page ground, theme colour, map ground, share-image ground.",
-        "contrast": "1.09:1 on panel, 1.18:1 on raised"
+          "oklch(15.0% 0.019 225.7)",
+          "oklch(26.4% 0.019 225.7)",
+          "oklch(37.9% 0.019 225.7)",
+          "oklch(49.3% 0.019 225.7)",
+          "oklch(60.7% 0.019 225.7)",
+          "oklch(72.1% 0.019 225.7)",
+          "oklch(83.6% 0.019 225.7)",
+          "oklch(95.0% 0.019 225.7)"
+        ]
       },
       "panel": {
         "role": "neutral",
-        "displayName": "Panel",
-        "canonical": "#161b23",
-        "oklch": "oklch(22.1% 0.017 259.7)",
+        "displayName": "Sticker Paper",
+        "canonical": "#ffffff",
+        "purpose": "Stickers, album pages, panels, tables, the address box.",
         "tonalRamp": [
-          "oklch(15.0% 0.017 259.7)",
-          "oklch(26.4% 0.017 259.7)",
-          "oklch(37.9% 0.017 259.7)",
-          "oklch(49.3% 0.017 259.7)",
-          "oklch(60.7% 0.017 259.7)",
-          "oklch(72.1% 0.017 259.7)",
-          "oklch(83.6% 0.017 259.7)",
-          "oklch(95.0% 0.017 259.7)"
-        ],
-        "purpose": "Panels, number tiles, the map key and card, tooltips, quiet buttons, the address input.",
-        "contrast": "1.09:1 on bg, 1.08:1 on raised"
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
       },
       "raised": {
         "role": "neutral",
-        "displayName": "Raised",
-        "canonical": "#1c222c",
-        "oklch": "oklch(25.1% 0.021 260.6)",
+        "displayName": "Empty-Slot Blue",
+        "canonical": "#cdeaf7",
+        "purpose": "Skeletons, hover fills, the typical-launch band.",
         "tonalRamp": [
-          "oklch(15.0% 0.021 260.6)",
-          "oklch(26.4% 0.021 260.6)",
-          "oklch(37.9% 0.021 260.6)",
-          "oklch(49.3% 0.021 260.6)",
-          "oklch(60.7% 0.021 260.6)",
-          "oklch(72.1% 0.021 260.6)",
-          "oklch(83.6% 0.021 260.6)",
-          "oklch(95.0% 0.021 260.6)"
-        ],
-        "purpose": "Hover fills, bar tracks, skeletons, inline code, active legend row.",
-        "contrast": "1.18:1 on bg, 1.08:1 on panel"
+          "oklch(15.0% 0.030 226.6)",
+          "oklch(26.4% 0.035 226.6)",
+          "oklch(37.9% 0.035 226.6)",
+          "oklch(49.3% 0.035 226.6)",
+          "oklch(60.7% 0.035 226.6)",
+          "oklch(72.1% 0.035 226.6)",
+          "oklch(83.6% 0.035 226.6)",
+          "oklch(95.0% 0.031 226.6)"
+        ]
       },
       "border": {
         "role": "neutral",
-        "displayName": "Edge",
-        "canonical": "#2a313c",
-        "oklch": "oklch(31.1% 0.022 259.4)",
+        "displayName": "Hairline",
+        "canonical": "#a9c6d6",
+        "purpose": "Table and grid hairlines, dashed slots.",
         "tonalRamp": [
-          "oklch(15.0% 0.022 259.4)",
-          "oklch(26.4% 0.022 259.4)",
-          "oklch(37.9% 0.022 259.4)",
-          "oklch(49.3% 0.022 259.4)",
-          "oklch(60.7% 0.022 259.4)",
-          "oklch(72.1% 0.022 259.4)",
-          "oklch(83.6% 0.022 259.4)",
-          "oklch(95.0% 0.022 259.4)"
-        ],
-        "purpose": "Panel edges, row dividers, gridlines. Edge only.",
-        "contrast": "1.44:1 on bg, 1.32:1 on panel, 1.22:1 on raised"
+          "oklch(15.0% 0.032 232.0)",
+          "oklch(26.4% 0.039 232.0)",
+          "oklch(37.9% 0.039 232.0)",
+          "oklch(49.3% 0.039 232.0)",
+          "oklch(60.7% 0.039 232.0)",
+          "oklch(72.1% 0.039 232.0)",
+          "oklch(83.6% 0.039 232.0)",
+          "oklch(95.0% 0.029 232.0)"
+        ]
       },
       "border-2": {
         "role": "neutral",
-        "displayName": "Edge Strong",
-        "canonical": "#3a4250",
-        "oklch": "oklch(37.7% 0.026 261.6)",
+        "displayName": "Strong Rule",
+        "canonical": "#7d97ab",
+        "purpose": "Stronger rules, the quiet pill's dashed edge.",
         "tonalRamp": [
-          "oklch(15.0% 0.026 261.6)",
-          "oklch(26.4% 0.026 261.6)",
-          "oklch(37.9% 0.026 261.6)",
-          "oklch(49.3% 0.026 261.6)",
-          "oklch(60.7% 0.026 261.6)",
-          "oklch(72.1% 0.026 261.6)",
-          "oklch(83.6% 0.026 261.6)",
-          "oklch(95.0% 0.026 261.6)"
-        ],
-        "purpose": "Chip and pill edges, quiet-button edge, axes, table head rules. Edge only.",
-        "contrast": "1.87:1 on bg, 1.71:1 on panel, 1.58:1 on raised"
-      },
-      "control": {
-        "role": "neutral",
-        "displayName": "Control Edge",
-        "canonical": "#6b7486",
-        "oklch": "oklch(55.8% 0.030 264.3)",
-        "tonalRamp": [
-          "oklch(15.0% 0.030 264.3)",
-          "oklch(26.4% 0.030 264.3)",
-          "oklch(37.9% 0.030 264.3)",
-          "oklch(49.3% 0.030 264.3)",
-          "oklch(60.7% 0.030 264.3)",
-          "oklch(72.1% 0.030 264.3)",
-          "oklch(83.6% 0.030 264.3)",
-          "oklch(95.0% 0.030 264.3)"
-        ],
-        "purpose": "Form-control edges (WCAG 1.4.11 non-text contrast).",
-        "contrast": "4.02:1 on bg, 3.68:1 on panel, 3.40:1 on raised"
+          "oklch(15.0% 0.036 241.4)",
+          "oklch(26.4% 0.042 241.4)",
+          "oklch(37.9% 0.042 241.4)",
+          "oklch(49.3% 0.042 241.4)",
+          "oklch(60.7% 0.042 241.4)",
+          "oklch(72.1% 0.042 241.4)",
+          "oklch(83.6% 0.042 241.4)",
+          "oklch(95.0% 0.026 241.4)"
+        ]
       },
       "text": {
         "role": "neutral",
-        "displayName": "Text",
-        "canonical": "#e8eaed",
-        "oklch": "oklch(93.6% 0.005 258.3)",
+        "displayName": "Printed Ink",
+        "canonical": "#121638",
+        "purpose": "All primary text and every sticker outline; also --control and --on-amber.",
         "tonalRamp": [
-          "oklch(15.0% 0.005 258.3)",
-          "oklch(26.4% 0.005 258.3)",
-          "oklch(37.9% 0.005 258.3)",
-          "oklch(49.3% 0.005 258.3)",
-          "oklch(60.7% 0.005 258.3)",
-          "oklch(72.1% 0.005 258.3)",
-          "oklch(83.6% 0.005 258.3)",
-          "oklch(95.0% 0.005 258.3)"
-        ],
-        "purpose": "Headlines, numbers, primary text.",
-        "contrast": "15.69:1 on bg, 14.34:1 on panel, 13.25:1 on raised"
+          "oklch(15.0% 0.066 274.6)",
+          "oklch(26.4% 0.066 274.6)",
+          "oklch(37.9% 0.066 274.6)",
+          "oklch(49.3% 0.066 274.6)",
+          "oklch(60.7% 0.066 274.6)",
+          "oklch(72.1% 0.066 274.6)",
+          "oklch(83.6% 0.066 274.6)",
+          "oklch(95.0% 0.024 274.6)"
+        ]
       },
       "text-2": {
         "role": "neutral",
-        "displayName": "Text 2",
-        "canonical": "#b6bec9",
-        "oklch": "oklch(79.9% 0.018 256.3)",
+        "displayName": "Ink 2",
+        "canonical": "#383f69",
+        "purpose": "Secondary text on the tint or white only (8.9:1 / 10.1:1).",
         "tonalRamp": [
-          "oklch(15.0% 0.018 256.3)",
-          "oklch(26.4% 0.018 256.3)",
-          "oklch(37.9% 0.018 256.3)",
-          "oklch(49.3% 0.018 256.3)",
-          "oklch(60.7% 0.018 256.3)",
-          "oklch(72.1% 0.018 256.3)",
-          "oklch(83.6% 0.018 256.3)",
-          "oklch(95.0% 0.018 256.3)"
-        ],
-        "purpose": "Sentences under headlines, secondary text, labels of numbers, this token's comparison bar.",
-        "contrast": "10.08:1 on bg, 9.22:1 on panel, 8.52:1 on raised"
+          "oklch(15.0% 0.072 275.3)",
+          "oklch(26.4% 0.072 275.3)",
+          "oklch(37.9% 0.072 275.3)",
+          "oklch(49.3% 0.072 275.3)",
+          "oklch(60.7% 0.072 275.3)",
+          "oklch(72.1% 0.072 275.3)",
+          "oklch(83.6% 0.072 275.3)",
+          "oklch(95.0% 0.024 275.3)"
+        ]
       },
       "text-3": {
         "role": "neutral",
-        "displayName": "Text 3",
-        "canonical": "#9aa3af",
-        "oklch": "oklch(71.2% 0.020 255.6)",
+        "displayName": "Ink 3",
+        "canonical": "#545c86",
+        "purpose": "Tertiary text on the tint or white only (5.7:1 / 6.5:1).",
         "tonalRamp": [
-          "oklch(15.0% 0.020 255.6)",
-          "oklch(26.4% 0.020 255.6)",
-          "oklch(37.9% 0.020 255.6)",
-          "oklch(49.3% 0.020 255.6)",
-          "oklch(60.7% 0.020 255.6)",
-          "oklch(72.1% 0.020 255.6)",
-          "oklch(83.6% 0.020 255.6)",
-          "oklch(95.0% 0.020 255.6)"
-        ],
-        "purpose": "Quiet text, placeholders, ticks, the footer disclaimer, the group 1 median outline.",
-        "contrast": "7.41:1 on bg, 6.77:1 on panel, 6.26:1 on raised"
+          "oklch(15.0% 0.068 275.3)",
+          "oklch(26.4% 0.068 275.3)",
+          "oklch(37.9% 0.068 275.3)",
+          "oklch(49.3% 0.068 275.3)",
+          "oklch(60.7% 0.068 275.3)",
+          "oklch(72.1% 0.068 275.3)",
+          "oklch(83.6% 0.068 275.3)",
+          "oklch(95.0% 0.024 275.3)"
+        ]
+      },
+      "amber": {
+        "role": "primary",
+        "displayName": "Got-Sticker Yellow",
+        "canonical": "#ffd31a",
+        "purpose": "Regulars and nothing else in the data; the action sticker; the focus ring on the cover; ink edge on light grounds.",
+        "tonalRamp": [
+          "oklch(15.0% 0.032 93.2)",
+          "oklch(26.4% 0.055 93.2)",
+          "oklch(37.9% 0.078 93.2)",
+          "oklch(49.3% 0.101 93.2)",
+          "oklch(60.7% 0.124 93.2)",
+          "oklch(72.1% 0.148 93.2)",
+          "oklch(83.6% 0.171 93.2)",
+          "oklch(95.0% 0.073 93.2)"
+        ]
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "New-Face Blue",
+        "canonical": "#1d4fc4",
+        "purpose": "New faces as hollow or dashed outlines; inline links.",
+        "tonalRamp": [
+          "oklch(15.0% 0.087 263.4)",
+          "oklch(26.4% 0.141 263.4)",
+          "oklch(37.9% 0.191 263.4)",
+          "oklch(49.3% 0.191 263.4)",
+          "oklch(60.7% 0.191 263.4)",
+          "oklch(72.1% 0.144 263.4)",
+          "oklch(83.6% 0.081 263.4)",
+          "oklch(95.0% 0.024 263.4)"
+        ]
+      },
+      "foil": {
+        "role": "tertiary",
+        "displayName": "Foil Magenta",
+        "canonical": "#d6006f",
+        "purpose": "A confirmed group in the data (pills, badges, map chips, rings, tooltip note); the owner's marker, caret and error edge outside it. Never focus, never the creator.",
+        "tonalRamp": [
+          "oklch(15.0% 0.062 0.8)",
+          "oklch(26.4% 0.107 0.8)",
+          "oklch(37.9% 0.153 0.8)",
+          "oklch(49.3% 0.200 0.8)",
+          "oklch(60.7% 0.229 0.8)",
+          "oklch(72.1% 0.189 0.8)",
+          "oklch(83.6% 0.098 0.8)",
+          "oklch(95.0% 0.027 0.8)"
+        ]
+      },
+      "on-foil": {
+        "role": "neutral",
+        "displayName": "Foil Cut",
+        "canonical": "#ffffff",
+        "purpose": "Text and cut lines on the foil sticker (5.1:1).",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "on-cover": {
+        "role": "neutral",
+        "displayName": "Cover Text",
+        "canonical": "#e9ecff",
+        "purpose": "Text on the cover (14.9:1).",
+        "tonalRamp": [
+          "oklch(15.0% 0.026 278.7)",
+          "oklch(26.4% 0.026 278.7)",
+          "oklch(37.9% 0.026 278.7)",
+          "oklch(49.3% 0.026 278.7)",
+          "oklch(60.7% 0.026 278.7)",
+          "oklch(72.1% 0.026 278.7)",
+          "oklch(83.6% 0.026 278.7)",
+          "oklch(95.0% 0.024 278.7)"
+        ]
+      },
+      "on-cover-2": {
+        "role": "neutral",
+        "displayName": "Cover Text Quiet",
+        "canonical": "#b9c0e6",
+        "purpose": "Quieter text on the cover (9.8:1).",
+        "tonalRamp": [
+          "oklch(15.0% 0.054 276.9)",
+          "oklch(26.4% 0.054 276.9)",
+          "oklch(37.9% 0.054 276.9)",
+          "oklch(49.3% 0.054 276.9)",
+          "oklch(60.7% 0.054 276.9)",
+          "oklch(72.1% 0.054 276.9)",
+          "oklch(83.6% 0.054 276.9)",
+          "oklch(95.0% 0.024 276.9)"
+        ]
       },
       "map-slot-1": {
-        "role": "tertiary",
-        "displayName": "Map Slot 1",
+        "role": "categorical",
+        "displayName": "Map Slot Blue",
         "canonical": "#406bce",
-        "oklch": "oklch(55.0% 0.161 264.2)",
+        "purpose": "Map group slot 1 (lib/colors.ts); only on the map and its key.",
         "tonalRamp": [
-          "oklch(15.0% 0.161 264.2)",
+          "oklch(15.0% 0.105 264.2)",
           "oklch(26.4% 0.161 264.2)",
           "oklch(37.9% 0.161 264.2)",
           "oklch(49.3% 0.161 264.2)",
           "oklch(60.7% 0.161 264.2)",
-          "oklch(72.1% 0.161 264.2)",
-          "oklch(83.6% 0.161 264.2)",
-          "oklch(95.0% 0.161 264.2)"
-        ],
-        "purpose": "Categorical slot 1 for the map's colour modes (lib/colors.ts).",
-        "contrast": "3.79:1 on bg, 3.47:1 on panel, 3.20:1 on raised"
+          "oklch(72.1% 0.144 264.2)",
+          "oklch(83.6% 0.081 264.2)",
+          "oklch(95.0% 0.024 264.2)"
+        ]
       },
       "map-slot-2": {
-        "role": "tertiary",
-        "displayName": "Map Slot 2",
+        "role": "categorical",
+        "displayName": "Map Slot Plum",
         "canonical": "#b3329d",
-        "oklch": "oklch(54.9% 0.200 335.7)",
+        "purpose": "Map group slot 2 (lib/colors.ts); only on the map and its key.",
         "tonalRamp": [
-          "oklch(15.0% 0.200 335.7)",
-          "oklch(26.4% 0.200 335.7)",
-          "oklch(37.9% 0.200 335.7)",
+          "oklch(15.0% 0.068 335.7)",
+          "oklch(26.4% 0.118 335.7)",
+          "oklch(37.9% 0.168 335.7)",
           "oklch(49.3% 0.200 335.7)",
           "oklch(60.7% 0.200 335.7)",
           "oklch(72.1% 0.200 335.7)",
-          "oklch(83.6% 0.200 335.7)",
-          "oklch(95.0% 0.200 335.7)"
-        ],
-        "purpose": "Categorical slot 2 for the map's colour modes (lib/colors.ts).",
-        "contrast": "3.48:1 on bg, 3.18:1 on panel, 2.94:1 on raised"
+          "oklch(83.6% 0.132 335.7)",
+          "oklch(95.0% 0.036 335.7)"
+        ]
       },
       "map-slot-3": {
-        "role": "tertiary",
-        "displayName": "Map Slot 3",
+        "role": "categorical",
+        "displayName": "Map Slot Olive",
         "canonical": "#8c9510",
-        "oklch": "oklch(64.1% 0.140 114.0)",
+        "purpose": "Map group slot 3 (lib/colors.ts); only on the map and its key.",
         "tonalRamp": [
-          "oklch(15.0% 0.140 114.0)",
-          "oklch(26.4% 0.140 114.0)",
-          "oklch(37.9% 0.140 114.0)",
-          "oklch(49.3% 0.140 114.0)",
-          "oklch(60.7% 0.140 114.0)",
+          "oklch(15.0% 0.035 114.0)",
+          "oklch(26.4% 0.060 114.0)",
+          "oklch(37.9% 0.085 114.0)",
+          "oklch(49.3% 0.111 114.0)",
+          "oklch(60.7% 0.137 114.0)",
           "oklch(72.1% 0.140 114.0)",
           "oklch(83.6% 0.140 114.0)",
           "oklch(95.0% 0.140 114.0)"
-        ],
-        "purpose": "Categorical slot 3 for the map's colour modes (lib/colors.ts).",
-        "contrast": "5.78:1 on bg, 5.28:1 on panel, 4.88:1 on raised"
+        ]
       },
       "map-slot-4": {
-        "role": "tertiary",
-        "displayName": "Map Slot 4",
+        "role": "categorical",
+        "displayName": "Map Slot Pine",
         "canonical": "#137c5d",
-        "oklch": "oklch(52.3% 0.102 166.9)",
+        "purpose": "Map group slot 4 (lib/colors.ts); only on the map and its key.",
         "tonalRamp": [
-          "oklch(15.0% 0.102 166.9)",
-          "oklch(26.4% 0.102 166.9)",
-          "oklch(37.9% 0.102 166.9)",
-          "oklch(49.3% 0.102 166.9)",
+          "oklch(15.0% 0.032 166.9)",
+          "oklch(26.4% 0.055 166.9)",
+          "oklch(37.9% 0.078 166.9)",
+          "oklch(49.3% 0.101 166.9)",
           "oklch(60.7% 0.102 166.9)",
           "oklch(72.1% 0.102 166.9)",
           "oklch(83.6% 0.102 166.9)",
-          "oklch(95.0% 0.102 166.9)"
-        ],
-        "purpose": "Categorical slot 4 for the map's colour modes (lib/colors.ts).",
-        "contrast": "3.66:1 on bg, 3.35:1 on panel, 3.10:1 on raised"
+          "oklch(95.0% 0.073 166.9)"
+        ]
       },
       "map-slot-5": {
-        "role": "tertiary",
-        "displayName": "Map Slot 5",
+        "role": "categorical",
+        "displayName": "Map Slot Violet",
         "canonical": "#a970fc",
-        "oklch": "oklch(66.8% 0.202 299.7)",
+        "purpose": "Map group slot 5 (lib/colors.ts); only on the map and its key.",
         "tonalRamp": [
-          "oklch(15.0% 0.202 299.7)",
-          "oklch(26.4% 0.202 299.7)",
+          "oklch(15.0% 0.082 299.7)",
+          "oklch(26.4% 0.142 299.7)",
           "oklch(37.9% 0.202 299.7)",
           "oklch(49.3% 0.202 299.7)",
           "oklch(60.7% 0.202 299.7)",
-          "oklch(72.1% 0.202 299.7)",
-          "oklch(83.6% 0.202 299.7)",
-          "oklch(95.0% 0.202 299.7)"
-        ],
-        "purpose": "Categorical slot 5 for the map's colour modes (lib/colors.ts).",
-        "contrast": "5.77:1 on bg, 5.28:1 on panel, 4.88:1 on raised"
+          "oklch(72.1% 0.171 299.7)",
+          "oklch(83.6% 0.096 299.7)",
+          "oklch(95.0% 0.028 299.7)"
+        ]
       },
       "map-slot-6": {
-        "role": "tertiary",
-        "displayName": "Map Slot 6",
+        "role": "categorical",
+        "displayName": "Map Slot Rose",
         "canonical": "#c87993",
-        "oklch": "oklch(66.8% 0.103 359.1)",
+        "purpose": "Map group slot 6 (lib/colors.ts); only on the map and its key.",
         "tonalRamp": [
-          "oklch(15.0% 0.103 359.1)",
+          "oklch(15.0% 0.063 359.1)",
           "oklch(26.4% 0.103 359.1)",
           "oklch(37.9% 0.103 359.1)",
           "oklch(49.3% 0.103 359.1)",
           "oklch(60.7% 0.103 359.1)",
           "oklch(72.1% 0.103 359.1)",
-          "oklch(83.6% 0.103 359.1)",
-          "oklch(95.0% 0.103 359.1)"
-        ],
-        "purpose": "Categorical slot 6 for the map's colour modes (lib/colors.ts).",
-        "contrast": "5.95:1 on bg, 5.44:1 on panel, 5.03:1 on raised"
+          "oklch(83.6% 0.099 359.1)",
+          "oklch(95.0% 0.027 359.1)"
+        ]
       },
       "map-slot-7": {
-        "role": "tertiary",
-        "displayName": "Map Slot 7",
+        "role": "categorical",
+        "displayName": "Map Slot Red",
         "canonical": "#cc2631",
-        "oklch": "oklch(54.9% 0.200 24.1)",
+        "purpose": "Map group slot 7 (lib/colors.ts); only on the map and its key.",
         "tonalRamp": [
-          "oklch(15.0% 0.200 24.1)",
-          "oklch(26.4% 0.200 24.1)",
-          "oklch(37.9% 0.200 24.1)",
+          "oklch(15.0% 0.062 24.1)",
+          "oklch(26.4% 0.107 24.1)",
+          "oklch(37.9% 0.153 24.1)",
           "oklch(49.3% 0.200 24.1)",
           "oklch(60.7% 0.200 24.1)",
-          "oklch(72.1% 0.200 24.1)",
-          "oklch(83.6% 0.200 24.1)",
-          "oklch(95.0% 0.200 24.1)"
-        ],
-        "purpose": "Categorical slot 7 for the map's colour modes (lib/colors.ts).",
-        "contrast": "3.50:1 on bg, 3.20:1 on panel, 2.96:1 on raised"
+          "oklch(72.1% 0.173 24.1)",
+          "oklch(83.6% 0.091 24.1)",
+          "oklch(95.0% 0.025 24.1)"
+        ]
       },
       "map-slot-8": {
-        "role": "tertiary",
-        "displayName": "Map Slot 8",
+        "role": "categorical",
+        "displayName": "Map Slot Cyan",
         "canonical": "#17a4ca",
-        "oklch": "oklch(66.8% 0.120 222.9)",
+        "purpose": "Map group slot 8 (lib/colors.ts); only on the map and its key.",
         "tonalRamp": [
-          "oklch(15.0% 0.120 222.9)",
-          "oklch(26.4% 0.120 222.9)",
-          "oklch(37.9% 0.120 222.9)",
-          "oklch(49.3% 0.120 222.9)",
-          "oklch(60.7% 0.120 222.9)",
+          "oklch(15.0% 0.029 222.9)",
+          "oklch(26.4% 0.049 222.9)",
+          "oklch(37.9% 0.071 222.9)",
+          "oklch(49.3% 0.092 222.9)",
+          "oklch(60.7% 0.113 222.9)",
           "oklch(72.1% 0.120 222.9)",
-          "oklch(83.6% 0.120 222.9)",
-          "oklch(95.0% 0.120 222.9)"
-        ],
-        "purpose": "Categorical slot 8 for the map's colour modes (lib/colors.ts).",
-        "contrast": "6.48:1 on bg, 5.92:1 on panel, 5.48:1 on raised"
+          "oklch(83.6% 0.114 222.9)",
+          "oklch(95.0% 0.033 222.9)"
+        ]
       },
-      "map-none": {
-        "role": "tertiary",
-        "displayName": "No Group",
+      "map-no-group": {
+        "role": "neutral",
+        "displayName": "Map No Group",
         "canonical": "#5d6573",
-        "oklch": "oklch(50.5% 0.024 261.7)",
+        "purpose": "Points in no group on the map (3.22:1 on #0e1116, per lib/colors.ts).",
         "tonalRamp": [
           "oklch(15.0% 0.024 261.7)",
           "oklch(26.4% 0.024 261.7)",
@@ -378,392 +402,421 @@
           "oklch(72.1% 0.024 261.7)",
           "oklch(83.6% 0.024 261.7)",
           "oklch(95.0% 0.024 261.7)"
-        ],
-        "purpose": "Map points in no group.",
-        "contrast": "3.22:1 on bg, 2.94:1 on panel, 2.72:1 on raised"
-      },
-      "map-in-group": {
-        "role": "tertiary",
-        "displayName": "In a Group, No Sub-group",
-        "canonical": "#8f98a6",
-        "oklch": "oklch(67.7% 0.023 259.2)",
-        "tonalRamp": [
-          "oklch(15.0% 0.023 259.2)",
-          "oklch(26.4% 0.023 259.2)",
-          "oklch(37.9% 0.023 259.2)",
-          "oklch(49.3% 0.023 259.2)",
-          "oklch(60.7% 0.023 259.2)",
-          "oklch(72.1% 0.023 259.2)",
-          "oklch(83.6% 0.023 259.2)",
-          "oklch(95.0% 0.023 259.2)"
-        ],
-        "purpose": "Map points in a group but in no sub-group or family.",
-        "contrast": "6.49:1 on bg, 5.93:1 on panel, 5.48:1 on raised"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The one headline on Home, Groups, a group page and How it works."
+        "purpose": "Home's question only, uppercase ink on cyan; 64px on phones."
       },
-      "verdict": {
-        "displayName": "Verdict",
-        "purpose": "The result page's one-line verdict (and its loading and error states)."
-      },
-      "number": {
-        "displayName": "Number",
-        "purpose": "Big numbers in number tiles; 38px on phones."
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles (uppercase); the verdict at clamp(56px, 7.2vw, 96px); the map key title at 44px."
       },
       "figure": {
         "displayName": "Figure",
-        "purpose": "Figures inside folded rows on a group page."
-      },
-      "section": {
-        "displayName": "Section",
-        "purpose": "How it works section headings; 25px on phones."
+        "purpose": "Figure stickers (42px on phones); group figures 60px; minute counts 46px."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Panel titles and the token name."
+        "purpose": "Section heads, uppercase; 28px on phones; How it works 30px."
       },
-      "fold": {
-        "displayName": "Fold",
-        "purpose": "The summary line of a folded row; subheads in folds."
-      },
-      "wordmark": {
-        "displayName": "Wordmark",
-        "purpose": "\"Cutouts\" beside the mark."
-      },
-      "lede": {
-        "displayName": "Lede",
-        "purpose": "The one sentence under a headline; 17px on phones."
-      },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Base size."
-      },
-      "body-long": {
-        "displayName": "Body long",
-        "purpose": "How it works prose, at most 68ch; 16px on phones."
-      },
-      "body-sm": {
-        "displayName": "Body small",
-        "purpose": "Text inside panels and folds, notes, legends, the map card."
-      },
-      "nav": {
-        "displayName": "Nav",
-        "purpose": "Masthead links."
-      },
-      "button": {
-        "displayName": "Button",
-        "purpose": "Buttons; the Check button sets 18px."
-      },
-      "pill": {
-        "displayName": "Pill",
-        "purpose": "Pattern confirmed and quiet status pills."
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Fold rows, uppercase; typical-launch titles at 900."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Uppercase labels of control groups in the map key only; never above a heading."
+        "purpose": "Every button, uppercase; Check at 26px on Home."
       },
-      "mono-address": {
-        "displayName": "Mono address",
-        "purpose": "Token and wallet addresses only."
+      "label-chip": {
+        "displayName": "Label Chip",
+        "purpose": "Nav links, example chips, group chips, the team's group link; uppercase."
+      },
+      "pill": {
+        "displayName": "Pill",
+        "purpose": "Status pills (Pattern confirmed, Not confirmed), uppercase."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text; How it works at 17px/1.65."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Home's one sentence under the question (30ch); 18px on phones."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Legends, notes, footer, figure notes."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Stat labels (700 on a sticker), chart hints, table captions."
+      },
+      "hand": {
+        "displayName": "Marker",
+        "purpose": "\"In this album\" in foil, tilted -2deg."
+      },
+      "hand-note": {
+        "displayName": "Marker Note",
+        "purpose": "\"got\" / \"need\" beside the key labels, tilted -4deg; never a figure's only carrier."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Addresses; the address input at 16px."
       },
       "mono-tick": {
-        "displayName": "Mono tick",
+        "displayName": "Mono Tick",
         "purpose": "Axis ticks only."
       }
     },
-    "shadows": [
+    "shadows": [],
+    "elevationNote": "Flat by rule: no shadows, glows, blurs or gradients. Depth is overlap of flat colour and small tilts.",
+    "tilts": [
       {
-        "name": "none",
-        "value": "none",
-        "purpose": "The system casts no shadow; --shadow-sheet resolves to none."
+        "name": "album-page",
+        "value": "rotate(1.2deg)",
+        "purpose": "Home's and the result page's album page; flat under 1080px."
       },
       {
-        "name": "inset-edge",
-        "value": "inset 0 0 0 1px var(--border-2)",
-        "purpose": "A drawn edge inside a shape (current nav link, quiet pill); never a cast shadow."
+        "name": "name-plate",
+        "value": "rotate(-1.5deg)",
+        "purpose": "The token's name plate on the result band."
       },
       {
-        "name": "inset-outline-bar",
-        "value": "inset 0 0 0 1.5px var(--text-3)",
-        "purpose": "The group 1 median bar's outline in the comparison."
+        "name": "figure-stickers",
+        "value": "odd rotate(-1deg), even rotate(0.8deg)",
+        "purpose": "Figure stickers on the result and group bands."
+      },
+      {
+        "name": "foil-pill",
+        "value": "rotate(-3deg)",
+        "purpose": "Pattern confirmed."
+      },
+      {
+        "name": "nav-current",
+        "value": "rotate(-2deg)",
+        "purpose": "The current page's yellow index tab."
+      },
+      {
+        "name": "example-chips",
+        "value": "rotate(-2deg) / rotate(1.5deg)",
+        "purpose": "Or try one: chips, alternating."
+      },
+      {
+        "name": "got-sticker",
+        "value": "within ±4.5deg",
+        "purpose": "Each got sticker in a grid, from a hash of its index."
       }
     ],
+    "inkLines": [
+      {
+        "name": "ink-line",
+        "value": "2px",
+        "purpose": "--ink-line: every sticker, pill, figure sticker, fold rule, the groups table."
+      },
+      {
+        "name": "ink-line-hero",
+        "value": "3px",
+        "purpose": "Album page, minute panel, address box, Check at hero size."
+      },
+      {
+        "name": "hairline",
+        "value": "1px var(--border)",
+        "purpose": "Printed matter only: tables, record grid, reading panels."
+      }
+    ],
+    "focus": [
+      {
+        "name": "focus-paper",
+        "value": "outline: 3px solid var(--text); outline-offset: 3px",
+        "purpose": "Keyboard focus on every control on a paper ground."
+      },
+      {
+        "name": "focus-cover",
+        "value": "outline-color: var(--amber)",
+        "purpose": "Focus inside the masthead and footer (the navy cover)."
+      },
+      {
+        "name": "focus-hub",
+        "value": "stroke: var(--text); stroke-width: 3; stroke-dasharray: 4 3",
+        "purpose": "A focused funder or creator in the funding graph."
+      }
+    ],
+    "layout": {
+      "column": "1120px",
+      "max": "1360px",
+      "gutter": "24px (16px under 760px)",
+      "mastheadHeight": "68px"
+    },
     "motion": [
+      {
+        "name": "snap",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A sticker pressed down: fast, then still (exponential ease-out). The press, button tilts, fold chevrons."
+      },
       {
         "name": "ease",
         "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
-        "purpose": "--ease: every transition."
+        "purpose": "Colour changes on hover and selection, 140ms."
       },
       {
-        "name": "state",
-        "value": "140ms",
-        "purpose": "Fill, edge and text-colour changes on controls, chips and cards."
+        "name": "press",
+        "value": "420ms snap; from scale(1.35) rotate(-14deg) to none",
+        "purpose": "The one authored motion: a got sticker pressing into its slot. Home: once in buy order, 3.5ms apart, capped at 1.4s. Result page: follows Play the minute. Off under reduced motion."
+      },
+      {
+        "name": "play-step",
+        "value": "140ms per launch second",
+        "purpose": "Play the minute steps one second of the launch per tick; the album presses each regular as their first buy arrives."
+      },
+      {
+        "name": "sticker-hover",
+        "value": "160ms snap; rotate(-1.5deg)",
+        "purpose": "Button hover tilt; active presses translate(1px, 2px) in 60ms."
       },
       {
         "name": "fold-chevron",
-        "value": "transform 160ms var(--ease)",
-        "purpose": "A folded row's chevron turning 180 degrees."
+        "value": "180ms snap; rotate(180deg)",
+        "purpose": "Fold open and close."
       },
       {
         "name": "skeleton-pulse",
-        "value": "1.4s ease-in-out infinite (opacity to 0.55)",
-        "purpose": "Loading skeletons, only under prefers-reduced-motion: no-preference."
-      },
-      {
-        "name": "chart-rows",
-        "value": "320ms fade, 14ms stagger from 120ms",
-        "purpose": "The regular-seen-most chart's rows on load."
-      },
-      {
-        "name": "chart-thread",
-        "value": "1200ms stroke draw from 1100ms",
-        "purpose": "The one wallet's thread drawn down the chart."
-      },
-      {
-        "name": "replay",
-        "value": "6000ms for 60 s (requestAnimationFrame)",
-        "purpose": "The dot chart's Replay; reduced motion shows the whole minute at once."
+        "value": "1.4s ease-in-out infinite; opacity 0.55 at 50%",
+        "purpose": "Loading skeletons, only with prefers-reduced-motion: no-preference."
       }
     ],
     "breakpoints": [
       {
         "name": "phone",
-        "value": "760px"
+        "value": "max-width: 760px"
       },
       {
-        "name": "methods-rail",
-        "value": "1100px"
+        "name": "tablet",
+        "value": "max-width: 1080px"
       },
       {
-        "name": "dotchart-short",
-        "value": "520px"
+        "name": "rail",
+        "value": "min-width: 1100px"
+      },
+      {
+        "name": "rail-wide",
+        "value": "min-width: 1180px"
+      },
+      {
+        "name": "coarse",
+        "value": "pointer: coarse"
       }
     ],
-    "layout": {
-      "column": "1040px (--col)",
-      "masthead": "1360px (--max)",
-      "sidePadding": "24px, 16px at 760px and below",
-      "touchTarget": "44px minimum"
-    }
+    "shareImage": {
+      "size": "1200x675",
+      "palette": {
+        "ground": "#121638",
+        "border": "#2B3366",
+        "text": "#E9ECFF",
+        "text2": "#B9C0E6",
+        "text3": "#9DA5D1",
+        "amber": "#FFD31A",
+        "blue": "#9FC2FF"
+      },
+      "purpose": "Printed on the cover; new faces use a lighter blue because the print blue disappears on navy."
+    },
+    "knownGaps": [
+      "`web/PRODUCT.md` is an inferred 9 Dec draft for the earlier dark direction; there is no product brief for the album.",
+      "The Groups index stays a sortable 136-row table rather than album pages.",
+      "The map's eight group colours were kept from the earlier palette (validated on `#0e1116`); on the navy canvas the weakest slot (`map-slot-2`) measures 3.22:1.",
+      "Home's album page and the static tilts inside the artwork (each got sticker, the key swatch, the marker notes) stay tilted under reduced motion.",
+      "Carried by the build but not part of the system: stale comments naming Space Grotesk, Inter or a dark ground in the groups, methods and map styles, `MapView.tsx` and `shareImage.ts` (whose faces are read from the site's custom properties at runtime), and the launch badge's \"amber pill\" comment in `globals.css`."
+    ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Check Button",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "The one amber action: Check, Check another token, Open on the map.",
-      "html": "<button class=\"ds-btn-primary\" type=\"button\">Check another token</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 24px; border: 1px solid transparent; border-radius: 12px; background: var(--amber, #f5a623); color: var(--on-amber, #141413); font: 600 16px/1 var(--font-sans, \"Inter\", system-ui, sans-serif); cursor: pointer; transition: background-color 140ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-btn-primary:hover { background: #ffb63d; } .ds-btn-primary:focus-visible { outline: 2px solid var(--amber, #f5a623); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.6; cursor: progress; }"
+      "refersTo": "button-check",
+      "description": "The yellow action sticker: Check, Check another token, Open on the map.",
+      "html": "<button class=\"ds-btn-check\">Check</button>",
+      "css": ".ds-btn-check { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 10px; border: 2px solid var(--text, #121638); font: 800 20px/1 var(--font-display, 'Big Shoulders', 'Arial Narrow', sans-serif); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 160ms var(--snap, cubic-bezier(0.16, 1, 0.3, 1)), background-color 140ms var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)), color 140ms var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)); background: var(--amber, #ffd31a); color: var(--text, #121638); } .ds-btn-check:hover { transform: rotate(-1.5deg); } .ds-btn-check:active { transform: translate(1px, 2px) rotate(0deg); transition-duration: 60ms; } .ds-btn-check:focus-visible { outline: 3px solid var(--text, #121638); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-btn-check, .ds-btn-check:hover, .ds-btn-check:active { transform: none; transition: none; animation: none; } }"
     },
     {
       "name": "Quiet Button",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "Every other button: Replay, Try again, the download files.",
-      "html": "<button class=\"ds-btn-quiet\" type=\"button\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M4 2.5v11l9-5.5z\" fill=\"currentColor\"/></svg>Replay</button>",
-      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 24px; border: 1px solid var(--border-2, #3a4250); border-radius: 12px; background: var(--panel, #161b23); color: var(--text, #e8eaed); font: 600 16px/1 var(--font-sans, \"Inter\", system-ui, sans-serif); cursor: pointer; transition: border-color 140ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-btn-quiet:hover { border-color: var(--control, #6b7486); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--amber, #f5a623); outline-offset: 2px; }"
+      "description": "White sticker paper with ink lettering: See the full answer, Play the minute, Show as a table.",
+      "html": "<button class=\"ds-btn-quiet\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M4 2.5v11l9-5.5z\" fill=\"currentColor\"/></svg>Play the minute</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 10px; border: 2px solid var(--text, #121638); font: 800 20px/1 var(--font-display, 'Big Shoulders', 'Arial Narrow', sans-serif); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 160ms var(--snap, cubic-bezier(0.16, 1, 0.3, 1)), background-color 140ms var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)), color 140ms var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)); background: var(--panel, #ffffff); color: var(--text, #121638); } .ds-btn-quiet:hover { transform: rotate(-1.5deg); } .ds-btn-quiet:active { transform: translate(1px, 2px) rotate(0deg); transition-duration: 60ms; } .ds-btn-quiet:focus-visible { outline: 3px solid var(--text, #121638); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-btn-quiet, .ds-btn-quiet:hover, .ds-btn-quiet:active { transform: none; transition: none; animation: none; } }"
     },
     {
-      "name": "Address Check",
+      "name": "Name-Plate Address Box",
       "kind": "input",
-      "refersTo": "input-address",
-      "description": "Home's one control: a 60px address box with a 1.5px control edge and the amber Check.",
-      "html": "<form class=\"ds-check\" onsubmit=\"return false\"><label class=\"ds-sr\" for=\"ds-addr\">Solana token address</label><input id=\"ds-addr\" class=\"ds-input-address\" placeholder=\"Paste a token address\" autocomplete=\"off\" spellcheck=\"false\"><button class=\"ds-check-btn\" type=\"submit\">Check</button></form>",
-      "css": ".ds-check { display: flex; gap: 8px; max-width: 820px; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .ds-input-address { flex: 1 1 auto; min-width: 0; min-height: 60px; padding: 0 24px; border: 1.5px solid var(--control, #6b7486); border-radius: 12px; background: var(--panel, #161b23); color: var(--text, #e8eaed); font: 400 16px/1.3 var(--font-mono, \"JetBrains Mono\", ui-monospace, monospace); caret-color: var(--amber, #f5a623); } .ds-input-address::placeholder { font-family: var(--font-sans, \"Inter\", system-ui, sans-serif); font-size: 17px; color: var(--text-3, #9aa3af); } .ds-input-address:hover { border-color: var(--text-3, #9aa3af); } .ds-input-address:focus { outline: none; border-color: var(--amber, #f5a623); } .ds-check-btn { min-height: 60px; min-width: 132px; padding: 0 24px; border: 0; border-radius: 12px; background: var(--amber, #f5a623); color: var(--on-amber, #141413); font: 600 18px/1 var(--font-sans, \"Inter\", system-ui, sans-serif); cursor: pointer; } .ds-check-btn:hover { background: #ffb63d; } .ds-check-btn:focus-visible { outline: 2px solid var(--amber, #f5a623); outline-offset: 2px; }"
+      "refersTo": "input-nameplate",
+      "description": "Home's one control: a 62px white name plate with a 3px ink edge beside a yellow Check sticker, on the cyan page.",
+      "html": "<div class=\"ds-check\"><form class=\"ds-check-form\" onsubmit=\"return false\"><input class=\"ds-input\" type=\"text\" placeholder=\"Paste a token address\" aria-label=\"Solana token address\"/><button class=\"ds-check-btn\">Check</button></form></div>",
+      "css": ".ds-check { background: var(--field, #19a7de); padding: 24px; } .ds-check-form { display: flex; gap: 8px; } .ds-input { flex: 1 1 auto; min-width: 0; min-height: 62px; padding: 0 24px; border: 3px solid var(--text, #121638); border-radius: 10px; background: var(--panel, #ffffff); color: var(--text, #121638); caret-color: var(--foil, #d6006f); font: 400 16px/1.3 var(--font-mono, 'JetBrains Mono', ui-monospace, monospace); } .ds-input::placeholder { font-family: var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif); font-size: 18px; color: var(--text-3, #545c86); } .ds-input:focus { outline: 3px solid var(--text, #121638); outline-offset: 3px; } .ds-input[aria-invalid=\"true\"] { border-color: var(--foil, #d6006f); } .ds-check-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 10px; border: 2px solid var(--text, #121638); font: 800 20px/1 var(--font-display, 'Big Shoulders', 'Arial Narrow', sans-serif); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 160ms var(--snap, cubic-bezier(0.16, 1, 0.3, 1)), background-color 140ms var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)), color 140ms var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)); min-height: 62px; min-width: 140px; border-width: 3px; font-size: 26px; background: var(--amber, #ffd31a); color: var(--text, #121638); } .ds-check-btn:hover { transform: rotate(-1.5deg); } .ds-check-btn:focus-visible { outline: 3px solid var(--text, #121638); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-check-btn, .ds-check-btn:hover { transform: none; transition: none; animation: none; } }"
     },
     {
       "name": "Masthead",
       "kind": "nav",
-      "refersTo": "nav-link",
-      "description": "Sticky 64px masthead: the paper-doll mark and wordmark, three links, the current page on a panel fill.",
-      "html": "<header class=\"ds-mast\"><a class=\"ds-brand\" href=\"#\"><svg class=\"ds-mark\" viewBox=\"0 0 44 18\" width=\"44\" height=\"18\" aria-hidden=\"true\"><g fill=\"#F5A623\"><rect x=\"0.5\" y=\"7.2\" width=\"43\" height=\"2.6\" rx=\"1.3\"/><circle cx=\"7\" cy=\"3.3\" r=\"2.8\"/><rect x=\"3.6\" y=\"6.4\" width=\"6.8\" height=\"11.2\" rx=\"3.4\"/><circle cx=\"22\" cy=\"3.3\" r=\"2.8\"/><rect x=\"18.6\" y=\"6.4\" width=\"6.8\" height=\"11.2\" rx=\"3.4\"/><circle cx=\"37\" cy=\"3.3\" r=\"2.8\"/><rect x=\"33.6\" y=\"6.4\" width=\"6.8\" height=\"11.2\" rx=\"3.4\"/></g></svg><span>Cutouts</span></a><nav class=\"ds-nav\" aria-label=\"Pages\"><a href=\"#\">Map</a><a href=\"#\" aria-current=\"page\">Groups</a><a href=\"#\">How it works</a></nav></header>",
-      "css": ".ds-mast { display: flex; align-items: center; gap: 32px; min-height: 64px; padding: 0 24px; background: var(--bg, #0e1116); border-bottom: 1px solid var(--border, #2a313c); } .ds-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text, #e8eaed); text-decoration: none; font: 700 20px var(--font-display, \"Space Grotesk\", system-ui, sans-serif); letter-spacing: -0.01em; } .ds-mark { display: block; flex: none; } .ds-nav { display: flex; gap: 4px; } .ds-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px; color: var(--text-2, #b6bec9); text-decoration: none; font: 500 15px var(--font-sans, \"Inter\", system-ui, sans-serif); transition: background-color 140ms, color 140ms; } .ds-nav a:hover { color: var(--text, #e8eaed); background: var(--raised, #1c222c); } .ds-nav a[aria-current=page] { color: var(--text, #e8eaed); background: var(--panel, #161b23); box-shadow: inset 0 0 0 1px var(--border-2, #3a4250); } .ds-mast a:focus-visible { outline: 2px solid var(--amber, #f5a623); outline-offset: 2px; }"
+      "refersTo": "masthead",
+      "description": "The cover strip: navy, Big Shoulders nav links, the current page a yellow index tab tilted -2deg.",
+      "html": "<header class=\"ds-mast\"><a class=\"ds-brand\" href=\"#\">Cutouts</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Map</a><a href=\"#\">Groups</a><a href=\"#\">How it works</a></nav></header>",
+      "css": ".ds-mast { display: flex; align-items: center; gap: 32px; min-height: 68px; padding: 0 24px; background: var(--cover, #121638); color: var(--on-cover, #e9ecff); } .ds-brand { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-cover, #e9ecff); text-decoration: none; font: 900 30px/1 var(--font-display, 'Big Shoulders', 'Arial Narrow', sans-serif); letter-spacing: 0.03em; text-transform: uppercase; } .ds-nav { display: flex; gap: 8px; } .ds-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: var(--on-cover, #e9ecff); text-decoration: none; font: 800 19px/1 var(--font-display, 'Big Shoulders', 'Arial Narrow', sans-serif); letter-spacing: 0.04em; text-transform: uppercase; } .ds-nav a:hover { color: var(--amber, #ffd31a); } .ds-nav a[aria-current=\"page\"] { background: var(--amber, #ffd31a); color: var(--text, #121638); transform: rotate(-2deg); } .ds-nav a:focus-visible, .ds-brand:focus-visible { outline: 3px solid var(--amber, #ffd31a); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-nav a[aria-current=\"page\"] { transform: none; transition: none; animation: none; } }"
     },
     {
-      "name": "Status Pills",
+      "name": "Pattern Confirmed (Foil Pill)",
       "kind": "chip",
-      "refersTo": "pill-confirmed",
-      "description": "Pattern confirmed is the solid amber pill; other statuses are quiet outlined pills; Not checked is plain quiet text.",
-      "html": "<div class=\"ds-pills\"><span class=\"ds-pill ds-pill-amber\">Pattern confirmed</span><span class=\"ds-pill ds-pill-quiet\">Not confirmed</span><span class=\"ds-pill-none\">Not checked</span></div>",
-      "css": ".ds-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .ds-pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; font: 600 13.5px/1 var(--font-sans, \"Inter\", system-ui, sans-serif); white-space: nowrap; } .ds-pill-amber { background: var(--amber, #f5a623); color: var(--on-amber, #141413); } .ds-pill-quiet { background: transparent; color: var(--text-2, #b6bec9); box-shadow: inset 0 0 0 1px var(--border-2, #3a4250); } .ds-pill-none { font: 400 15px var(--font-sans, \"Inter\", system-ui, sans-serif); color: var(--text-3, #9aa3af); }"
+      "refersTo": "pill-foil",
+      "description": "The magenta foil sticker: a confirmed group, wherever one is named.",
+      "html": "<span class=\"ds-pill-foil\">Pattern confirmed</span>",
+      "css": ".ds-pill-foil { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border-radius: 10px; border: 2px solid var(--text, #121638); background: var(--foil, #d6006f); color: var(--on-foil, #ffffff); font: 800 15px/1 var(--font-display, 'Big Shoulders', 'Arial Narrow', sans-serif); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; transform: rotate(-3deg); } @media (prefers-reduced-motion: reduce) { .ds-pill-foil { transform: none; transition: none; animation: none; } }"
     },
     {
-      "name": "Example Chips",
+      "name": "Not Confirmed (Quiet Pill)",
       "kind": "chip",
-      "refersTo": "chip-link",
-      "description": "Round 44px link chips: Home's examples, family chips on a group page.",
-      "html": "<div class=\"ds-tries\"><span class=\"ds-tries-label\">Or try one:</span><a class=\"ds-chip\" href=\"#\">Goku</a><a class=\"ds-chip\" href=\"#\">Irys</a><button class=\"ds-chip\" type=\"button\">Surprise me</button></div>",
-      "css": ".ds-tries { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .ds-tries-label { margin-right: 4px; font: 400 15px var(--font-sans, \"Inter\", system-ui, sans-serif); color: var(--text-3, #9aa3af); } .ds-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border-2, #3a4250); background: transparent; color: var(--text, #e8eaed); font: 500 15px/1 var(--font-sans, \"Inter\", system-ui, sans-serif); text-decoration: none; cursor: pointer; transition: border-color 140ms, background-color 140ms; } .ds-chip:hover { border-color: var(--control, #6b7486); background: var(--panel, #161b23); } .ds-chip:focus-visible { outline: 2px solid var(--amber, #f5a623); outline-offset: 2px; }"
+      "refersTo": "pill-quiet",
+      "description": "A group whose launch pattern was checked and not confirmed: white with a dashed edge.",
+      "html": "<span class=\"ds-pill-quiet\">Not confirmed</span>",
+      "css": ".ds-pill-quiet { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 10px; border: 2px dashed var(--border-2, #7d97ab); background: var(--panel, #ffffff); color: var(--text-2, #383f69); font: 800 15px/1 var(--font-display, 'Big Shoulders', 'Arial Narrow', sans-serif); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }"
     },
     {
-      "name": "Number Tile",
+      "name": "Figure Stickers",
       "kind": "card",
-      "refersTo": "number-tile",
-      "description": "A big number in Space Grotesk 700 44px with a label of five words or fewer, on a flat 16px-radius panel.",
-      "html": "<div class=\"ds-tile\"><div class=\"ds-tile-value\">379<span class=\"ds-tile-of\"> of 395</span></div><div class=\"ds-tile-label\">Regulars among first-minute buyers</div></div>",
-      "css": ".ds-tile { max-width: 320px; padding: 24px; border-radius: 16px; background: var(--panel, #161b23); border: 1px solid var(--border, #2a313c); } .ds-tile-value { font: 700 44px/1.05 var(--font-display, \"Space Grotesk\", system-ui, sans-serif); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text, #e8eaed); } .ds-tile-of { font-weight: 500; font-size: 22px; letter-spacing: 0; color: var(--text-3, #9aa3af); } .ds-tile-label { margin-top: 6px; font: 400 15px var(--font-sans, \"Inter\", system-ui, sans-serif); color: var(--text-2, #b6bec9); }"
+      "refersTo": "stat-sticker",
+      "description": "The result page's figures as die-cut stickers on the cyan band; the regulars' figure is the one yellow sticker.",
+      "html": "<div class=\"ds-stats\"><div class=\"ds-stat ds-stat-got\"><span class=\"ds-stat-label\">Regulars among first-minute buyers</span><p class=\"ds-stat-value\">296 <span class=\"ds-stat-of\">of 369</span></p><p class=\"ds-stat-ctx\">most in Group 17</p></div><div class=\"ds-stat\"><span class=\"ds-stat-label\">Buys under $1</span><p class=\"ds-stat-value\">77.2%</p><p class=\"ds-stat-ctx\">typical launch: 7.9%</p></div></div>",
+      "css": ".ds-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 24px; background: var(--field, #19a7de); } .ds-stat { display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 24px; border: 2px solid var(--text, #121638); border-radius: 10px; background: var(--panel, #ffffff); } .ds-stat:nth-child(odd) { transform: rotate(-1deg); } .ds-stat:nth-child(even) { transform: rotate(0.8deg); } .ds-stat-got { background: var(--amber, #ffd31a); } .ds-stat-label { font: 700 13.5px/1.3 var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif); color: var(--text-2, #383f69); } .ds-stat-got .ds-stat-label, .ds-stat-got .ds-stat-ctx, .ds-stat-got .ds-stat-of { color: var(--text, #121638); } .ds-stat-value { margin: 0; font: 900 56px/0.95 var(--font-display, 'Big Shoulders', 'Arial Narrow', sans-serif); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--text, #121638); } .ds-stat-of { font: 600 24px/1 var(--font-display, 'Big Shoulders', 'Arial Narrow', sans-serif); color: var(--text-3, #545c86); } .ds-stat-ctx { margin: 0; font: 400 14px/1.4 var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif); color: var(--text-2, #383f69); } @media (prefers-reduced-motion: reduce) { .ds-stat { transform: none; transition: none; animation: none; } }"
     },
     {
-      "name": "Folded Row",
+      "name": "Album Page",
+      "kind": "custom",
+      "refersTo": "album-page",
+      "description": "Signature: one slot per first-minute buyer in buy order; a regular's yellow sticker presses into its slot, a new face's slot stays empty and dashed.",
+      "html": "<section class=\"ds-album\"><div class=\"ds-team\"><span class=\"ds-team-name\">Port</span><span class=\"ds-team-pill\">Pattern confirmed</span></div><div class=\"ds-album-body\"><h3 class=\"ds-album-title\">Port: 369 buyers in 60 seconds. 296 were regulars.</h3><svg class=\"ds-grid\" viewBox=\"0 0 312 56\" role=\"img\" aria-label=\"Album grid\"><rect x=\"4\" y=\"4\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(-3 13 15)\"/><rect x=\"26\" y=\"4\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(2 35 15)\"/><rect x=\"48\" y=\"4\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-need\"/><rect x=\"70\" y=\"4\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(4 79 15)\"/><rect x=\"92\" y=\"4\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(-1 101 15)\"/><rect x=\"114\" y=\"4\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(3 123 15)\"/><rect x=\"136\" y=\"4\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-need\"/><rect x=\"158\" y=\"4\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(-4 167 15)\"/><rect x=\"180\" y=\"4\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(1 189 15)\"/><rect x=\"202\" y=\"4\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(2 211 15)\"/><rect x=\"224\" y=\"4\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(-2 233 15)\"/><rect x=\"246\" y=\"4\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-need\"/><rect x=\"268\" y=\"4\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(3 277 15)\"/><rect x=\"290\" y=\"4\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(-3 299 15)\"/><rect x=\"4\" y=\"30\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-need\"/><rect x=\"26\" y=\"30\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(2 35 41)\"/><rect x=\"48\" y=\"30\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(0 57 41)\"/><rect x=\"70\" y=\"30\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(4 79 41)\"/><rect x=\"92\" y=\"30\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(-1 101 41)\"/><rect x=\"114\" y=\"30\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(3 123 41)\"/><rect x=\"136\" y=\"30\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-need\"/><rect x=\"158\" y=\"30\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(-4 167 41)\"/><rect x=\"180\" y=\"30\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(1 189 41)\"/><rect x=\"202\" y=\"30\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(2 211 41)\"/><rect x=\"224\" y=\"30\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(-2 233 41)\"/><rect x=\"246\" y=\"30\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-need\"/><rect x=\"268\" y=\"30\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(3 277 41)\"/><rect x=\"290\" y=\"30\" width=\"18\" height=\"22\" rx=\"3\" class=\"ds-got\" transform=\"rotate(-3 299 41)\"/></svg><ul class=\"ds-key\"><li><span class=\"ds-key-got\"></span>Regular <span class=\"ds-scrawl\">got</span></li><li><span class=\"ds-key-need\"></span>New face <span class=\"ds-scrawl\">need</span></li></ul></div></section>",
+      "css": ".ds-album { max-width: 420px; background: var(--panel, #ffffff); border: 3px solid var(--text, #121638); border-radius: 6px; overflow: hidden; transform: rotate(1.2deg); } .ds-team { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 24px; background: var(--cover, #121638); } .ds-team-name { font: 900 34px/1 var(--font-display, 'Big Shoulders', 'Arial Narrow', sans-serif); letter-spacing: 0.03em; text-transform: uppercase; color: var(--amber, #ffd31a); } .ds-team-pill { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 10px; border: 2px solid var(--on-cover, #e9ecff); background: var(--foil, #d6006f); color: var(--on-foil, #ffffff); font: 800 15px/1 var(--font-display, 'Big Shoulders', 'Arial Narrow', sans-serif); letter-spacing: 0.05em; text-transform: uppercase; transform: rotate(-3deg); } .ds-album-body { display: grid; gap: 12px; padding: 24px; } .ds-album-title { margin: 0; font: 800 27px/1.1 var(--font-display, 'Big Shoulders', 'Arial Narrow', sans-serif); letter-spacing: 0.01em; color: var(--text, #121638); } .ds-grid { display: block; width: 100%; height: auto; } .ds-got { fill: var(--amber, #ffd31a); stroke: var(--text, #121638); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: ds-press 420ms var(--snap, cubic-bezier(0.16, 1, 0.3, 1)) both; } .ds-need { fill: var(--bg, #e4f4fb); stroke: var(--blue, #1d4fc4); stroke-width: 1.2; stroke-dasharray: 3 2.5; } @keyframes ds-press { from { scale: 1.35; } to { scale: 1; } } .ds-key { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; font: 400 15px/1.45 var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif); color: var(--text-2, #383f69); } .ds-key li { display: inline-flex; align-items: center; gap: 8px; } .ds-key-got, .ds-key-need { display: inline-block; width: 14px; height: 17px; border-radius: 2px; } .ds-key-got { background: var(--amber, #ffd31a); border: 1.5px solid var(--text, #121638); transform: rotate(-5deg); } .ds-key-need { background: var(--bg, #e4f4fb); border: 1.5px dashed var(--blue, #1d4fc4); } .ds-scrawl { font: 400 22px/1 var(--font-hand, 'Gochi Hand', cursive); color: var(--foil, #d6006f); transform: rotate(-4deg); display: inline-block; } @media (prefers-reduced-motion: reduce) { .ds-got { animation: none; } .ds-team-pill { transform: none; } }"
+    },
+    {
+      "name": "Index Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "The first-minute panel's tabs: top-rounded stickers on a 3px ink rule; the selected tab is navy with yellow lettering.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">The first 60 seconds</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Who funded them</button></div>",
+      "css": ".ds-tabs { display: flex; gap: 8px; border-bottom: 3px solid var(--text, #121638); } .ds-tab { min-height: 52px; padding: 0 16px; border: 2px solid var(--text, #121638); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--bg, #e4f4fb); color: var(--text-2, #383f69); font: 900 22px/1 var(--font-display, 'Big Shoulders', 'Arial Narrow', sans-serif); letter-spacing: 0.03em; text-transform: uppercase; cursor: pointer; } .ds-tab:hover { color: var(--text, #121638); background: var(--raised, #cdeaf7); } .ds-tab[aria-selected=\"true\"] { background: var(--cover, #121638); color: var(--amber, #ffd31a); border-color: var(--cover, #121638); } .ds-tab:focus-visible { outline: 3px solid var(--text, #121638); outline-offset: 3px; }"
+    },
+    {
+      "name": "Fold Row",
       "kind": "custom",
       "refersTo": "fold-row",
-      "description": "Every detail behind one 60px summary line; the chevron turns when open.",
-      "html": "<div class=\"ds-folds\"><details class=\"ds-fold\"><summary><span>How we know</span><svg class=\"ds-chev\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/></svg></summary><p class=\"ds-fold-body\">First minute read from the Solana chain. Data provided by CoinGecko.</p></details><details class=\"ds-fold\"><summary><span>Liquidity: reported vs sellable</span><svg class=\"ds-chev\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/></svg></summary><p class=\"ds-fold-body\">Detail lines live here.</p></details></div>",
-      "css": ".ds-fold { border-top: 1px solid var(--border, #2a313c); } .ds-fold:last-child { border-bottom: 1px solid var(--border, #2a313c); } .ds-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 12px 4px; cursor: pointer; list-style: none; font: 500 19px var(--font-display, \"Space Grotesk\", system-ui, sans-serif); color: var(--text, #e8eaed); } .ds-fold > summary::-webkit-details-marker { display: none; } .ds-fold > summary:focus-visible { outline: 2px solid var(--amber, #f5a623); outline-offset: 2px; } .ds-chev { flex: none; color: var(--text-3, #9aa3af); transition: transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-fold[open] .ds-chev { transform: rotate(180deg); } .ds-fold-body { margin: 0; padding: 0 4px 32px; font: 400 15px/1.45 var(--font-sans, \"Inter\", system-ui, sans-serif); color: var(--text-2, #b6bec9); }"
-    },
-    {
-      "name": "Comparison Bars",
-      "kind": "custom",
-      "refersTo": "bar-this-token",
-      "description": "Against a typical launch: this token a solid text-2 bar, the group 1 median a text-3 outline; never amber or blue.",
-      "html": "<div class=\"ds-pair\"><p class=\"ds-pair-title\">First-minute buyers</p><div class=\"ds-bar-row\"><span class=\"ds-bar-label\">This token</span><span class=\"ds-track\"><span class=\"ds-bar ds-bar-token\" style=\"width:100%\"></span></span><span class=\"ds-bar-value\">395</span></div><div class=\"ds-bar-row\"><span class=\"ds-bar-label\">Group 1 median</span><span class=\"ds-track\"><span class=\"ds-bar ds-bar-typical\" style=\"width:2%\"></span></span><span class=\"ds-bar-value\">8.0</span></div></div>",
-      "css": ".ds-pair { max-width: 480px; } .ds-pair-title { margin: 0 0 12px; font: 500 15px/1.3 var(--font-sans, \"Inter\", system-ui, sans-serif); color: var(--text-2, #b6bec9); } .ds-bar-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 72px; align-items: center; gap: 12px; min-height: 36px; } .ds-bar-label { font: 400 14.5px var(--font-sans, \"Inter\", system-ui, sans-serif); color: var(--text-2, #b6bec9); } .ds-track { position: relative; height: 22px; border-radius: 6px; background: var(--raised, #1c222c); overflow: hidden; } .ds-bar { position: absolute; inset: 0 auto 0 0; border-radius: 6px; } .ds-bar-token { background: var(--text-2, #b6bec9); } .ds-bar-typical { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-3, #9aa3af); min-width: 8px; } .ds-bar-value { font: 700 19px var(--font-display, \"Space Grotesk\", system-ui, sans-serif); text-align: right; font-variant-numeric: tabular-nums; color: var(--text, #e8eaed); }"
-    },
-    {
-      "name": "Dot Chart and Legend",
-      "kind": "custom",
-      "refersTo": "panel",
-      "description": "The first 60 seconds: regulars solid amber dots, new faces hollow light-blue rings, sized by buy on a log scale; mono ticks.",
-      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-title\">The first 60 seconds</h2><svg class=\"ds-dots\" viewBox=\"0 0 360 120\" role=\"img\" aria-label=\"Example dots\"><line x1=\"16.0\" x2=\"16.0\" y1=\"8\" y2=\"92\" class=\"ds-grid\"/><text x=\"16.0\" y=\"112\" class=\"ds-tick\" text-anchor=\"start\">0 s</text><line x1=\"70.7\" x2=\"70.7\" y1=\"8\" y2=\"92\" class=\"ds-grid\"/><text x=\"70.7\" y=\"112\" class=\"ds-tick\" text-anchor=\"middle\">10</text><line x1=\"125.4\" x2=\"125.4\" y1=\"8\" y2=\"92\" class=\"ds-grid\"/><text x=\"125.4\" y=\"112\" class=\"ds-tick\" text-anchor=\"middle\">20</text><line x1=\"180.1\" x2=\"180.1\" y1=\"8\" y2=\"92\" class=\"ds-grid\"/><text x=\"180.1\" y=\"112\" class=\"ds-tick\" text-anchor=\"middle\">30</text><line x1=\"234.8\" x2=\"234.8\" y1=\"8\" y2=\"92\" class=\"ds-grid\"/><text x=\"234.8\" y=\"112\" class=\"ds-tick\" text-anchor=\"middle\">40</text><line x1=\"289.5\" x2=\"289.5\" y1=\"8\" y2=\"92\" class=\"ds-grid\"/><text x=\"289.5\" y=\"112\" class=\"ds-tick\" text-anchor=\"middle\">50</text><line x1=\"344.2\" x2=\"344.2\" y1=\"8\" y2=\"92\" class=\"ds-grid\"/><text x=\"344.2\" y=\"112\" class=\"ds-tick\" text-anchor=\"end\">60 s</text><line x1=\"16\" x2=\"344\" y1=\"92\" y2=\"92\" class=\"ds-axis\"/><circle cx=\"70\" cy=\"40\" r=\"6\" class=\"ds-reg\"/><circle cx=\"96\" cy=\"66\" r=\"4\" class=\"ds-reg\"/><circle cx=\"150\" cy=\"30\" r=\"8\" class=\"ds-reg\"/><circle cx=\"205\" cy=\"58\" r=\"5\" class=\"ds-reg\"/><circle cx=\"262\" cy=\"36\" r=\"7\" class=\"ds-reg\"/><circle cx=\"318\" cy=\"70\" r=\"4\" class=\"ds-reg\"/><circle cx=\"24\" cy=\"50\" r=\"3.6\" class=\"ds-new\"/><circle cx=\"40\" cy=\"74\" r=\"2.6\" class=\"ds-new\"/><circle cx=\"120\" cy=\"80\" r=\"4.2\" class=\"ds-new\"/><circle cx=\"236\" cy=\"20\" r=\"3\" class=\"ds-new\"/></svg><ul class=\"ds-legend\"><li><svg width=\"14\" height=\"14\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"6\" class=\"ds-reg\"/></svg>Regulars</li><li><svg width=\"14\" height=\"14\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"5.2\" class=\"ds-new\"/></svg>New faces</li></ul></section>",
-      "css": ".ds-panel { display: grid; gap: 16px; padding: 32px; border-radius: 16px; background: var(--panel, #161b23); border: 1px solid var(--border, #2a313c); } .ds-panel-title { margin: 0; font: 500 22px/1.25 var(--font-display, \"Space Grotesk\", system-ui, sans-serif); letter-spacing: -0.01em; color: var(--text, #e8eaed); } .ds-dots { display: block; width: 100%; height: auto; } .ds-grid { stroke: var(--border, #2a313c); stroke-width: 1; } .ds-axis { stroke: var(--border-2, #3a4250); stroke-width: 1; } .ds-tick { fill: var(--text-3, #9aa3af); font: 400 11px var(--font-mono, \"JetBrains Mono\", ui-monospace, monospace); } .ds-reg { fill: var(--amber, #f5a623); } .ds-new { fill: none; stroke: var(--blue, #9fc2ff); stroke-width: 1.5; } .ds-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; font: 400 15px var(--font-sans, \"Inter\", system-ui, sans-serif); color: var(--text-2, #b6bec9); } .ds-legend li { display: inline-flex; align-items: center; gap: 8px; }"
+      "description": "An album section behind a 2px ink rule: a 64px uppercase summary and a chevron that turns over 180ms.",
+      "html": "<details class=\"ds-fold\" open><summary>First minute<svg class=\"ds-fold-chev\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M3 10l5-5 5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></summary><div class=\"ds-fold-body\">Recurring first-minute buyers: 52.4%.</div></details>",
+      "css": ".ds-fold { border-top: 2px solid var(--text, #121638); border-bottom: 2px solid var(--text, #121638); } .ds-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 12px 4px; cursor: pointer; list-style: none; font: 800 24px/1.1 var(--font-display, 'Big Shoulders', 'Arial Narrow', sans-serif); letter-spacing: 0.03em; text-transform: uppercase; color: var(--text, #121638); } .ds-fold > summary::-webkit-details-marker { display: none; } .ds-fold > summary:hover { color: var(--blue, #1d4fc4); } .ds-fold > summary:focus-visible { outline: 3px solid var(--text, #121638); outline-offset: 3px; } .ds-fold-chev { flex: none; transform: rotate(180deg); transition: transform 180ms var(--snap, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-fold[open] .ds-fold-chev { transform: rotate(0deg); } .ds-fold-body { padding: 0 4px 32px; font: 400 17px/1.55 var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif); color: var(--text-2, #383f69); } @media (prefers-reduced-motion: reduce) { .ds-fold-chev { transform: none; transition: none; animation: none; } }"
     }
   ],
   "narrative": {
-    "northStar": "Cut Paper on a Dark Ground",
-    "overview": "Cutouts is made from flat shapes cut out of paper and laid on a dark ground. Every shape has one colour, a hard edge and no shading. The ground is near-black blue-grey. Panels are a slightly lighter sheet with a 16px corner. Amber is used for the regulars, wallets that keep turning up in the first minute of launches. Light blue is used for everyone else. The two differ by fill as well as by colour: a regular is a solid amber dot, and a new face is a hollow light-blue ring. The mark is a paper-doll chain cut from one strip of amber paper, and the share image repeats that chain, so the identity and the data use the same material.\n\nEach screen asks one question and answers it before it explains anything. Home asks for a token and shows one worked answer. The result page leads with a one-line verdict, three big numbers, the first minute drawn as dots and one comparison. Everything else is folded away in rows. The map, the groups and How it works each get their own page. How it works is the only long page. The spacing is generous: a 1040px content column, 32px inside panels and 72px around a page. Text sizes come from a short ramp: Space Grotesk for headlines and big numbers, Inter for everything else, and JetBrains Mono only for addresses and axis ticks.\n\nThis system replaces the earlier \"observatory record\" world (light chart paper, red and blue pens, condensed caps, mono figures, sheets with shadows). That world is gone. Its leftovers in the code are compatibility aliases and are recorded as defects. They are not part of this system. The owner's brief rules out gradients, glows, drop shadows and emoji.",
+    "northStar": "The Schoolyard Sticker Album",
+    "overview": "A token's first minute is a packet of stickers, and every page shows which ones you have already got. The site is printed like a cheap, loud collector's album: a navy cover strip at the top and bottom of every page, printed cyan pages for the opening spread of each surface, white sticker paper and pale tinted pages for reading. The data speaks in three stickers only. A regular is a yellow \"got\" sticker stuck in its slot. A new face is an empty slot with a dashed blue outline. A confirmed group carries a magenta foil sticker. The album owner's marker (a kid's handwriting in Gochi Hand) adds notes such as \"got\", \"need\" and \"In this album\", and never carries a figure on its own.\n\nIt refuses the dark trading dashboard with a neon accent, which is what this site used to be. Depth comes only from overlap of flat colour and small tilts: no shadows, glows or gradients anywhere in the system. Type is condensed sports-signage lettering (Big Shoulders, uppercase, tight leading) for headlines, team names, buttons and big numbers, and a highly legible sans (Atkinson Hyperlegible Next) for everything a person reads. Density is low on the opening bands (one question, one verdict, a row of figure stickers) and rises to printed tables and ruled grids further down, where the evidence lives.\n\nThe story the pages tell: paste a token, open its packet, see how many buyers were already in the album and who funded them; then the team pages (Groups), the map (the night pitch) and the rules (How it works). Product context: `web/PRODUCT.md` exists, but it is an inferred draft from 9 Dec written for the earlier dark redesign, and its brand section still describes that dark look and a different headline. There is no product brief for this album direction. Only two durable commitments are carried over from it: the attribution line on every data view, and WCAG 2.1 AA as the floor.",
     "keyCharacteristics": [
-      "A dark ground with flat panels: tone steps and 1px edges, with no shadow anywhere.",
-      "Amber for regulars, the primary action and \"Pattern confirmed\"; light blue for everyone else and for links.",
-      "Solid against hollow: regulars are filled shapes and new faces are outlines.",
-      "Space Grotesk headlines and big numbers, Inter text, JetBrains Mono only for addresses and ticks.",
-      "One question per screen, with the answer first and the detail in folded rows.",
-      "A paper-doll chain as the mark, redrawn as the share image's data chain."
+      "Process brights on album paper: navy cover (`cover`), printed cyan (`field`), pale page tint (`bg`), white sticker paper (`panel`).",
+      "Three data stickers with one meaning each: yellow got (regular), dashed blue slot (new face), magenta foil (confirmed group).",
+      "Every sticker has a printed ink outline (2px, or 3px at hero size); printed matter (tables, record grids, reading panels) uses 1px hairlines.",
+      "Condensed uppercase sports lettering for headings, labels and figures; Atkinson for reading; a kid's marker for notes only.",
+      "Depth by overlap and small tilts only; one authored motion: a sticker pressing into its slot."
     ],
     "rules": [
       {
-        "name": "The Fact Registry Rule",
-        "body": "Every number on screen comes from the fact registry (`lib/facts.json`) or the built data files, and `npm run verify` checks it. Design never adds a number: no sample figures, no decorative counts and no thresholds typed into copy. A chart's reference line or a legend value reads its number from `lib/rules.ts` or the data, never from the stylesheet or the markup.",
-        "section": "overview"
-      },
-      {
-        "name": "The Attribution Rule",
-        "body": "Every view that shows the data carries \"Past patterns, not a prediction or a recommendation.\" and \"Data provided by CoinGecko\", linked to CoinGecko. The site footer carries both on every page. The map carries the disclaimer at the foot of its key and the attribution as a pill on the map. Any new view adds both before it ships.",
-        "section": "overview"
-      },
-      {
-        "name": "The One Question Rule",
-        "body": "Every screen except How it works has one headline, at most one sentence under it, and number labels of five words or fewer. Detail goes into folded rows, never into a second paragraph under the headline.",
-        "section": "overview"
-      },
-      {
-        "name": "The Observed-Words Rule",
-        "body": "The interface says \"group\", never \"core\". \"Regulars\" means recurring wallets. The wording describes what was observed: never \"bought\", \"hired\", \"fake\", \"bot crowd\", \"operator\" or \"scam\". The one exception is the owner's Home headline, \"Who bought in the first minute?\", which stays exactly as written. Accessible names and alt text count as words on screen.",
-        "section": "overview"
-      },
-      {
-        "name": "The Amber Means Regular Rule",
-        "body": "Amber marks regulars, the primary action and the \"Pattern confirmed\" pill. It also marks the confirmed groups on the map, the mark, and keyboard attention (focus ring, caret, selection). Nothing else is amber: not hover states, not errors, not decoration, not a chart series that is not regulars.",
+        "name": "The Got Sticker Rule",
+        "body": "Yellow means a regular and nothing else in the data, and on a light ground it always carries an ink edge (1.5px on a sticker or swatch, 1px on a chart dot, 2px on a figure sticker). A chart series, group colour, status or highlight that is not regulars is never yellow.",
         "section": "colors"
       },
       {
-        "name": "The Solid-Against-Hollow Rule",
-        "body": "Regulars are solid amber shapes and everyone else is a hollow light-blue outline, in every chart, legend and image. Amber and light blue are only 1.12:1 apart in luminance, so the difference in fill is what carries the meaning for low vision and colour-vision deficiency. Never draw both as solid shapes, and never draw both as outlines.",
+        "name": "The Empty Slot Rule",
+        "body": "New faces are hollow or dashed blue: a dashed `blue` outline on a `bg` slot in the album, a hollow 1.5px ring in the minute chart and the funding graph, a thin blue running line. Solid against hollow carries the meaning, so a new face is never drawn as a solid shape.",
         "section": "colors"
       },
       {
-        "name": "The Neutral Comparison Rule",
-        "body": "When a comparison is not about regulars, it stays grey. On the result page's \"Against a typical launch\", this token is a solid `text-2` bar and the group 1 median is a 1.5px `text-3` outline on a `raised` track. Neither uses amber or blue, so amber keeps its one meaning.",
+        "name": "The Foil Rule",
+        "body": "In the data, magenta foil means a confirmed group, everywhere it appears: the tilted \"Pattern confirmed\" pill and launch badges, and on the map the label chips, the ring under each point and the tooltip's note. No other data state takes foil: the token's creator, \"this token\" and the playhead are ink.",
         "section": "colors"
       },
       {
-        "name": "The Categorical-Only Rule",
-        "body": "The map slots appear only on the map and in its key. Amber is kept out of the slots because it marks the confirmed groups on top of any colour mode. Every coloured group is also named by a label, so identity never depends on colour alone.",
+        "name": "The Ink on Cyan Rule",
+        "body": "Only `text` (ink, 6.4:1) sits on the printed cyan. `text-2` is 3.7:1 there and white is 2.75:1, so secondary text goes only on the tint or white. On a cyan band the sentence, the back link and the address switch to ink; anything quieter rides on a white sticker.",
         "section": "colors"
       },
       {
-        "name": "The Control Edge Rule",
-        "body": "A form control's edge is `control`, which measures at least 3:1 on every ground. Panel and pill edges (`border`, `border-2`) are drawn edges, never the only cue that something is a field.",
+        "name": "The Ink Playhead Rule",
+        "body": "\"This token\" marks, the scrubber and the playhead are ink, never foil: the 5px ink mark on the typical-launch scale, the 2px ink playhead in the minute chart, the slider's ink accent, and in the funding graph the creator's ink disc, its dashed ink links and its legend swatch. Foil stays the confirmed group's colour.",
         "section": "colors"
       },
       {
-        "name": "The Three Faces Rule",
-        "body": "Space Grotesk is for headlines and big numbers, Inter is for everything else, and JetBrains Mono is only for addresses and axis ticks. A figure is never set in mono. It is Space Grotesk 700 with tabular numerals when it stands alone, and Inter with `tabular-nums` inside a sentence or a table cell.",
+        "name": "The Night Pitch Rule",
+        "body": "The map canvas is the navy cover, so its eight categorical group colours keep their contrast. They were validated on the earlier dark ground `#0e1116` (3.48:1 at worst, per `lib/colors.ts`); measured on the navy they run from 3.22:1 to 6.01:1. Group labels on the map are dark chips with light text, and the confirmed groups' chips are foil with white text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Four Faces Rule",
+        "body": "Big Shoulders for headlines, team names, buttons, pills, tabs and big numbers; Atkinson for every sentence, label and table cell; Gochi Hand only for the owner's notes; JetBrains Mono only for addresses, axis ticks and the address input. A standalone figure is Big Shoulders 900 with tabular numerals, never mono.",
         "section": "typography"
       },
       {
-        "name": "The Five-Word Label Rule",
-        "body": "A number's label has five words or fewer. Anything longer becomes a note inside a fold.",
+        "name": "The Marker Rule",
+        "body": "Gochi Hand writes notes beside things that are already labelled (\"got\" next to \"Regular\", \"need\" next to \"New face\"). It is never a figure's only carrier, never a button, never body text.",
         "section": "typography"
       },
       {
         "name": "The 44 Pixel Rule",
-        "body": "Every touch target is at least 44px. Buttons, nav links, chips, fold rows (60px), sort buttons, table row links (52px), segmented buttons, the map search field, the close button and standalone links all have a 44px minimum. A link inside a line of text gets 44px of padding with an equal negative margin, so its touch area grows while the text stays in place. A few dense desktop controls (the map legend rows, the Fit button and the How it works rail links) are 36px on a fine pointer and must reach 44px under `pointer: coarse`.",
+        "body": "Every touch target is at least 44px: nav links 44px, buttons 48px, the address box and Check 62px, index tabs 52px, fold rows 64px, example and group chips 44px, the \"funded by\" and creator wallet links 44px, map legend rows 44px. A few dense controls on a fine pointer (the How it works rail at 30px, the map's Fit button at 36px) grow to 44px under `pointer: coarse`.",
         "section": "layout"
       },
       {
-        "name": "The Cut Paper Rule",
-        "body": "A surface is one flat colour with a hard edge. Separation comes from a step in tone or a 1px edge, never from a shadow, glow, blur or gradient. State changes alter a fill, an edge or a text colour within 140ms on `--ease` (`cubic-bezier(0.2, 0.7, 0.2, 1)`). Nothing lifts or scales.",
+        "name": "The Attribution Rule",
+        "body": "Every view of the data carries \"Past patterns, not a prediction or a recommendation.\" and \"Data provided by CoinGecko\" linked to CoinGecko: the cover footer on every page, the foot of the map's key and a pill on the map canvas.",
+        "section": "layout"
+      },
+      {
+        "name": "The Overlap Rule",
+        "body": "Depth only by overlap and small tilts. Separation comes from a fill change, an ink outline or a hairline, never from a shadow, glow, blur or gradient. Two controls draw a 1 to 1.5px inset ring with `box-shadow: inset` (the map's selected legend row, a hit verdict on How it works); that is an edge, not elevation.",
         "section": "elevation"
       },
       {
-        "name": "The Two Radii Rule",
-        "body": "A panel takes 16px and a control takes 12px. Do not add a third panel or control radius. Round pills are only for status and chips, never for a primary button.",
+        "name": "The Ink Line Rule",
+        "body": "A sticker or slot always has a printed outline: ink for a sticker, dashed blue for an empty slot, dashed `border-2` for a quiet pill. Printed matter (tables, record grids, reading panels) gets 1px hairlines instead, so a hairline never reads as a sticker.",
         "section": "shapes"
       },
       {
-        "name": "The Folded Detail Rule",
-        "body": "The face of a result shows the verdict, three numbers, one chart and one comparison. Everything else goes into a folded row, and a new detail adds a line inside a fold rather than a block on the face.",
+        "name": "The Two Radii Rule",
+        "body": "Pages are 6px, stickers are 10px. Every chip, mark, badge and pill is die-cut at 10px; nothing is full-round except true circles (dots, swatches, Home's contents arrows). A third radius is not added for a new panel or control.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Press Rule",
+        "body": "The system has one authored motion: a sticker pressing into its slot. It starts at scale 1.35 and -14deg and settles flat over 420ms on `--snap` (`cubic-bezier(0.16, 1, 0.3, 1)`, an exponential ease-out). On Home it runs once on load in buy order (3.5ms apart, capped at 1.4s); on the result page it follows \"Play the minute\" (one launch second every 140ms), pressing each regular's sticker as their first buy arrives. Everything else is a state change: colour on `--ease` (`cubic-bezier(0.2, 0.7, 0.2, 1)`) in 140ms, small tilts in 160 to 180ms. Under reduced motion the press and the skeleton pulse are off.",
         "section": "components"
       },
       {
-        "name": "The Paper Doll Rule",
-        "body": "The mark is one piece of amber paper: three identical figures on one strip, with no outline, shading or second colour. The share image redraws the chain from the same geometry. On a token's image the chain has 40 figures: the regulars' share is solid amber from the left, and the rest is one outlined light-blue piece, with a 1.2px cut between the two pieces. With no buyers the chain is all outline in `text-3`. On the site's default image a long amber chain runs off both edges.",
+        "name": "The Ink Focus Rule",
+        "body": "Keyboard focus is a 3px ink ring at 3px offset on every paper ground; on the navy cover (masthead and footer) the ring is yellow; inside the funding graph a focused hub takes a dashed 3px ink ring. Focus is never foil, so magenta keeps its one meaning.",
         "section": "components"
       }
     ],
     "dos": [
-      "Do take every number from `lib/facts.json` or the built data files, so `npm run verify` checks it.",
-      "Do keep \"Past patterns, not a prediction or a recommendation.\" and \"Data provided by CoinGecko\" (linked) on every view that shows the data.",
-      "Do give each screen except How it works one headline, at most one sentence under it, and number labels of five words or fewer.",
-      "Do say \"group\", not \"core\", and \"regulars\" for recurring wallets.",
-      "Do draw regulars as solid amber shapes and everyone else as hollow light-blue outlines.",
-      "Do keep comparisons that are not about regulars neutral: a `text-2` solid bar against a `text-3` outline.",
-      "Do use amber for the primary action (Check, Check another token, Open on the map) and the \"Pattern confirmed\" pill.",
-      "Do build containers as flat `panel` sheets: a 1px `border` edge, a 16px radius and 32px padding.",
-      "Do set headlines and big numbers in Space Grotesk, everything else in Inter, and addresses and axis ticks in JetBrains Mono.",
-      "Do put detail into folded rows (60px summaries in Space Grotesk 500 19px).",
-      "Do edge form controls in `control` (#6b7486), which keeps non-text contrast at 3:1 or more on every ground.",
-      "Do keep text at 4.5:1 or more. The lightest text, `text-3`, measures 6.26:1 on its lightest ground.",
-      "Do make every touch target 44px or more, and raise dense desktop controls to 44px under `pointer: coarse`.",
-      "Do show focus as a 2px amber outline at a 2px offset.",
-      "Do keep motion short (140ms state changes) and put any drawn motion behind `prefers-reduced-motion: no-preference`."
+      "**Do** open each surface on a full-bleed printed cyan band (`field`) closed by a 2px ink rule, with only ink on it.",
+      "**Do** draw every regular as a yellow sticker with an ink edge, and every new face as a dashed or hollow blue outline on the tint.",
+      "**Do** put the \"Pattern confirmed\" foil pill (magenta, white lettering, -3deg) wherever a confirmed group is named, including the map's chips and point rings.",
+      "**Do** set headlines, buttons, tabs and big numbers in Big Shoulders 900 or 800 uppercase, and every sentence in Atkinson at 15px or more (17px for body).",
+      "**Do** give every sticker a 2px ink outline (3px at hero size) and 10px corners, and every page 6px corners.",
+      "**Do** draw keyboard focus as a 3px ink ring at 3px offset, yellow on the navy cover.",
+      "**Do** keep every touch target at 44px or more, and let dense fine-pointer controls grow to 44px under `pointer: coarse`.",
+      "**Do** carry \"Past patterns, not a prediction or a recommendation.\" and \"Data provided by CoinGecko\" on every view of the data."
     ],
     "donts": [
-      "Don't use gradients, glows, drop shadows, blur or emoji anywhere: not on surfaces, charts, images or the mark.",
-      "Don't use amber for anything that is not a regular, the primary action, \"Pattern confirmed\", a confirmed group on the map, the mark or keyboard attention. That rules out amber hovers, errors, decoration and non-regular data series.",
-      "Don't draw regulars and new faces with the same fill; at 1.12:1 luminance, colour alone does not separate them.",
-      "Don't use light blue as a group marker or as a solid fill for data; it means everyone else, as an outline, or a link.",
-      "Don't set a figure in JetBrains Mono, and don't use mono for labels, headings or prose.",
-      "Don't set a small uppercase line above a larger heading (an eyebrow or kicker); uppercase labels only name a control group in the map key.",
-      "Don't use \"core\", \"bought\" (except in the owner's Home headline), \"hired\", \"fake\", \"bot crowd\", \"operator\" or \"scam\" on screen, in alt text or in accessible names.",
-      "Don't type a number into copy, CSS or markup that the fact registry or the data does not supply.",
-      "Don't use the map slots outside the map and its key, or put amber into a colour mode.",
-      "Don't use `border` or `border-2` for text, or as the only edge of a form control.",
-      "Don't add a second sentence under a headline; move the detail into a fold.",
-      "Don't use the compatibility aliases (`--paper`, `--ink`, `--record`, `--channel` and the rest) in new code."
-    ],
-    "knownDefects": [
-      "Fold internals still use observatory styles (`components/lookup/lookup.module.css`, `record.module.css`, `extras.module.css`): Figures are set in JetBrains Mono (`.big` at 22px, `.compare` cells, the liquidity record strip's `.num`, the buyer table's number cells). Heads are condensed uppercase caps (`.lineHead h3` at 14px and 0.14em, the record strip head, the table heads) over 1.5px head rules in `--ink`, which now resolves to bright `text`. Notes are boxed on `--paper`. Group 1's range head in \"How we know\" is light blue with a blue square key, which gives light blue a \"group 1\" meaning. The replay clock is also mono. That case is borderline: it is a time readout, not an axis tick.",
-      "Touch targets under 44px: Copy is 30px (40px on touch). The result page's group chip is 32px. The buyer list's chips and buttons in the first fold are 36px, with no touch override. The map's Fit button reaches only 40px on touch, because the `.map-controls button` rule in `globals.css` outranks the 44px `.map-btn` rule in `map.css` by specificity.",
-      "Amber drift: a fold's summary line turns amber on hover, Home's link cards take an amber edge on hover, and an invalid address field takes an amber edge.",
-      "Kickers on How it works: each section heading has a \"01\" counter on its own line above it (`.h2::before`), and the contents rail opens with a 14px tracked-caps \"Contents\".",
-      "Share image disclaimer: the per-token share image carries the attribution but not \"Past patterns, not a prediction or a recommendation.\" The share page's note carries it, but the image travels alone.",
-      "Map key text below the 15px body floor: the key's base is 14px, the help text 13.5px, legend counts 13px, the foot 12.5px and the tooltip 13.5px. Contrast holds (`text-3` at 6.77:1 on a panel), but the sizes break the brief.",
-      "Leftover classes in `globals.css`: `.doc`, `.toc`, `.facts-list`, `.doc-table`, `.bot-rows` and `.doc-foot` (with its 3px double rule) are still rendered on /wallet/ and /share/ through `.doc`. `.lt`, `.lb` and `.legend li.on` are still defined; `.legend li.on` carries the old red `rgba(194, 48, 28, 0.45)`. Also still defined: a `linear-gradient` highlighter under `:where(.doc) dfn`, a 2px head rule on `.lchart-tip` (overridden on How it works), and the lookup skeleton's `repeating-linear-gradient` ruling (`.skBlock`)."
+      "**Don't** use yellow for anything in the data that is not regulars, and don't draw yellow on a light ground without an ink edge (1.44:1 on white, 1.91:1 on cyan).",
+      "**Don't** use foil for \"this token\", a playhead, a scrubber, the token's creator, a focus ring or any data state other than a confirmed group.",
+      "**Don't** put `text-2`, `text-3`, white or yellow text on the cyan field; only ink (6.4:1) sits there.",
+      "**Don't** add shadows, glows, blurs or gradients; depth is overlap and small tilts, and a new component's tilt goes flat under reduced motion.",
+      "**Don't** add a second authored animation; stickers pressing into slots is the only one.",
+      "**Don't** move the map off the navy cover, or use its eight slot colours outside the map and its key.",
+      "**Don't** return to the dark trading dashboard with a neon accent."
     ]
   }
 }

@@ -58,23 +58,23 @@ export function shareAlt(d: ShareData | null): string {
         : "";
     return `Share image for ${who}: no first-minute buyers besides the creator, and a paper chain left as outlines.${liq}`;
   }
-  return `Share image for ${who}: ${intText(d.poolWallets)} of ${intText(d.buyers)} first-minute buyers were regulars, drawn as a paper chain of solid amber figures for the regulars' share and outlined figures for new faces.`;
+  return `Share image for ${who}: ${intText(d.poolWallets)} of ${intText(d.buyers)} first-minute buyers were regulars, drawn as a paper chain of solid yellow figures for the regulars' share and outlined figures for new faces.`;
 }
 
-// The brand's tokens (app/globals.css) the images use: the ground, the border, three text greys, amber for regulars (and
-// the mark), light blue for everyone else.
+// The sticker album's cover (app/globals.css): the navy cover as the ground, its rule, three text tints, the "got" yellow
+// for regulars (and the mark), and a light blue for the new faces' outlines on navy.
 const C = {
-  ground: "#0E1116",
-  border: "#2A313C",
-  text: "#E8EAED",
-  text2: "#B6BEC9",
-  text3: "#9AA3AF",
-  amber: "#F5A623",
+  ground: "#121638",
+  border: "#2B3366",
+  text: "#E9ECFF",
+  text2: "#B9C0E6",
+  text3: "#9DA5D1",
+  amber: "#FFD31A",
   blue: "#9FC2FF",
 };
 
-// The site's faces (next/font family names, read from the custom properties app/layout.tsx sets on <html>): Space
-// Grotesk for headlines and big numbers, Inter for the rest, JetBrains Mono only for addresses.
+// The site's faces (next/font family names, read from the custom properties app/layout.tsx sets on <html>): Big
+// Shoulders for headlines and big numbers, Atkinson Hyperlegible Next for the rest, JetBrains Mono only for addresses.
 let SANS = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 let DISPLAY = `"Space Grotesk", ${SANS}`;
 let MONO = '"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace';
@@ -82,9 +82,9 @@ function setFaces() {
   if (typeof document === "undefined") return;
   const css = getComputedStyle(document.documentElement);
   const f = (v: string) => css.getPropertyValue(v).trim();
-  if (f("--font-inter")) SANS = `${f("--font-inter")}, system-ui, sans-serif`;
-  if (f("--font-grotesk")) DISPLAY = `${f("--font-grotesk")}, ${SANS}`;
-  if (f("--font-jetbrains")) MONO = `${f("--font-jetbrains")}, ui-monospace, monospace`;
+  if (f("--font-face-body")) SANS = `${f("--font-face-body")}, system-ui, sans-serif`;
+  if (f("--font-face-display")) DISPLAY = `${f("--font-face-display")}, ${SANS}`;
+  if (f("--font-face-mono")) MONO = `${f("--font-face-mono")}, ui-monospace, monospace`;
 }
 /** Resolves when the faces the images use are loaded (canvas text does not wait for web fonts by itself). */
 export async function shareFontsReady(): Promise<void> {

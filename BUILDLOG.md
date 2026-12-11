@@ -165,6 +165,13 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-10 | 100 tokens traced: group 17 all 30 (it has only 30 with a saved first minute), group 16 all 30, group 22 all 30, 10 from spread groups incl. Goku | 40 / 30 / 20 / 10 as briefed | Group 17 cannot supply 40; group 22 takes the 10 it could not | More group 17 tokens read from the chain |
 | 2026-12-10 | Bubble layout computed at build time in Python (links pull buyers to their funder, no overlaps, weak pull to the middle; seed 21) and saved; positions may spread up to 3x, bubbles grow at most 1.1x | A force layout in the browser | The page only draws; the same picture every time; no layout code shipped | Interactive dragging |
 | 2026-12-10 | Funders of a single buyer are not drawn; the creator drawn once (as the creator) even when it is also a funder | Every funder; the creator twice | The brief; one bubble per wallet keeps lines honest | — |
+| 2026-12-11 | Redesign branch redesign-soul: the sticker album (cyan pages, navy cover, yellow "got" stickers for regulars, dashed blue slots for new faces, magenta foil for confirmed groups, a kid's marker for notes) | The dark cut-paper dashboard on main; the seed's six challengers (jacquard loom, Lowicz papercut, depot destination blind, oscilloscope, fan character sheet, woodblock) | Owner: "bolder, more human, give it a soul"; the design skill's seed assigned candidate 5 of 7 (seed 277a4905), and the album carries the mechanism literally (a token's first minute as a packet, regulars as stickers you have already got) | The owner preferring main's look, or the album reading as a toy to traders |
+| 2026-12-11 | Big Shoulders, Atkinson Hyperlegible Next, Gochi Hand (notes only), JetBrains Mono (addresses) | Space Grotesk and Inter (on the skill's list of training-data defaults) | Faces chosen as objects from the album's world: sports-sticker lettering, a legible human text face, a kid's marker | A face that reads poorly in the owner's own review |
+| 2026-12-11 | Reading ground a pale cyan tint; saturated cyan only for big bands | Cyan everywhere | Only full ink reaches 4.5:1 on the saturated cyan (6.4:1); secondary greys fail there (3.6:1) | A darker field that carries secondary text |
+| 2026-12-11 | Map canvas the navy cover (night pitch) | The pale tint | The eight group colours were validated on a dark ground; one slot is cyan | A palette validated on the tint |
+| 2026-12-11 | Confirmed groups magenta foil on the map too (chips, rings); group colours unchanged | Print-ink group colours (reviewer's suggestion); yellow chips | One meaning per colour across the site; print inks would collide with yellow (regulars) and magenta (confirmed) | A re-validated palette without a magenta slot |
+| 2026-12-11 | The checked token's own album page on the result page, following "Play the minute" | The album only on Home | Finish review fix 1: the thesis ("which stickers you have already got") was only shown for the example | — |
+| 2026-12-11 | Exponential ease-out for the sticker press | An overshooting "snap" easing | The design detector flags bounce easing; the press still reads | — |
 
 ## Log
 
@@ -556,3 +563,36 @@ Decision and why: see the ten rows of 10 Dec in "Decisions at a glance".
 Worth keeping for the write-up: in group 22, 29 of the 30 traced tokens had a creator that sent SOL to at least one of
 its first-minute buyers (research/bubbles.md). Spread-funded tokens read as a cloud with no hub: Goku's 395 buyers had
 392 different funders.
+
+### 2026-12-11 06:00  Redesign branch "redesign-soul": the sticker album (not merged, not pushed or deployed)
+What was done: on the owner's request ("a new branch ... bolder ... more human ... a soul"), a new visual world for the
+whole site on branch redesign-soul, built with the impeccable design skill's process: the product's mechanism, scene and
+rut named; seven grounded candidates; the skill's seed (277a4905) assigned candidate 5, the sticker album; its six
+challengers weighed and their disciplines folded in (overlap as the only depth, counters that step, every sticker
+traceable to its wallet, counts against a ruled grid, one hand-lettered voice). The owner delegated the choice and asked
+not to be interrupted, so no direction page was shown. Built: tokens and base components in app/globals.css (navy cover,
+cyan field, tint, white sticker paper, ink outlines, yellow "got", dashed blue "need", magenta foil), new faces in
+app/layout.tsx with the direction contract emitted as an HTML comment, Home as an album spread (components/home/
+AlbumPage.tsx: Port's page of 369 slots, regulars' stickers pressing into place in buy order), the result page on a cyan
+team band with sticker figures and the token's own album page following "Play the minute" (components/token/
+TokenAlbum.tsx), the groups pages and How it works on cyan bands with banner lettering, the map on the navy night pitch
+with magenta foil for confirmed groups, stacked buyer rows on phones, share images on the navy cover. Finish review by a
+fresh agent on the skill's fallback instructions: recapture (five single-screen captures), then fix (8 material fixes:
+the token's own album page, map colour meaning and pinned disclaimer, groups on bands with sticker figures, eyebrows,
+colour drift, phone table, funder labels, the How it works rail), then fix (one partial and three regressions), then the
+last precise item (the map ring colour) fixed and checked by pixel sampling. Declined with reasons: print-ink group
+colours on the map; sticker cards instead of the groups table. DESIGN.md and .impeccable/design.json rewritten by a fresh
+documenter agent from the built code.
+Result (with numbers): npm run verify PASS on the branch (facts 0, data files 0, launch rows 0, page numbers 0, rendered
+pages 0, share images 0, drafts 0, random list 0, profiles 0 failing). Contrast on the grounds: ink 15.6:1 on the tint,
+17.5:1 on white, 6.4:1 on cyan; secondary 8.9:1 and 5.7:1 on the tint; yellow with ink 12.2:1; white on foil 5.1:1.
+Screenshots: research/screens/redesign-soul/ (10). No number, analysis or data file changed by the redesign.
+Decision and why: see the seven rows of 11 Dec in "Decisions at a glance".
+Worth keeping for the write-up: the review's sharpest catch was that the thesis ("the page shows which ones you have
+already got") was only true for the example on Home until the checked token got its own album page.
+After the documenter: the gaps it listed were fixed in code and the record updated (focus rings ink, yellow on the cover;
+the map tooltip's "Pattern confirmed" in foil; the funding graph's creator in ink, not foil; 44px wallet links; the
+dfn and skeleton gradients removed; round 1px chips and badges made die-cut, confirmed badges foil; Big Shoulders 700
+loaded; Home's address box focus in ink; the funder card's yellow wash replaced). DESIGN.md: 53 tokens, 15 named rules;
+known gaps kept in it: the stale PRODUCT.md (it describes the dark redesign), the groups table, the map's eight slots
+(weakest 3.22:1 on the navy canvas), tilts kept under reduced motion on Home's album.

@@ -173,13 +173,13 @@ export default function WalletHistory({ page = false }: { page?: boolean }) {
                       </span>
                     )}
                   </th>
-                  <td className={x.right}>
+                  <td className={x.right} data-label="Other dataset tokens">
                     <OtherCell b={b} />
                   </td>
-                  <td className={x.poolTd}>
+                  <td className={x.poolTd} data-label="Regular of">
                     <PoolCell b={b} />
                   </td>
-                  <td className={x.right}>
+                  <td className={x.right} data-label="First buy">
                     {b.firstSig ? (
                       <a href={solscanTx(b.firstSig)} target="_blank" rel="noopener noreferrer" title="Transaction on Solscan">
                         <span className={x.num}>{b.firstS} s</span> · <Money v={b.firstUsd} />
@@ -192,7 +192,7 @@ export default function WalletHistory({ page = false }: { page?: boolean }) {
                       </>
                     )}
                   </td>
-                  <td className={x.right}>
+                  <td className={x.right} data-label="Buys">
                     <Int v={b.buys} />
                     {b.subCentBuys > 0 && (
                       <span className={x.dim} title={`Buys under ${SUB}`}>

@@ -1,37 +1,54 @@
-/* Home (owner's brief): one question per screen, generous space, cut-paper panels on the dark ground. */
+/* Home (sticker album): the first spread. A printed cyan page carries the question and the name-plate box; beside it
+   the example's album page, white paper with a navy team header and one slot per first-minute buyer. Below, the
+   album's contents. Only ink (--text) sits on the cyan; depth only by overlap, never by shadow. */
 .home {
   display: grid;
+}
+
+/* ---------- the cyan page */
+.cover {
+  background: var(--field);
+  border-bottom: var(--ink-line) solid var(--text);
+}
+.coverIn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
   gap: var(--s-7);
+  align-items: start;
   padding-top: var(--s-8);
   padding-bottom: var(--s-8);
 }
-.hero {
+.ask {
   display: grid;
   gap: var(--s-4);
-  max-width: 820px;
+  align-content: start;
+  padding-top: var(--s-4);
 }
 .headline {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(40px, 5.6vw, 60px);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-weight: 900;
+  font-size: clamp(64px, 8.4vw, 116px);
+  line-height: 0.86;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
   color: var(--text);
   text-wrap: balance;
 }
 .sentence {
-  margin: 0;
-  font-size: 19px;
-  line-height: 1.5;
-  color: var(--text-2);
+  margin: var(--s-2) 0 0;
+  max-width: 30ch;
+  font-size: 21px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--text);
 }
 
-/* the check */
+/* the check: an album name plate and a yellow sticker */
 .check {
   display: grid;
   gap: var(--s-3);
-  margin-top: var(--s-3);
+  margin-top: var(--s-4);
 }
 .form {
   display: flex;
@@ -40,38 +57,39 @@
 .input {
   flex: 1 1 auto;
   min-width: 0;
-  min-height: 60px;
+  min-height: 62px;
   padding: 0 var(--s-5);
-  border: 1.5px solid var(--control);
+  border: 3px solid var(--text);
   border-radius: var(--radius-control);
   background: var(--panel);
   color: var(--text);
   font: 400 16px/1.3 var(--font-mono);
-  caret-color: var(--amber);
 }
 .input::placeholder {
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 18px;
   color: var(--text-3);
 }
-.input:hover {
-  border-color: var(--text-3);
-}
 .input:focus {
-  border-color: var(--amber);
-  outline: none;
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
 }
 .input[aria-invalid="true"] {
-  border-color: var(--text);
-  border-width: 2px;
+  border-color: var(--foil);
 }
 .submit {
-  min-height: 60px;
-  min-width: 132px;
-  font-size: 17px;
+  min-height: 62px;
+  min-width: 140px;
+  border-width: 3px;
+  font-size: 26px;
 }
 .err {
   margin: 0;
+  padding: 8px 12px;
+  justify-self: start;
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  border: var(--ink-line) solid var(--foil);
   color: var(--text);
   font-size: 15px;
 }
@@ -83,27 +101,37 @@
 }
 .triesLabel {
   margin-right: var(--s-1);
-  font-size: 15px;
-  color: var(--text-3);
+  font: 400 24px/1 var(--font-hand);
+  color: var(--text);
 }
 .try {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0 var(--s-4);
-  border-radius: 999px;
-  border: 1px solid var(--border-2);
-  background: transparent;
-  color: var(--text);
-  font: 500 15px/1 var(--font-sans);
-  text-decoration: none;
-  cursor: pointer;
-  transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
-}
-.try:hover {
-  border-color: var(--control);
+  border-radius: var(--radius-control);
+  border: var(--ink-line) solid var(--text);
   background: var(--panel);
   color: var(--text);
+  font: 800 19px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms var(--snap);
+}
+.try:nth-child(2n) {
+  transform: rotate(-2deg);
+}
+.try:nth-child(2n + 1) {
+  transform: rotate(1.5deg);
+}
+.try:hover {
+  transform: rotate(0deg) translateY(-2px);
+  color: var(--text);
+}
+.try:last-child {
+  background: var(--amber);
 }
 .try:disabled {
   opacity: 0.6;
@@ -118,90 +146,232 @@
   white-space: nowrap;
 }
 
-/* the worked answer */
-.goku {
-  display: grid;
-  gap: var(--s-5);
+/* ---------- the example's album page */
+.album {
+  background: var(--panel);
+  border: 3px solid var(--text);
+  border-radius: var(--radius);
+  transform: rotate(1.2deg);
+  overflow: hidden;
 }
-.gokuTitle {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(22px, 2.6vw, 28px);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: var(--text);
-}
-.gokuLine {
-  margin: calc(-1 * var(--s-3)) 0 0;
-  font-size: 17px;
-  line-height: 1.45;
-  color: var(--text-2);
-}
-.gokuTitleSkel {
-  height: 32px;
-  width: 70%;
-  border-radius: var(--radius-control);
+.albumSkel {
+  height: 560px;
   background: var(--raised);
 }
-.gokuFoot {
+.team {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-3) var(--s-5);
+  background: var(--cover);
+  color: var(--on-cover);
+}
+.teamName {
+  font: 900 34px/1 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.teamGroup {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--on-cover);
+  font: 800 19px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.teamGroup:hover {
+  color: var(--amber);
+}
+.team :global(.pill) {
+  border-color: var(--on-cover);
+}
+.albumBody {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5);
+}
+.albumTitle {
+  margin: 0;
+  font: 800 27px/1.1 var(--font-display);
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+.albumLine {
+  margin: 0;
+  font-size: 17px;
+  color: var(--text-2);
+}
+.grid {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: var(--s-2);
+}
+.gridSkel {
+  height: 360px;
+  border-radius: var(--radius);
+  background: var(--raised);
+}
+.gotSticker {
+  fill: var(--amber);
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+.needSlot {
+  fill: var(--bg);
+  stroke: var(--blue);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2.5;
+}
+.stick {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stick {
+    animation: press 420ms var(--snap) both;
+  }
+}
+@keyframes press {
+  from {
+    transform: scale(1.35) rotate(-14deg);
+  }
+  to {
+    transform: none;
+  }
+}
+.albumFoot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s-3) var(--s-5);
+  gap: var(--s-3);
+  margin-top: var(--s-2);
 }
-.gokuMore {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--blue);
-  font-weight: 500;
-}
-
-/* three ways on */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-4);
-}
-.card {
-  display: grid;
-  gap: 6px;
-  min-height: 120px;
-  align-content: end;
-  padding: var(--s-5);
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--panel);
-  color: var(--text);
-  text-decoration: none;
-  transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
-}
-.card:hover {
-  border-color: var(--control);
-  background: var(--raised);
-  color: var(--text);
-}
-.cardTitle {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 22px;
-  letter-spacing: -0.01em;
-}
-.cardLine {
+.key {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
   font-size: 15px;
   color: var(--text-2);
 }
+.key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.key :global(.scrawl) {
+  font-size: 22px;
+  transform: rotate(-4deg);
+}
+.keyGot,
+.keyNeed {
+  display: inline-block;
+  width: 14px;
+  height: 17px;
+  border-radius: 2px;
+}
+.keyGot {
+  background: var(--amber);
+  border: 1.5px solid var(--text);
+  transform: rotate(-5deg);
+}
+.keyNeed {
+  background: var(--bg);
+  border: 1.5px dashed var(--blue);
+}
+.order {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-3);
+}
 
-@media (max-width: 760px) {
-  .home {
+/* ---------- the album's contents */
+.contents {
+  padding-top: var(--s-8);
+  padding-bottom: var(--s-8);
+}
+.contentsTitle {
+  margin: 0 0 var(--s-5);
+  font: 400 52px/1 var(--font-hand);
+  color: var(--foil);
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+.contentsList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 3px solid var(--text);
+}
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-4) var(--s-6);
+  min-height: 96px;
+  padding: var(--s-4) var(--s-2);
+  border-bottom: var(--ink-line) solid var(--text);
+  color: var(--text);
+  text-decoration: none;
+}
+.entryTitle {
+  font: 900 54px/0.95 var(--font-display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.entryLine {
+  font-size: 18px;
+  color: var(--text-2);
+}
+.entryArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: var(--ink-line) solid var(--text);
+  background: var(--panel);
+  transition: transform 180ms var(--snap), background-color 140ms var(--ease);
+}
+.entry:hover {
+  color: var(--text);
+  background: var(--panel);
+}
+.entry:hover .entryArrow {
+  background: var(--amber);
+  transform: translateX(6px) rotate(-6deg);
+}
+
+/* ---------- narrow */
+@media (max-width: 1080px) {
+  .coverIn {
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-6);
+  }
+  .album {
+    transform: none;
+  }
+}
+@media (max-width: 760px) {
+  .coverIn {
     padding-top: var(--s-6);
-    padding-bottom: var(--s-7);
+    padding-bottom: var(--s-6);
+  }
+  .headline {
+    font-size: 64px;
   }
   .sentence {
-    font-size: 17px;
+    font-size: 18px;
   }
   .form {
     flex-direction: column;
@@ -209,10 +379,37 @@
   .submit {
     width: 100%;
   }
-  .cards {
-    grid-template-columns: 1fr;
+  .team {
+    padding: var(--s-3) var(--s-4);
   }
-  .card {
+  .albumBody {
+    padding: var(--s-4);
+  }
+  .albumTitle {
+    font-size: 23px;
+  }
+  .entry {
+    grid-template-columns: minmax(0, 1fr) auto;
     min-height: 0;
+  }
+  .entryTitle {
+    font-size: 40px;
+  }
+  .entryLine {
+    grid-column: 1 / 2;
+    grid-row: 2;
+  }
+  .entryArrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .try,
+  .try:hover,
+  .entryArrow,
+  .entry:hover .entryArrow {
+    transform: none;
+    transition: none;
   }
 }

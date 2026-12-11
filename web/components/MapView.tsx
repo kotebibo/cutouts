@@ -34,7 +34,7 @@ type Props = {
   highlight: number[] | null;
   highlightGroup: GroupRow | null;
   selectedToken: number | null;
-  /** groups with the "Pattern confirmed" badge: an amber ring under their points and amber label chips */
+  /** groups with the "Pattern confirmed" badge: a magenta (foil) ring under their points and magenta label chips */
   confirmed: Set<number>;
   initialViewState: MapViewState;
   fitZoom: number;
@@ -58,18 +58,18 @@ const TEXT: C4 = [232, 234, 237, 255]; // --text
 const TEXT_2: C4 = [182, 190, 201, 255]; // --text-2
 const LABEL_BG: C4 = [22, 27, 35, 235]; // --panel
 const LABEL_EDGE: C4 = [58, 66, 80, 255]; // --border-2
-const AMBER: C4 = [245, 166, 35, 255]; // --amber
-const ON_AMBER: C4 = [20, 20, 19, 255]; // --on-amber
+const AMBER: C4 = [214, 0, 111, 255]; // --foil: a confirmed group carries the foil sticker on the map too (chips, rings)
+const ON_AMBER: C4 = [255, 255, 255, 255]; // --on-foil, 5.1:1 on the foil
 const GROUND_TEXT: C4 = [14, 17, 22, 255]; // --bg, as text on a light chip (15.7:1)
 const POINT_RADIUS = 0.7; // layout units; scales with zoom, clamped in pixels below
 const DIM = 0.22; // share of its own colour a point outside the highlighted group keeps (the rest is the ground)
 const BG = hex(SURFACE);
-// the confirmed groups' ring: a flat amber disc drawn under each of their points, a little larger than the point
-const CONF_RING: C4 = [245, 166, 35, 190];
-const CONF_RING_DIM: C4 = [245, 166, 35, 60];
+// the confirmed groups' ring: a flat magenta (foil) disc drawn under each of their points, a little larger than the point
+const CONF_RING: C4 = [214, 0, 111, 200]; // --foil
+const CONF_RING_DIM: C4 = [214, 0, 111, 60];
 /** The site's text face (Inter) for map labels: next/font's family name, read from the root's custom property. */
 const labelFont = () =>
-  (typeof window !== "undefined" && getComputedStyle(document.documentElement).getPropertyValue("--font-inter").trim()) ||
+  (typeof window !== "undefined" && getComputedStyle(document.documentElement).getPropertyValue("--font-face-body").trim()) ||
   "Inter, system-ui, sans-serif";
 
 /** Labels shown: the `base` largest at the fit zoom, 4x more per zoom level in, then the collision filter thins overlaps. */
@@ -197,7 +197,7 @@ export default function MapView(p: Props) {
     ];
     const out: unknown[] = [];
     if (confData) {
-      // drawn first, so each confirmed point sits on a slightly larger amber disc: a ring that hides no other dot
+      // drawn first, so each confirmed point sits on a slightly larger magenta disc: a ring that hides no other dot
       out.push(
         new ScatterplotLayer({
           id: "confirmed-outline",

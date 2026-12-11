@@ -1,24 +1,33 @@
 :root {
-  /* Cutouts brand (owner's brief, 9 Dec 2026; DESIGN.md): cut paper on a dark ground. Flat, hard-edged, single colours;
-     no gradients, glows or drop shadows. Amber always means "regular"; light blue is everyone else. */
-  --bg: #0e1116; /* page ground */
-  --panel: #161b23; /* panels */
-  --raised: #1c222c; /* hover, pressed, quiet fills inside a panel */
-  --border: #2a313c; /* dividers, panel edges */
-  --border-2: #3a4250; /* stronger dividers, chip edges */
-  --control: #6b7486; /* form-control edges: 3.7:1 on a panel, 4.0:1 on the ground (WCAG 1.4.11) */
-  --text: #e8eaed; /* 15.7:1 on the ground, 14.3:1 on a panel */
-  --text-2: #b6bec9; /* secondary, 9.2:1 on a panel */
-  --text-3: #9aa3af; /* quiet, 6.8:1 on a panel */
-  --amber: #f5a623; /* regulars, the one accent; 8.5:1 on a panel */
-  --on-amber: #141413; /* text on amber, 9.1:1 */
-  --blue: #9fc2ff; /* everyone else (hollow outlines), links; 9.6:1 on a panel */
-  --amber-wash: rgba(245, 166, 35, 0.12);
-  --blue-wash: rgba(159, 194, 255, 0.1);
+  /* The sticker album (branch redesign-soul, 11 Dec 2026; direction contract in app/layout.tsx). Process brights on
+     album paper: a navy cover, cyan pages, white die-cut stickers with ink outlines. Yellow is a "got" sticker: a
+     regular, always. New faces are empty slots: hollow outlines in blue. Magenta is the foil sticker (a confirmed
+     group). Depth only by overlap of flat colour: no shadows, glows or gradients. Contrast measured per ground. */
+  --cover: #121638; /* the album cover: masthead, footer, the map's night pitch */
+  --field: #19a7de; /* a printed cyan page: big bands only; only --text may sit on it (6.4:1) */
+  --bg: #e4f4fb; /* reading ground, a pale page tint */
+  --panel: #ffffff; /* sticker paper and white pages */
+  --raised: #cdeaf7; /* an empty slot's fill, hover */
+  --border: #a9c6d6; /* dashed slots and hairlines */
+  --border-2: #7d97ab; /* stronger rules */
+  --control: #121638; /* form-control and sticker outlines: printed ink */
+  --text: #121638; /* printed ink: 15.6:1 on the tint, 17.5:1 on white, 6.4:1 on cyan */
+  --text-2: #383f69; /* 8.9:1 on the tint, 10.1:1 on white (never on cyan) */
+  --text-3: #545c86; /* 5.7:1 on the tint, 6.5:1 on white (never on cyan) */
+  --amber: #ffd31a; /* a "got" sticker: regulars and nothing else in the data; always with an ink edge */
+  --on-amber: #121638; /* ink on yellow, 12.2:1 */
+  --blue: #1d4fc4; /* new faces (hollow outlines) and links: 6.3:1 on the tint, 7.1:1 on white */
+  --foil: #d6006f; /* the foil sticker: "Pattern confirmed"; white text on it 5.1:1 */
+  --on-foil: #ffffff; /* text and cut lines on the foil sticker */
+  --on-cover: #e9ecff; /* text on the cover, 14.9:1 */
+  --on-cover-2: #b9c0e6; /* quieter text on the cover, 9.8:1 */
+  --amber-wash: rgba(255, 211, 26, 0.35);
+  --blue-wash: rgba(29, 79, 196, 0.1);
 
-  --font-display: var(--font-grotesk), "Space Grotesk", system-ui, sans-serif;
-  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --font-display: var(--font-face-display), "Big Shoulders", "Arial Narrow", sans-serif;
+  --font-sans: var(--font-face-body), "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-hand: var(--font-face-hand), "Gochi Hand", cursive;
+  --font-mono: var(--font-face-mono), "JetBrains Mono", ui-monospace, monospace;
 
   --s-1: 4px;
   --s-2: 8px;
@@ -29,13 +38,15 @@
   --s-7: 48px;
   --s-8: 72px;
   --s-9: 112px;
-  --radius: 16px; /* panels */
-  --radius-control: 12px; /* buttons, inputs */
+  --radius: 6px; /* album pages: paper corners */
+  --radius-control: 10px; /* die-cut stickers: buttons, chips, inputs */
+  --ink-line: 2px; /* the printed outline on every sticker and slot */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --col: 1040px; /* content column */
-  --max: 1360px; /* wide pages (groups table) */
+  --snap: cubic-bezier(0.16, 1, 0.3, 1); /* a sticker pressed down: fast, then still (exponential ease-out) */
+  --col: 1120px; /* content column */
+  --max: 1360px;
 
-  /* older names, so every surface takes the brand while it is rebuilt */
+  /* older names, so every surface takes the album while it is rebuilt */
   --paper: var(--bg);
   --paper-sheet: var(--panel);
   --paper-band: var(--raised);
@@ -45,8 +56,8 @@
   --ink: var(--text);
   --ink-2: var(--text-2);
   --ink-3: var(--text-3);
-  --record: var(--amber);
-  --record-deep: var(--amber);
+  --record: var(--text);
+  --record-deep: var(--text);
   --record-wash: var(--amber-wash);
   --channel: var(--blue);
   --channel-wash: var(--blue-wash);
@@ -57,9 +68,9 @@
   --panel-2: var(--raised);
   --line: var(--border);
   --dim: var(--text-3);
-  --accent: var(--amber);
+  --accent: var(--text);
   --link: var(--blue);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * {
@@ -72,19 +83,20 @@ body {
   height: 100%;
   background: var(--bg);
   color: var(--text);
-  font: 400 16px/1.5 var(--font-sans);
+  font: 400 17px/1.55 var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 ::selection {
-  background: rgba(245, 166, 35, 0.3);
+  background: var(--amber);
+  color: var(--on-amber);
 }
 input,
 textarea {
-  caret-color: var(--record);
+  caret-color: var(--foil);
 }
 * {
-  scrollbar-color: var(--rule-strong) transparent;
+  scrollbar-color: var(--border-2) transparent;
 }
 .sidebar,
 .details,
@@ -94,9 +106,9 @@ textarea {
 }
 
 a {
-  color: var(--channel);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2.5px;
+  color: var(--blue);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
 }
 a:hover {
   color: var(--text);
@@ -116,7 +128,14 @@ button {
   color: var(--dim);
 }
 .small {
-  font-size: 12.5px;
+  font-size: 13px;
+}
+/* the album owner's marker: notes only ("got!", "x67"), never a figure's only carrier */
+.scrawl {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  color: var(--foil);
+  line-height: 1;
 }
 
 /* ---------- shared */
@@ -131,15 +150,6 @@ button {
   white-space: nowrap;
   border: 0;
 }
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible,
-select:focus-visible,
-input[type="checkbox"]:focus-visible,
-svg[tabindex]:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
 button.link.inline {
   display: inline;
   white-space: normal;
@@ -147,6 +157,21 @@ button.link.inline {
 }
 .num {
   font-variant-numeric: tabular-nums;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible,
+svg[tabindex]:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+/* on the navy cover the ring is the yellow (12.2:1); ink would vanish there */
+.site-header :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--amber);
 }
 
 /* ---------- page frame */
@@ -165,13 +190,13 @@ button.link.inline {
   padding: 0 var(--s-5);
 }
 
-/* ---------- masthead */
+/* ---------- masthead: the album's cover strip */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  background: var(--cover);
+  color: var(--on-cover);
 }
 .site-header-in {
   display: flex;
@@ -180,14 +205,14 @@ button.link.inline {
   max-width: var(--max);
   margin: 0 auto;
   padding: 0 var(--s-5);
-  min-height: 64px;
+  min-height: 68px;
 }
 .site-header .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-height: 44px;
-  color: var(--text);
+  color: var(--on-cover);
   text-decoration: none;
 }
 .brand-mark {
@@ -196,13 +221,15 @@ button.link.inline {
 }
 .brand-name {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: -0.01em;
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 .site-nav {
   display: flex;
-  gap: var(--s-1);
+  gap: var(--s-2);
 }
 .site-nav a {
   display: inline-flex;
@@ -210,164 +237,174 @@ button.link.inline {
   min-height: 44px;
   padding: 0 var(--s-3);
   border-radius: var(--radius-control);
-  color: var(--text-2);
+  color: var(--on-cover);
   text-decoration: none;
-  font-weight: 500;
-  font-size: 15px;
+  font: 800 19px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .site-nav a:hover {
-  color: var(--text);
-  background: var(--raised);
+  color: var(--amber);
 }
+/* the page you are on is a yellow index tab stuck on the cover */
 .site-nav a[aria-current="page"] {
-  color: var(--text);
-  background: var(--panel);
-  box-shadow: inset 0 0 0 1px var(--border-2);
+  color: var(--on-amber);
+  background: var(--amber);
+  transform: rotate(-2deg);
 }
 .site-action {
   margin-left: auto;
 }
 
-/* ---------- footer */
+/* ---------- footer: the back cover */
 .site-footer {
-  border-top: 1px solid var(--border);
+  background: var(--cover);
+  color: var(--on-cover-2);
   padding: var(--s-6) var(--s-5) var(--s-7);
   text-align: center;
-  color: var(--text-3);
-  font-size: 14px;
+  font-size: 15px;
 }
 .site-footer p {
   margin: 0 0 var(--s-1);
 }
 .site-footer a {
-  color: var(--text-2);
+  color: var(--amber);
+}
+.site-footer a:hover {
+  color: var(--on-cover);
 }
 
-/* ---------- controls */
+/* ---------- controls: die-cut stickers with a printed ink outline */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 var(--s-5);
   border-radius: var(--radius-control);
-  border: 1px solid transparent;
-  font: 600 16px/1 var(--font-sans);
+  border: var(--ink-line) solid var(--control);
+  font: 800 20px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+  transition: transform 160ms var(--snap), background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.btn:hover {
+  transform: rotate(-1.5deg);
+}
+.btn:active {
+  transform: translate(1px, 2px) rotate(0deg);
+  transition-duration: 60ms;
 }
 .btn-amber {
   background: var(--amber);
   color: var(--on-amber);
 }
 .btn-amber:hover {
-  background: #ffb63d;
   color: var(--on-amber);
+}
+.site-header .btn-amber {
+  border-color: var(--amber);
 }
 .btn-quiet {
   background: var(--panel);
   color: var(--text);
-  border-color: var(--border-2);
 }
 .btn-quiet:hover {
-  border-color: var(--control);
   color: var(--text);
 }
 .btn:disabled {
   opacity: 0.6;
   cursor: progress;
-}
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible,
-input:focus-visible,
-select:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: 2px;
+  transform: none;
 }
 
-/* ---------- panels, pills, big numbers */
+/* ---------- pages, pills, big numbers */
 .panel {
   background: var(--panel);
-  border: 1px solid var(--border);
+  border: var(--ink-line) solid var(--text);
   border-radius: var(--radius);
   padding: var(--s-6);
 }
 .pill {
   display: inline-flex;
   align-items: center;
-  min-height: 28px;
+  gap: 6px;
+  min-height: 30px;
   padding: 0 12px;
-  border-radius: 999px;
-  font: 600 13.5px/1 var(--font-sans);
+  border-radius: var(--radius-control);
+  border: var(--ink-line) solid var(--text);
+  font: 800 15px/1 var(--font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
+/* the foil sticker: a confirmed group */
 .pill-amber {
-  background: var(--amber);
-  color: var(--on-amber);
+  background: var(--foil);
+  color: var(--on-foil);
+  transform: rotate(-3deg);
 }
 .pill-quiet {
-  background: transparent;
+  background: var(--panel);
   color: var(--text-2);
-  box-shadow: inset 0 0 0 1px var(--border-2);
+  border-style: dashed;
+  border-color: var(--border-2);
 }
 .bignum-value {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 44px;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-weight: 900;
+  font-size: 60px;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 .bignum-of {
-  font-weight: 500;
-  font-size: 22px;
-  letter-spacing: 0;
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: 0.02em;
   color: var(--text-3);
 }
 .bignum-label {
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 15px;
   color: var(--text-2);
 }
 
-/* ---------- folded rows */
+/* ---------- folded rows: album sections behind a numbered tab */
 .fold {
-  border-top: 1px solid var(--border);
+  border-top: var(--ink-line) solid var(--text);
 }
 .fold:last-of-type {
-  border-bottom: 1px solid var(--border);
+  border-bottom: var(--ink-line) solid var(--text);
 }
 .fold > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-4);
-  min-height: 60px;
+  min-height: 64px;
   padding: var(--s-3) var(--s-1);
   cursor: pointer;
   list-style: none;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 19px;
+  font: 800 24px/1.1 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   color: var(--text);
 }
 .fold > summary::-webkit-details-marker {
   display: none;
 }
 .fold > summary:hover {
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--blue);
 }
 .fold-chev {
   flex: none;
-  color: var(--text-3);
-  transition: transform 160ms var(--ease);
+  color: var(--text);
+  transition: transform 180ms var(--snap);
 }
 .fold[open] .fold-chev {
   transform: rotate(180deg);
@@ -376,7 +413,7 @@ select:focus-visible,
   padding: 0 var(--s-1) var(--s-6);
 }
 
-/* ---------- the dot chart */
+/* ---------- the dot chart: little round stickers */
 .dotchart-plot {
   width: 100%;
 }
@@ -387,10 +424,11 @@ select:focus-visible,
 .dotplot-grid {
   stroke: var(--border);
   stroke-width: 1;
+  stroke-dasharray: 3 4;
 }
 .dotplot-axis {
-  stroke: var(--border-2);
-  stroke-width: 1;
+  stroke: var(--text);
+  stroke-width: 1.5;
 }
 .dotplot-tick {
   fill: var(--text-3);
@@ -398,8 +436,8 @@ select:focus-visible,
   font-size: 11px;
 }
 .dotplot-head {
-  stroke: var(--text);
-  stroke-width: 1.5;
+  stroke: var(--foil);
+  stroke-width: 2;
 }
 .dotchart-controls {
   display: flex;
@@ -451,6 +489,16 @@ select:focus-visible,
     animation: pulse 1.4s ease-in-out infinite;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:hover,
+  .btn:active,
+  .pill-amber,
+  .site-nav a[aria-current="page"] {
+    transform: none;
+    transition: none;
+  }
+}
 @keyframes pulse {
   50% {
     opacity: 0.55;
@@ -463,6 +511,9 @@ select:focus-visible,
     gap: 0 var(--s-3);
     padding: var(--s-1) var(--s-4);
   }
+  .brand-name {
+    font-size: 26px;
+  }
   .site-nav {
     order: 3;
     width: 100%;
@@ -470,10 +521,14 @@ select:focus-visible,
   }
   .site-nav a {
     padding: 0 var(--s-2);
-    font-size: 15px;
+    font-size: 18px;
   }
   .site-action {
     margin-left: auto;
+  }
+  .site-action .btn {
+    font-size: 17px;
+    padding: 0 var(--s-3);
   }
   .wrap {
     padding: 0 var(--s-4);
@@ -482,7 +537,7 @@ select:focus-visible,
     padding: var(--s-5) var(--s-4);
   }
   .bignum-value {
-    font-size: 38px;
+    font-size: 48px;
   }
 }
 
@@ -589,17 +644,17 @@ select:focus-visible,
   align-items: center;
   min-height: 26px;
   padding: 0 11px;
-  border-radius: 999px;
-  border: 1px solid var(--border-2);
+  border-radius: var(--radius-control);
+  border: var(--ink-line) dashed var(--border-2);
   font: 500 13px/1 var(--font-sans);
   color: var(--text-2);
   white-space: nowrap;
   vertical-align: 1px;
 }
 .lb-confirmed {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: var(--on-amber);
+  background: var(--foil);
+  border: var(--ink-line) solid var(--text);
+  color: var(--on-foil);
   font-weight: 600;
 }
 .lb-not-checked {
@@ -610,9 +665,9 @@ select:focus-visible,
   display: inline-block;
   margin-left: 6px;
   padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--amber);
-  color: var(--on-amber);
+  border-radius: var(--radius-control);
+  background: var(--foil);
+  color: var(--on-foil);
   font: 600 10.5px/1.2 var(--font-sans);
   vertical-align: 1px;
 }
@@ -715,7 +770,8 @@ select:focus-visible,
 }
 .legend li.on {
   background: var(--record-wash);
-  box-shadow: inset 0 0 0 1px rgba(194, 48, 28, 0.45);
+  outline: var(--ink-line) solid var(--text);
+  outline-offset: -2px;
 }
 .seg-modes button {
   white-space: nowrap;
@@ -886,7 +942,9 @@ select:focus-visible,
   font-style: normal;
   color: var(--ink);
   font-weight: 600;
-  background: linear-gradient(transparent 62%, var(--record-wash) 62%);
+  padding: 0 3px;
+  background: var(--raised);
+  border-radius: 3px;
 }
 :where(.doc) code {
   font-family: var(--font-mono);

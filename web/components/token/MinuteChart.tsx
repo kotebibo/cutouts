@@ -35,7 +35,8 @@ function cumulative(timeline: TimelineBuy[]): Cum {
   return { reg, neu };
 }
 
-export default function MinuteChart({ timeline, label }: { timeline: TimelineBuy[]; label: string }) {
+/** onAt: told the second being read (the slider, a click, a hover or Play), so the page's album presses the same slots. */
+export default function MinuteChart({ timeline, label, onAt }: { timeline: TimelineBuy[]; label: string; onAt?: (sec: number) => void }) {
   const wrap = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(760);
   const [pos, setPos] = useState(T); // pinned second (slider, click, Play); T = the whole minute
@@ -84,6 +85,9 @@ export default function MinuteChart({ timeline, label }: { timeline: TimelineBuy
   );
 
   const at = hover ?? pos;
+  useEffect(() => {
+    onAt?.(Math.floor(at));
+  }, [at, onAt]);
   const whole = at >= T;
   const reg = cum.reg[Math.floor(at)];
   const neu = cum.neu[Math.floor(at)];
@@ -155,7 +159,7 @@ export default function MinuteChart({ timeline, label }: { timeline: TimelineBuy
             {dots.map((d, i) => {
               const later = d.sec > at;
               return d.regular ? (
-                <circle key={i} cx={d.cx} cy={d.cy} r={d.r} className={later ? s.mcLater : undefined} fill="var(--amber)" />
+                <circle key={i} cx={d.cx} cy={d.cy} r={d.r} className={later ? s.mcLater : undefined} fill="var(--amber)" stroke="var(--text)" strokeWidth={1} />
               ) : (
                 <circle
                   key={i}
@@ -175,9 +179,11 @@ export default function MinuteChart({ timeline, label }: { timeline: TimelineBuy
               </clipPath>
             </defs>
             <path d={stepPath(cum.neu)} className={`${s.mcRun} ${s.mcRunNew} ${s.mcFaint}`} />
+            <path d={stepPath(cum.reg)} className={`${s.mcRun} ${s.mcRunCase} ${s.mcFaint}`} />
             <path d={stepPath(cum.reg)} className={`${s.mcRun} ${s.mcRunReg} ${s.mcFaint}`} />
             <g clipPath="url(#mc-upto)">
               <path d={stepPath(cum.neu)} className={`${s.mcRun} ${s.mcRunNew}`} />
+              <path d={stepPath(cum.reg)} className={`${s.mcRun} ${s.mcRunCase}`} />
               <path d={stepPath(cum.reg)} className={`${s.mcRun} ${s.mcRunReg}`} />
             </g>
             {!whole && <line x1={headX} x2={headX} y1={M.top - 4} y2={cumBase} className={s.mcHead} />}

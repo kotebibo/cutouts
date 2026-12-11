@@ -206,7 +206,7 @@ export default function LaunchChart({ doc }: { doc: LaunchDoc }) {
                   <rect key={`${s.key}-${i}`} x={bx + o} y={top + o} width={bw - OUTLINE} height={base - top - o} fill="none" stroke={s.color} strokeWidth={OUTLINE} />
                 );
               }
-              return <rect key={`${s.key}-${i}`} x={bx} y={top} width={bw} height={base - top} fill={s.color} />;
+              return <rect key={`${s.key}-${i}`} x={bx} y={top} width={bw} height={base - top} fill={s.color} stroke="var(--text)" strokeWidth={1} />;
             }),
           )}
           {labelsFit &&

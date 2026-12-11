@@ -62,7 +62,8 @@ function placeText(v: number, values: number[], more: string, fewer: string, sam
 
 const med1 = (v: number | null | undefined) => (typeof v === "number" && Number.isFinite(v) ? fixedPy(v, 1) : "--");
 
-export default function Core1Range({ r, dist, headingId = "lk-range" }: { r: LookupResult; dist: Core1Launches | null; headingId?: string }) {
+/** bare: no label above the sentence (the result page's notes section names it); the region keeps an accessible name. */
+export default function Core1Range({ r, dist, headingId = "lk-range", bare = false }: { r: LookupResult; dist: Core1Launches | null; headingId?: string; bare?: boolean }) {
   const fm = r.first_minute;
   if (fm.status !== "ok") return null;
   const buyers = fm.buyers ?? 0;
@@ -76,10 +77,17 @@ export default function Core1Range({ r, dist, headingId = "lk-range" }: { r: Loo
       ? placeText(share, sVals, `a share under $${UNDER_USD} higher than`, `a share under $${UNDER_USD} lower than`, `the same share under $${UNDER_USD} as`, sVals.length === bVals.length ? "of them" : `of the ${intText(sVals.length)} with first-minute buys`)
       : null;
   return (
-    <section className={s.range} aria-labelledby={headingId} data-fig-block={dist ? "pool-free" : undefined}>
-      <h3 id={headingId} className={s.rangeHead}>
-        First minute against group 1 launches
-      </h3>
+    <section
+      className={s.range}
+      aria-labelledby={bare ? undefined : headingId}
+      aria-label={bare ? "First minute against group 1 launches" : undefined}
+      data-fig-block={dist ? "pool-free" : undefined}
+    >
+      {!bare && (
+        <h3 id={headingId} className={s.rangeHead}>
+          First minute against group 1 launches
+        </h3>
+      )}
       <p>
         <strong>
           {buyers === 0 ? "No" : intText(buyers)} first-minute {buyers === 1 ? "buyer" : "buyers"}

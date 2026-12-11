@@ -66,11 +66,13 @@
 /* regulars: solid amber dots */
 .dot {
   fill: var(--amber);
+  stroke: var(--text);
+  stroke-width: 0.8;
 }
 /* the one wallet: a larger amber dot on each row, cut out from the panel, joined row to row */
 .thread {
   fill: none;
-  stroke: var(--amber);
+  stroke: var(--text);
   stroke-width: 1.5;
   stroke-linejoin: round;
 }
@@ -80,7 +82,7 @@
   stroke-width: 5;
 }
 .mark {
-  fill: var(--amber);
+  fill: var(--text);
   stroke: var(--panel);
   stroke-width: 1.5;
 }
