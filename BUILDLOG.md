@@ -657,3 +657,17 @@ Decision and why: see the six rows of 11 Dec on stat cards, bands, explanations,
 "Decisions at a glance".
 Worth keeping for the write-up: the sideways scroll only showed with real scrollbars; every earlier capture hid them.
 The offensive name was masked on the site from day one but leaked into two reports written straight from the raw data.
+
+### 2026-12-11 19:45  Merged the redesign into main and deployed it
+What was done: on the owner's "yes merge it and deploy": the fix round committed on redesign-soul (fbaedd5), main
+fast-forwarded to it (main now holds the stats-page and funding round 7c5efd1, the sticker-album redesign 7805b0b and
+the fix round), main and redesign-soul pushed to GitHub, and the verified web/out build (built 18:49, newer than every
+site source file; share images regenerated after it) mirrored into tmp/cutouts and deployed to Vercel production
+(team mercato2) without git metadata.
+Result (with numbers): deployment cutouts-pyg291t83, READY, aliased to https://cutouts-henna.vercel.app. Live checks:
+9 URLs (home, map, groups, group 22, How it works, Port, MarsCoin, Port's share image, token_funding.json) all 200;
+home, map and group 22 HTML byte-identical to the build; Port rendered live in headless Edge with 5 "How to read this"
+controls and no error; the map with its legend and canvas.
+Decision and why: merged by fast-forward (main had no commits the branch lacked). The full offensive name stays in the
+git history of research/bubbles.md and research/token-funding.md (commit 7c5efd1, now pushed); the current files mask it.
+Worth keeping for the write-up: the site went from the dark stats page to the sticker album in one deploy.
