@@ -12,7 +12,7 @@ import MorePanel from "./map/MorePanel";
 import PlayControl from "./map/PlayControl";
 import { groupShapes } from "./map/hulls";
 import { timeDomain } from "./map/time";
-import { centreOn, fitView, insetsFor, type Bounds } from "./map/view";
+import { centreOn, fitView, groupRows, groupView, insetsFor, structureBox, type Bounds } from "./map/view";
 import { loadDataset, loadStrings, type Dataset, type GroupRow } from "@/lib/data";
 import { computeColoring, css, LARGEST_GROUP, type ColorMode } from "@/lib/colors";
 import { activityTitle } from "@/lib/activity";
@@ -103,7 +103,9 @@ export default function Explorer() {
       const el = mapRef.current;
       const w = el?.clientWidth || 1000;
       const h = el?.clientHeight || 800;
-      const fit = fitView(u.unlinked ? d.fullBounds : d.bounds, w, h, insetsFor(w, h, false));
+      // the frame: the bulk of the linked tokens (structureBox, the sparse outer ring left out); with the unlinked strip
+      // shown, everything
+      const fit = fitView(u.unlinked ? d.fullBounds : (structureBox(d.positions, d.linked, d.n) ?? d.bounds), w, h, insetsFor(w, h, false));
       const fz = fit.zoom;
       setFitZoom(fz);
       if (u.mode && !modeAvailable(d, u.mode)) setMode("core");
@@ -124,9 +126,9 @@ export default function Explorer() {
       let zoom = hasView ? u.z! : fz;
       const g = !hasView && !u.token ? ((u.sub ? d.subById.get(u.sub) : undefined) ?? (u.core ? d.coreById.get(u.core) : undefined)) : undefined;
       if (g && Number.isFinite(g.x0)) {
-        // a confirmed group: the box around its outlined parts (components/map/hulls.ts), as flyToGroup does
+        // as flyToGroup: in until the group's tokens are separate dots (a confirmed group's box: its outlined parts)
         const shape = d.coreById.get(g.id) === g && confirmedCoreIds(d).has(g.id) ? groupShapes(d, new Set([g.id])).get(g.id) : undefined;
-        const v = fitView(shape?.box ?? [g.x0, g.y0, g.x1, g.y1], w, h, insetsFor(w, h, true), 1.4, fz + 8);
+        const v = groupView(d.positions, groupRows(d, g), shape?.box ?? [g.x0, g.y0, g.x1, g.y1], w, h, insetsFor(w, h, true), fz + 11);
         target = v.target;
         zoom = v.zoom;
       }
@@ -223,13 +225,18 @@ export default function Explorer() {
 
   const flyToGroup = useCallback(
     (g: GroupRow | undefined) => {
-      if (!g || !Number.isFinite(g.x0)) return;
-      // a confirmed group: the box around its outlined parts (stray tokens elsewhere left out)
-      const sh = ds && ds.coreById.get(g.id) === g ? shapes.get(g.id) : undefined;
-      flyToBounds(sh?.box ?? [g.x0, g.y0, g.x1, g.y1]);
+      if (!ds || !g || !Number.isFinite(g.x0)) return;
+      // in until the group's tokens are separate dots, on its densest stretch (components/map/view.ts groupView); a
+      // confirmed group's box is the box around its outlined parts (stray tokens elsewhere left out)
+      const sh = ds.coreById.get(g.id) === g ? shapes.get(g.id) : undefined;
+      const v = groupView(ds.positions, groupRows(ds, g), sh?.box ?? [g.x0, g.y0, g.x1, g.y1], size.w, size.h, insetsFor(size.w, size.h, true), fitZoom + 11);
+      flyTo(v.target, v.zoom);
     },
-    [ds, shapes, flyToBounds],
+    [ds, shapes, size, fitZoom, flyTo],
   );
+
+  // the frame: the bulk of the linked tokens (the sparse outer ring left out); with the unlinked strip shown, everything
+  const frame = useMemo(() => (ds ? (structureBox(ds.positions, ds.linked, ds.n) ?? ds.bounds) : null), [ds]);
 
   // ---- selection
   const selectToken = useCallback(
@@ -397,7 +404,7 @@ export default function Explorer() {
   const showCard = selToken !== null || selCore !== null || selSub !== null;
 
   const fitAll = () => {
-    if (ds) flyToBounds(showUnlinked ? ds.fullBounds : ds.bounds, 0, showCard);
+    if (ds && frame) flyToBounds(showUnlinked ? ds.fullBounds : frame, 0, showCard);
   };
 
   const closeMore = useCallback(() => setMoreOpen(false), []);

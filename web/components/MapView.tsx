@@ -13,7 +13,8 @@ import { groupName, mergedInto } from "@/lib/groups";
 import { activityText } from "@/lib/tokens";
 import { activityTitle } from "@/lib/activity";
 import { BADGE_LABEL, familyOf } from "@/lib/launch";
-import { LABEL_PART_SHARE, padHull, type GroupShape } from "./map/hulls";
+import { LABEL_PART_SHARE, padHull, type GroupShape, type HullPart } from "./map/hulls";
+import { POINT_MAX_PX, POINT_MIN_PX, POINT_RADIUS } from "./map/view";
 
 /** Group label; in family mode it also names the group's family (the second identity cue next to the colour). */
 function coreLabel(d: GroupRow, mode: ColorMode) {
@@ -82,9 +83,8 @@ const HULL: C4 = [214, 0, 111, 255];
 const HULL_FAINT: C4 = [214, 0, 111, 90];
 const HULL_W = 1.6; // px
 const HULL_GAP = 4; // px between the outermost dots and the line
-const POINT_RADIUS = 0.7; // layout units; scales with zoom, clamped in pixels below
-const POINT_MIN_PX = 1.3;
-const POINT_MAX_PX = 7;
+// point sizes: POINT_RADIUS layout units, clamped to POINT_MIN_PX..POINT_MAX_PX (components/map/view.ts, shared with
+// the fly-to, which zooms until a group's dots stop touching)
 const DIM = 0.22; // share of its own colour a point outside the highlighted group keeps (the rest is the ground)
 /** Days over which a token fades and grows in while the play control runs. */
 const FADE_SHARE = 0.035;
@@ -206,6 +206,39 @@ export default function MapView(p: Props) {
     [ds, fillColors, filterVals],
   );
 
+  // Play control (owner, 11 Dec): a group's chip and outline appear only once its first token has appeared. The day
+  // each group, sub-group and outlined part gets its first linked token; tokens without a creation time (day -1) are
+  // always drawn, so they count from the start. Compared with the whole days played so far, so a chip never leads its
+  // first dot and the chip layers change at most once a day of the scale.
+  const firsts = useMemo(() => {
+    if (!days) return null;
+    const core = new Map<number, number>();
+    const sub = new Map<number, number>();
+    const put = (m: Map<number, number>, id: number, d: number) => {
+      if (!id) return;
+      const v = m.get(id);
+      if (v === undefined || d < v) m.set(id, d);
+    };
+    for (let i = 0; i < ds.n; i++) {
+      if (ds.linked[i] !== 1) continue;
+      if (ds.core) put(core, ds.core[i], days[i]);
+      if (ds.sub) put(sub, ds.sub[i], days[i]);
+    }
+    const part = new Map<HullPart, number>();
+    for (const sh of shapes.values())
+      for (const pt of sh.parts) {
+        let m = Infinity;
+        for (const i of pt.rows) if (days[i] < m) m = days[i];
+        part.set(pt, m);
+      }
+    return { core, sub, part };
+  }, [ds, days, shapes]);
+  const cutDay = cut === null ? null : Math.floor(cut);
+  const started = useCallback(
+    (first: number | undefined) => cutDay === null || first === undefined || first <= cutDay,
+    [cutDay],
+  );
+
   // the selected group (a core, not a sub-group): its chip is drawn in the selected style, first
   const hg = p.highlightGroup;
   const selCore = hg && ds.coreById.get(hg.id) === hg ? hg.id : null;
@@ -232,23 +265,27 @@ export default function MapView(p: Props) {
     const conf: LabelItem[] = [];
     for (const id of confirmed) {
       const g = ds.coreById.get(id);
-      if (!g || !(view.core.get(id) ?? 0)) continue;
+      if (!g || !(view.core.get(id) ?? 0) || !started(firsts?.core.get(id))) continue;
       const sh = shapes.get(id);
       if (!sh) {
         if (Number.isFinite(g.cx)) conf.push({ g, x: g.cx, y: g.cy + 13 * px, conf: true, sel: id === selCore });
         continue;
       }
-      sh.parts.forEach((part, k) => {
-        // the largest part always; the other sizeable parts once the map is zoomed in (their outlines show them before)
-        if (k > 0 && (part.share < LABEL_PART_SHARE || zoomQ < p.fitZoom + 1.5)) return;
-        conf.push({ g, x: (part.box[0] + part.box[2]) / 2, y: part.box[3] + pad + 12 * px, conf: true, sel: id === selCore });
-      });
+      // only the parts whose first token has appeared (all of them at rest)
+      sh.parts
+        .filter((part) => started(firsts?.part.get(part)))
+        .forEach((part, k) => {
+          // the largest part shown always; the other sizeable parts once the map is zoomed in (their outlines show them before)
+          if (k > 0 && (part.share < LABEL_PART_SHARE || zoomQ < p.fitZoom + 1.5)) return;
+          conf.push({ g, x: (part.box[0] + part.box[2]) / 2, y: part.box[3] + pad + 12 * px, conf: true, sel: id === selCore });
+        });
     }
     conf.sort((a, b) => (b.g.points ?? 0) - (a.g.points ?? 0) || a.g.id - b.g.id);
     // the other groups' chips stay few at the fit zoom (fewer on small screens), so the nine foil chips are read first
     const base = p.width <= 760 ? 3 : p.width < 1200 ? 6 : 10;
-    const shown = coreLabels.slice(0, labelCount(zoomQ, p.fitZoom, coreLabels.length, base));
-    if (selCore !== null && !confirmed.has(selCore) && !shown.some((g) => g.id === selCore)) {
+    const pool = cutDay === null ? coreLabels : coreLabels.filter((g) => started(firsts?.core.get(g.id)));
+    const shown = pool.slice(0, labelCount(zoomQ, p.fitZoom, pool.length, base));
+    if (selCore !== null && !confirmed.has(selCore) && !shown.some((g) => g.id === selCore) && started(firsts?.core.get(selCore))) {
       const g = ds.coreById.get(selCore);
       if (g && Number.isFinite(g.cx)) shown.unshift(g);
     }
@@ -266,15 +303,23 @@ export default function MapView(p: Props) {
     // the selected group's chips lead (highest collision priority)
     const lead = (a: LabelItem[]) => [...a.filter((d) => d.sel), ...a.filter((d) => !d.sel)];
     return { conf: lead(conf), rest: lead(rest) };
-  }, [ds, view, confirmed, shapes, coreLabels, zoomQ, p.fitZoom, p.width, p.mode, selCore]);
+  }, [ds, view, confirmed, shapes, coreLabels, zoomQ, p.fitZoom, p.width, p.mode, selCore, firsts, cutDay, started]);
 
-  // the confirmed groups' outlines: each part's hull, padded for the current zoom step
+  // the confirmed groups' outlines: each part's hull, padded for the current zoom step; while playing, only the parts
+  // whose first token has appeared
   const hullPaths = useMemo(() => {
     const pad = hullPad(zoomQ);
     const out: { id: number; path: [number, number][] }[] = [];
-    for (const sh of shapes.values()) for (const part of sh.parts) out.push({ id: sh.id, path: padHull(part.hull, pad) });
+    for (const sh of shapes.values())
+      for (const part of sh.parts) if (started(firsts?.part.get(part))) out.push({ id: sh.id, path: padHull(part.hull, pad) });
     return out;
-  }, [shapes, zoomQ]);
+  }, [shapes, zoomQ, firsts, started]);
+
+  // sub-group labels (sub-group colouring): while playing, only those whose first token has appeared
+  const subShown = useMemo(
+    () => (cutDay === null ? subLabels : subLabels.filter((g) => started(firsts?.sub.get(g.id)))),
+    [subLabels, cutDay, firsts, started],
+  );
 
   const span = useMemo(() => (days ? Math.max(1, days.reduce((m, v) => (v > m ? v : m), 0)) : 1), [days]);
 
@@ -355,12 +400,12 @@ export default function MapView(p: Props) {
         }),
       );
     }
-    if (labelsOn && p.mode === "sub" && subLabels.length && zoomQ >= p.fitZoom + 1) {
+    if (labelsOn && p.mode === "sub" && subShown.length && zoomQ >= p.fitZoom + 1) {
       out.push(
         new TextLayer<GroupRow>({
           id: "sub-labels",
           pickable: true,
-          data: subLabels.slice(0, labelCount(zoomQ, p.fitZoom + 1, subLabels.length, 20)),
+          data: subShown.slice(0, labelCount(zoomQ, p.fitZoom + 1, subShown.length, 20)),
           getPosition: below,
           getText: (d: GroupRow) => groupName(d, "sub").toUpperCase(),
           getSize: 12,
@@ -376,7 +421,7 @@ export default function MapView(p: Props) {
           characterSet: "auto",
           extensions: [COLLIDE],
           collisionGroup: "subs",
-          getCollisionPriority: (_d: GroupRow, { index }: { index: number }) => priority(index, subLabels.length),
+          getCollisionPriority: (_d: GroupRow, { index }: { index: number }) => priority(index, subShown.length),
         } as never),
       );
     }
@@ -410,7 +455,7 @@ export default function MapView(p: Props) {
       if (coreItems.rest.length) out.push(chips("core-labels", coreItems.rest, 2));
       if (coreItems.conf.length) out.push(chips("conf-labels", coreItems.conf, 1.15));
     }
-    if (labelsOn && selSub && Number.isFinite(selSub.cx)) {
+    if (labelsOn && selSub && Number.isFinite(selSub.cx) && started(firsts?.sub.get(selSub.id))) {
       // the selected sub-group: a white paper chip, apart from the navy and foil ones
       out.push(
         new TextLayer<GroupRow>({
@@ -450,7 +495,7 @@ export default function MapView(p: Props) {
       );
     }
     return out;
-  }, [ds, span, cut, playing, pointsData, hlData, hullPaths, selCore, selSub, showUnlinked, ageKeep, view, coreItems, subLabels, p.mode, p.fitZoom, p.focusConfirmed, zoomQ, selectedToken, labelsOn]);
+  }, [ds, span, cut, playing, pointsData, hlData, hullPaths, selCore, selSub, showUnlinked, ageKeep, view, coreItems, subShown, p.mode, p.fitZoom, p.focusConfirmed, zoomQ, selectedToken, labelsOn, firsts, started]);
 
   const onHover = useCallback((info: PickingInfo) => {
     setHover(info.layer?.id === "points" && info.index >= 0 ? { i: info.index, x: info.x, y: info.y } : null);

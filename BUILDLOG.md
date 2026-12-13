@@ -178,6 +178,9 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-11 | Reports print token names as the site shows them (masked, analysis/site_names.py) | Raw names from data/derived/tokens.parquet | Two reports (bubbles.md, token-funding.md) printed a slur the site masks; one source of names for both | — |
 | 2026-12-11 | Map: one outline per patch of a confirmed group (patches under 3% of the group dropped) | One outline per group | Group 22 sits in four patches; one outline around it would cover half the map | Confirmed groups each sitting in one patch |
 | 2026-12-11 | Map's intro sentence moved into More, under "About this map" (still the canvas's screen-reader description) | Keeping it on screen | Owner: map fills the window, one floating card | Owner wanting it back on screen |
+| 2026-12-14 | Map frame: the box between the 3% and 97% quantiles of the linked tokens' x and y (88.0% of them inside; drawn 1.47x larger at 1440x900) | The full box of the linked tokens; leaving out tokens outside groups or in small groups | The outer ring is not unlinked: 99% of the tokens between the 90% and 95% radius quantiles are in a group (median group size 215), so group membership cannot separate it; a quantile trim can | The owner wanting every linked token in the first view |
+| 2026-12-14 | Fly-to zooms until two tokens at the group's median nearest-neighbour distance are drawn with a 3px gap, centred on the group's densest stretch | Fitting the group's whole box (the old fly) | The nine confirmed groups' median spacing is 0.06 to 0.1 layout units, under a pixel at the box fit, so the group read as one blob (owner) | The owner preferring the whole group in view over separate dots |
+| 2026-12-14 | Play: a chip or outline appears once the whole days played reach its first token's day; outlines and chips per outlined part | Per animation frame; per group only | Never ahead of its first dot, chip layers change at most once a day of the scale; a part with no token yet would otherwise be outlined empty | — |
 
 ## Log
 
@@ -671,3 +674,29 @@ controls and no error; the map with its legend and canvas.
 Decision and why: merged by fast-forward (main had no commits the branch lacked). The full offensive name stays in the
 git history of research/bubbles.md and research/token-funding.md (commit 7c5efd1, now pushed); the current files mask it.
 Worth keeping for the write-up: the site went from the dark stats page to the sticker album in one deploy.
+
+### 2026-12-14 Map: frame, fly-to and play fixes (owner's three items)
+What was done:
+1. Initial fit. The opening view and the Fit button frame the bulk of the linked tokens instead of all of them
+   (components/map/view.ts structureBox): the box between the 3% and 97% quantiles of x and of y. With the unlinked strip
+   shown, Fit still frames everything. The ring around the structure is linked tokens, mostly real small groups (99% of
+   those between the 90% and 95% radius quantiles are in a group, median group size 215; of the outermost 1%, 437 tokens,
+   34% are), each drawn as a tight cluster that reads as one dot.
+2. Fly-to. Flying to a group (a chip, an outline, the card, the legend, a link such as /map/#c=3) zooms in until two of
+   its tokens at the group's median nearest-neighbour distance are drawn as two dots with a 3px gap, and centres on the
+   group's densest stretch (view.ts groupView, medianSpacing, separateZoom, densestCentre). A group already spread wide
+   enough keeps the box fit. Median spacing of the confirmed groups' linked tokens: group 3 0.084 layout units, 5 0.075,
+   9 0.075, 15 0.063, 16 0.089, 17 0.086, 22 0.099, 39 0.078, 56 0.094; group 1 0.517.
+3. Play. A group's chip and its outline appear only once its first token has appeared: the first day is kept per group,
+   per sub-group and per outlined part (hulls.ts parts now keep their tokens), and compared with the whole days played,
+   so a chip never comes before its first dot.
+Result (with numbers): frame box x -348.2 to 310.8, y -326.9 to 307.6 (659.0 x 634.6 layout units, against the full
+954.3 x 931.2); 88.0% of the linked tokens inside it; fit zoom at 1440x900 from -0.53 to 0.02 (drawn 1.47x larger).
+Checked in headless Edge on the build: group 3 (a blob before) and group 22 (its largest patch) open as separate dots;
+the slider at the first day shows one chip (group 55), at 24 Sep neither group 39 nor group 22, at 22 Oct group 39 but
+not group 22 (its tokens were created 24 Oct to 21 Nov). Typecheck and lint clean. npm run verify PASS (facts 0, data
+files 0, launch rows 0, page numbers 0, rendered pages 0, share images 0, drafts 0, random list 0, profiles 0, names 0
+failing). Screenshots: research/screens/map-fixes-2026-12-14/ (8). Not deployed.
+Decision and why: see the three rows of 14 Dec in "Decisions at a glance".
+Worth keeping for the write-up: what looked like stray tokens around the map were hundreds of small groups, each drawn
+so tightly that it reads as a single dot.

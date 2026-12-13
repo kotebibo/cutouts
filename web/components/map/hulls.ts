@@ -11,8 +11,8 @@ import type { Dataset } from "@/lib/data";
 export type Bounds = [number, number, number, number];
 export type Pt = [number, number];
 
-/** One patch of a group's tokens: its convex hull (counter-clockwise, layout units), box and size. */
-export type HullPart = { n: number; share: number; hull: Pt[]; box: Bounds };
+/** One patch of a group's tokens: its convex hull (counter-clockwise, layout units), box, size and its tokens' rows. */
+export type HullPart = { n: number; share: number; hull: Pt[]; box: Bounds; rows: number[] };
 /** A confirmed group's outlined parts, largest first, and the box around all of them. */
 export type GroupShape = { id: number; parts: HullPart[]; box: Bounds };
 
@@ -115,14 +115,14 @@ export function groupShapes(ds: Dataset, ids: Set<number>): Map<number, GroupSha
   }
   for (const [id, idx] of rows) {
     // grid cells of LINK units, joined to their occupied neighbours (union-find over cells)
-    const cells = new Map<string, Pt[]>();
+    const cells = new Map<string, number[]>();
     for (const i of idx) {
       const x = ds.positions[2 * i];
       const y = ds.positions[2 * i + 1];
       const k = `${Math.floor(x / LINK)},${Math.floor(y / LINK)}`;
       let c = cells.get(k);
       if (!c) cells.set(k, (c = []));
-      c.push([x, y]);
+      c.push(i);
     }
     const parent = new Map<string, string>();
     for (const k of cells.keys()) parent.set(k, k);
@@ -147,17 +147,20 @@ export function groupShapes(ds: Dataset, ids: Set<number>): Map<number, GroupSha
           if (r1 !== r2) parent.set(r1, r2);
         }
     }
-    const groups = new Map<string, Pt[]>();
-    for (const [k, pts] of cells) {
+    const groups = new Map<string, number[]>();
+    for (const [k, rs] of cells) {
       const r = find(k);
       const g = groups.get(r);
-      if (g) g.push(...pts);
-      else groups.set(r, [...pts]);
+      if (g) g.push(...rs);
+      else groups.set(r, [...rs]);
     }
     const all = [...groups.values()].sort((a, b) => b.length - a.length);
     const min = Math.max(MIN_PART_N, MIN_PART_SHARE * idx.length);
     const kept = all.filter((p, k) => k === 0 || p.length >= min);
-    const parts: HullPart[] = kept.map((pts) => ({ n: pts.length, share: pts.length / idx.length, hull: convexHull(pts), box: boxOf(pts) }));
+    const parts: HullPart[] = kept.map((rs) => {
+      const pts: Pt[] = rs.map((i) => [ds.positions[2 * i], ds.positions[2 * i + 1]]);
+      return { n: rs.length, share: rs.length / idx.length, hull: convexHull(pts), box: boxOf(pts), rows: rs };
+    });
     const box: Bounds = [
       Math.min(...parts.map((p) => p.box[0])),
       Math.min(...parts.map((p) => p.box[1])),
