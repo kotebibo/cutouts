@@ -181,6 +181,29 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-14 | Map frame: the box between the 3% and 97% quantiles of the linked tokens' x and y (88.0% of them inside; drawn 1.47x larger at 1440x900) | The full box of the linked tokens; leaving out tokens outside groups or in small groups | The outer ring is not unlinked: 99% of the tokens between the 90% and 95% radius quantiles are in a group (median group size 215), so group membership cannot separate it; a quantile trim can | The owner wanting every linked token in the first view |
 | 2026-12-14 | Fly-to zooms until two tokens at the group's median nearest-neighbour distance are drawn with a 3px gap, centred on the group's densest stretch | Fitting the group's whole box (the old fly) | The nine confirmed groups' median spacing is 0.06 to 0.1 layout units, under a pixel at the box fit, so the group read as one blob (owner) | The owner preferring the whole group in view over separate dots |
 | 2026-12-14 | Play: a chip or outline appears once the whole days played reach its first token's day; outlines and chips per outlined part | Per animation frame; per group only | Never ahead of its first dot, chip layers change at most once a day of the scale; a part with no token yet would otherwise be outlined empty | — |
+| 2026-12-15 | README's build step sets SITE_URL=https://cutouts-henna.vercel.app | No SITE_URL (the old README); SITE_URL=http://localhost:3000 | The clean-clone run: the build stops without SITE_URL, and npm run verify fails a localhost build on share images (588) | A verify that accepts local share-image URLs |
+| 2026-12-15 | Demo page recorded at 1920x900 with captions in a solid 1920x180 strip under it | Captions laid over a 1920x1080 page | Over the page, a two-line caption hid the map's play control and the bottom of the funding view | — |
+| 2026-12-15 | Recorder in its own folder (docs/video/recorder, Playwright 1.65.1) driving installed Edge | Playwright in web/ with its own Chromium download | Keeps the site's dependencies unchanged; headless Chrome does not start on this PC since 11 Dec | Chrome working again (DEMO_CHANNEL=chrome) |
+| 2026-12-15 | Cursor moves follow the clock (position from elapsed time) | Fixed steps with a fixed pause | With fixed steps the minute-chart drag ran at about half speed (each move redraws the chart) and the scene ended at 26 s of the minute | — |
+| 2026-12-15 | Home's example buttons and Port's album page read at build time (lib/homeData.ts) and rendered in the static HTML | Fetching lookup_examples.json, token_funding.json and the token's shard in the browser | Owner: visible on first paint; under Slow 3G the old page showed a skeleton and one button at first paint and its squares only 8 to 20 s later | HTML growth that slowed first paint (it grew by 8,787 bytes compressed) |
+| 2026-12-15 | Map labels thinned on screen in JS (thinOnScreen, same footprints: 1.15x foil, 2x the rest) | deck.gl's CollisionFilterExtension; useDevicePixels=1 | The extension drew no label at device pixel ratios 1.25, 1.5 and 2 (Retina, Windows at 125% or 150%); rendering at ratio 1 would blur the map on those screens | A deck.gl release whose collision filter works at any ratio |
+| 2026-12-15 | Demo recorded with the browser at a device scale factor of 1.5 (launch flag) and a 1280x720 viewport | Playwright's scale emulation alone; upscaling a 1280x720 recording | Emulation alone gave 1280x720 frames padded into the 1920x1080 video (the screencast delivers CSS-size frames) | — |
+| 2026-12-15 | Map scene at 1280x600 with the caption strip under the page; every other scene 1280x720 with the strip over its bottom 120 px | 1280x720 for the map too | At 720 the strip covered the map's play control, key and CoinGecko attribution | — |
+| 2026-12-15 | Launch video rebuilt in the Screen Studio style with Remotion: recordings with a cursor-following camera, motion-graphic screens, Kokoro voice, synthesized sound effects, 1:25 | Keeping the 2:54 captioned walkthrough | Owner: more direction, close-ups that follow the cursor, screens made for the video, as little text as possible, sound effects and a TTS voice | — |
+| 2026-12-15 | Raw takes captured from Chromium's screencast at a device scale factor of 2 (2560x1440 JPEG frames, quality 92) with the cursor logged, not drawn | Playwright's own video | Its encoder caps the bitrate at about 1 Mbit/s, which blurs text in close-ups; at scale 2 the screencast still gave 37 frames a second while scrolling (25 at 2.5) | — |
+| 2026-12-15 | Voice: Kokoro v1.0 full precision, voice af_heart, from the copy in HyperFrames' cache | Other Kokoro voices; the int8 model | The owner's installed TTS; af_heart is the voice its authors grade highest; full precision is the highest-quality build | The owner preferring another voice (KOKORO_VOICE) |
+| 2026-12-15 | Remotion draws frames and mixes audio; the system ffmpeg encodes | Remotion's one-step render | Remotion's bundled encoder quit after about a minute in two runs (frames 475 and 533); frames and audio rendered separately finished | — |
+| 2026-12-15 | Video ends map, outro: the "3 of 9 groups" scene and the 19,196 stale-volume scene cut (1:25 to 1:05) | Keeping both | Owner: a pitch shows the strongest points; the Goku contrast already shows that not every token looks like Port; the stale-volume finding needs context a five-second beat cannot give (it is about CoinGecko's saved 24-hour volume disagreeing with the daily candles, not about dead tokens) and stays in the README and the note to CoinGecko | — |
+| 2026-12-15 | SOL voiced as "soul" (the script writes soul; captions and subtitles write SOL) | SOL (spelled out letter by letter); Sol (read "sahl") | Kokoro's phonemes: SOL = S-O-L, Sol = sahl, soul = sole; "sent soul by" was heard as "sold by", so that line has a comma before "by" | — |
+| 2026-12-15 | Wording C: headline "Same wallets. Different tokens.", sentence "50,000 Solana tokens, placed by the wallets they share." | A: "Which tokens share a crowd?"; B: "How 50,000 Solana tokens are tied together" | Owner's choice; the shortest of the three, and the sentence says what the map shows | — |
+| 2026-12-15 | Map first on Home and in the video; the token check comes after it, as the zoom-in | Leading with the first-minute buyers | Owner: the map is the most impressive thing; the track asks whether the insight is original and whether people would share it | — |
+| 2026-12-15 | "50,000 Solana tokens" in the wording | "Every token" (any token can be checked live) | The map holds 50,000 tokens; the live check reads any token but does not place it on the map | Placing checked tokens on the map |
+| 2026-12-15 | Launch video at 2:28 in 17 scenes, told along the judging criteria | The 1:05 cut | Owner: a minute is short; the criteria ask for a clear 3-minute story; same pace (each scene lasts its voice line) | — |
+| 2026-12-15 | The video's opening draws all 50,000 tokens (the 6,353 unlinked in the band under the map, labelled as the site labels it), then pushes in to the 43,647 linked ones | Only the linked tokens under a 50,000 counter | "Every dot is one token" under a 50,000 counter would not match 43,647 dots | — |
+| 2026-12-15 | Voice says "about 179,000 calls in all" after "top traders and holders of each one" | "the top traders and holders of 50,000 tokens: about 179,000 calls" | The README's about 178,900 counts every CoinGecko call (the pull's about 102,600 included), not traders and holders alone | — |
+| 2026-12-15 | The hosted-lookup assembler merges the site's vercel.json | Writing its own vercel.json | Its own config dropped the /token/:address/ rewrite (tokens outside the dataset would 404) and the redirects | — |
+| 2026-12-15 | Hosted live lookup switched on without the Upstash store (limits counted per function instance) | Setting up Upstash first | The owner said "deploy"; the store is optional and needs dashboard steps; the route, the caps and the visitor limit work without it | Traffic or abuse spending the daily budgets: then step 1 of docs/hosted-lookup.md, and `SET lk:off 1` becomes the off switch |
+| 2026-12-15 | The site keeps calling /api/lookup?token=…, which the host redirects once (308) to /api/lookup/?token=… | Changing the site's route to /api/lookup/ | The browser follows the redirect; an uncached live read through the page took 2.6 s; changing it means another build and deploy on deadline day and a check of the local server's route | The extra hop showing up as noticeably slow |
 
 ## Log
 
@@ -700,3 +723,184 @@ failing). Screenshots: research/screens/map-fixes-2026-12-14/ (8). Not deployed.
 Decision and why: see the three rows of 14 Dec in "Decisions at a glance".
 Worth keeping for the write-up: what looked like stray tokens around the map were hundreds of small groups, each drawn
 so tightly that it reads as a single dot.
+
+### 2026-12-15 README and drafts rewritten for the current site; demo video recorded
+What was done:
+A. README.md and docs/drafts rewritten for the current site (groups, regulars, the current pages and click path; no
+   "core", no old check page, no old design). The README leads with the funding finding and its scale (Port 292 of 369;
+   MarsCoin 64 of 80 sent SOL by the creator; every first-minute buyer of 30 tokens in each of groups 16, 17 and 22
+   traced: 2,301 of 3,638 (63.2%), 2,796 of 4,383 (63.8%), 1,617 of 2,058 (78.6%) got their first SOL from their
+   token's most common funder; three of nine confirmed groups; in the other six the three most common funders funded
+   6.0% to 28.0% of the regulars traced). Sections: the five judging criteria (CoinGecko endpoints and calls: about
+   178,900 in all, from the ledgers; Solana: 95,312 RPC calls), "What we found about the data", "What did not hold",
+   run steps, limits. It says plainly that the hosted site does no live reads. Drafts: submission.md (299 words),
+   x-post.md (post 253 characters, replies 267 and 276), note-to-coingecko.md (three data findings),
+   superteam-message.md; posts.md became x-post.md; video-script.md removed (the narration is docs/video/narration.md).
+   The run steps were run from a clean clone (D:/cutouts-clean-test, commit 26553c8): venv 12 s, pip 50 s, npm ci 59 s,
+   build-data 7 s (only manifest.json's generation times differ from the commit), build, verify PASS, preview served
+   the home page, the map and a result page. The clean run found that the build needs SITE_URL and that verify fails a
+   localhost build (share images 588); the README now says so.
+B. Demo video from the local production build: docs/video/recorder/record.mjs (Playwright 1.65.1 video in Edge, then
+   ffmpeg 9.0.1). Ten recordings (scene 5 in two), each cut from the moment its page was drawn; captions in the site's
+   body face (700) in a solid strip under the page; every caption number read from the site's data, all equal to the
+   brief's. Installed for it: the playwright npm package (docs/video/recorder) and Playwright's ffmpeg v1013 (user
+   cache); ffmpeg was already on the PATH.
+Result (with numbers): docs/video/cutouts-demo.mp4: 174.00 s, 1920x1080, 30 fps, H.264 and a silent AAC track, 22.3 MB.
+docs/video/fan-clip.mp4: 12.00 s, 1080x1080, 4.6 MB. docs/video/narration.md: 375 words. Watched: a frame at the start
+of every scene (no blank or loading frame), a key frame inside each, and the minute drag at two frames a second (0 to
+58 s, then the whole minute: 321 and 73); every caption number matches the page behind it (292 of 369, 64 of 80, 392
+for 395, 19,196, three of the nine). npm run verify PASS (facts 0, data files 0, launch rows 0, page numbers 0, rendered pages 0, share images 0,
+drafts 0 (4 files, no placeholder), random list 0, profiles 0, names 0 failing). Not committed, pushed or deployed.
+Decision and why: see the four rows of 15 Dec in "Decisions at a glance".
+Worth keeping for the write-up: the clean clone caught what the working copy hid: the build had always been run with
+SITE_URL already set.
+
+### 2026-12-15 Home on first paint; map labels at any pixel ratio; demo re-recorded at 1.5x
+What was done:
+1. Home: the three example buttons (Port, MarsCoin, Goku), "Surprise me" and Port's album page (team header, title,
+   the "292 of them" line, one square per first-minute buyer) are rendered at build time from the files the browser
+   used to fetch (web/lib/homeData.ts; components/home/AlbumPage.tsx and CheckForm.tsx take them as props). "Surprise
+   me" is enabled from first paint and fetches its list when pressed. verify: the home page is a build-time page of
+   lookup_examples.json and token_funding.json (BUILD_TIME_DATA "index.html", also for the rendered landing page).
+2. Checked under Slow 3G (2,000 ms latency, 50,000 bytes a second each way; local static host, no compression): at
+   first paint (8,488 ms) the page held the four buttons, the album with 369 squares, its title and the 292 line, with
+   0 scripts loaded; with JavaScript off, the same. The live site (the old home) at first paint (6,520 ms): one button
+   ("Surprise me", disabled) and a skeleton; 8 s later the buttons and title but 0 squares; the squares between 8 and 20 s
+   after first paint. index.html: 105,894 bytes (14,051 compressed) against 24,036 (5,264 as served).
+3. Map labels: found while recording at 1.5x. deck.gl 9.4.1's CollisionFilterExtension drew no group label at device
+   pixel ratios 1.25, 1.5 and 2 (all labels at 1; no console error); switched off, the labels drew. The label layers
+   now thin overlaps on screen in components/MapView.tsx (thinOnScreen, with the extension's footprints: 1.15x for the
+   foil chips, 2x for the others) and the extension is gone; the same labels draw at ratios 1, 1.25, 1.5 and 2. The live
+   site keeps the bug until the next deploy.
+4. Demo and fan clip re-recorded: page 1280x720 at a device scale factor of 1.5 (the browser launched at that scale:
+   with emulation alone the frames were 1280x720, padded into the 1920x1080 video), caption strip over the bottom
+   120 px; the map scene at 1280x600 with the strip under it. The home scene scrolls to a headline line break so the
+   address box and the examples sit above the strip. Same scenes, captions and timings.
+Result (with numbers): docs/video/cutouts-demo.mp4 174.00 s, 1920x1080, 30 fps, 29.2 MB; docs/video/fan-clip.mp4 12.00 s,
+1080x1080, 5.1 MB. Frames checked: the first frame and a key frame of every scene (pages fill the frame, no blank or
+loading frame, the map's labels drawn, Group 17 opened, every caption number matching the page). npm run verify PASS (facts 0, data files 0, launch rows 0,
+page numbers 0, rendered pages 0, share images 0, drafts 0, random list 0, profiles 0, names 0 failing). Not committed,
+pushed or deployed.
+Screenshots: research/screens/home-slow3g-2026-12-15/ (4).
+Decision and why: see the four rows of 15 Dec on the home page, map labels and the recording in "Decisions at a glance".
+Worth keeping for the write-up: recording the demo at a laptop's 150% scaling found that the map had shown no group
+labels on any Retina or scaled screen.
+
+### 2026-12-15 Launch video rebuilt: close-ups that follow the cursor, screens made for the video, voice and sound
+What was done: on the owner's brief (Screen Studio style, simple, as little text as possible, sound effects, a TTS
+voice). New project docs/video/launch (Remotion 4.0.547, React 18.3.1, Playwright 1.65.1; one command: npm run make):
+1. Four raw takes of the local build (home, Port's result page, "Who funded them", the map), captured from Chromium's
+   screencast at 2560x1440 with every mouse position, click and key press logged (scripts/record-raw.mjs). The map
+   take finds Group 17's label in a screenshot (the chip's top block of solid rows, as the thin outline ring under a
+   chip joins its shape) and checks its card opened.
+2. Voice: Kokoro v1.0 (fp32), af_heart; 11 lines, 198 words, 70.4 s (scripts/tts.py). faster-whisper (small.en, local)
+   read every line back exactly, numbers included, and gave word timings (scripts/words.py). The owner's Kokoro files
+   were in HyperFrames' cache (~/.cache/hyperframes/tts); a second copy downloaded before that was found was deleted.
+3. Sound effects synthesized with numpy: whoosh, click, four key ticks, pop, chime, riser (scripts/sfx.py).
+4. Video (src/): recordings in a rounded window on the cyan page with a camera that eases into close-ups (up to 1.95x)
+   and follows the cursor, a drawn cursor with a ring on each click, click and key sounds at their logged moments;
+   custom screens: Port's funding fan building from the site's own layout (369, then 292 as the voice says it), the
+   title, MarsCoin's creator fan against Goku's 392 funders, 19,196 over a daily chart that stops, "3 of 9" with groups
+   16, 17 and 22 lit, the outro with the address, "Data provided by CoinGecko" and the disclaimer. Every on-screen
+   number is read from public/data/figures.json (copied from web/lib/facts.json and token_funding.json).
+Result (with numbers): docs/video/cutouts-demo.mp4 85.23 s, 1920x1080, 30 fps, H.264 and AAC 48 kHz, -15.6 LUFS,
+peak -1.3 dBFS, 26.9 MB; docs/video/fan-clip.mp4 10.80 s, 1080x1080, 1.2 MB; docs/video/cutouts-demo.srt 11 lines.
+The full soundtrack transcribed back in order with every line intact. Frames checked at the key moment of every scene.
+Not committed, pushed or deployed.
+Decision and why: see the four rows of 15 Dec on the launch video in "Decisions at a glance".
+Worth keeping for the write-up: the video's numbers are not typed into it; they are read from the same files as the
+site, and each one lands on the word that says it.
+
+### 2026-12-15 Launch video revised on the owner's notes: SOL said as a word, two scenes cut
+What was done: SOL was read letter by letter. Kokoro's phonemes for the spellings: SOL "S-O-L", Sol "sahl", soul "sole";
+the voice script now writes "soul" (captions and subtitles keep SOL; scripts/tts.py CAPTIONS). In "were sent soul by"
+the transcript heard "sold by"; with a comma before "by" it heard "soul". The "3 of 9 groups" scene and the 19,196
+stale-volume scene were cut (owner: the video is a pitch; the scale caveat stays in the README and the submission,
+the stale-volume finding in the README and the note to CoinGecko). Subtitles are now the lines as written.
+Result (with numbers): docs/video/cutouts-demo.mp4 65.17 s (was 85.23), 9 lines, 137 words, 52.7 s of speech, -16.0 LUFS,
+peak -1.4 dBFS, 25.6 MB; docs/video/fan-clip.mp4 10.50 s; docs/video/cutouts-demo.srt 9 lines. The full soundtrack
+transcribed back with every line intact and "soul" three times. Frames checked across all nine scenes.
+Decision and why: see the two rows of 15 Dec on the cut scenes and SOL in "Decisions at a glance".
+Worth keeping for the write-up: the owner's read on the stale-volume beat was right for the wrong reason, and the fix
+was the same either way: a finding that needs a paragraph of context does not belong in a 65-second pitch.
+
+### 2026-12-15 Map first: wording C on the site and in the drafts; the hosted live lookup made ready (not deployed)
+What was done: the owner chose to sell the token map first, with wording C.
+1. web/lib/copy.ts: headline "Same wallets. Different tokens.", sentence "50,000 Solana tokens, placed by the wallets
+   they share." (the 50,000 is the dataset_tokens fact); SITE_DESCRIPTION in web/lib/dataset.ts to match. Home leads
+   with the map: the headline, the sentence, "Open the map" and "Check a token", and a picture of the map
+   (web/public/map-preview.webp, 1200x900, 80 KB, taken from the site's map by docs/video/launch/scripts/map-preview.mjs).
+   The token check follows in #check, with the example buttons and Port's album page in the static HTML.
+2. README's top, docs/drafts/submission.md (235 words), x-post.md (post 186 characters, replies 192 and 251) and
+   superteam-message.md rewritten map first. The submission's "every token in the pool listing's long tail" was false
+   and became "50,000 long-tail Solana tokens".
+3. Hosted live lookup: web/scripts/assemble-deploy.mjs wrote its own vercel.json over the site's, which would have
+   dropped the /token/:address/ rewrite and the redirects; it now merges them (trailingSlash, 5 redirects, the status
+   and token rewrites, maxDuration 60). scripts/test-hosted-lookup.mjs: dry run 26 of 36 (the other 10 are live checks
+   that need the network); live run 36 of 37, the one difference an outside-dataset token's USD total about 0.1% apart
+   (SOL price timing), buys and seconds identical; 6 live lookups; an outside token took 3 RPC and 6 CoinGecko calls in
+   2.36 s.
+Result (with numbers): build, npm run og (the default share image now carries the new headline) and verify. The first
+verify failed with page numbers 1 and rendered pages 1: the 50,000 in the new sentence was untagged; the sentence now
+goes through Tagged with dataset_tokens. Second run: all ten checks 0 failing, PASS. Not committed, pushed or
+deployed; the hosted lookup waits for the owner's "deploy" (the two keys go to Vercel as environment variables, piped
+from .env.local). Until then the README's "the hosted site does no live reads" stays true, and the drafts' "paste any
+Solana token" is true only locally.
+Decision and why: see the rows of 15 Dec on wording C, map first, "50,000" and the assembler in "Decisions at a glance".
+Worth keeping for the write-up: "every token" was tempting because any token can be checked live, but the map holds
+50,000; the claim has to fit what the picture shows.
+
+### 2026-12-15 Launch video v3: map first, 2:28, told along the judging criteria
+What was done: on the owner's note ("make it longer, a minute is short, but keep the pace and quality the same") and
+the judging criteria. 17 scenes: the map forming, the tagline, the problem, how the map is built, the site's map,
+Group 17's page, the regulars on chain, the token check (home, album, scrub), Port's funding fan, the funder's card,
+MarsCoin against Goku, a live check (typed, then the result), verify, the outro.
+1. New screens (docs/video/launch/src/Scenes2.tsx): all 50,000 tokens flying into the site's layout (scripts/map-data.py
+   from data/derived/tokens.parquet: 43,647 linked in the site's colours, 6,353 unlinked in the band, labelled "Not
+   linked: 6,353 tokens"), the camera pushing in to the linked tokens on "tokens that share wallets" and the nine
+   confirmed groups' labels on "side by side"; the tagline; Port's real first minute on a 60-second axis with "New
+   interest?" and "The same crowd?"; CoinGecko API, /top_traders, /top_holders and the call count (178,900, read from
+   the README's table), two tokens' wallet lists, three shared wallets lit, "Tied", then 50,000 tokens, 3.9M ties and
+   136 groups over the map; 775 launches read from Solana, nine of the 67 launches of the regular seen most with its buy
+   marked, median buy $0.0047; a terminal with verify's real summary line; the outro with the tagline.
+2. Two new takes: Group 17's page with "Who funded the regulars" opened, and a live check of HOLY AURA
+   (3NtGQ6yQw87CYBZxGJicbUX416qMGtHqMFzrBiAsJafx) on the local server. The token was created at 01:05:53 UTC and read at
+   01:17:50 UTC, 12 minutes later; the server logged "lookup 3NtG…Jafx -> 200 in 5.3 s". A stopwatch over the result
+   shows the take's own 9.1 s from the click to the result on screen. The first try hit the local server's visitor
+   limit (5 lookups in 10 minutes, kept in memory); restarting the local server cleared it.
+3. scripts/assets.mjs copies every figure and data file the screens show (figures.json from web/lib/facts.json, the
+   site's data files and the README); scripts/stills.mjs renders frames to check by eye ("built+9" for a moment in a
+   scene); scripts/render.mjs also makes the square map clip.
+4. Voice: 17 lines, 340 words, 122.8 s of speech; Whisper read every line back as written. Two lines were corrected
+   against the sources before rendering: "about 179,000 calls" now says "in all" (the README's total covers every
+   endpoint), and "launched minutes ago" became "was twelve minutes old".
+Result (with numbers): docs/video/cutouts-demo.mp4 148.20 s, 1920x1080, 30 fps, H.264 and AAC, -16.0 LUFS, peak
+-1.0 dBFS, 45,739,290 bytes; docs/video/map-clip.mp4 10.63 s, 1080x1080, 14,675,276 bytes; docs/video/fan-clip.mp4
+10.50 s, 1,163,207 bytes; docs/video/cutouts-demo.srt 17 lines. The full soundtrack transcribed back with all 17 lines
+in order; SOL was heard as "sold" in the MarsCoin line, and with a prompt naming the word as "sol" in both the mix and
+the line alone (the chime before it ends 0.36 s earlier). Frames checked at every scene of the encoded file; after the
+first render the live result's camera was moved from the cursor to the yellow card ("1 of 21, most in Group 3"), which
+the line is about. Not committed, pushed or deployed.
+Decision and why: see the rows of 15 Dec on the 2:28 video, the 50,000-dot opening and "179,000 calls in all".
+Worth keeping for the write-up: the live scene is only honest if it is checkable; the token's creation time, the read
+time and the server's log line are all kept, so "twelve minutes old" and "in seconds" can be shown, not just said.
+
+### 2026-12-15 Hosted live lookup switched on and the site deployed (owner: "deploy")
+What was done: SOLANA_RPC_URL and COINGECKO_API_KEY added to the cutouts project's production environment with
+`vercel env add`, each value piped from .env.local (quotes and line endings stripped; only its length and scheme were
+checked, never shown); Vercel stored both as sensitive. web/out (the build verify passed on) assembled with
+scripts/assemble-deploy.mjs into tmp/cutouts-hosted: 2,847 files (101.0 MB), the function 48 files (0.2 MB),
+data/hosted 260 files (23.8 MB; 787,564 wallets, 0 key collisions, 49,999 tokens with lists, 2,847,893 token-wallet
+pairs, 1,000 coins, 2,447 SOL price points); vercel.json with trailingSlash, 5 redirects, the status and token rewrites
+and maxDuration 60. Deployed with GIT_CEILING_DIRECTORIES as production cutouts-qcqc8pii0-mercato2.vercel.app
+(dpl_BUPmtYC5aBme8eXNxJXKANgHhTqj), aliased to cutouts-henna.vercel.app. No Upstash store.
+Result (with numbers): /api/lookup/status.json answers {"ok":true,"live":true,"schema":3,"limits":"approximate"}.
+Goku (a landing example) answers from the snapshot. A token outside the dataset (G3WC…pump, FERAL SPECTER) read live in
+4.51 s with 3 RPC and 6 CoinGecko calls; asked again, X-Vercel-Cache HIT. In a browser on the live site (Home, type the
+address, Check): FERAL SPECTER's result in 1.6 s (cached), HOLY AURA's in 2.6 s (an uncached live read), both on
+/token/<address>/. The site's request to /api/lookup?token=… gets one 308 to /api/lookup/?token=… (trailingSlash) and
+the browser follows it. README: the live-site paragraph now says the hosted site reads any token live, with its limits;
+docs/hosted-lookup.md says it is switched on. Not committed or pushed (the deploy is of the working tree).
+Decision and why: see the two rows of 15 Dec on Upstash and the redirect in "Decisions at a glance".
+Worth keeping for the write-up: the claim in the video and the drafts ("paste any Solana token") became true only with
+this deploy; until then it was true on the local server alone.

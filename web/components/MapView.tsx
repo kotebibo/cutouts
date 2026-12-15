@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import DeckGL from "@deck.gl/react";
 import { OrthographicView, type OrthographicViewState, type PickingInfo } from "@deck.gl/core";
 import { PathLayer, ScatterplotLayer, TextLayer } from "@deck.gl/layers";
-import { CollisionFilterExtension, DataFilterExtension } from "@deck.gl/extensions";
+import { DataFilterExtension } from "@deck.gl/extensions";
 import type { Dataset, GroupRow } from "@/lib/data";
 import { hex, LARGEST_GROUP_LIT, type ColorMode, type Coloring } from "@/lib/colors";
 import type { ViewCounts } from "@/lib/age";
@@ -65,7 +65,6 @@ type LabelItem = { g: GroupRow; x: number; y: number; conf: boolean; sel: boolea
 const VIEW = new OrthographicView({ id: "ortho", flipY: false });
 // three filter values per point: linked (0/1), in the 30-day age view (0/1), creation day after the earliest
 const FILTER3 = new DataFilterExtension({ filterSize: 3 });
-const COLLIDE = new CollisionFilterExtension();
 // The night pitch (app/globals.css tokens): the canvas is the cover navy. Group labels are navy chips a step lighter
 // with on-cover lettering (13.3:1) and a 1px edge; a confirmed group's chips are foil with white lettering (5.1:1);
 // the selected group's chip is white paper with ink lettering (or foil with a white die-cut edge when confirmed).
@@ -96,13 +95,28 @@ const siteFont = (prop: string, fallback: string) =>
 const labelFont = () => siteFont("--font-face-display", "'Big Shoulders', 'Arial Narrow', sans-serif");
 const textFont = () => siteFont("--font-face-body", "system-ui, sans-serif");
 
-/** Labels shown: the `base` largest at the fit zoom, 4x more per zoom level in, then the collision filter thins overlaps. */
+/** Labels shown: the `base` largest at the fit zoom, 4x more per zoom level in, then thinOnScreen drops overlaps. */
 function labelCount(zoom: number, fitZoom: number, total: number, base: number) {
   return Math.min(total, Math.round(base * Math.pow(4, Math.max(0, zoom - fitZoom))));
 }
 
-function priority(rank: number, count: number) {
-  return Math.round(1000 - (2000 * rank) / Math.max(1, count - 1));
+/**
+ * Overlapping labels dropped on screen, in priority order: an item stays unless its box (layout x, y at its centre;
+ * w, h in screen pixels), grown by `grow`, overlaps a box already kept, at scale s (screen pixels per layout unit).
+ * This replaces deck.gl's CollisionFilterExtension, which in deck.gl 9.4.1 drew no label at all when the device pixel
+ * ratio is not 1 (Retina screens, Windows at 125% or 150%): checked 15 Dec 2026 at ratios 1.25, 1.5 and 2.
+ */
+function thinOnScreen<T>(items: T[], box: (d: T) => { x: number; y: number; w: number; h: number }, s: number, grow: number): T[] {
+  const kept: { x: number; y: number; w: number; h: number }[] = [];
+  const out: T[] = [];
+  for (const d of items) {
+    const b = box(d);
+    const k = { x: b.x * s, y: b.y * s, w: b.w * grow, h: b.h * grow };
+    if (kept.some((o) => Math.abs(o.x - k.x) < (o.w + k.w) / 2 && Math.abs(o.y - k.y) < (o.h + k.h) / 2)) continue;
+    kept.push(k);
+    out.push(d);
+  }
+  return out;
 }
 
 /** Outline padding in layout units at zoom z: a few pixels past the outermost dot's edge. */
@@ -124,7 +138,7 @@ export default function MapView(p: Props) {
     setZoomQ(Math.round(Number(p.initialViewState.zoom ?? 0) * 2) / 2);
   }
 
-  // The label layers (text, label backgrounds, collision filter) link several WebGL programs: over a second on an
+  // The label layers (text and label backgrounds) link several WebGL programs: over a second on an
   // integrated GPU. The points are drawn first and the labels join once the display face has loaded (the label atlas is
   // drawn with it), so the map shows without waiting.
   const [labelsOn, setLabelsOn] = useState(false);
@@ -289,8 +303,7 @@ export default function MapView(p: Props) {
       const g = ds.coreById.get(selCore);
       if (g && Number.isFinite(g.cx)) shown.unshift(g);
     }
-    // a navy chip that would touch a foil chip gives way (a box test on screen at this zoom step; the foil chips have
-    // their own collision group, so the collision filter does not weigh them against the navy ones)
+    // a navy chip that would touch a foil chip gives way (a box test on screen at this zoom step)
     const s = Math.pow(2, zoomQ);
     const big = (d: LabelItem) => d.conf || d.sel;
     const wide = (d: LabelItem) => coreLabel(d.g, p.mode).length * (big(d) ? 7.6 : 6.6) + 14;
@@ -300,9 +313,12 @@ export default function MapView(p: Props) {
     const rest: LabelItem[] = shown
       .map((g) => ({ g, x: g.cx, y: g.cy + 13 * px, conf: false, sel: g.id === selCore }))
       .filter((d) => d.sel || !conf.some((c) => touches(c, d)));
-    // the selected group's chips lead (highest collision priority)
+    // the selected group's chips lead (they are kept first)
     const lead = (a: LabelItem[]) => [...a.filter((d) => d.sel), ...a.filter((d) => !d.sel)];
-    return { conf: lead(conf), rest: lead(rest) };
+    // overlapping chips thinned on screen in priority order: the foil chips with a tight footprint (so two close ones
+    // both stay), the navy chips with a wide one
+    const box = (d: LabelItem) => ({ x: d.x, y: d.y, w: wide(d), h: tall(d) });
+    return { conf: thinOnScreen(lead(conf), box, s, 1.15), rest: thinOnScreen(lead(rest), box, s, 2) };
   }, [ds, view, confirmed, shapes, coreLabels, zoomQ, p.fitZoom, p.width, p.mode, selCore, firsts, cutDay, started]);
 
   // the confirmed groups' outlines: each part's hull, padded for the current zoom step; while playing, only the parts
@@ -401,11 +417,12 @@ export default function MapView(p: Props) {
       );
     }
     if (labelsOn && p.mode === "sub" && subShown.length && zoomQ >= p.fitZoom + 1) {
+      const subBox = (d: GroupRow) => ({ x: d.cx, y: d.cy - 12 * px, w: groupName(d, "sub").length * 6.2 + 12, h: 18 });
       out.push(
         new TextLayer<GroupRow>({
           id: "sub-labels",
           pickable: true,
-          data: subShown.slice(0, labelCount(zoomQ, p.fitZoom + 1, subShown.length, 20)),
+          data: thinOnScreen(subShown.slice(0, labelCount(zoomQ, p.fitZoom + 1, subShown.length, 20)), subBox, Math.pow(2, zoomQ), 2),
           getPosition: below,
           getText: (d: GroupRow) => groupName(d, "sub").toUpperCase(),
           getSize: 12,
@@ -415,20 +432,16 @@ export default function MapView(p: Props) {
           getBackgroundColor: CHIP_BG,
           backgroundPadding: [5, 2],
           backgroundBorderRadius: 4,
-          collisionTestProps: { sizeScale: 2 },
           fontFamily: labelFont(),
           fontWeight: 700,
           characterSet: "auto",
-          extensions: [COLLIDE],
-          collisionGroup: "subs",
-          getCollisionPriority: (_d: GroupRow, { index }: { index: number }) => priority(index, subShown.length),
         } as never),
       );
     }
     if (labelsOn) {
-      // Two chip layers: the confirmed groups' foil chips (a tight collision footprint, so two close foil chips both
-      // stay) and the other groups' navy chips (a wide footprint; those touching a foil chip were left out above).
-      const chips = (id: string, data: LabelItem[], scale: number) =>
+      // Two chip layers: the confirmed groups' foil chips and the other groups' navy chips, each already thinned on
+      // screen (coreItems); navy chips touching a foil chip were left out there.
+      const chips = (id: string, data: LabelItem[]) =>
         new TextLayer<LabelItem>({
           id,
           pickable: true,
@@ -444,16 +457,12 @@ export default function MapView(p: Props) {
           background: true,
           backgroundPadding: [6, 3],
           backgroundBorderRadius: 4,
-          collisionTestProps: { sizeScale: scale },
           fontFamily: labelFont(),
           fontWeight: 800,
           characterSet: "auto",
-          extensions: [COLLIDE],
-          collisionGroup: id,
-          getCollisionPriority: (_d: LabelItem, { index }: { index: number }) => priority(index, data.length),
         } as never);
-      if (coreItems.rest.length) out.push(chips("core-labels", coreItems.rest, 2));
-      if (coreItems.conf.length) out.push(chips("conf-labels", coreItems.conf, 1.15));
+      if (coreItems.rest.length) out.push(chips("core-labels", coreItems.rest));
+      if (coreItems.conf.length) out.push(chips("conf-labels", coreItems.conf));
     }
     if (labelsOn && selSub && Number.isFinite(selSub.cx) && started(firsts?.sub.get(selSub.id))) {
       // the selected sub-group: a white paper chip, apart from the navy and foil ones

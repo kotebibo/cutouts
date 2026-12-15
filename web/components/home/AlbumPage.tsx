@@ -1,21 +1,20 @@
 "use client";
 
 // Home's worked answer as an album page (sticker-album redesign): the first saved example (Port) with its team header,
-// the owner's title from /data/lookup_examples.json, how many buyers got their first SOL from one wallet
-// (/data/token_funding.json), and one slot per first-minute buyer in the order of their first buy
-// (/data/token_static/NN.json): a regular is a yellow "got" sticker stuck in its slot, a new face an empty dashed slot.
+// the owner's title, how many buyers got their first SOL from one wallet, and one slot per first-minute buyer in the
+// order of their first buy: a regular is a yellow "got" sticker stuck in its slot, a new face an empty dashed slot.
+// Home's data is read at build time (lib/homeData.ts) and passed in, so the page is in the static HTML; the result
+// page's album (components/token/TokenAlbum.tsx) reads its rows in the browser through useBuyerCells.
 // The page settles once on load: slots are there from the start, stickers press into place in buy order.
 
 import { useEffect, useMemo, useState } from "react";
-import { useExamples } from "@/components/lookup/useLookup";
 import { intText } from "@/components/lookup/fmt";
 import { tokenShardEntry } from "@/components/lookup/evidence";
 import { hash01 } from "@/components/observatory/needle";
-import { useFunding } from "@/components/token/useFunding";
 import { tokenHref } from "@/lib/copy";
-import { decodeEntities } from "@/lib/format";
 import { groupHref, groupName } from "@/lib/groups";
-import { FUNDING_SAME_WALLET_MIN, LAUNCH_WINDOW_S } from "@/lib/rules";
+import { LAUNCH_WINDOW_S } from "@/lib/rules";
+import type { HomeAlbum } from "@/lib/homeData";
 import s from "./home.module.css";
 
 export type Cell = { got: boolean; t: number };
@@ -80,24 +79,17 @@ export function AlbumGrid({ cells, label, upTo = null, cols = 24 }: { cells: Cel
   );
 }
 
-export default function AlbumPage() {
-  const { examples } = useExamples();
-  const e = examples?.examples[0];
-  const fm = e?.result.first_minute;
-  const cells = useBuyerCells(e?.token);
-  const { funding } = useFunding(e?.token ?? "");
-  const sameWallet =
-    funding && funding.top_funder && funding.top_funder_buyers >= FUNDING_SAME_WALLET_MIN ? funding.top_funder_buyers : null;
-  if (!e || !fm || fm.status !== "ok") {
+export default function AlbumPage({ album }: { album: HomeAlbum | null }) {
+  // Port's album page, from data read at build time (lib/homeData.ts), so it is in the static HTML on first paint
+  if (!album) {
     return (
       <section className={s.album} aria-busy="true" aria-label="Example">
         <div className={s.albumSkel} />
       </section>
     );
   }
-  const name = decodeEntities(e.name || e.symbol || "Example");
-  const core = e.result.dataset.core_id;
-  const title = `${name}: ${intText(fm.buyers)} buyers in ${LAUNCH_WINDOW_S} seconds. ${intText(fm.pool_wallets)} were regulars.`;
+  const { name, coreId: core, sameWallet, cells } = album;
+  const title = `${name}: ${intText(album.buyers)} buyers in ${LAUNCH_WINDOW_S} seconds. ${intText(album.regulars)} were regulars.`;
   return (
     <section className={s.album} aria-labelledby="goku-h" id="lk-prev-sum">
       <div className={s.team}>
@@ -109,19 +101,19 @@ export default function AlbumPage() {
             {groupName(undefined, "core", core)}
           </a>
         ) : null}
-        {e.result.dataset.core_confirmed && <span className="pill pill-amber">Pattern confirmed</span>}
+        {album.confirmed && <span className="pill pill-amber">Pattern confirmed</span>}
       </div>
       <div className={s.albumBody}>
         <h2 id="goku-h" className={s.albumTitle}>
-          <span data-name="">{name}</span>: <span className="num">{intText(fm.buyers)}</span> buyers in {LAUNCH_WINDOW_S} seconds.{" "}
-          <span className="num">{intText(fm.pool_wallets)}</span> were regulars.
+          <span data-name="">{name}</span>: <span className="num">{intText(album.buyers)}</span> buyers in {LAUNCH_WINDOW_S} seconds.{" "}
+          <span className="num">{intText(album.regulars)}</span> were regulars.
         </h2>
         {sameWallet !== null && (
           <p className={s.albumLine}>
             <span className="num">{intText(sameWallet)}</span> of them got their first SOL from the same wallet.
           </p>
         )}
-        {cells ? <AlbumGrid cells={cells} label={title} /> : <div className={s.gridSkel} />}
+        {cells.length ? <AlbumGrid cells={cells} label={title} /> : <div className={s.gridSkel} />}
         <div className={s.albumFoot}>
           <ul className={s.key}>
             <li>
@@ -133,7 +125,7 @@ export default function AlbumPage() {
               New face
             </li>
           </ul>
-          <a className="btn btn-quiet" href={tokenHref(e.token)}>
+          <a className="btn btn-quiet" href={tokenHref(album.token)}>
             See the full answer
           </a>
         </div>

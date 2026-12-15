@@ -413,3 +413,107 @@
     transition: none;
   }
 }
+
+/* ---------- map first (owner, 15 Dec): the cover holds the headline and the map; the check follows */
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+.cta {
+  min-height: 62px;
+  padding: 0 var(--s-6);
+  border-width: 3px;
+  font-size: 26px;
+}
+.ctaQuiet {
+  min-height: 62px;
+  padding: 0 var(--s-5);
+  border-width: 3px;
+  font-size: 22px;
+}
+.mapCard {
+  position: relative;
+  display: block;
+  border: 3px solid var(--text);
+  border-radius: var(--radius);
+  background: var(--cover);
+  overflow: hidden;
+  transform: rotate(1.2deg);
+  transition: transform 180ms var(--snap);
+}
+.mapCard:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+.mapCard:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 4px;
+}
+.mapImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mapFoot {
+  position: absolute;
+  left: var(--s-4);
+  top: var(--s-4);
+  padding: 8px 14px;
+  border-radius: var(--radius-control);
+  background: var(--amber);
+  border: var(--ink-line) solid var(--text);
+  color: var(--text);
+  font: 800 22px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.checkIn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  gap: var(--s-7);
+  align-items: start;
+  padding-top: var(--s-8);
+  padding-bottom: var(--s-4);
+  scroll-margin-top: 80px;
+}
+.checkTitle {
+  margin: 0;
+  font: 900 clamp(48px, 5.6vw, 80px) / 0.9 var(--font-display);
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.checkSentence {
+  margin: var(--s-3) 0 0;
+  max-width: 34ch;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--text);
+}
+@media (max-width: 1080px) {
+  .checkIn {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-6);
+  }
+  .mapCard {
+    transform: none;
+  }
+}
+@media (max-width: 760px) {
+  .checkIn {
+    padding-top: var(--s-6);
+  }
+  .ctaRow .btn,
+  .cta,
+  .ctaQuiet {
+    flex: 1 1 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapCard,
+  .mapCard:hover {
+    transform: none;
+    transition: none;
+  }
+}

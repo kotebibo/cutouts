@@ -5,19 +5,20 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { isAddress } from "@/components/lookup/static";
-import { useExamples } from "@/components/lookup/useLookup";
+import { RANDOM } from "@/components/lookup/useLookup";
 import { tokenHref } from "@/lib/copy";
-import { decodeEntities } from "@/lib/format";
+import type { HomeExample } from "@/lib/homeData";
 import s from "./home.module.css";
 
 const go = (a: string) => window.location.assign(tokenHref(a));
 
-export default function CheckForm({ autoFocus = false }: { autoFocus?: boolean }) {
+/** examples: the saved examples, read at build time (lib/homeData.ts), so the buttons are in the static HTML. */
+export default function CheckForm({ autoFocus = false, examples }: { autoFocus?: boolean; examples: HomeExample[] }) {
   const id = useId();
   const errId = useId();
   const [value, setValue] = useState("");
   const [err, setErr] = useState<string | null>(null);
-  const { examples, random } = useExamples();
+  const [random, setRandom] = useState<string[] | null>(null);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -27,10 +28,19 @@ export default function CheckForm({ autoFocus = false }: { autoFocus?: boolean }
     setErr(null);
     go(a);
   };
-  const surprise = () => {
-    if (!random) return;
-    const skip = new Set(examples?.examples.map((x) => x.token) ?? []);
-    const pool = random.filter((t) => !skip.has(t));
+  // the random list (lookup_random.json) is fetched when "Surprise me" is first pressed, so the button works from first paint
+  const surprise = async () => {
+    let list = random;
+    if (!list) {
+      const d = await fetch(RANDOM)
+        .then((r) => (r.ok ? (r.json() as Promise<{ tokens?: string[] }>) : null))
+        .catch(() => null);
+      list = d && Array.isArray(d.tokens) && d.tokens.length ? d.tokens : null;
+      setRandom(list);
+      if (!list) return setErr("The list of tokens to pick from could not be loaded. Try again.");
+    }
+    const skip = new Set(examples.map((x) => x.token));
+    const pool = list.filter((t) => !skip.has(t));
     const t = pool[Math.floor(Math.random() * pool.length)];
     if (t) go(t);
   };
@@ -68,12 +78,12 @@ export default function CheckForm({ autoFocus = false }: { autoFocus?: boolean }
       )}
       <div className={s.tries} role="group" aria-label="Examples">
         <span className={s.triesLabel}>Or try one:</span>
-        {examples?.examples.slice(0, 3).map((e) => (
+        {examples.map((e) => (
           <a key={e.token} className={s.try} href={tokenHref(e.token)} data-name="">
-            {decodeEntities(e.name || e.symbol || "Example")}
+            {e.name}
           </a>
         ))}
-        <button type="button" className={s.try} onClick={surprise} disabled={!random}>
+        <button type="button" className={s.try} onClick={surprise}>
           Surprise me
         </button>
       </div>

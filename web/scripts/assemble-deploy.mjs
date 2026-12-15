@@ -240,12 +240,17 @@ if (gen.status !== 0) {
 const genSummary = (gen.stdout || "").trim().split(/\r?\n/).pop();
 
 // ---------------------------------------------------------------- 5. vercel.json and the project link
+// merged with the site's own vercel.json (public/vercel.json, copied into web/out): its trailing slash, redirects and the
+// rewrite that serves /token/<address>/ for any address must survive, or tokens outside the dataset would 404
+const siteConfPath = join(src.out, "vercel.json");
+const siteConf = existsSync(siteConfPath) ? JSON.parse(readFileSync(siteConfPath, "utf8")) : {};
 writeFileSync(
   join(outDir, "vercel.json"),
   JSON.stringify(
     {
       $schema: "https://openapi.vercel.sh/vercel.json",
-      rewrites: [{ source: "/api/lookup/status.json", destination: "/api/lookup?status=1" }],
+      ...siteConf,
+      rewrites: [{ source: "/api/lookup/status.json", destination: "/api/lookup?status=1" }, ...(siteConf.rewrites ?? [])],
       functions: { "api/lookup.js": { maxDuration: 60 } },
     },
     null,

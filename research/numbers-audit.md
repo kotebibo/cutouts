@@ -4122,6 +4122,10 @@ Pages generated at build time from a data file (BUILD_TIME_DATA: /core/ and /dat
 | out/groups/index.html | 90 | rule constant (web/lib/rules.ts) | ok |
 | out/groups/index.html | 96 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
 | out/groups/index.html | 98 | value in core_profiles.json, cores.json, launch.json, funding.json (the page is generated from it at build time) | ok |
+| out/index.html | 292 | value in lookup_examples.json, token_funding.json (the page is generated from it at build time) | ok |
+| out/index.html | 296 | value in lookup_examples.json, token_funding.json (the page is generated from it at build time) | ok |
+| out/index.html | 369 | value in lookup_examples.json, token_funding.json (the page is generated from it at build time) | ok |
+| out/index.html | 60 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 0 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 0.001 | rule constant (web/lib/rules.ts) | ok |
 | out/methods/index.html | 0.01 | rule constant (web/lib/rules.ts) | ok |
@@ -4164,7 +4168,7 @@ A number inside an element marked data-fact must be that fact's text (web/lib/fa
 
 | page | numbers | fact | rule constant | date | data file | derived | FAIL | browser errors |
 |---|---|---|---|---|---|---|---|---|
-| landing | 4 | 0 | 1 | 0 | 3 | 0 | 0 | none |
+| landing | 4 | 1 | 1 | 0 | 3 | 0 | 0 | none |
 | lookup-example-1 | 87 | 1 | 16 | 6 | 69 | 1 | 0 | none |
 | lookup-example-2 | 76 | 1 | 20 | 6 | 52 | 3 | 0 | none |
 | lookup-example-3 | 84 | 1 | 22 | 6 | 57 | 4 | 0 | none |
@@ -4846,7 +4850,7 @@ Files: 4; placeholders found: 0.
 
 | line | text | result |
 |---|---|---|
-| docs/drafts/note-to-coingecko.md:7 | `{pool}` | ok: a URL path template |
+| docs/drafts/note-to-coingecko.md:11 | `{pool}` | ok: a URL path template |
 
 ## 8. Random-token button (web/public/data/lookup_random.json)
 
@@ -4868,5 +4872,5 @@ Card record fields: 50,000 tokens in lookup_static, 19,196 flagged stale (resear
 
 Self-test: 7 of 7 block-list words written as token names were flagged (PASS).
 
-Strings checked: 52,394 (data files, downloads, built page text, and everything visible on the 14 pages rendered in section 5, chart text, tooltips and labels included). Names on the block list shown: 0.
+Strings checked: 52,407 (data files, downloads, built page text, and everything visible on the 14 pages rendered in section 5, chart text, tooltips and labels included). Names on the block list shown: 0.
 

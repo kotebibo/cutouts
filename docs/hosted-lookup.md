@@ -5,7 +5,8 @@ https://cutouts-henna.vercel.app). Its token lookup answers the dataset from the
 `GET /api/lookup?token=<mint>`, that reads any token's first minute from the chain, the way `web/scripts/serve.mjs` +
 `analysis/lookup.py` do on the local server. It returns the same result shape (SCHEMA 3), so the existing card shows it.
 
-Nothing here is deployed or switched on yet. Do the steps below to turn it on.
+Switched on 15 Dec 2026: the two keys are set in production and the site is deployed with the function. The Upstash
+store (step 1) is not set up, so the limits are counted per function instance. The steps below are how it was done.
 
 ## What the route does
 

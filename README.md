@@ -1,49 +1,171 @@
 # Cutouts
 
-**Live site: https://cutouts-henna.vercel.app** (static copy: the 50,000 dataset tokens and the three examples are
-answered from the 2 Dec snapshot; live chain reads for other tokens need the local server, see "Run it").
+**Same wallets. Different tokens.**
 
-A map of 50,000 Solana pools created 7 to 90 days before 2 Dec 2026 that CoinGecko's pool listing still returned.
-Pools with no recent trades drop out of the listing, so long-dead tokens are under-represented and those aged 80 to
-90 days are over-represented.
+50,000 Solana tokens, placed by the wallets they share. Cutouts maps the long tail of Solana tokens by their top
+traders and holders from CoinGecko: two tokens are tied when the same wallets appear in both lists, and tokens tied
+together form groups (136 of them, from 3,901,325 ties). Zoom into a group, then into one token, and see who bought in
+its first 60 seconds, read from the Solana chain, and where those wallets have shown up before.
 
-**The first-minute crowd is the same crowd.** One wallet bought $0.0047 in the first minute of 67 launches. See who
-bought a token's first minute, and where they have shown up before. Paste a Solana token address and the check shows what was observed: how many of its first-minute buyers, and of its top traders and
-holders, are regulars of a known core, and which core; the share of its first-minute buys under $1 next to a typical
-launch, and how many were under one cent; whether its name belongs to a different listed coin; how much liquidity sits
-on the SOL, USDC or USDT side; and its last day with $1 or more of trading.
-
-The map shows where else those wallets have shown up. Each dot is a token; tokens sit close together when the same wallets trade or
-hold them, so tokens tied together by the same wallets show up as islands ("cores"). For a sample of tokens, the first
-minute after launch was read directly from the Solana chain. Where at least 25% of a core's first-minute buyers return
-on 2 or more of its read launches and its median first-minute buy is under $1, the core gets the badge "launch pattern
-confirmed", and its linking wallets form its
-regulars (downloadable as `web/public/data/wallet_pools.csv` with a data dictionary).
+Live site: **https://cutouts-henna.vercel.app**. It answers the 50,000 tokens of the dataset from the snapshot taken on
+2 Dec 2026, and reads any other Solana token's first minute live: a Vercel function (`web/api`, set up as in
+`docs/hosted-lookup.md`) reads the chain and CoinGecko, at most 5 uncached lookups per visitor in 10 minutes and 5,000
+chain calls and 1,000 CoinGecko calls a day (counted per server instance). The local server (see "Run it") does the same.
 
 Built for the CoinGecko "Long Tail" hackathon (Track 01). Data provided by [CoinGecko](https://www.coingecko.com).
 Past patterns, not a prediction or a recommendation.
 
-## What you can do
+## The finding: same wallets at launch, and who funded them
 
-- **Check a token** (landing page and `/lookup`): first-minute buyers and sub-cent buys, regulars among them and
-  among its top traders and holders, the pool they belong to and how many launches it was seen on, a name check
-  against CoinGecko's listed coins, sellable liquidity next to the reported figure, and its last $1+ trading day. A
-  launch timeline shows each first-minute buy, regulars in colour, next to a typical core 1 launch. Three example
-  tokens work on any host; other tokens in the dataset are answered from the snapshot; tokens outside it need the
-  local server (live chain and CoinGecko reads).
-- **Explore the map**: zoom from all tokens to one core; colour by core, family, activity or age; default view is
-  tokens 30 days old or less (toggle "All ages").
-- **Open a core**: its launch findings from the chain (badge "launch pattern confirmed", "not confirmed" or "not
-  checked", with the numbers behind it and core 1's numbers for comparison), its regulars, its family, related cores.
-- **Download the regulars**: `wallet_pools.csv` and its data dictionary.
-- **Methods** (`/methods`): how everything was made, in plain words, and whether the pattern matches holder and buy bots.
+In nine groups, the same wallets come back among the first-minute buyers at launch after launch: the regulars (10,450
+distinct wallets). Who funded them is the sharpest part. 369 wallets bought Port in its first minute; 292 of them got their first SOL from the same wallet. MarsCoin had 80
+first-minute buyers; 64 of them were sent SOL by the token's creator. For 30 tokens in each of groups 16, 17 and 22,
+every first-minute buyer was traced to the wallet that sent its first SOL: in group 16, 2,301 of 3,638 buyers (63.2%)
+got their first SOL from their token's most common funder; in group 17, 2,796 of 4,383 (63.8%); in group 22, 1,617 of
+2,058 (78.6%), and in 29 of group 22's 30 tokens the creator sent SOL to at least one buyer. That is three of the nine
+groups whose launch pattern is confirmed. In the other six, the regulars have many funders: the three most common
+funders funded 6.0% to 28.0% of the regulars traced. Funding says where a wallet's first SOL came from. It does not say
+who controls a wallet.
 
-**CoinGecko access:** the live lookup calls CoinGecko server side (the key never reaches the browser). Analyst access
-for this project ends on 31 Dec 2026; after that the lookup falls back to the snapshot in `data/derived` and says so.
+## What the site does
+
+**Home.** "Same wallets. Different tokens.": the token map, one click away (**Open the map**). Below it, **Check a
+token**: paste a Solana token address and press **Check**, or pick an example (Port, MarsCoin, Goku) or **Surprise
+me**. The result page for a token (`/token/<address>/`) shows:
+
+- the token's album: one square per first-minute buyer, in buy order; a yellow square is a regular, a blue outline a
+  new face;
+- four numbers: regulars among the first-minute buyers, the share of buys under $1 (next to a typical launch),
+  launches with these regulars, and the funding figure (first SOL from one wallet, or sent SOL by the creator);
+- **The first 60 seconds**: every first-minute buy on a timeline; drag the slider or press **Play the minute**;
+- **Who funded them** (100 traced tokens): each buyer, each wallet that sent the first SOL to two or more of them,
+  and the token's creator; click a funder for its address and its Solscan link;
+- **Against a typical launch**, **First-minute buyers** (filters: all, regulars, sub-cent buyers; each wallet links
+  to its history and each first buy to its Solscan transaction), **Token record**, and a share image.
+
+A **regular** is a wallet that appears in the top-trader or top-holder lists of two or more tokens of a group whose
+launch pattern is confirmed. A **group** is a set of tokens tied together by the same wallets.
+
+**Map** (`/map/`). The 50,000 tokens, placed by the wallets they share. Click a group's label to fly to it and open its
+card, then **Open group**. **Find a token** searches by name, symbol or address; **Play** fills the map by creation
+date; **More** holds the other colourings.
+
+**Groups** (`/groups/` and `/groups/<id>/`). All 136 groups; each group page has its first minute, its regulars, who
+funded them, its tokens, liquidity, and related groups.
+
+**How it works** (`/methods/`). How everything was made, in plain words, including the checks that did not hold.
+Downloads: `groups_per_token.csv` and `wallet_pools.csv` (the regulars), each with notes on how it was made.
+
+## Judging criteria
+
+**Who it is for.** Anyone looking at a new Solana token's buyer and holder counts who wants to know what stands
+behind them: researchers, journalists, listing reviewers, and traders doing their own checks. The result page shows
+what was observed for one token, with the on-chain evidence one click away.
+
+**How CoinGecko data drives it.** The dataset, the map and every group come from CoinGecko's on-chain API: the pool
+listing gave the sample, and each token's top traders and top holders gave the wallet lists the links are built from.
+Daily candles, pool composition, token info and the coins list gave activity, sellable liquidity, developer addresses
+and borrowed names. All calls go to the Pro API from scripts, never from the browser; raw responses are kept in
+`data/raw/` (not committed).
+
+| Endpoint | What it supplies | Calls |
+|---|---|---|
+| `/onchain/pools/megafilter` (Solana, by creation time) | the pool listing the 50,000 tokens were drawn from: 1,992 one-hour windows, 7 to 90 days before 2 Dec 2026 | in the pull |
+| `/onchain/networks/solana/tokens/multi/{addresses}?include=top_pools` | name, symbol, saved 24-hour volume and main pool, 50 tokens a call | in the pull |
+| `/onchain/networks/solana/tokens/{address}/top_traders` | each token's top traders | in the pull |
+| `/onchain/networks/solana/tokens/{address}/top_holders` | each token's top holders | in the pull |
+| `/key` | remaining quota during the pull | in the pull |
+| the pull, five endpoints above (2 to 3 Dec 2026) | | about 102,600 |
+| `/onchain/networks/solana/tokens/{address}/info` | developer addresses | 13,813 |
+| `/onchain/networks/solana/pools/{pool}/ohlcv/day` | daily candles of the listing and migrated pools: trading days, the stale-volume check | 56,861 |
+| `/onchain/networks/solana/pools/multi/{pools}?include_composition=true` | both reserve sides of each main pool: sellable liquidity | 1,000 |
+| `/onchain/networks/solana/pools/{pool}/ohlcv/minute` and `/pools/{pool}/trades` | launch-day minute candles and recent trades for a sample | 1,377 |
+| `/coins/markets` and `/coins/list?include_platform=true` | established coins' names, symbols and Solana addresses: borrowed names | 5 |
+| `/onchain/pools/megafilter` and `/pools/{pool}/trades` (one-day census) | first minutes of new launches | 3,151 |
+| `/coins/solana/market_chart/range` | SOL/USD by the hour: first-minute buys in USD | 2 |
+| re-test windows and probes | | 30 |
+| tests of the local server's live check (endpoints above) | | 88 |
+| **all CoinGecko calls** | | **about 178,900** |
+
+**How to run it.** See "Run it" below: one virtual environment, then `npm ci`, `npm run build-data`, `npm run build`,
+`npm run verify` and `npm run preview` in `web/`. No key is needed to build, check and preview the site from the
+committed data; the steps were run from a clean clone.
+
+**How Solana is used.** CoinGecko's trades cover only the last 24 hours, so who bought at launch, and who funded them,
+had to come from the chain. The scripts read Solana through a JSON-RPC provider (`SOLANA_RPC_URL`); 95,312 calls in all
+(ledgers in `data/derived/rpc_calls*.json`):
+
+| Method | Used for | Calls |
+|---|---|---|
+| `getSignaturesForAddress`, `getTransaction` | launch reads: every transaction of 775 sampled tokens' mints, listing pools and migrated pools in 39 groups, kept to the first 60 seconds | 73,129 |
+| `getTransactionsForAddress`, ascending (a provider method) | the token check's reader: a token's first minute in a few calls (local server, out-of-sample check, fee study) | 6,235 |
+| `getSignaturesForAddress`, `getTransaction` | funding: the first 25 transactions of regulars and first-minute buyers, for the wallet that sent their first SOL | 8,499 |
+| same methods | token creators, the bot-trace check, fee-study sampling and probes | 7,449 |
+
+A first-minute buyer is a wallet, other than the token's creator, that buys the token in the 60 seconds after its
+first transaction. The creator is the fee payer of the first successful transaction.
+
+**Design and demo.** The site is built as a sticker album: each token's first-minute buyers are the slots of an album
+page, and regulars are the stickers already in it. Colour has one meaning each: yellow for regulars, blue for new
+faces, magenta for a confirmed group. The map is a night pitch where the confirmed groups are outlined. The demo video
+is in `docs/video/` (`cutouts-demo.mp4`, with a timed narration script).
+
+## What we found about the data
+
+- **The saved 24-hour volume is often stale.** Of 27,586 tokens whose saved 24-hour volume was above zero, 19,196 had
+  no trading at all in the 1 Dec 2026 daily candle of their listing or migrated pool. The map shows the field as
+  saved, with its date; activity uses the daily candles.
+- **Reported liquidity is not what a seller can get.** The reported reserve counts both sides of a pool, the token
+  itself included; a seller is paid only from the other side. Group 12, the group of borrowed names, has a median
+  reported reserve of $114,299,012 and a median sellable liquidity (the SOL, USDC or USDT side) of $10.40; 92.9% of
+  its tokens have under $100 on that side, and 417 of them use the name or symbol of an established coin listed on
+  CoinGecko, at a different address.
+- **The listing is skewed.** Pools with no recent trades drop out of the pool listing, so tokens that stopped trading
+  long ago are under-represented and those aged 80 to 90 days are over-represented: 14,610 of the 50,000 are 80 to 90
+  days old. For 22,499 tokens the last day with any trade is 25 Nov 2026, with a median of $0.03 traded that day, so
+  activity counts only days with at least $1 of trading.
+
+## What did not hold
+
+- **Bot traces.** Holder and buy bots leave three traces, with rules fixed before the numbers were seen. None matched:
+  5.5% of the confirmed groups' first-minute buys are at the 5 most common exact SOL amounts (trace at 50% or more);
+  the regulars were a median 37.9 days old at their first observed launch buy (trace under 1 day); 49.1% of those with
+  a saved top-trader record ever sold (trace under 25%).
+- **The census of new pools.** Of 2,682 new launches whose first minute was recovered from CoinGecko's trades
+  endpoint, 19 (0.7%) had 20 or more first-minute buys under one cent, and none of those 19 had 5 or more first-minute
+  buyers from one group's regulars.
+- **The fee study.** Pump.fun's first-block fee showed no effect on how many launches draw 20 or more first-minute buys
+  under one cent, or under $1: on Pump.fun (300 sampled launches a period) and on Meteora DBC (150), the 95% ranges
+  before (20 to 30 Nov 2026) and after (6 to 8 Dec 2026) overlap.
+- **The out-of-time test.** Groups rebuilt from older tokens do not predict how a newer token ends: 84% of newer tokens
+  matched an older group, and matched tokens did not end worse. Among tokens with similar wallet counts and ages,
+  matched tokens had more days with $1 or more of trading (+1.39 days) but lower volume (-$31,851 in the first 24
+  hours, -$82,690 over their life).
+
+## Method in short
+
+1. Sample: CoinGecko's pool listing for Solana, pools created 7 to 90 days before the pull (2 Dec 2026), drawn at
+   random within one-hour windows; 50,000 tokens.
+2. Wallets: the top traders and top holders of every token.
+3. Hubs: wallets on so many tokens that they would link everything are removed by a two-part rule (361 wallets), as
+   are addresses labelled as exchanges or pools.
+4. Links: two tokens are linked when 3 or more of the same wallets appear in both tokens' lists; a wallet on fewer
+   tokens counts more (weight 1/ln(1+k)). 3,901,325 links.
+5. Groups: Louvain community detection run 10 times; a group is a set of 5 or more tokens that land together in at
+   least 8 of the 10 runs. 136 groups.
+6. Layout: force-directed (igraph DrL) on the links.
+7. Launch badge: a group is "Pattern confirmed" when at least 25% of its first-minute buyers appear on 2 or more of its
+   read launches and its median first-minute buy is under $1: 9 confirmed, 30 not confirmed, 97 not checked.
+8. Checks: an out-of-sample check on tokens never read before, the census, the fee study, the bot traces and the
+   out-of-time test (above), and a shuffle baseline for names shared between groups.
+
+Every number on the site is recomputed from `data/derived` by `npm run verify` (report: `research/numbers-audit.md`).
+Every decision and number is logged in `BUILDLOG.md`; the reports are in `research/`.
 
 ## Run it
 
-Needs Node.js 22 or later (built with 25.6.1) and Python 3.11.
+Needs Node.js 22 or later (built with 25.6.1), Python 3.11, and Chrome or another Chromium browser for `npm run
+verify`.
 
 ```
 # 1. Python packages (the site data step needs numpy and pyarrow; the analysis needs all of them)
@@ -54,95 +176,51 @@ analysis/.venv/Scripts/python -m pip install -r analysis/requirements.txt      #
 # 2. Site
 cd web
 npm ci
-npm run build-data    # one command: rebuilds web/public/data from data/derived
-npm run build         # static site in web/out
-npm run verify        # numbers audit: every number on the site recomputed from data/derived
-npm run preview       # http://localhost:3000, also serves /api/lookup for the live lookup
+npm run build-data    # rebuilds web/public/data from data/derived
+SITE_URL=https://cutouts-henna.vercel.app npm run build    # the static site in web/out
+npm run verify        # every number on the site recomputed from data/derived
+npm run preview       # http://localhost:3000; also serves /api/lookup for live reads
 ```
 
-`npm run build-data` finds Python in `analysis/.venv` (or `$PYTHON`). The site is static: no API calls from the
-browser and no keys in `web/`. Keys are needed only to re-pull data or for the live lookup: copy `.env.example` to
-`.env.local` in the repository root and fill it in.
+The build needs `SITE_URL` because share images must be absolute https URLs; `npm run verify` fails a build whose
+share images point anywhere else (a build made with `SITE_URL=http://localhost:3000` browses fine but fails that
+check). In PowerShell, set it first with `$env:SITE_URL = "https://cutouts-henna.vercel.app"`, then `npm run build`.
 
-## How the CoinGecko API is used
+Checked from a clean clone on 15 Dec 2026 (Windows 11, Node.js 25.6.1, Python 3.11.9): every step above ran without
+error in about 4 minutes; `npm run build-data` reproduced the committed data files (only the generation times in
+`manifest.json` differ); `npm run verify` passed; `npm run preview` served the home page, the map and a result page.
 
-All calls go to the Pro API (`pro-api.coingecko.com/api/v3`) from the scripts, never from the browser. Raw responses
-are kept in `data/raw/` (not committed).
+`npm run build-data` finds Python in `analysis/.venv` (or `$PYTHON`). `npm run verify` opens the built pages in
+headless Chrome; set `CHROME` to the path of another Chromium browser (for example Edge) if Chrome is not installed.
+The pages are static. The browser calls only the site's own `/api/lookup`; no key is in `web/` (the hosted function
+reads its keys from Vercel environment variables).
 
-| Endpoint | What it supplies | Script |
-|---|---|---|
-| `/onchain/pools/megafilter` (network solana, by creation time) | the pool listing the 50,000-token sample was drawn from, one-hour windows 7 to 90 days back | data/scripts/pull.py |
-| `/onchain/networks/solana/tokens/multi/{addresses}` | token records in batches of 50 with `include=top_pools`: name, symbol, 24h volume, first pool | data/scripts/pull.py, analysis/f1_ohlcv.py |
-| `/onchain/networks/solana/tokens/{address}/top_traders` | each token's top 50 traders: the wallet lists the links are built from | data/scripts/pull.py |
-| `/onchain/networks/solana/tokens/{address}/top_holders` | each token's top 40 holders: the other half of the wallet lists | data/scripts/pull.py |
-| `/onchain/networks/solana/pools/{pool}/ohlcv/day` | daily candles of the listing pool and the migrated pool: trading days, first-24h and lifetime volume, the 25 Nov trades | analysis/f1_ohlcv.py |
-| `/onchain/networks/solana/pools/multi/{pools}?include_composition=true` | pool records with both reserve sides: liquidity on the SOL, USDC or USDT side | analysis/f2_liquidity.py |
-| `/onchain/networks/solana/pools/{pool}/ohlcv/minute` | launch-day minute candles: launch-day trading span | analysis/f4_launch.py |
-| `/onchain/networks/solana/pools/{pool}/trades` | the last 24 hours of trades: checked for launch trades in the fix round (too short for old launches, so the sample was read from the chain); in the live check, the fallback for the first minute of a token under 24 hours old when the chain read fails | analysis/f4_launch.py, analysis/lookup.py |
-| `/onchain/networks/solana/tokens/{address}/info` | token info: developer address (repeat developers, developer baseline) | analysis/r3_core_outcomes.py, r7_lookups.py |
-| `/coins/markets` (top 1,000 by market cap) and `/coins/list?include_platform=true` | names, symbols and Solana addresses of established coins: "borrowed names" | analysis/f3_borrowed.py |
-| `/coins/solana/market_chart/range` | hourly SOL/USD price: first-minute buys in USD | analysis/q1_fetch.py, analysis/lookup.py |
-| `/key` | remaining call quota, checked during the pull | data/scripts/pull.py |
-
-Early tests (research/killtests, research/maptest) also used `/coins/categories/list` and token hourly and daily
-candles; the map does not use them.
-
-## How Solana is used
-
-CoinGecko's trades endpoint covers only the last 24 hours, so who bought at launch had to come from the chain. The
-scripts read Solana through a JSON-RPC provider (`SOLANA_RPC_URL`):
-
-- `getSignaturesForAddress` and `getTransaction` (jsonParsed, transaction version up to 1): every transaction of a
-  sampled token's mint, listing pool and migrated pool; the first 60 seconds after its first transaction; the
-  creator's first sell; trades on 25 Nov 2026; where first-minute buyers got their first SOL
-  (analysis/q1_fetch.py, n1_fetch.py; rules in q1_parse.py and launch_parse.py).
-- `getTransactionsForAddress` with ascending order (a provider method): the live lookup reads a token's first minute
-  in a few calls instead of paging its whole history (analysis/lookup.py; probe results in data/derived/n5c_probe.json).
-- The first-minute buyers decide each core's launch badge and feed the core families.
-- Call ledgers: data/derived/rpc_calls.json, rpc_calls_probe.json, rpc_calls_lookup.json.
-
-## Method in short
-
-1. Sample: CoinGecko's pool listing for Solana, pools created 7 to 90 days before the pull (2 Dec 2026), listed in
-   one-hour windows; an equal quota per window (capped by what the window holds), chosen at random inside it; 50,000
-   tokens.
-2. Wallets: top traders and top holders of every token.
-3. Hubs: wallets on so many tokens that they would link everything are removed (two-part rule), as are labelled
-   exchange and pool addresses.
-4. Links: two tokens are linked when 3 or more of the same remaining wallets appear in both; a wallet on fewer tokens
-   counts more (weight 1/ln(1+k)).
-5. Cores: Louvain communities in 10 runs; a core is a group of 5+ tokens that land together in at least 8 of them.
-   The first hub cutoff was tested at 250, 500 and 1,000 tokens.
-6. Layout: force-directed (igraph DrL) on the links.
-7. Outcomes: daily candles, liquidity and names from CoinGecko; launch transactions from the chain for a sample.
-8. Checks: a shuffle baseline for shared names between cores; an out-of-time test (cores built from older tokens,
-   newer tokens matched to them).
-
-Full detail: `/methods` on the site, and the reports in `research/` (mappull.md, mapfull.md, maprefine.md,
-maprefine2.md, mapfix.md, mapproof.md, launchmap.md, numbers-audit.md). Every decision and number is logged in
-BUILDLOG.md.
+Keys are needed only for live reads on the local server and to re-pull data: copy `.env.example` to `.env.local` in
+the repository root and fill in `COINGECKO_API_KEY` and `SOLANA_RPC_URL`. With them, `npm run preview` answers tokens
+outside the dataset by reading their first minute from the chain. CoinGecko Analyst access for this project ends on
+31 Dec 2026.
 
 ## Limits
 
 - The listing returns only pools that traded recently, so the sample is not all Solana tokens: long-dead tokens are
-  missing and 80-to-90-day-old ones are over-represented. No share of tokens that died can be computed from it.
-- Wallet lists are CoinGecko's top traders and holders at the pull (2 Dec), not every wallet, and not as of launch.
-- Launch transactions were read only for a sample, and only for tokens with 2,000 or fewer transactions in their
-  history; busier tokens are left out of the sample. The live check reads at most 1,000 successful first-minute
-  transactions and says so when a launch holds more.
-- 2026-11-25 holds a burst of tiny trades on tens of thousands of old pools; trading-day counts ignore days under $1.
-- The saved 24-hour volume field was often stale: many tokens with positive saved 24h volume had no trading in the
-  1 Dec daily candle.
-- Groups are described by what the numbers show; nothing here says who controls a wallet.
+  missing and 80-to-90-day-old ones are over-represented.
+- Wallet lists are CoinGecko's top traders and holders at the pull (2 Dec 2026), not every wallet, and not as of launch.
+- Launches were read only for a sample, and only for tokens with 2,000 or fewer transactions. The live check reads at
+  most 1,000 successful first-minute transactions and says so when a launch holds more.
+- Groups are defined by shared wallets, so some recurrence within a group is built in; the first-minute reads are
+  separate, from the chain.
+- Nothing here says who controls a wallet.
 
 ## Repository layout
 
 | Path | What |
 |---|---|
 | `data/scripts/pull.py` | the 50,000-token pull |
-| `analysis/` | every analysis step (one script per step; reports in `research/`) |
+| `analysis/` | every analysis step, one script per step |
 | `data/derived/` | analysis outputs the site is built from (committed) |
 | `data/raw/` | raw API and chain responses (local only, not committed) |
 | `web/` | the site (Next.js static export, deck.gl) |
-| `research/` | reports, the night checklist (NIGHT.md) and screenshots |
+| `research/` | reports and screenshots |
+| `docs/drafts/` | submission and post drafts |
+| `docs/video/` | the demo video, its narration and how to re-record it |
 | `BUILDLOG.md` | decisions and results in order |

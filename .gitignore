@@ -12,6 +12,8 @@ analysis/.venv/
 *.pyc
 *.tmp
 web/node_modules/
+docs/video/launch/node_modules/
+docs/video/launch/out/
 web/.next/
 web/out/
 web/next-env.d.ts
@@ -30,3 +32,4 @@ data/derived/lookup_cache/
 data/derived/lookup.lock
 data/derived/lookup_rate.json
 data/derived/lookup_cg_cache/
+docs/video/*.new.mp4
