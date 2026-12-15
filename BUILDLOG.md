@@ -1095,3 +1095,14 @@ Result (with numbers): numbers unchanged from the 17:55 check (3,901,325 ties, 1
 submitted.
 Decision and why: none.
 Worth keeping for the write-up: a one-line pitch cannot lean on a term the reader meets later.
+
+### 2026-12-15 22:00  Everything committed and pushed (owner: "commit and push")
+What was done: git add -A and one commit of all work since 6299407 (the launch read of every group, the recompute,
+the site changes and favicon, the re-rendered and subtitled video, the submission drafts, the build log); the
+pre-commit keyscan ran on the staged files; pushed to origin main. .env.local, data/raw and the .new.mp4 render stay
+ignored.
+Result (with numbers): commit eea03e8, 952 files, keyscan "952 files scanned, 0 with a secret"; pushed 6299407..eea03e8;
+largest file docs/video/cutouts-demo.mp4 at 47,224,718 bytes (under GitHub's 50 MB warning). The public repository
+now matches the deployed site. This entry follows in its own commit.
+Decision and why: none.
+Worth keeping for the write-up: a day of work went public in one commit, scanned for keys before it left the machine.
