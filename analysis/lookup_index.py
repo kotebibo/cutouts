@@ -43,7 +43,7 @@ WEB_STATIC = C.ROOT / "web" / "public" / "data" / "lookup_static"
 SHARDS = 64
 RANDOM_OUT = C.ROOT / "web" / "public" / "data" / "lookup_random.json"
 RANDOM_MIN_BUYERS = 1      # first-minute buyers other than the creator
-RANDOM_MAX_BYTES = 100_000
+RANDOM_MAX_BYTES = 150_000   # 100,000 until 15 Dec (2,356 read tokens after n22_launch_rest.py)
 CORE1_OUT = C.ROOT / "web" / "public" / "data" / "core1_launches.json"
 UNDER_USD = 1      # web/lib/rules.ts BADGE_MEDIAN_BUY_MAX_USD: the share of buys under $1
 

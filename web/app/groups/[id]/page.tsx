@@ -274,7 +274,17 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
                 </span>
               </p>
               {badge === "not checked" ? (
-                <p className={s.note}>No token of this group has been read from the chain yet, so it has no first-minute figures.</p>
+                <p className={s.note}>
+                  {skipped ? (
+                    <>
+                      No token of this group could be read from the chain, so it has no first-minute figures: each of the{" "}
+                      <span {...fig("skipped_over_2000", id)}>{int(skipped)}</span> tried has more than {int(LAUNCH_MAX_TXS)}{" "}
+                      transactions, the most a launch read takes.
+                    </>
+                  ) : (
+                    "No token of this group has been read from the chain yet, so it has no first-minute figures."
+                  )}
+                </p>
               ) : (
                 <>
                   <div className={s.tests}>

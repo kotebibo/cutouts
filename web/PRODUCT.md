@@ -55,7 +55,7 @@ to the groups of launches it keeps turning up in. Every number links to the tran
   "wash trading", "safe", "unsafe", "avoid", or "buy" as advice; never say a crowd or token "was bought".
 - "Data provided by CoinGecko" with a link on every view that shows its data. "Past patterns, not a prediction or a
   recommendation." stays.
-- The map defaults to all ages with the nine confirmed cores highlighted (owner, reframe item 3).
+- The map defaults to all ages with the confirmed cores highlighted (owner, reframe item 3; nine then, 43 since every group was read on 15 Dec).
 
 ## Brand Commitments
 

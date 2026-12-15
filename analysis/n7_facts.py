@@ -230,7 +230,9 @@ FACTS = {
     "core1_share_under_1usd": (lambda: float(lrow(1)["share_buys_under_1usd"]), fpct, "research/launchmap.md", r"^\| 1 \|"),
     "core1_share_recurring": (lambda: float(lrow(1)["share_buyers_recurring"]), fpct, "research/launchmap.md", r"^\| 1 \|"),
     "core1_tokens_read": (lambda: int(lrow(1)["tokens_read"]), fint, "research/launchmap.md", r"^\| 1 \|"),
-    "rpc_calls": (lambda: J("rpc_calls.json")["calls"], fint, "research/launchmap.md", r"Solana RPC ledger"),
+    # 15 Dec: both launch-read ledgers (night task 1 and analysis/n22_launch_rest.py)
+    "rpc_calls": (lambda: J("rpc_calls.json")["calls"] + (J("rpc_calls_rest.json") or {"calls": 0})["calls"], fint,
+                  "research/launchmap.md", r"Solana RPC ledger"),
     "families": (lambda: J("n3.json")["families"], fint, "research/launchmap.md", r"^Families:"),
     "families_cores": (lambda: J("n3.json")["cores_in_families"], fint, "research/launchmap.md", r"^Families:"),
     "families_tokens": (lambda: J("n3.json")["tokens_in_families"], fint, "research/launchmap.md", r"^Families:"),
@@ -275,9 +277,22 @@ def _f2(c, k):
     return J("funding2.json")["step2"][str(c)]["all"][k]
 
 
-def _spread():
+def _site_groups():
+    return json.loads((ROOT / "web" / "public" / "data" / "funding.json").read_text(encoding="utf-8"))["groups"]
+
+
+def _spread(full=True):
+    """Top-three shares of the first-study groups whose funding is not concentrated (web/public/data/funding.json, the
+    rule of analysis/n19c_report.py); full: only those with the whole sample traced (15 Dec: group 115 has 4 regulars)."""
     cores_ = J("funding.json")["cores"]
-    return [v["all"]["top3_share"] for k, v in cores_.items() if k not in ("16", "17", "22", "core1_baseline")]
+    g = _site_groups()
+    return [v["all"]["top3_share"] for k, v in cores_.items() if k not in ("16", "17", "22", "core1_baseline")
+            and not g[k]["concentrated"] and (not full or v["sampled"] >= J("funding.json")["rule"]["sample_per_core"])]
+
+
+def _conc_first():
+    """First-study groups (not 16, 17, 22) whose funding is concentrated."""
+    return [int(k) for k, v in _site_groups().items() if k not in ("16", "17", "22") and v["concentrated"]]
 
 
 def _site(c, k):
@@ -299,6 +314,8 @@ def _funding_facts():
     out.update({
         "funding_spread_top3_lo": (lambda: min(_spread()), fpct, "research/funding2.md", r"^Spread groups"),
         "funding_spread_top3_hi": (lambda: max(_spread()), fpct, "research/funding2.md", r"^Spread groups"),
+        "funding_spread_groups": (lambda: len(_spread(full=False)), fint, "research/funding2.md", r"^Spread groups"),
+        "funding_conc_first_groups": (lambda: len(_conc_first()), fint, "research/funding2.md", r"^Concentrated in the first study"),
         "funding_c1_funders": (lambda: J("funding.json")["cores"]["core1_baseline"]["all"]["distinct_funders"], fint,
                                "research/funding2.md", r"^\| group 1 first-minute buyers"),
         "funding_c1_with_funder": (lambda: J("funding.json")["cores"]["core1_baseline"]["all"]["wallets_with_funder"], fint,

@@ -135,3 +135,12 @@ export function fundingOf(id: number): GroupFunding | undefined {
   }
   return fundingCache!.groups[String(id)];
 }
+
+/** Confirmed groups whose traced regulars had few funders (concentrated), lowest id first, leaving out `except`. */
+export function concentratedFundingGroups(except: number[] = []): number[] {
+  fundingOf(0);
+  return Object.entries(fundingCache!.groups)
+    .filter(([id, g]) => g.concentrated && !except.includes(Number(id)))
+    .map(([id]) => Number(id))
+    .sort((a, b) => a - b);
+}

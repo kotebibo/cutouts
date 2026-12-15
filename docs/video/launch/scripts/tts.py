@@ -47,9 +47,9 @@ LINES = {
              "we tie them together. That makes three point nine million ties, and a hundred and thirty-six groups.",
     "map": "Here's the map. Press play, and it fills in by creation date. Click any group to fly to it.",
     "group": "Every group has its own page: its tokens, its regulars, and who funded them.",
-    "chain": "Then we went on chain. For seven hundred seventy-five launches, we read every buy in the first sixty seconds "
-             "straight from Solana. In nine groups, the same wallets come back at launch after launch. "
-             "One wallet bought in the first minute of sixty-seven launches, with a median buy under half a cent.",
+    "chain": "Then we went on chain. For two thousand three hundred fifty-six launches, we read every buy in the first sixty seconds "
+             "straight from Solana. In forty-three groups, the same wallets come back at launch after launch. "
+             "One wallet bought in the first minute of two hundred seventy-seven launches, with a median buy of forty-six cents.",
     "home": "Paste a token, and see who bought its first minute.",
     "album": "Every square is one buyer. Yellow ones are regulars: wallets seen together at other launches of the same group.",
     "scrub": "Scrub through the minute, second by second.",
@@ -73,7 +73,7 @@ CAPTIONS = {
     "built": "So we pulled 50,000 long-tail Solana tokens from CoinGecko, with the top traders and holders of each one: about 179,000 calls in all. When 3 or more of the same wallets turn up on two tokens, we tie them together. That makes 3.9 million ties, and 136 groups.",
     "map": "Here's the map. Press play, and it fills in by creation date. Click any group to fly to it.",
     "group": "Every group has its own page: its tokens, its regulars, and who funded them.",
-    "chain": "Then we went on chain. For 775 launches, we read every buy in the first 60 seconds straight from Solana. In 9 groups, the same wallets come back at launch after launch. One wallet bought in the first minute of 67 launches, with a median buy under half a cent.",
+    "chain": "Then we went on chain. For 2,356 launches, we read every buy in the first 60 seconds straight from Solana. In 43 groups, the same wallets come back at launch after launch. One wallet bought in the first minute of 277 launches, with a median buy of 46 cents.",
     "home": "Paste a token, and see who bought its first minute.",
     "album": "Every square is one buyer. Yellow ones are regulars: wallets seen together at other launches of the same group.",
     "scrub": "Scrub through the minute, second by second.",

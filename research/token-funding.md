@@ -4,7 +4,7 @@ Script: analysis/n20_token_funding.py (no API or RPC calls; saved wallet reads o
 research/reframe.md section 5 and research/funding2.md). Output: web/public/data/token_funding.json, shown on the
 result page as a fourth number. Numbers only.
 
-Traced = every first-minute buyer has a saved read of its first 25 transactions. Read tokens with first-minute buyers: 712; traced: 103; partly traced (left out): 425.
+Traced = every first-minute buyer has a saved read of its first 25 transactions. Read tokens with first-minute buyers: 2,208; traced: 109; partly traced (left out): 1,780.
 
 | token | group | first-minute buyers | first SOL from the most common funder | most common funder | distinct funders | sent SOL by the token's creator | first SOL from the creator |
 |---|---|---|---|---|---|---|---|
@@ -111,6 +111,12 @@ Traced = every first-minute buyer has a saved read of its first 25 transactions.
 | 4Stock (2hBM...Q9Y7) | 23 | 5 | 2 (40.0%) | 4AV2...vfGh | 4 | 0 | 0 |
 | HAMSTER (9QoH...sBu8) | 39 | 91 | 2 (2.2%) | 5ndL...HEPs | 88 | 0 | 0 |
 | Monero-Chan (524e...iWKX) | 56 | 72 | 3 (4.2%) | 8DfH...m8hU | 67 | 0 | 0 |
+| Aster_DEX (A7Nf...nAME) | 62 | 6 | 1 (16.7%) | 2Hgx...DDYp | 6 | 0 | 0 |
+| CEXIT (8jF9...Rm2U) | 71 | 1 | 1 (100.0%) | oqvc...xL5W | 1 | 0 | 0 |
+| TikTok US (57aL...5VGP) | 76 | 4 | 2 (50.0%) | 4AV2...vfGh | 3 | 0 | 0 |
+| Cowboy Cat (7MUD...7zzB) | 110 | 4 | 1 (25.0%) | 2Hgx...DDYp | 4 | 0 | 0 |
+| ber (7A3o...NRa2) | 134 | 14 | 9 (64.3%) | H33i...T1En | 5 | 0 | 0 |
+| Fiona (3Yyp...Vr7g) | 134 | 12 | 9 (75.0%) | H33i...T1En | 3 | 0 | 0 |
 
-Traced tokens per group: group 1: 1, group 3: 2, group 5: 1, group 9: 3, group 10: 1, group 15: 2, group 16: 30, group 17: 30, group 22: 30, group 23: 1, group 39: 1, group 56: 1.
+Traced tokens per group: group 1: 1, group 3: 2, group 5: 1, group 9: 3, group 10: 1, group 15: 2, group 16: 30, group 17: 30, group 22: 30, group 23: 1, group 39: 1, group 56: 1, group 62: 1, group 71: 1, group 76: 1, group 110: 1, group 134: 2.
 

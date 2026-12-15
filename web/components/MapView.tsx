@@ -42,7 +42,7 @@ type Props = {
   shapes: Map<number, GroupShape>;
   /** the largest group, drawn dim when colouring by group; lit in slot 1 when it is the one highlighted */
   largestId: number | null;
-  /** the key's "Pattern confirmed" is pressed: all nine confirmed groups are highlighted, every outline stays bright */
+  /** the key's "Pattern confirmed" is pressed: all confirmed groups are highlighted, every outline stays bright */
   focusConfirmed: boolean;
   /** each token's creation day after the earliest (components/map/time.ts); null without creation times */
   days: Float32Array | null;
@@ -295,7 +295,7 @@ export default function MapView(p: Props) {
         });
     }
     conf.sort((a, b) => (b.g.points ?? 0) - (a.g.points ?? 0) || a.g.id - b.g.id);
-    // the other groups' chips stay few at the fit zoom (fewer on small screens), so the nine foil chips are read first
+    // the other groups' chips stay few at the fit zoom (fewer on small screens), so the foil chips are read first
     const base = p.width <= 760 ? 3 : p.width < 1200 ? 6 : 10;
     const pool = cutDay === null ? coreLabels : coreLabels.filter((g) => started(firsts?.core.get(g.id)));
     const shown = pool.slice(0, labelCount(zoomQ, p.fitZoom, pool.length, base));

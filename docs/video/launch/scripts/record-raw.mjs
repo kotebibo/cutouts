@@ -424,12 +424,42 @@ async function map(browser) {
   // the map: Play fills it by creation date; then Group 17's label is clicked and the map flies to it
   const tk = new Take("map", browser);
   await tk.open("/map/", READY.map);
+  const labels = async () => {
+    let found = null;
+    for (let i = 0; i < 12 && !found; i++) {
+      await sleep(1500);
+      found = await foilLabels(tk.page);
+    }
+    if (!found) throw new Error("map: the foil labels did not appear");
+    return found;
+  };
+  // which foil label is Group 17's: before the recording starts, click the labels nearest where it sat with nine
+  // confirmed groups (lower right) until Group 17's card opens, reloading the map between tries (15 Dec: 43 labels)
+  const near = (b) => Math.hypot(b.x - VIEW.width * 0.66, b.y - VIEW.height * 0.75);
   let chip = null;
-  for (let i = 0; i < 12 && !chip; i++) {
-    await sleep(1500);
-    chip = await findGroup17Chip(tk.page);
+  for (const b of (await labels()).sort((p, q) => near(p) - near(q)).slice(0, 14)) {
+    // the map picks on hover: move there first, as the recorded glide does
+    await tk.page.mouse.move(b.x - 30, b.y - 20);
+    await tk.page.mouse.move(b.x, b.y, { steps: 8 });
+    await sleep(300);
+    await tk.page.mouse.click(b.x, b.y);
+    await sleep(1400);
+    const hit = await tk.page.evaluate(() => /\bgroup 17\b/i.test(document.body.innerText));
+    console.log(`[map] tried ${Math.round(b.x)}, ${Math.round(b.y)}: ${hit ? "Group 17" : "another group"}`);
+    await tk.page.goto("about:blank");
+    await tk.page.goto(BASE + "/map/");
+    await tk.page.waitForFunction(READY.map, null, { timeout: 90000 });
+    if (hit) {
+      chip = b;
+      break;
+    }
+    await labels();
   }
-  if (!chip) throw new Error("map: the foil labels did not appear");
+  if (!chip) throw new Error("map: no foil label opened Group 17's card");
+  console.log(`[map] Group 17's label at ${Math.round(chip.x)}, ${Math.round(chip.y)}`);
+  await labels();
+  await tk.page.waitForLoadState("networkidle").catch(() => {});
+  await sleep(700);
   const play = await tk.rect(".mx-play-btn");
   tk.mouse = { x: VIEW.width * 0.72, y: VIEW.height * 0.35 };
   await tk.start();
@@ -452,9 +482,9 @@ async function map(browser) {
   await tk.finish(2.2);
 }
 
-/** Group 17's foil label, found in a screenshot: the foil chips are solid magenta (214, 0, 111); Group 17's is the
- *  lowest-right of the nine at the map's opening frame. Returned in CSS pixels; null until the labels are drawn. */
-async function findGroup17Chip(page) {
+/** The foil labels (confirmed groups), found in a screenshot: the foil chips are solid magenta (214, 0, 111). Returned
+ *  as centres in CSS pixels; null until the labels are drawn. */
+async function foilLabels(page) {
   const png = join(WORK, "map.png");
   mkdirSync(WORK, { recursive: true });
   await page.screenshot({ path: png });
@@ -504,9 +534,8 @@ async function findGroup17Chip(page) {
     if (bw >= 40 * DSF && bw <= 200 * DSF && bh >= 14 * DSF && bh <= 40 * DSF && area / (bw * bh) > 0.4) boxes.push({ x: (x0 + bw / 2) / DSF, y: (y0 + bh / 2) / DSF });
   }
   if (boxes.length < 5) return null;
-  boxes.sort((a, b) => b.x + b.y - (a.x + a.y));
-  console.log(`[map] ${boxes.length} foil labels; Group 17's at ${Math.round(boxes[0].x)}, ${Math.round(boxes[0].y)}`);
-  return boxes[0];
+  console.log(`[map] ${boxes.length} foil labels`);
+  return boxes;
 }
 
 // ---------- run

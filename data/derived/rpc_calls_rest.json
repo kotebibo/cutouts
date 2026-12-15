@@ -1,0 +1,17 @@
+{
+ "cap": 60000,
+ "calls": 26265,
+ "by_method": {
+  "getSignaturesForAddress": 22676,
+  "getTransactionsForAddress": 3459,
+  "getTransaction": 130
+ },
+ "statuses": {
+  "200": 26259,
+  "429": 6
+ },
+ "retries": 6,
+ "rate_limited": 6,
+ "rate_per_s_now": 4.11,
+ "updated_at": "2026-12-15T04:55:15.270542+00:00"
+}

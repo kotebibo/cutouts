@@ -131,8 +131,10 @@ export const FUNDING_SAMPLE = 50;
 /** ... and per group in the wider trace of groups 16, 17 and 22. */
 export const FUNDING_WIDE_SAMPLE = 400;
 /** A group's funding reads as concentrated when its three most common funders funded at least this percent of its traced
- *  regulars; below it the page says the regulars were funded by many wallets (analysis/n19c_report.py). */
+ *  regulars and its most common funder funded at least FUNDING_CONCENTRATED_TOP1_MIN of them; otherwise the page says the
+ *  regulars were funded by many wallets (analysis/n19c_report.py). */
 export const FUNDING_CONCENTRATED_TOP3_PCT = 50;
+export const FUNDING_CONCENTRATED_TOP1_MIN = 2;
 
 // fee study (analysis/n15_fee.py; research/reframe.md section 4)
 export const FEE_BEFORE_TEXT = "20 Nov to 30 Nov 2026";

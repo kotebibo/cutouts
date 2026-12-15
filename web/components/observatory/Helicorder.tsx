@@ -26,7 +26,11 @@ const LEFT = 44; // month labels
 const RIGHT = 16; // room for the last tick label
 const TOP = 28; // tick labels
 const BOTTOM = 8;
-const PITCH = 10; // row spacing, px
+const PITCH = 10; // row spacing, px, up to PITCH_ROWS rows
+const PITCH_ROWS = 90;
+/** Row spacing for n rows: PITCH up to PITCH_ROWS rows, then smaller (at least 4 px) so the chart stays about as tall as
+ *  90 rows; dots scale with it (15 Dec: the regular seen most has 277 launches after every group was read). */
+const pitchFor = (n: number) => (n <= PITCH_ROWS ? PITCH : Math.max(4, (PITCH * PITCH_ROWS) / n));
 const R_MIN = 1.7; // a buy of $0.0001 or less
 const R_MAX = 4.4; // $1,000 or more: under half the row spacing, so rows never touch
 const R_MARK = 4.8; // the one wallet's buy
@@ -40,7 +44,7 @@ function day(t0: number): string {
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 const monthOf = (t0: number) => new Date(t0 * 1000).getUTCMonth();
-const rowY = (i: number) => TOP + PITCH / 2 + i * PITCH;
+const rowY = (i: number, p: number) => TOP + p / 2 + i * p;
 const f1 = (v: number) => v.toFixed(1);
 /** A full circle as two arcs, so a row's dots of one kind draw as one path. */
 const disc = (cx: number, cy: number, r: number) =>
@@ -77,6 +81,8 @@ export default function Helicorder() {
   }, []);
 
   const n = sheet?.rows.length ?? 0;
+  const pitch = pitchFor(sheet ? n : factValue("regular_top_launches"));
+  const k = pitch / PITCH; // dot sizes scale with the rows
   const span = w - LEFT - RIGHT;
   const x = (sec: number) => LEFT + (Math.min(Math.max(sec, 0), DOMAIN_S) / DOMAIN_S) * span;
 
@@ -84,40 +90,49 @@ export default function Helicorder() {
     if (!sheet) return null;
     const xs = (sec: number) => LEFT + (Math.min(Math.max(sec, 0), DOMAIN_S) / DOMAIN_S) * (w - LEFT - RIGHT);
     return sheet.rows.map((row, i) => {
-      const y = rowY(i);
+      const y = rowY(i, pitch);
       let rings = "";
       let dots = "";
       let mark: { x: number; y: number } | null = null;
       row.buys.forEach(([sec, usd, kind], j) => {
         const cx = xs(Math.min(LAUNCH_WINDOW_S, Math.max(0, sec)) + 0.1 + hash01(j, i) * 0.8);
-        const r = R_MIN + usdLogFrac(usd) * (R_MAX - R_MIN);
-        if (kind === 0) rings += disc(cx, y, Math.max(1.2, r - RING / 2));
+        const r = (R_MIN + usdLogFrac(usd) * (R_MAX - R_MIN)) * k;
+        if (kind === 0) rings += disc(cx, y, Math.max(1.2 * k, r - (RING * k) / 2));
         else if (kind === 2 && !mark) mark = { x: cx, y };
         else dots += disc(cx, y, r);
       });
       return { i, y, row, rings, dots, mark: mark as { x: number; y: number } | null };
     });
-  }, [sheet, w]);
+  }, [sheet, w, pitch, k]);
 
-  // the one wallet's thread: its first buy in each row, row to row
+  // the one wallet's thread: its first buy in each row, row to row; left out when the rows are packed (over PITCH_ROWS),
+  // where it would cross the chart from side to side between neighbouring rows
+  const dense = (sheet ? n : 0) > PITCH_ROWS;
   const thread = useMemo(() => {
-    if (!drawn) return "";
+    if (!drawn || dense) return "";
     const pts = drawn.filter((d) => d.mark).map((d) => `${f1(d.mark!.x)},${f1(d.mark!.y)}`);
     return pts.length ? `M${pts.join("L")}` : "";
-  }, [drawn]);
+  }, [drawn, dense]);
 
   const rows = sheet ? n : factValue("regular_top_launches");
-  const height = TOP + rows * PITCH + BOTTOM;
+  const height = TOP + rows * pitch + BOTTOM;
 
   // left margin: each month's name beside its first row, with a rule down its rows
   const months = useMemo(() => {
     if (!sheet) return [];
     const out: { y: number; label: string }[] = [];
     sheet.rows.forEach((r, i) => {
-      if (!i || monthOf(sheet.rows[i - 1].t0) !== monthOf(r.t0)) out.push({ y: rowY(i), label: MONTHS[monthOf(r.t0)] });
+      if (!i || monthOf(sheet.rows[i - 1].t0) !== monthOf(r.t0)) out.push({ y: rowY(i, pitch), label: MONTHS[monthOf(r.t0)] });
     });
-    return out.map((m, k) => ({ ...m, end: k + 1 < out.length ? out[k + 1].y - PITCH : rowY(sheet.rows.length - 1) }));
-  }, [sheet]);
+    const ruled = out.map((m, j) => ({ ...m, end: j + 1 < out.length ? out[j + 1].y - pitch : rowY(sheet.rows.length - 1, pitch) }));
+    // a month's name only where it does not overlap the one above (packed rows); its rule is kept
+    let lastY = -Infinity;
+    return ruled.map((m) => {
+      const show = m.y - lastY >= 12;
+      if (show) lastY = m.y;
+      return { ...m, show };
+    });
+  }, [sheet, pitch]);
   const first = sheet?.rows[0];
   const last = sheet?.rows[n - 1];
   const ticks = w < 480 ? [0, 30, 60] : [0, 10, 20, 30, 40, 50, 60];
@@ -128,7 +143,7 @@ export default function Helicorder() {
     if (!el || !n) return null;
     const r = el.getBoundingClientRect();
     const yv = ((clientY - r.top) / r.height) * height;
-    return Math.min(n - 1, Math.max(0, Math.round((yv - rowY(0)) / PITCH)));
+    return Math.min(n - 1, Math.max(0, Math.round((yv - rowY(0, pitch)) / pitch)));
   };
   const onPointerMove = (e: PointerEvent<SVGSVGElement>) => {
     if (e.pointerType === "mouse") setActive(rowAt(e.clientY));
@@ -194,14 +209,16 @@ export default function Helicorder() {
               {months.map((m) => (
                 <g key={`${m.label}-${m.y}`}>
                   <line x1={LEFT - 10} x2={LEFT - 10} y1={m.y - 3} y2={m.end + 3} className={s.monthRule} />
-                  <text x={0} y={m.y + 4}>
-                    {m.label}
-                  </text>
+                  {m.show && (
+                    <text x={0} y={m.y + 4}>
+                      {m.label}
+                    </text>
+                  )}
                 </g>
               ))}
             </g>
             {ar && active !== null && (
-              <rect x={LEFT - 4} y={rowY(active) - PITCH / 2} width={w - LEFT - RIGHT + 8} height={PITCH} rx={2} className={s.rowOn} />
+              <rect x={LEFT - 4} y={rowY(active, pitch) - pitch / 2} width={w - LEFT - RIGHT + 8} height={pitch} rx={2} className={s.rowOn} />
             )}
             <g aria-hidden="true">
               {drawn?.map((d) => (
@@ -214,7 +231,7 @@ export default function Helicorder() {
               {thread && <path d={thread} pathLength={1} className={s.thread} />}
               {drawn?.map((d) =>
                 d.mark ? (
-                  <circle key={`${d.i}-${d.row.token}`} cx={d.mark.x} cy={d.mark.y} r={R_MARK} className={s.mark} style={{ ["--i" as string]: d.i }} />
+                  <circle key={`${d.i}-${d.row.token}`} cx={d.mark.x} cy={d.mark.y} r={R_MARK * Math.max(k, 0.6)} className={s.mark} style={{ ["--i" as string]: d.i }} />
                 ) : null,
               )}
             </g>
@@ -224,12 +241,18 @@ export default function Helicorder() {
       <figcaption className={s.caption}>
         <ul className={s.key} aria-label="Key">
           <li>
-            <svg width="28" height="12" viewBox="0 0 28 12" aria-hidden="true">
-              <line x1="5" x2="23" y1="6" y2="6" stroke="var(--text)" strokeWidth="1.5" />
-              <circle cx="5" cy="6" r="4.5" fill="var(--text)" />
-              <circle cx="23" cy="6" r="4.5" fill="var(--text)" />
-            </svg>
-            the one wallet, row to row
+            {dense ? (
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <circle cx="6" cy="6" r="4.5" fill="var(--text)" />
+              </svg>
+            ) : (
+              <svg width="28" height="12" viewBox="0 0 28 12" aria-hidden="true">
+                <line x1="5" x2="23" y1="6" y2="6" stroke="var(--text)" strokeWidth="1.5" />
+                <circle cx="5" cy="6" r="4.5" fill="var(--text)" />
+                <circle cx="23" cy="6" r="4.5" fill="var(--text)" />
+              </svg>
+            )}
+            {dense ? "the one wallet's first buy" : "the one wallet, row to row"}
           </li>
           <li>
             <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">

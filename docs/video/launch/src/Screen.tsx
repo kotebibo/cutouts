@@ -2,15 +2,17 @@
 // follows the cursor (Screen Studio style), a drawn cursor with a ring on each click, and click and key sounds at the
 // moments the take logged them.
 import { AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
-import { C, FPS, H, W } from "./theme";
+import { C, FPS, W } from "./theme";
 import { TAKES, type Take } from "./data";
 
 type CamKey = { t: number; z: number; f: "cursor" | [number, number]; dx?: number; dy?: number };
 export type ScreenScene = { id: string; take: string; from: number; to: number; rate: number; frames: number; cam: CamKey[] };
 
 const CSS = { w: 1280, h: 720 }; // the recorded page, in CSS pixels
-const WIN = { w: 1728, h: 972 }; // the window on screen
-const PAD = { x: (W - WIN.w) / 2, y: (H - WIN.h) / 2 };
+// The window on screen: 1728x972, centred, until 15 Dec; now 1584x891 and 26 px from the top, leaving a strip of the
+// page colour below it for the subtitles (src/Captions.tsx), so they never cover the site (its play bar, its legend).
+const WIN = { w: 1584, h: 891 };
+const PAD = { x: (W - WIN.w) / 2, y: 26 };
 const BASE = WIN.w / CSS.w; // screen pixels per CSS pixel at z = 1
 const ease = Easing.inOut(Easing.cubic);
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));

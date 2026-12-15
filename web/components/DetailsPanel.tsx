@@ -122,7 +122,8 @@ type Fig = { label: string; value: string; word?: boolean };
 /**
  * A group's three figures, chosen as its own page chooses its headline numbers (app/groups/[id]): tokens; its regulars
  * (confirmed), else the share of first-minute buyers seen on 2+ of its read tokens, else first-minute buyers or linking
- * wallets; and the median first-minute buy (else, unread, "Not read yet").
+ * wallets; and the median first-minute buy (else, unread, "Too many transactions" when every token tried had more than
+ * 2,000, otherwise "Not read yet").
  */
 function groupFigures(g: GroupRow): Fig[] {
   const l = launchOf(g);
@@ -139,7 +140,8 @@ function groupFigures(g: GroupRow): Fig[] {
   else if (read > 0 && buyers !== null) out.push({ label: "First-minute buyers", value: int(buyers) });
   else if (linking !== null) out.push({ label: "Linking wallets", value: int(linking) });
   if (buy !== null) out.push({ label: "Median first-minute buy", value: usdP(buy) });
-  else if (read === 0 && badge !== null) out.push({ label: "First minute", value: "Not read yet", word: true });
+  else if (read === 0 && badge !== null)
+    out.push({ label: "First minute", value: num(l?.skipped_over_2000) ? "Too many transactions" : "Not read yet", word: true });
   else if (read > 0) out.push({ label: "Tokens read from the chain", value: int(read) });
   return out;
 }

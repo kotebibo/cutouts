@@ -92,7 +92,21 @@ export default function LaunchSection({ ds, g, onSelectCore }: { ds: Dataset; g:
         <span data-fig="launch_badge" data-core={g.id}>
           <LaunchBadge badge={badge} />
         </span>
-        {badge === "not checked" && <span className="dim small">No token of this group has been read from the chain yet.</span>}
+        {badge === "not checked" && (
+          <span className="dim small">
+            {skipped ? (
+              <>
+                No token could be read: each of the{" "}
+                <span data-fig="skipped_over_2000" data-core={g.id}>
+                  {int(skipped)}
+                </span>{" "}
+                tried has more than {int(LAUNCH_MAX_TXS)} transactions.
+              </>
+            ) : (
+              "No token of this group has been read from the chain yet."
+            )}
+          </span>
+        )}
       </div>
       {badge !== "not checked" && (
         <div className="lt">

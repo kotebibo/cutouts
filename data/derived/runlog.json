@@ -162,51 +162,51 @@
   "ok": true
  },
  "n2_launch_cores": {
-  "seconds": 344.8,
-  "peak_mb": 482.8,
-  "finished_at": "2026-12-08 23:20:13 UTC",
+  "seconds": 2075.2,
+  "peak_mb": 472.8,
+  "finished_at": "2026-12-15 06:18:15 UTC",
   "ok": true
  },
  "n3_families": {
-  "seconds": 0.1,
-  "peak_mb": 133.6,
-  "finished_at": "2026-12-08 23:20:15 UTC",
+  "seconds": 0.2,
+  "peak_mb": 151.1,
+  "finished_at": "2026-12-15 06:18:38 UTC",
   "ok": true
  },
  "n10_bots": {
-  "seconds": 367.2,
-  "peak_mb": 165.2,
-  "finished_at": "2026-12-08 23:26:33 UTC",
+  "seconds": 369.1,
+  "peak_mb": 255.5,
+  "finished_at": "2026-12-15 06:24:48 UTC",
   "ok": true
  },
  "lookup_index": {
-  "seconds": 12.2,
-  "peak_mb": 648.2,
-  "finished_at": "2026-12-09 07:37:25 UTC",
+  "seconds": 13.0,
+  "peak_mb": 620.1,
+  "finished_at": "2026-12-15 06:48:23 UTC",
   "ok": true
  },
  "n14_holdout": {
-  "seconds": 2.9,
-  "peak_mb": 575.0,
-  "finished_at": "2026-12-09 00:24:12 UTC",
+  "seconds": 175.2,
+  "peak_mb": 571.9,
+  "finished_at": "2026-12-15 06:27:44 UTC",
   "ok": true
  },
  "wallet_index": {
-  "seconds": 124.2,
-  "peak_mb": 565.6,
-  "finished_at": "2026-12-08 23:54:10 UTC",
+  "seconds": 2419.7,
+  "peak_mb": 733.8,
+  "finished_at": "2026-12-15 07:28:45 UTC",
   "ok": true
  },
  "n17_profiles": {
-  "seconds": 0.3,
-  "peak_mb": 165.4,
-  "finished_at": "2026-12-09 01:38:04 UTC",
+  "seconds": 0.4,
+  "peak_mb": 158.2,
+  "finished_at": "2026-12-15 06:46:29 UTC",
   "ok": true
  },
  "n16_funding": {
-  "seconds": 157.8,
-  "peak_mb": 312.5,
-  "finished_at": "2026-12-09 01:37:09 UTC",
+  "seconds": 1095.5,
+  "peak_mb": 374.4,
+  "finished_at": "2026-12-15 06:46:20 UTC",
   "ok": true
  },
  "n15_fee": {
@@ -216,21 +216,21 @@
   "ok": true
  },
  "n19_funding2": {
-  "seconds": 892.9,
-  "peak_mb": 406.3,
-  "finished_at": "2026-12-09 17:18:10 UTC",
+  "seconds": 3.8,
+  "peak_mb": 386.0,
+  "finished_at": "2026-12-15 06:46:25 UTC",
   "ok": true
  },
  "n19b_examples": {
-  "seconds": 158.0,
-  "peak_mb": 211.9,
-  "finished_at": "2026-12-09 17:22:42 UTC",
+  "seconds": 0.8,
+  "peak_mb": 293.8,
+  "finished_at": "2026-12-15 06:46:26 UTC",
   "ok": true
  },
  "n20_token_funding": {
-  "seconds": 27.9,
-  "peak_mb": 144.4,
-  "finished_at": "2026-12-11 11:01:53 UTC",
+  "seconds": 27.4,
+  "peak_mb": 231.2,
+  "finished_at": "2026-12-15 06:47:00 UTC",
   "ok": true
  },
  "n21_bubbles_trace": {
@@ -240,9 +240,9 @@
   "ok": true
  },
  "n21b_bubbles_site": {
-  "seconds": 31.4,
+  "seconds": 30.6,
   "peak_mb": 116.9,
-  "finished_at": "2026-12-11 11:02:26 UTC",
+  "finished_at": "2026-12-15 06:47:31 UTC",
   "ok": true
  }
 }

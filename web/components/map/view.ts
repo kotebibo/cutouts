@@ -77,7 +77,7 @@ export function structureBox(pos: Float32Array, linked: Uint8Array, n: number, t
 
 // ---------- flying to a group (owner, 11 Dec: "zoom until the group's tokens are visibly separate, not one blob").
 // A group's tokens sit close together: the median distance to the nearest other token of the group is 0.06 to 0.1
-// layout units for the nine confirmed groups (0.52 for group 1), well under a pixel at the fit zoom. The fly zooms in
+// layout units for the nine groups confirmed on 11 Dec (0.52 for group 1), well under a pixel at the fit zoom. The fly zooms in
 // until two tokens that far apart are drawn as two dots with a gap between them, and centres on the group's densest
 // stretch; a group already spread wide enough keeps the box fit.
 

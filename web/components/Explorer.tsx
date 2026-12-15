@@ -78,7 +78,7 @@ export default function Explorer() {
   const [selSub, setSelSub] = useState<number | null>(null);
   // a family highlighted from the family key (not kept in the URL)
   const [selFamily, setSelFamily] = useState<number | null>(null);
-  // the key's "Pattern confirmed": the nine confirmed groups highlighted together (not kept in the URL)
+  // the key's "Pattern confirmed": the confirmed groups highlighted together (not kept in the URL)
   const [focusConf, setFocusConf] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   // play control: tokens created up to `cut` days after the earliest are drawn (null = all, the map at rest)

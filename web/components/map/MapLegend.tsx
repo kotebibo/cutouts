@@ -47,7 +47,7 @@ function Tile({ dots, outline = false }: { dots: string[]; outline?: boolean }) 
 
 /**
  * The map's key, bottom left (owner, 11 Dec): "Pattern confirmed" (the foil outline), "Largest group" (the dim tone) and
- * "Other groups" (a run of the palette). The first two are buttons: the first highlights the nine confirmed groups, the
+ * "Other groups" (a run of the palette). The first two are buttons: the first highlights the confirmed groups, the
  * second opens the largest group's card. Under another colouring (More) the key lists that colouring's values.
  */
 export default function MapLegend(p: Props) {

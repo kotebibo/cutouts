@@ -10,6 +10,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "nod
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FPS, LEAD, place, scenes } from "../src/timeline.js";
+import { MAX_CHARS, linePhrases, phraseSpan } from "../src/phrases.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PROJECT = resolve(HERE, "..");
@@ -45,7 +46,7 @@ function build(comp, file) {
   rmSync(audio, { force: true });
 }
 
-// subtitles: each scene's line as written, timed by the running order
+// subtitles: the phrases the video shows (src/phrases.js), each timed as on screen, cut at its scene's end
 function srt() {
   const j = (p) => JSON.parse(readFileSync(join(PROJECT, "public", "data", p), "utf8"));
   const takes = Object.fromEntries(["home", "result", "funding", "map", "group", "live"].map((k) => [k, j(`${k}.json`)]));
@@ -58,13 +59,16 @@ function srt() {
   };
   const cues = [];
   for (const p of place(scenes(takes), vo)) {
-    // the line as written (SOL, digits; scripts/tts.py CAPTIONS), else the transcript's words
-    const text = vo.lines[p.id].caption ?? (words[p.id] ?? []).map((x) => x[0]).join(" ");
     const t0 = p.start / FPS + LEAD;
-    cues.push(`${cues.length + 1}\n${stamp(t0)} --> ${stamp(t0 + p.voice)}\n${text}\n`);
+    const sceneEnd = (p.start + p.frames) / FPS;
+    const ps = linePhrases(vo, words, p.id, MAX_CHARS.wide);
+    ps.forEach((ph, i) => {
+      const [from, to] = phraseSpan(ps, i);
+      cues.push(`${cues.length + 1}\n${stamp(t0 + from)} --> ${stamp(Math.min(sceneEnd, t0 + to))}\n${ph.text}\n`);
+    });
   }
   writeFileSync(join(OUT, "cutouts-demo.srt"), cues.join("\n"));
-  console.log(`[render] cutouts-demo.srt: ${cues.length} lines`);
+  console.log(`[render] cutouts-demo.srt: ${cues.length} phrases`);
 }
 
 // steps: all by default, or any of Launch, FanClip, MapClip, srt (e.g. node scripts/render.mjs FanClip srt)

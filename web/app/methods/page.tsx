@@ -11,6 +11,7 @@ import { factText } from "@/lib/facts";
 import { F, Tagged } from "@/lib/Fact";
 import { DATASET_CAVEAT, DATASET_DESC } from "@/lib/dataset";
 import { BADGE_LABEL } from "@/lib/launch";
+import { concentratedFundingGroups } from "@/lib/profiles";
 import {
   ARI_IDENTICAL,
   BADGE_MEDIAN_BUY_MAX_USD,
@@ -196,6 +197,8 @@ function TocList({ items }: { items: [string, string][] }) {
 export default function Methods() {
   const sections = SECTIONS.filter(([id]) => (id !== "census" || hasCensus()) && (id !== "fee" || hasFee()) && (id !== "funding" || hasFunding()));
   const has = { groups: shipped(DL.groups), groupsNotes: shipped(DL.groupsNotes), pools: shipped(DL.pools), poolsDict: shipped(DL.poolsDict) };
+  // confirmed groups other than 16, 17 and 22 whose traced regulars had few funders (public/data/funding.json)
+  const moreConc = concentratedFundingGroups([16, 17, 22]);
   return (
     <div className="page">
       <SiteHeader current="methods" />
@@ -687,10 +690,25 @@ export default function Methods() {
                   <F k="funding_c1_with_funder" /> of them had a funder found, from <F k="funding_c1_funders" /> different wallets.
                 </p>
                 <p>
-                  In six of the groups the regulars were funded by many wallets: the three most common funders funded{" "}
-                  <F k="funding_spread_top3_lo" /> to <F k="funding_spread_top3_hi" /> of the traced regulars. In three of the nine confirmed groups,{" "}
-                  <a href="/groups/16/">group 16</a>, <a href="/groups/17/">group 17</a> and <a href="/groups/22/">group 22</a>, a
-                  few wallets funded most of them, so {FUNDING_WIDE_SAMPLE} regulars of each were traced. Group 16 was funded
+                  In <F k="funding_spread_groups" /> of the groups the regulars were funded by many wallets: where {FUNDING_SAMPLE}{" "}
+                  were traced, the three most common funders funded <F k="funding_spread_top3_lo" /> to{" "}
+                  <F k="funding_spread_top3_hi" /> of them.
+                  {moreConc.length > 0 && (
+                    <>
+                      {" "}
+                      In <F k="funding_conc_first_groups" /> more,{" "}
+                      {moreConc.map((g, i) => (
+                        <span key={g}>
+                          {i > 0 && (i === moreConc.length - 1 ? " and " : ", ")}
+                          <a href={`/groups/${g}/`}>group {g}</a>
+                        </span>
+                      ))}
+                      , a few wallets funded most of the traced regulars; each group&apos;s page has its figures.
+                    </>
+                  )}{" "}
+                  In <a href="/groups/16/">group 16</a>, <a href="/groups/17/">group 17</a> and <a href="/groups/22/">group 22</a>,
+                  the first groups where a few wallets were seen funding most of the regulars, {FUNDING_WIDE_SAMPLE} regulars of
+                  each were traced. Group 16 was funded
                   by <F k="funding_g16_funders" /> wallets, group 17 by <F k="funding_g17_funders" /> and group 22 by{" "}
                   <F k="funding_g22_funders" />; the three most common funders funded <F k="funding_g16_top3" />,{" "}
                   <F k="funding_g17_top3" /> and <F k="funding_g22_top3" /> of the traced regulars.

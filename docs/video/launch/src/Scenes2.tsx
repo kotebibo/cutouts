@@ -67,7 +67,9 @@ function usePoints(): Points | null {
 
 /** The map forming: all 50,000 tokens drift in from noise to their places in the site's layout (the unlinked ones in
  *  the grey band underneath), then the camera pushes in to the linked tokens as the line says "tokens that share
- *  wallets", and the nine confirmed groups' labels pop on "side by side". mode "still": the linked map, as a backdrop. */
+ *  wallets", and the confirmed groups' labels pop on "side by side" (all within about a second, however many there are;
+ *  only those that stay inside the picture and clear of the count).
+ *  mode "still": the linked map, as a backdrop. */
 export function MapForm({ square = false, mode = "form", dim = 0 }: { square?: boolean; mode?: "form" | "still"; dim?: number }) {
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
@@ -81,11 +83,18 @@ export function MapForm({ square = false, mode = "form", dim = 0 }: { square?: b
   const form = mode === "form";
   const pushAt = form ? cue("hook", /^share/i, fps) - 6 : 0;
   const pushEnd = pushAt + Math.round(1.6 * fps);
-  const push = form ? interpolate(frame, [pushAt, pushEnd], [0, 1], { ...clampOpt, easing: inOut }) : 1;
-  const drift = form ? interpolate(frame, [pushEnd, durationInFrames], [1, 1.05], clampOpt) : 1;
-  const s = sE * Math.pow(sF / sE, push) * drift;
-  const cx = (E[0] + E[2]) / 2 + ((F[0] + F[2]) / 2 - (E[0] + E[2]) / 2) * push;
-  const cy = (E[1] + E[3]) / 2 + ((F[1] + F[3]) / 2 - (E[1] + E[3]) / 2) * push;
+  // the camera at frame f: scale and centre (data units)
+  const view = (f: number) => {
+    const push = form ? interpolate(f, [pushAt, pushEnd], [0, 1], { ...clampOpt, easing: inOut }) : 1;
+    const drift = form ? interpolate(f, [pushEnd, durationInFrames], [1, 1.05], clampOpt) : 1;
+    return {
+      push,
+      s: sE * Math.pow(sF / sE, push) * drift,
+      cx: (E[0] + E[2]) / 2 + ((F[0] + F[2]) / 2 - (E[0] + E[2]) / 2) * push,
+      cy: (E[1] + E[3]) / 2 + ((F[1] + F[3]) / 2 - (E[1] + E[3]) / 2) * push,
+    };
+  };
+  const { push, s, cx, cy } = view(frame);
   const oy = square ? 80 : 0;
   const X = (x: number) => width / 2 + (x - cx) * s;
   const Y = (y: number) => height / 2 + oy - (y - cy) * s;
@@ -126,16 +135,46 @@ export function MapForm({ square = false, mode = "form", dim = 0 }: { square?: b
   });
   const labelsAt = cue("hook", /^side/i, fps);
   const count = mode === "form" ? Math.round(interpolate(frame, [Math.round(LEAD * fps), Math.round(2.6 * fps)], [0, Number(FIG.dataset_tokens.replace(/,/g, ""))], { ...clampOpt, easing: out })) : 0;
+  const many = MAP.labels.length > 15;
+  const fs = (square ? 26 : 24) * (many ? 0.72 : 1);
+  const lift = many ? 18 : 30;
+  // 15 Dec: with 43 confirmed groups, some groups lie outside the box the camera pushes in to, so their labels would be
+  // cut by the picture's edge or sit on the count. A label is shown only when its box (estimated from the font: the
+  // display face runs under 0.55 em a letter) stays 8 px inside the picture and clear of the count, both when the labels
+  // pop and at the end of the drift (the camera only moves outward between the two), and does not overlap a label
+  // already shown (in the order of MAP.labels), nor the subtitles' place at the foot (src/Captions.tsx; the phrase on
+  // screen when the labels pop, "…side by side.", with room to spare).
+  const head = square ? [60, 50, 380, 195] : [90, 70, 470, 232];
+  const subs = square ? [200, 920, 880, 1080] : [520, 930, 1400, 1080];
+  const hit = (a: number[], b: number[]) => a[2] > b[0] && a[0] < b[2] && a[3] > b[1] && a[1] < b[3];
+  const boxes = (l: { id: number; x: number; y: number }) => {
+    const w = fs * 0.55 * `GROUP ${l.id}`.length + (many ? 12 : 18);
+    const h = fs * 1.2 + (many ? 4 : 6);
+    return [labelsAt, durationInFrames - 1].map((f) => {
+      const v = view(f);
+      const x = width / 2 + (l.x - v.cx) * v.s;
+      const y = height / 2 + oy - (l.y - v.cy) * v.s - lift;
+      return [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
+    });
+  };
+  const shown: typeof MAP.labels = [];
+  const kept: number[][][] = [];
+  for (const l of mode === "form" ? MAP.labels : []) {
+    const b = boxes(l);
+    const inside = b.every(([x0, y0, x1, y1]) => x0 >= 8 && y0 >= 8 && x1 <= width - 8 && y1 <= height - 8);
+    if (!inside || b.some((r) => hit(r, head) || hit(r, subs)) || kept.some((k) => b.some((r, i) => hit(r, k[i])))) continue;
+    shown.push(l);
+    kept.push(b);
+  }
   return (
     <AbsoluteFill>
       <canvas ref={ref} width={width} height={height} style={{ position: "absolute", inset: 0 }} />
       {mode === "form" &&
-        MAP.labels.map((l, k) => {
-          const a = pop(frame, labelsAt + k * 3, fps, 12);
+        shown.map((l, k) => {
+          const a = pop(frame, labelsAt + Math.round(k * Math.min(3, 30 / shown.length)), fps, 12);
           if (a <= 0) return null;
-          const fs = square ? 26 : 24;
           return (
-            <div key={l.id} style={{ position: "absolute", left: X(l.x), top: Y(l.y) - 30, transform: `translate(-50%, -50%) scale(${a})`, padding: "3px 9px", borderRadius: 5, background: C.foil, color: "#fff", fontFamily: FONT.display, fontWeight: 800, fontSize: fs, letterSpacing: "0.03em", whiteSpace: "nowrap" }}>
+            <div key={l.id} style={{ position: "absolute", left: X(l.x), top: Y(l.y) - lift, transform: `translate(-50%, -50%) scale(${a})`, padding: many ? "2px 6px" : "3px 9px", borderRadius: many ? 4 : 5, background: C.foil, color: "#fff", fontFamily: FONT.display, fontWeight: 800, fontSize: fs, letterSpacing: "0.03em", whiteSpace: "nowrap" }}>
               GROUP {l.id}
             </div>
           );
@@ -354,13 +393,13 @@ function mix(k: number) {
   return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(",")})`;
 }
 
-// ---------- the regulars on chain: launches read from Solana, one wallet in 67 of them
+// ---------- the regulars on chain: launches read from Solana, one wallet in 277 of them (at775, atNine, at67: names kept from v3)
 export function Chain() {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const at775 = cue("chain", /^775/, fps);
-  const atNine = cue("chain", /^nine/i, fps);
-  const at67 = cue("chain", /^67/, fps);
+  const at775 = cue("chain", /^2$/, fps); // "2,356" (whisper writes "2" ",356")
+  const atNine = cue("chain", /^43/, fps);
+  const at67 = cue("chain", /^277/, fps);
   const rows = HELI.rows.slice(0, 9);
   const L = 520;
   const R = 1820;

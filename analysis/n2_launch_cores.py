@@ -1,7 +1,8 @@
 """Night task 2 (and framing change part A): launch findings per core, wallet pools, per-buy tables (no API or RPC calls).
 
 Sample per core: the tokens picked in night task 1 (data/derived/night1_sample.json) when that core has been read
-tonight, otherwise the tokens picked in the proof round (data/derived/proof1_sample.json, groups old/mid/core1).
+tonight, or by n22_launch_rest.py on 15 Dec (data/derived/rest1_sample.json, every other core, same rules), otherwise
+the tokens picked in the proof round (data/derived/proof1_sample.json, groups old/mid/core1).
 First-minute buys: launch_parse.first_minute (same rules as research/mapproof.md, task 1), with the creator
 corrected by analysis/n13_creator_fix.py (fee payer of the mint's initializing transaction) when that has run.
 
@@ -47,7 +48,7 @@ def jload(p):
 
 
 def samples():
-    """core -> {"picked": [...], "skipped": n, "tried": n, "source": "night"|"proof"}"""
+    """core -> {"picked": [...], "skipped": n, "tried": n, "source": "night"|"rest"|"proof"}"""
     out = {}
     for v in (jload(C.DER / "proof1_sample.json") or {}).values():
         c = int(v["core"])
@@ -58,6 +59,10 @@ def samples():
     for v in (jload(C.DER / "night1_sample.json") or {}).values():
         out[int(v["core"])] = {"picked": v["picked"], "skipped": len(v["skipped_over_2000"]), "tried": v["candidates_tried"],
                                "source": "night"}
+    # 15 Dec (n22_launch_rest.py): every other group read to the same standard (up to 30, the proof round's tokens first)
+    for v in (jload(C.DER / "rest1_sample.json") or {}).values():
+        out[int(v["core"])] = {"picked": v["picked"], "skipped": len(v["skipped_over_2000"]), "tried": v["candidates_tried"],
+                               "source": "rest"}
     return out
 
 

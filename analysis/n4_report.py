@@ -38,11 +38,18 @@ def main():
     w = L.append
     w("# Launch findings per core and families")
     w("")
-    w("Scripts: analysis/n1_fetch.py (chain read), launch_parse.py (first-minute rules, as research/mapproof.md task 1), "
+    w("Scripts: analysis/n1_fetch.py and n22_launch_rest.py (chain reads), launch_parse.py (first-minute rules, as research/mapproof.md task 1), "
       "n2_launch_cores.py, n3_families.py, n4_report.py. Outputs: data/derived/launch_cores.parquet, launch_buyers.parquet, "
       "launch_hist.json, families.parquet, family_pairs.parquet, n2.json, n3.json.")
     w("")
-    w(f"Solana RPC ledger (data/derived/rpc_calls.json): {n(led['calls'])} calls; HTTP 429 responses {n(led['rate_limited'])}.")
+    rest = json.loads((C.DER / "rpc_calls_rest.json").read_text(encoding="utf-8")) if (C.DER / "rpc_calls_rest.json").exists() else None
+    if rest:
+        # 15 Dec: every other group read by analysis/n22_launch_rest.py, with its own ledger
+        w(f"Solana RPC ledgers of the launch reads: {n(led['calls'] + rest['calls'])} calls in all; data/derived/rpc_calls.json "
+          f"(night task 1) {n(led['calls'])} calls, HTTP 429 responses {n(led['rate_limited'])}; data/derived/rpc_calls_rest.json "
+          f"(analysis/n22_launch_rest.py) {n(rest['calls'])} calls, HTTP 429 responses {n(rest['rate_limited'])}.")
+    else:
+        w(f"Solana RPC ledger (data/derived/rpc_calls.json): {n(led['calls'])} calls; HTTP 429 responses {n(led['rate_limited'])}.")
     w("")
     w("## Launch findings")
     w("")

@@ -50,6 +50,18 @@
    "creator_first": 1,
    "bubbles": true
   },
+  "3YypMZCwZgxK2NhZ5x8Pe4kKvdyZzcDM7h7T9A9BVr7g": {
+   "core_id": 134,
+   "buyers": 12,
+   "with_funder": 12,
+   "distinct_funders": 3,
+   "top_funder": "H33i94Ltr3SgVxs9XFh5Usg1wvEoCcsvMxywtZgFT1En",
+   "top_funder_buyers": 9,
+   "creator": "McrqQ2Sj7Qa2LgCDqJaayp5rdUzmeBxAU3XwgaKnRTv",
+   "creator_any": 0,
+   "creator_first": 0,
+   "bubbles": false
+  },
   "42RBUbmussAhmnuG9grhNcvBav4YPCaGsUbUaCsbYnKP": {
    "core_id": 22,
    "buyers": 65,
@@ -157,6 +169,18 @@
    "creator_any": 0,
    "creator_first": 0,
    "bubbles": true
+  },
+  "57aLmgZTQEkpjvw6YtggGwRQAfXA8ixYkL7cXJ3z5VGP": {
+   "core_id": 76,
+   "buyers": 4,
+   "with_funder": 4,
+   "distinct_funders": 3,
+   "top_funder": "4AV2Qzp3N4c9RfzyEbNZs2wqWfW4EwKnnxFAZCndvfGh",
+   "top_funder_buyers": 2,
+   "creator": "9zu5MJFkNdMjojxRBPvSAuJtQFYqDZpdoARmAj5FZA1X",
+   "creator_any": 0,
+   "creator_first": 0,
+   "bubbles": false
   },
   "59zvaywrr8SFj1xwhHuMx6ZWpZiEsXfRRNft6AxQetFq": {
    "core_id": 17,
@@ -398,6 +422,18 @@
    "creator_first": 2,
    "bubbles": true
   },
+  "7A3oavALZWUEVSdzWL1h1cMfv1Ue4FeAM1hTiKiJNRa2": {
+   "core_id": 134,
+   "buyers": 14,
+   "with_funder": 14,
+   "distinct_funders": 5,
+   "top_funder": "H33i94Ltr3SgVxs9XFh5Usg1wvEoCcsvMxywtZgFT1En",
+   "top_funder_buyers": 9,
+   "creator": "GmD1hvkoFxQ62VxB37Gnfa6Pv8gQFai1dhTDyzHrNiqx",
+   "creator_any": 0,
+   "creator_first": 0,
+   "bubbles": false
+  },
   "7EmR1tB3me6XigxgS6e2fBurbEahnvnvjYnVotAcUuDV": {
    "core_id": 17,
    "buyers": 315,
@@ -409,6 +445,18 @@
    "creator_any": 0,
    "creator_first": 0,
    "bubbles": true
+  },
+  "7MUDQ4mz7e6biW6tRN9G3textTTyWgA9eKzPvwkc7zzB": {
+   "core_id": 110,
+   "buyers": 4,
+   "with_funder": 4,
+   "distinct_funders": 4,
+   "top_funder": "2Hgx1GjKRuH9H21Fzz7uGiqh1Fcz3wMP5PmgpDbyDDYp",
+   "top_funder_buyers": 1,
+   "creator": "DR4ar92MHfc2ead7QQM9jvPKDJx5bHCS3LUT3EyuiCGh",
+   "creator_any": 0,
+   "creator_first": 0,
+   "bubbles": false
   },
   "7STQt2fjQPwtZYErgm8LdbhpqGkN7BWoBEgWUWQqdQf5": {
    "core_id": 16,
@@ -493,6 +541,18 @@
    "creator_any": 0,
    "creator_first": 0,
    "bubbles": true
+  },
+  "8jF98Df3nof3yRZ1yDXtLnNyzGV2uFwf9nGAa42rRm2U": {
+   "core_id": 71,
+   "buyers": 1,
+   "with_funder": 1,
+   "distinct_funders": 1,
+   "top_funder": "oqvcqRAaE8rczQPhyJE3CP47QyQ2DSG4RsHq8QKxL5W",
+   "top_funder_buyers": 1,
+   "creator": "7BMSNif2pvVVZYV8BCtuwu2U8BEhq7SfZJXHdjBTapkF",
+   "creator_any": 0,
+   "creator_first": 0,
+   "bubbles": false
   },
   "8mgbskepKxqze9WVLL2yWD8aRQ35717ayKgh19HrWNrU": {
    "core_id": 16,
@@ -589,6 +649,18 @@
    "creator_any": 0,
    "creator_first": 0,
    "bubbles": true
+  },
+  "A7NfQJkjJw3XiTbzP478CwTFrvKcvgsvVnT1AimQnAME": {
+   "core_id": 62,
+   "buyers": 6,
+   "with_funder": 6,
+   "distinct_funders": 6,
+   "top_funder": "2Hgx1GjKRuH9H21Fzz7uGiqh1Fcz3wMP5PmgpDbyDDYp",
+   "top_funder_buyers": 1,
+   "creator": "6oawVzgKXvCQfhyhu519sGU1c4ujLHonnow72sbeoudu",
+   "creator_any": 0,
+   "creator_first": 0,
+   "bubbles": false
   },
   "A8ydxiXhqkj1dMw3GCPMicuMxU7nWgnkpsmRcqnzY1SY": {
    "core_id": 16,

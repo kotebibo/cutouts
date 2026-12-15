@@ -21,6 +21,12 @@ ROOT = C.ROOT
 REPORT = ROOT / "research" / "funding2.md"
 SITE = ROOT / "web" / "public" / "data" / "funding.json"
 CONCENTRATED_TOP3 = 0.5   # web/lib/rules.ts FUNDING_CONCENTRATED_TOP3_PCT
+# 15 Dec: and the most common funder funded 2 or more of them (a group with 4 regulars and 4 funders is not concentrated)
+CONCENTRATED_TOP1_MIN = 2   # web/lib/rules.ts FUNDING_CONCENTRATED_TOP1_MIN
+
+
+def concentrated(top3_share, top1):
+    return top3_share is not None and top3_share >= CONCENTRATED_TOP3 and top1 >= CONCENTRATED_TOP1_MIN
 
 
 def J(name):
@@ -178,7 +184,6 @@ def main():
         w(f"| {lab}, {v['sampled']} traced | {fint(v['sampled'])} | {fint(v['all']['wallets_with_funder'])} | "
           f"{fint(v['all']['distinct_funders'])} | {fpct(v['all']['top3_share'])} |")
     w("")
-    spread = [c for c in conf if c not in N.GROUPS]
     for c in conf:
         if c in N.GROUPS:
             v = f2["step2"][str(c)]
@@ -189,7 +194,7 @@ def main():
             site_groups[str(c)] = {"traced": v["sampled"], "with_funder": a["wallets_with_funder"],
                                    "distinct_funders": a["distinct_funders"], "top3_share": a["top3_share"],
                                    "top_funder_regulars": a["top5"][0]["wallets"] if a["top5"] else 0,
-                                   "concentrated": a["top3_share"] >= CONCENTRATED_TOP3,
+                                   "concentrated": concentrated(a["top3_share"], a["top5"][0]["wallets"] if a["top5"] else 0),
                                    "creator_any": len(any_c), "creator_first": len(first_c),
                                    "exchange_or_service_funded": v["wallets_funded_by_exchange_or_service"]}
         else:
@@ -197,13 +202,26 @@ def main():
             site_groups[str(c)] = {"traced": v["sampled"], "with_funder": v["all"]["wallets_with_funder"],
                                    "distinct_funders": v["all"]["distinct_funders"], "top3_share": v["all"]["top3_share"],
                                    "top_funder_regulars": v["all"]["top3"][0]["wallets"] if v["all"]["top3"] else 0,
-                                   "concentrated": v["all"]["top3_share"] >= CONCENTRATED_TOP3,
+                                   "concentrated": concentrated(v["all"]["top3_share"], v["all"]["top3"][0]["wallets"] if v["all"]["top3"] else 0),
                                    "creator_any": v["wallets_with_sol_from_a_creator_in_first_txs"],
                                    "creator_first": None,
                                    "exchange_or_service_funded": None}
-    lo = min(site_groups[str(c)]["top3_share"] for c in spread)
-    hi = max(site_groups[str(c)]["top3_share"] for c in spread)
-    w(f"Spread groups ({', '.join(map(str, spread))}): top three funders cover {fpct(lo)} to {fpct(hi)} of traced regulars.")
+    # spread: first-study groups whose funding is not concentrated; also_conc: first-study groups whose funding is
+    # concentrated (15 Dec, after every group was read: groups other than 16, 17 and 22 can be concentrated too)
+    spread = [c for c in conf if c not in N.GROUPS and not site_groups[str(c)]["concentrated"]]
+    also_conc = [c for c in conf if c not in N.GROUPS and site_groups[str(c)]["concentrated"]]
+    full = [c for c in spread if site_groups[str(c)]["traced"] >= F16.N]   # the whole sample traced (15 Dec: not group 115)
+    lo = min(site_groups[str(c)]["top3_share"] for c in full)
+    hi = max(site_groups[str(c)]["top3_share"] for c in full)
+    part = [c for c in spread if c not in full]
+    notes = "; ".join(f"group {c}: {fint(site_groups[str(c)]['traced'])} regulars, all traced, "
+                      f"{fint(site_groups[str(c)]['distinct_funders'])} funders" for c in part)
+    w(f"Spread groups ({', '.join(map(str, spread))}): {fint(len(spread))} groups; where {F16.N} regulars were traced, top three "
+      f"funders cover {fpct(lo)} to {fpct(hi)} of traced regulars" + (f" ({notes})" if notes else "") + ".")
+    w("")
+    w(f"Concentrated in the first study ({', '.join(map(str, also_conc)) or 'none'}): " + "; ".join(
+        f"group {c}, {fint(site_groups[str(c)]['top_funder_regulars'])} of {fint(site_groups[str(c)]['with_funder'])} traced regulars "
+        f"from the most common funder, top three funders cover {fpct(site_groups[str(c)]['top3_share'])}" for c in also_conc) + ".")
     w("")
 
     # ---------------- step 3
@@ -275,8 +293,8 @@ def main():
     w("")
     w("- Each confirmed group's page has a \"Who funded the regulars\" fold (web/public/data/funding.json, written by this")
     w("  script): traced regulars, distinct funders and the top three funders' share; groups 16, 17 and 22 from step 2,")
-    w(f"  the other six from the first study. Groups whose top three funders cover under {fpct(CONCENTRATED_TOP3, 0)} say they were "
-      "funded by many")
+    w(f"  the other groups from the first study. Groups whose top three funders cover under {fpct(CONCENTRATED_TOP3, 0)}, or whose "
+      "most common funder funded one regular, say they were funded by many")
     w("  wallets. The creator line appears where traced regulars received SOL from a creator of the group's tokens.")
     w("- How it works: a section on the funding study and one on the fee study; the sentence on the map's starting view")
     w("  corrected (the map opens on every age).")

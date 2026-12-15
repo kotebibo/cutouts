@@ -1,16 +1,16 @@
 {
  "cap": 60000,
- "calls": 913,
+ "calls": 4195,
  "by_method": {
-  "getTransactionsForAddress": 913
+  "getTransactionsForAddress": 4195
  },
  "statuses": {
-  "200": 839,
+  "200": 4121,
   "429": 60,
   "exc:ConnectTimeout": 14
  },
  "retries": 72,
  "rate_limited": 60,
- "rate_per_s_now": 3.0,
- "updated_at": "2026-12-09T01:37:09.876245+00:00"
+ "rate_per_s_now": 3.3,
+ "updated_at": "2026-12-15T06:46:20.598473+00:00"
 }

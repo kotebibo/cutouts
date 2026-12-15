@@ -6,46 +6,92 @@
   "overlap_base": "smaller pool"
  },
  "cores": 136,
- "cores_with_buyer_pool": 37,
+ "cores_with_buyer_pool": 112,
  "name_pairs": 251,
- "buyer_pairs": 56,
- "buyer_pairs_also_name_pairs": 4,
- "buyer_pairs_10pct_but_under_3_shared": 1,
- "pairs_total": 303,
- "connected_groups": 2,
+ "buyer_pairs": 436,
+ "buyer_pairs_also_name_pairs": 18,
+ "buyer_pairs_10pct_but_under_3_shared": 38,
+ "pairs_total": 669,
+ "connected_groups": 1,
  "largest_connected_group": {
-  "cores": 60,
-  "tokens": 34585
+  "cores": 99,
+  "tokens": 40189
  },
  "louvain": {
   "engine": "python-igraph 1.0.0 community_multilevel",
   "seeds": "0-9",
-  "best_seed": 0,
-  "modularity": 0.455,
-  "ari_best_vs_other_runs_mean": 0.947,
-  "ari_min": 0.9318
+  "best_seed": 1,
+  "modularity": 0.453,
+  "ari_best_vs_other_runs_mean": 0.9488,
+  "ari_min": 0.9033
  },
- "families": 5,
- "cores_in_families": 64,
- "tokens_in_families": 35022,
- "cores_without_family": 72,
+ "families": 4,
+ "cores_in_families": 99,
+ "tokens_in_families": 40189,
+ "cores_without_family": 37,
  "family_list": [
   {
    "family_id": 1,
    "cores": [
     1,
-    57,
-    65,
+    7,
+    19,
+    37,
+    47,
+    54,
+    63,
     67,
     68,
+    69,
+    70,
+    71,
     75,
-    82
+    77,
+    82,
+    90,
+    97,
+    98,
+    111,
+    112,
+    135
    ],
-   "n_cores": 7,
-   "tokens": 22152
+   "n_cores": 21,
+   "tokens": 23831
   },
   {
    "family_id": 2,
+   "cores": [
+    3,
+    5,
+    6,
+    8,
+    18,
+    29,
+    52,
+    53,
+    57,
+    59,
+    61,
+    62,
+    65,
+    76,
+    87,
+    91,
+    93,
+    95,
+    96,
+    99,
+    100,
+    110,
+    114,
+    119,
+    121
+   ],
+   "n_cores": 25,
+   "tokens": 6392
+  },
+  {
+   "family_id": 3,
    "cores": [
     9,
     11,
@@ -58,6 +104,7 @@
     26,
     28,
     30,
+    31,
     32,
     33,
     34,
@@ -67,13 +114,21 @@
     44,
     45,
     46,
-    84
+    55,
+    60,
+    64,
+    66,
+    73,
+    81,
+    84,
+    105,
+    115
    ],
-   "n_cores": 21,
-   "tokens": 5421
+   "n_cores": 30,
+   "tokens": 6064
   },
   {
-   "family_id": 3,
+   "family_id": 4,
    "cores": [
     13,
     14,
@@ -93,41 +148,14 @@
     56,
     58,
     72,
-    74
+    74,
+    78,
+    88,
+    133,
+    137
    ],
-   "n_cores": 19,
-   "tokens": 3845
-  },
-  {
-   "family_id": 4,
-   "cores": [
-    6,
-    7,
-    18,
-    29,
-    31,
-    55,
-    60,
-    62,
-    64,
-    66,
-    73,
-    76,
-    81
-   ],
-   "n_cores": 13,
-   "tokens": 3167
-  },
-  {
-   "family_id": 5,
-   "cores": [
-    37,
-    54,
-    63,
-    69
-   ],
-   "n_cores": 4,
-   "tokens": 437
+   "n_cores": 23,
+   "tokens": 3902
   }
  ]
 }

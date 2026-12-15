@@ -4,11 +4,12 @@ import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurr
 import type { ReactNode } from "react";
 import "./fonts";
 import { C } from "./theme";
-import { TAKES, VO } from "./data";
+import { TAKES, VO, wordAt } from "./data";
 import { LEAD, place, scenes } from "./timeline.js";
 import { Screen, type ScreenScene } from "./Screen";
 import { Compare, Hook } from "./Scenes";
 import { Built, Chain, LiveClock, MapForm, Outro2, Problem, Title2, Verify } from "./Scenes2";
+import { CAP, Captions, mixStyle, type CapStyle } from "./Captions";
 
 export const PLACED = place(scenes(TAKES), VO);
 export const TOTAL = PLACED.reduce((s, p) => s + p.frames, 0);
@@ -23,6 +24,21 @@ const GFX: Record<string, () => JSX.Element> = {
   compare: () => <Compare />,
   verify: () => <Verify />,
   outro: () => <Outro2 />,
+};
+
+// The subtitles' style per scene, from the background behind them (src/Captions.tsx); screen recordings take the plate.
+// "built" turns from its light cards to the dark map on "That" (Scenes2.tsx Built: toMap).
+const BUILT_DARK = Math.round((LEAD + wordAt("built", /^That$/i)) * 30);
+const CAPTION_STYLE: Record<string, CapStyle | ((frame: number) => CapStyle)> = {
+  hook: CAP.dark,
+  title: CAP.dark,
+  problem: CAP.light,
+  built: (f) => mixStyle(CAP.light, CAP.dark, interpolate(f, [BUILT_DARK - 4, BUILT_DARK + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })),
+  chain: CAP.dark,
+  fan: CAP.light,
+  compare: CAP.light,
+  verify: CAP.dark,
+  outro: CAP.dark,
 };
 
 function Enter({ children, first }: { children: ReactNode; first: boolean }) {
@@ -46,6 +62,7 @@ export function Launch() {
             {p.kind === "screen" ? <Screen scene={p as unknown as ScreenScene} /> : GFX[p.id]()}
             {p.id === "liveResult" && <LiveClock from={(p as unknown as ScreenScene).from} rate={(p as unknown as ScreenScene).rate} />}
           </Enter>
+          <Captions line={p.id} style={CAPTION_STYLE[p.id] ?? CAP.plate} />
           <Sequence from={Math.round(LEAD * 30)}>
             <Audio src={staticFile(VO.lines[p.id].file)} volume={1} />
           </Sequence>
@@ -66,6 +83,7 @@ export function FanClip() {
   return (
     <AbsoluteFill style={{ background: C.tint }}>
       <Hook square line="fanclip" />
+      <Captions square line="fanclip" style={CAP.light} />
       <Sequence from={Math.round(LEAD * 30)}>
         <Audio src={staticFile(VO.lines.fanclip.file)} />
       </Sequence>
@@ -79,6 +97,7 @@ export function MapClip() {
   return (
     <AbsoluteFill style={{ background: C.cover }}>
       <MapForm square />
+      <Captions square line="hook" style={CAP.dark} />
       <Sequence from={Math.round(LEAD * 30)}>
         <Audio src={staticFile(VO.lines.hook.file)} />
       </Sequence>

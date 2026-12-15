@@ -204,6 +204,20 @@ Worth keeping for the write-up: (a screenshot, a quote, a surprise, a mistake)
 | 2026-12-15 | The hosted-lookup assembler merges the site's vercel.json | Writing its own vercel.json | Its own config dropped the /token/:address/ rewrite (tokens outside the dataset would 404) and the redirects | — |
 | 2026-12-15 | Hosted live lookup switched on without the Upstash store (limits counted per function instance) | Setting up Upstash first | The owner said "deploy"; the store is optional and needs dashboard steps; the route, the caps and the visitor limit work without it | Traffic or abuse spending the daily budgets: then step 1 of docs/hosted-lookup.md, and `SET lk:off 1` becomes the off switch |
 | 2026-12-15 | The site keeps calling /api/lookup?token=…, which the host redirects once (308) to /api/lookup/?token=… | Changing the site's route to /api/lookup/ | The browser follows the redirect; an uncached live read through the page took 2.6 s; changing it means another build and deploy on deadline day and a check of the local server's route | The extra hop showing up as noticeably slow |
+| 2026-12-15 | Every group not read overnight read to the night standard: up to 30 launches each with n1_fetch's own reading rules and walk (proof-round tokens first, then a seeded random order, tokens over 2,000 transactions skipped), the 97 unread groups first, then the 18 read in the proof round only | The token check's reader (one ascending call per token); topping up only the 97 unread groups | One method for all 136 groups keeps the badges comparable; 16 of the 18 proof-round groups had been judged on 2 or 3 launches, and two of the nine confirmed (39, 56) on 3 each | A call budget too small for 115 groups (it took 26,265 calls of the 60,000 cap) |
+| 2026-12-15 | Badge rule unchanged after the read (43 confirmed, 6 of them on 3 to 9 read launches: groups 81, 88, 91, 104, 115, 134) | Adding a minimum number of read launches | The rule was fixed before the numbers; a minimum chosen after seeing them would be fitted to them. The page shows how many launches each badge rests on | A minimum set in advance for a later read |
+| 2026-12-15 | Creator fix's call cap 6,000 -> 40,000 | Keeping 6,000 | 1,636 new launches each need the mint's creator and its first sell; the run used 9,512 calls (ledger 12,440) | A first-sell search that needs no calls |
+| 2026-12-15 | Funding study re-run with its own rule (seed 16, 50 regulars per confirmed group in group order, then the group 1 baseline) over the 43 confirmed groups | Tracing only the 33 new groups with a separate seed; leaving funding to the nine | The rule as written; groups 3 to 22 keep the same samples (they come first), group 39 and the baseline are re-drawn (baseline 45 funders for 50, was 44 for 49) | A rule that seeds each group on its own, so that adding groups changes no sample |
+| 2026-12-15 | Funding reads as concentrated only when the top three funders cover 50% or more of the traced regulars and the most common funder funded 2 or more | The top-three share alone | Group 115 has 4 regulars with 4 funders: its top three cover 75.0%, yet no wallet funded two of them | A group with few regulars where one funder does fund most |
+| 2026-12-15 | The bubble trace of 100 tokens kept as it is; only its site files rebuilt | Re-running n21_bubbles_trace.py | Its spread sample is drawn from the read tokens of groups 3, 5, 9, 15, 39, 56, which grew; re-running would re-draw 9 traced tokens for no new finding | A need for bubble files of the newly confirmed groups |
+| 2026-12-15 | Drafts and the video lines edited by hand | Running n11_drafts.py | The drafts in docs/drafts are hand-written since 14 Dec; the generator would overwrite them | Drafts that are generated again |
+| 2026-12-15 | The random-token list limit raised to 150,000 bytes | Truncating the list | Verify checks the list holds every eligible read token (2,356 read now; 103,845 bytes) | A list over 150,000 bytes |
+| 2026-12-15 | The regular seen most chart: rows narrower past 90 (at least 4 px), the row-to-row line and overlapping month names left out on packed charts | 10 px rows for all 277 launches (a chart about 2,800 px tall) | The page would be dominated by one chart; at 4 px rows the line crossed the chart between neighbours | A regular seen on fewer launches |
+| 2026-12-15 | Video opening: only the confirmed groups' labels that stay inside the picture, clear of the count and of each other (31 of 43 in the video, 30 in the square clip) | Zooming out to fit all 43 (the map about 20% smaller); pinning labels to the edge | Keeps v3's push-in framing; a label pinned to the edge would sit away from its group; the voice line names no count | The opening needing every confirmed group named |
+| 2026-12-15 | Burned-in subtitles with kinetic type: phrases of at most 38 characters (26 in the square clips), words still to come shown faintly, each word popping up as it is said, the word being said in the accent colour, numbers in the display face | Words revealed one by one onto an empty plate; whole lines, as in the old .srt | Owner's feedback (the video lacked subtitles; kinetic typography); the plate filling word by word stood mostly empty; faint words let a viewer read ahead | Viewers finding the faint words distracting |
+| 2026-12-15 | Subtitle colours per scene from the measured background: white on the navy scenes, navy on a white card on the light scenes, a navy plate on the screen recordings; "built" crosses over on "That" | One style throughout; colours per frame from a render without subtitles | Owner: colours that follow the background; the subtitle band's mean brightness was 0.09 to 0.10 on the navy scenes and 0.85 to 0.93 on the light ones, while the recordings mixed the cyan page, white cards and the navy map (0.47 to 0.86) and changed within a scene; colours per frame would need a render without subtitles first | A scene whose background changes under a phrase |
+| 2026-12-15 | Screen recordings in a 1584x891 window 26 px from the top, the subtitles in the page colour below | Subtitles over the 1728x972 window | Over the window they would cover the site's play bar as the voice says "Press play" | — |
+| 2026-12-15 | X post A: "Same wallets. Different tokens.", what Cutouts does, then @coingecko × @superteam and thanks to @SuperteamGEO, the link last, map clip attached (268 of 280) | B (the paste-a-token line first, 263) and C (the thanks first, 266) | The owner asked for the tags, the thanks and a few sentences on what was built; A opens with the line the video and site open with | The owner preferring to lead with the thanks |
 
 ## Log
 
@@ -904,3 +918,180 @@ docs/hosted-lookup.md says it is switched on. Not committed or pushed (the deplo
 Decision and why: see the two rows of 15 Dec on Upstash and the redirect in "Decisions at a glance".
 Worth keeping for the write-up: the claim in the video and the drafts ("paste any Solana token") became true only with
 this deploy; until then it was true on the local server alone.
+
+### 2026-12-15 Upstash store connected; limits shared
+What was done: the owner created the Upstash for Redis store cutouts-lookup (Free, Washington, D.C., iad1, next to the
+function) and connected it to the project's production environment; KV_REST_API_URL and KV_REST_API_TOKEN appeared
+there (with KV_REST_API_READ_ONLY_TOKEN, KV_URL and REDIS_URL). The same assembled folder was redeployed so the function
+reads them: production cutouts-rimub61ml-mercato2.vercel.app, aliased to cutouts-henna.vercel.app. No code change (the
+function already reads that pair). Vercel's quickstart steps (vercel link, env pull, installing @upstash/redis) were
+not needed.
+Result (with numbers): /api/lookup/status.json answers {"ok":true,"live":true,"schema":3,"limits":"shared"}. A live read
+of G3WC…pump logged "lookup G3WC…pump -> 200 ok rpc=3 cg=6 2.5 s, limits shared", with header x-lookup-limits
+"shared (Upstash Redis)" and no "lookup store:" error line (a failed Upstash call logs one and falls back to memory).
+Two repeats with changed query strings were answered by Vercel's CDN without calling the function (no lookup line, the
+first read's timestamp 03:11:22Z in the body). README and docs/hosted-lookup.md now say the limits are shared.
+Decision and why: Washington, not Frankfurt: the store is called several times per lookup by the function, which runs
+in iad1; across the Atlantic each call would add about 80-90 ms.
+Worth keeping for the write-up: the off switch is now one command in Upstash's console (SET lk:off 1), no redeploy.
+
+### 2026-12-15 11:40  Every group read at launch; badges, regulars, funding and the site recomputed (owner: "go with a")
+What was done: analysis/n22_launch_rest.py read the 115 groups not read in night task 1 to its standard: up to 30
+launches each with n1_fetch.process_token (mint + listing pool + migrated pool, first 60 seconds, tokens over 2,000
+transactions skipped and counted), proof-round tokens first, then the group's other tokens in a seeded order
+(random.Random(7000 + group)); the 97 unread groups first (most tokens first), then the 18 read in the proof round only.
+Own ledger data/derived/rpc_calls_rest.json (cap 60,000), 5 calls a second (3 to 6 adaptive), 6 workers; state in
+data/derived/rest1_sample.json, log in rest1_fetch.log. n2_launch_cores.py reads that sample next to night1_sample.json.
+Then the creator fix (cap raised to 40,000), the badges, families, bot check, held-out check, census (saved responses,
+run tag 2026120823), funding study and its follow-up and report, profiles, hero, findings report, token funding, bubble
+site files, lookup index and examples, wallet index and facts; then build-data, build, og and verify. Not run:
+n11_drafts.py (the drafts are hand-written) and n21_bubbles_trace.py. Code: the funding report and facts treat a group
+as concentrated only when its most common funder funded 2 or more traced regulars; the methods page lists the
+concentrated groups beyond 16, 17 and 22 from public/data/funding.json; the launch report and the rpc_calls fact count
+both launch-read ledgers; the random-token list limit is 150,000 bytes; a group with no readable token says so on its
+page ("each of the N tried has more than 2,000 transactions") instead of "not read yet"; the regular-seen-most chart
+narrows its rows past 90. Favicon: web/app/icon.svg is now the header's three amber cut-out figures on the masthead navy
+(the old icon did not match the redesign).
+Result (with numbers): the read took 98.3 minutes and 26,265 calls (26,259 answered 200, 6 rate-limited, no errors):
+1,636 launches picked, 3,137 candidates skipped for over 2,000 transactions, 4,773 tried; 41 groups reached 30; in 20
+groups (79, 85, 89, 94, 102, 103, 106, 107, 108, 113, 116, 117, 118, 120, 122, 125, 126, 127, 129, 131) every token has
+over 2,000 transactions. Creator fix: 2,358 token records, creator changed for 599, 9,512 new calls (ledger 12,440).
+Badges: 116 groups read, 2,356 launches read, 4,394 skipped; 43 confirmed, 73 not confirmed, 20 not checked (was 9, 30,
+97). Of the old nine, group 56 is no longer confirmed (median first-minute buy $1.71 over 30 launches, was confirmed on
+3); 23, 27 and 48 moved from not confirmed to confirmed; 32 groups never read before are confirmed (24, 25, 26, 28,
+29, 30, 31, 32, 33, 34, 36, 38, 41, 44, 45, 46, 52, 53, 55, 59, 60, 62, 64, 66, 68, 78, 81, 88, 91, 104, 115, 134).
+Regulars: 28,369 pool rows, 27,495 distinct wallets (was 10,450), 18,392 seen buying at launch; confirmed groups'
+pooled median first-minute buy $0.048 (was $0.064). Families: 4 of 99 groups and 40,189 tokens (was 5, 64, 35,022).
+Bot traces, none matched: 4.4% of buys at the 5 most common amounts (was 5.5%), median wallet age 38.5 days (37.9),
+49.4% ever sold (49.1%); 740 new calls (ledger 2,574). Held-out check: 96.0% of the 100 A tokens had 5 or more pool
+wallets among their first-minute buyers, 1.0% of the B tokens; median pool share of buyers 62.6% (was 84.7%); ledger
+6,819. Census: 4 of the 19 sub-cent-swarmed new launches had 5 or more first-minute buyers from one group's regulars
+(3 group 68, 1 group 31; was 0); no CoinGecko call. Funding study: 43 groups traced, 3,282 new calls (ledger 4,195):
+beyond 16, 17 and 22, groups 28 (one wallet funded 39 of 50 traced regulars, top three 82.0%), 64 (18 of 50, 72.0%)
+and 134 (9 of its 16, 75.0%) are concentrated; the other 37 are spread, top three 6.0% to 30.0% where 50 were traced
+(group 115: 4 regulars, 4 funders); in group 62 all 50 traced regulars received SOL from a creator of the group's
+tokens in their first 25 transactions. Port (369 buyers, 292 from one funder), MarsCoin (64 of 80 sent SOL by the
+creator) and Goku (395 buyers, 392 funders) unchanged. Regular seen most: 277 launches, median buy $0.46, 29,078 buys,
+24.9% by regulars, median second 2 (was 67 launches, $0.0047). Solana calls in all: 135,695 (launch reads 99,394;
+check reader 6,819; funding 11,781; creators, bots, fee sampling and probes 17,701). Facts: 42 of 146 changed, 2 new
+(funding_spread_groups 37, funding_conc_first_groups 3). Verify PASS (facts 0, data files 0, launch rows 0, page numbers
+0, rendered pages 0, share images 0, drafts 0, random list 0, profiles 0, names 0 failing). README, docs/drafts
+(submission, x-post) and the video narration updated by hand. Not committed, pushed or deployed.
+Decision and why: see the nine rows of 15 Dec on the launch read, the badge rule, the creator cap, the funding study,
+the concentrated rule, the bubble trace, the drafts, the random list and the chart in "Decisions at a glance".
+Worth keeping for the write-up: reading every group changed the headline from nine groups to 43. The rule did not
+change; the nine were what the overnight sample could see. Of the 21 groups read overnight (group 1 and the 20 largest
+after it), 7 are confirmed; of the 95 groups with a readable token read today, 36 are.
+
+### 2026-12-15 16:28  Launch video re-rendered with every group read; the opening's labels kept inside the picture
+What was done: the first render (started 11:45) drew all 4,494 frames of the main video, then the soundtrack's render
+failed to start when the PC ran out of memory (exit status 3221225794, 0xC0000142); Claude Code also stopped the local
+servers. On the owner's "go ahead" (7.2 GB of 15.7 GB free): the soundtrack and the encode were run on the frames on
+disk with render.mjs's own commands (a scratch script), then `node scripts/render.mjs FanClip MapClip srt`. Frames of
+the encoded file checked at every scene: 2,356 launches, 277 launches with median buy $0.46; Group 17's page (400
+traced, 28 wallets, 93.5%, 357 of the 400) and Port (292 of 369), MarsCoin (64 of 80) and Goku (392 funders for 395
+buyers) unchanged; verify's line; the outro. Found in the opening: with 43 confirmed groups, the labels of groups
+outside the box the camera pushes in to were cut by the picture's edge (top and bottom in the video; left, right and
+bottom in the square clip), one sat on the "50,000" count and two pairs overlapped in the square clip. Fixed in
+docs/video/launch/src/Scenes2.tsx (MapForm): a label is shown only when its box (estimated from the font size) stays
+8 px inside the picture, clear of the count and of the labels already shown, both when the labels pop and at the end of
+the drift; the framing is unchanged. Then `node scripts/render.mjs Launch MapClip`. docs/video/narration.md (the hook
+row) and docs/video/README.md (2:30) updated.
+Result (with numbers): docs/video/cutouts-demo.mp4 149.80 s, 1920x1080, 30 fps, H.264 and AAC, -15.9 LUFS, true peak
+-0.9 dBFS, 46,767,162 bytes; docs/video/map-clip.mp4 10.63 s, 1080x1080, 14,851,212 bytes; docs/video/fan-clip.mp4
+10.50 s, 1080x1080, 1,166,563 bytes; docs/video/cutouts-demo.srt 17 lines. Labels in the opening: 31 of 43 in the video,
+30 in the square clip (chips counted by colour in the stills). Not committed or pushed.
+Decision and why: see the row of 15 Dec on the video opening's labels in "Decisions at a glance".
+Worth keeping for the write-up: a picture made for nine labels does not hold 43; the data change reached the video's
+first seconds, not only its numbers.
+
+### 2026-12-15 16:33  Site deployed with every group read (owner: "deploy")
+What was done: web/out from the 11:35 build (SITE_URL set; verify PASS at 11:36; since then only web/PRODUCT.md
+changed, which is not part of the site) assembled with web/scripts/assemble-deploy.mjs into tmp/cutouts-hosted: 2,847
+files (133.1 MB), the function 48 files (0.2 MB), data/hosted 260 files (23.8 MB; 787,564 wallets, 0 key collisions,
+49,999 tokens with lists, 2,847,893 token-wallet pairs, 1,000 coins, 2,447 SOL price points). Deployed with
+GIT_CEILING_DIRECTORIES as production cutouts-8y5zso1jp-mercato2.vercel.app (dpl_JCeQiUiJcyiJzrNfpRthWVx2G6uA),
+aliased to cutouts-henna.vercel.app.
+Result (with numbers): /, /methods/, /groups/79/ and /icon.svg answer 200; /methods/ shows 2,356; /groups/79/ says
+"each of the 29 tried has more than 2,000 transactions, the most a launch read takes"; /groups/28/ says "39 of the 50
+got their first SOL from the same wallet"; /icon.svg is byte for byte the build's (the new favicon);
+/api/lookup/?status=1 answers {"ok":true,"live":true,"schema":3,"limits":"shared"}. Not committed or pushed (the
+deploy is of the working tree).
+Decision and why: none; the deploy procedure as before.
+Worth keeping for the write-up: the live site now says 43 confirmed groups, read the same way for every group.
+
+### 2026-12-15 17:41  Burned-in subtitles with kinetic type; colours follow the background (owner's feedback)
+What was done: on the owner's note (viewers liked the video; it lacked subtitles; their colours should change with the
+background; kinetic typography if possible). docs/video/launch/src/phrases.js: each line as written (vo.json caption)
+is timed word by word from the transcript (vo-words.json; a written word the transcript split, such as "2,356" heard
+as "2" ",356", takes the first part's start and the last part's end; a word heard differently, such as "SOL" as "soul",
+is taken one for one; no transcript word left over on any of the 18 lines), then cut into clauses at sentence ends,
+colons and commas, and each long clause into the fewest, most even phrases of at most 38 characters (26 in the square
+clips), not ending on a short function word or a number. src/Captions.tsx draws them: the plate rises in, the words
+still to come show at 30% opacity, each word pops up as it is said (numbers in Big Shoulders, larger, with more
+bounce), and the word being said takes the accent colour. Styles from the subtitle band (y 890 to 1040) of the
+rendered video, mean brightness per scene: hook 0.10, title 0.09, problem 0.93, built 0.72 (0.94 to 40.5 s, 0.09 from
+41.5 s), map 0.47, group 0.75, chain 0.10, home 0.81, album 0.72, scrub 0.86, fan 0.93, funding 0.85, compare 0.92,
+live 0.85, liveResult 0.57, verify 0.09, outro 0.09. src/Screen.tsx: the recording window is 1584x891, 26 px from the
+top (was 1728x972, centred). src/Scenes2.tsx: the opening's labels also keep clear of the subtitles' place.
+scripts/render.mjs writes the .srt from the same phrases and timing (src/phrases.js TIMING). Both square clips have
+subtitles too (X plays clips muted). Fixed on the way, from stills: the gap between words was 0.27 em of a 16 px
+default (set on the subtitle's own size); the plate's height squeezed the text (content-box); captions.js and
+Captions.tsx are one name to Windows (renamed phrases.js); an infinite fade range stopped the stills. Docs: the video
+README (files table, "Subtitles" step), narration.md (the hook row) and the root README's demo line.
+Result (with numbers): docs/video/cutouts-demo.mp4 149.80 s, 1920x1080, 30 fps, -15.9 LUFS, true peak -0.9 dBFS,
+47,224,718 bytes, 77 phrases; docs/video/map-clip.mp4 10.63 s, 14,565,493 bytes, 5 phrases; docs/video/fan-clip.mp4
+10.50 s, 1,330,502 bytes, 5 phrases; docs/video/cutouts-demo.srt 77 cues (was 17 whole lines), none overlapping, the
+longest 39 characters. Labels in the opening: 26 of 43 in the video, 25 in the square clip (counted by colour).
+Frames of the encoded files checked at ten scenes and in both clips. Not committed or pushed.
+Decision and why: see the three rows of 15 Dec on the subtitles, their colours and the recording window.
+Worth keeping for the write-up: subtitles changed the layout, not only the text: the recordings moved up into a
+smaller window so the words never sit on the site.
+
+### 2026-12-15 17:55  Submission check against the form; form answers drafted
+What was done: the owner pasted the Long Tail Track submission form (link, tweet link, public GitHub repository, demo
+video up to 3 minutes on YouTube, Loom or X, pitch, CoinGecko's role, Solana's use, X handles, feedback, anything
+else). Checked: the GitHub repository is private; nothing since 6299407 is committed (951 changed or new paths); the
+live site is current; the video is 2:30. Before any change of visibility, the full history (all refs, by pickaxe) and
+the working tree (tracked and untracked, data/raw left out) were searched for the CoinGecko key and the RPC endpoint's
+key, read from .env.local and never shown: 0 commits and 0 files hold either; .env.local is ignored. Answers drafted in
+docs/drafts/submission-form.md, every number checked against web/lib/facts.json (3,901,325 ties, 136 groups, 2,356
+launches, 43 groups, 135,695 RPC calls, about 178,900 CoinGecko calls; 27,586 and 19,196; $114,299,012 and $10.40;
+14,610).
+Result (with numbers): left for the owner: commit and push, the repository made public, the video uploaded (YouTube or
+Loom), the X post, the X handle. Nothing committed, pushed or made public.
+Decision and why: none.
+Worth keeping for the write-up: the form asks for a public repository; the repository had been private since the start.
+
+### 2026-12-15 21:24  GitHub repository made public
+What was done: on the owner's word ("can u make the repo public"), before the change, all 77 commits were searched
+once more for common secret shapes (GitHub and AWS tokens, private keys, sk- and Slack tokens, api-key= and api_key=
+values), printing file names only: none found (the 17:55 search had already found neither of the project's own keys).
+Then gh repo edit kotebibo/cutouts --visibility public. The form draft's repository line no longer says "once public".
+Result (with numbers): https://github.com/kotebibo/cutouts is PUBLIC (gh repo view), opens without a login (HTTP 200).
+The public main is 6299407; today's work (launch read, recompute, favicon, deploy, subtitled video) is still not
+committed or pushed. The commit email is now visible in the public history, as told to the owner beforehand.
+Decision and why: none (the owner's call).
+Worth keeping for the write-up: the repository stayed private for the whole build and went public on the last day.
+
+### 2026-12-15 21:40  X post with tags and thanks
+What was done: the owner asked for an X post tagging CoinGecko and Superteam, thanking Superteam Georgia for the
+feedback during the hackathon, with a few sentences on what was built. Handles checked: @SuperteamGEO is linked from
+ge.superteam.fun; @superteam and @coingecko are linked in the hackathon's coverage on Solana Compass. Three options
+written into docs/drafts/x-post.md; the earlier post and its two replies kept below them.
+Result (with numbers): A 268, B 263, C 266 characters of 280, counted as X counts them (a link is 23). A recommended,
+with docs/video/map-clip.mp4 attached and the two earlier replies under it (Reply 2 carries "Data provided by
+CoinGecko"). Nothing posted.
+Decision and why: see the row of 15 Dec on the X post.
+Worth keeping for the write-up: three tags and a link leave about 220 characters for the product.
+
+### 2026-12-15 21:50  Form answers made paste-ready; one-line pitch tightened
+What was done: on the owner's ask for the remaining form entries, name and pitch first. docs/drafts/submission-form.md
+now holds one line per answer (no hard wraps, so nothing breaks when pasted). The pitch now says "which of those
+wallets come back launch after launch" in place of "which of them are regulars" (the term is explained in the Solana
+answer, not in a one-liner). The tweet line points to option A of docs/drafts/x-post.md.
+Result (with numbers): numbers unchanged from the 17:55 check (3,901,325 ties, 136 groups, 2,356 launches, 43 groups,
+135,695 RPC calls, about 178,900 CoinGecko calls; 27,586 and 19,196; $114,299,012 and $10.40; 14,610). Nothing
+submitted.
+Decision and why: none.
+Worth keeping for the write-up: a one-line pitch cannot lean on a term the reader meets later.

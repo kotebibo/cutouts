@@ -36,26 +36,26 @@ Regulars funded = traced regulars whose first SOL came from this wallet (first s
 
 | funder | group: regulars funded | transactions | first transaction | age (days) | latest transaction | sample transactions | wallets sent SOL | of those, first SOL | most common SOL amount (share of its SOL transfers) | token mints sent | wallets sent SOL or tokens | of those, regulars | of those, in the dataset | label | exchange or service | why |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ECCY...mFez | 16: 44 / 346 | 2,003 | 14 Aug 2026 | 116.9 | 30 Aug 2026 | 600 | 599 | 598 | 0.02 SOL (99.7%) | 0 | 599 | 511 | 573 (95.7%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
-| DEFR...cjA7 | 16: 1 / 0 | 473 | 6 Sep 2026 | 94.3 | 9 Sep 2026 | 386 | 25 | 5 | 0.0175 SOL (57.8%) | 0 | 25 | 1 | 1 (4.0%) | map hub | yes | label: map hub |
-| Cczo...UrVR | 16: 1 / 4 | 3,721 | 1 Sep 2026 | 98.8 | 2 Sep 2026 | 600 | 316 | 305 | 2 SOL (14.2%) | 0 | 316 | 280 | 297 (94.0%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
-| 8TWh...QaNH | 16: 1 / 0 | 20,000+ | 21 Aug 2026 | 110.3 | 9 Dec 2026 | 561 | 9 | 2 | 0.1 SOL (0.7%) | 0 | 9 | 1 | 1 (11.1%) | none | no | under 100 recipients in the sample |
-| A7Cx...bybC | 16: 1 / 7 | 494 | 1 Sep 2026 | 99.2 | 2 Sep 2026 | 441 | 151 | 148 | 1.6 SOL (22.6%) | 0 | 151 | 60 | 60 (39.7%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
-| DW45...Rafa | 16: 1 / 0 | 259 | 30 Aug 2026 | 101.2 | 22 Oct 2026 | 259 | 1 | 1 | 4 SOL (26.6%) | 0 | 1 | 1 | 1 (100.0%) | none | no | under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset |
-| 9JNn...DHDD | 16: 1 / 0 | 20,000+ | 24 Aug 2026 | 107.2 | 9 Dec 2026 | 557 | 8 | 2 | 0.00001 SOL (0.7%) | 0 | 8 | 1 | 1 (12.5%) | none | no | under 100 recipients in the sample |
-| FC49...YVn6 | 17: 46 / 357 | 2,005 | 14 Aug 2026 | 116.9 | 25 Aug 2026 | 600 | 597 | 596 | 0.02 SOL (99.7%) | 0 | 597 | 453 | 553 (92.6%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
-| EXLV...93VN | 17: 1 / 1 | 20,000+ | 30 Aug 2026 | 101.3 | 19 Oct 2026 | 571 | 7 | 2 | 0.00001 SOL (0.7%) | 0 | 7 | 1 | 1 (14.3%) | none | no | under 100 recipients in the sample |
-| E4Fc...bPHB | 17: 2 / 13 | 7,594 | 25 Aug 2026 | 106.3 | 25 Aug 2026 | 660 | 318 | 103 | 0.2 SOL (65.2%) | 0 | 318 | 80 | 80 (25.2%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
-| 9idS...PxJe | 17: 1 / 0 | 1 | 10 Sep 2026 | 89.8 | 10 Sep 2026 | 1 | 1 | 1 | 102.578693 SOL (100.0%) | 0 | 1 | 1 | 1 (100.0%) | none | no | under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset |
-| HuiF...pzHe | 22: 3 / 15 | 4,233 | 15 Sep 2025 | 450.1 | 7 Nov 2026 | 598 | 214 | 212 | 0.005 SOL (96.2%) | 4 | 571 | 34 | 77 (13.5%) | none | no | under 10,000 transactions |
-| 96dx...61ss | 22: 10 / 97 | 6,368 | 15 Sep 2025 | 450.2 | 16 Nov 2026 | 598 | 214 | 212 | 0.005 SOL (95.9%) | 4 | 562 | 200 | 200 (35.6%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
-| cYCW...xtMK | 22: 13 / 98 | 4,226 | 15 Sep 2025 | 449.9 | 3 Nov 2026 | 599 | 205 | 204 | 0.005 SOL (97.8%) | 4 | 564 | 200 | 200 (35.5%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
-| H8Sw...5czx | 22: 15 / 101 | 5,462 | 15 Sep 2025 | 450.1 | 21 Sep 2026 | 598 | 315 | 313 | 0.005 SOL (55.0%) | 5 | 315 | 200 | 200 (63.5%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
-| F8Jt...TScH | 22: 5 / 50 | 367 | 30 Oct 2026 | 40.5 | 30 Oct 2026 | 367 | 105 | 103 | 0.01 SOL (96.2%) | 2 | 1,126 | 100 | 100 (8.9%) | none | no | under 10,000 transactions |
-| 8Eqa...VLRT | 22: 1 / 9 | 162 | 30 Oct 2026 | 39.7 | 4 Nov 2026 | 162 | 59 | 59 | 0.3 SOL (90.6%) | 0 | 59 | 23 | 37 (62.7%) | none | no | under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset |
-| FFhB...57n5 | 22: 1 / 1 | 20,000+ | 2 Oct 2026 | 68.2 | 9 Dec 2026 | 698 | 56 | 9 | 0.00001 SOL (39.0%) | 1 | 56 | 1 | 1 (1.8%) | none | no | under 100 recipients in the sample |
-| CUhv...p6i2 | 16: 0 / 10 | 62 | 4 Sep 2026 | 96.2 | 4 Sep 2026 | 62 | 59 | 58 | 3 SOL (84.8%) | 0 | 59 | 56 | 58 (98.3%) | none | no | under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset |
-| 5NWu...GtCy | 17: 0 / 4 | 48 | 14 Aug 2026 | 116.9 | 25 Aug 2026 | 48 | 44 | 43 | 5 SOL (90.9%) | 0 | 44 | 12 | 15 (34.1%) | none | no | under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset |
+| ECCY...mFez | 16: 44 / 346 | 2,003 | 14 Aug 2026 | 122.5 | 30 Aug 2026 | 600 | 599 | 598 | 0.02 SOL (99.7%) | 0 | 599 | 511 | 573 (95.7%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
+| DEFR...cjA7 | 16: 1 / 0 | 473 | 6 Sep 2026 | 99.9 | 9 Sep 2026 | 386 | 25 | 5 | 0.0175 SOL (57.8%) | 0 | 25 | 1 | 1 (4.0%) | map hub | yes | label: map hub |
+| Cczo...UrVR | 16: 1 / 4 | 3,721 | 1 Sep 2026 | 104.4 | 2 Sep 2026 | 600 | 316 | 305 | 2 SOL (14.2%) | 0 | 316 | 280 | 297 (94.0%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
+| 8TWh...QaNH | 16: 1 / 0 | 20,000+ | 21 Aug 2026 | 115.9 | 9 Dec 2026 | 561 | 9 | 2 | 0.1 SOL (0.7%) | 0 | 9 | 1 | 1 (11.1%) | none | no | under 100 recipients in the sample |
+| A7Cx...bybC | 16: 1 / 7 | 494 | 1 Sep 2026 | 104.8 | 2 Sep 2026 | 441 | 151 | 148 | 1.6 SOL (22.6%) | 0 | 151 | 60 | 60 (39.7%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
+| DW45...Rafa | 16: 1 / 0 | 259 | 30 Aug 2026 | 106.8 | 22 Oct 2026 | 259 | 1 | 1 | 4 SOL (26.6%) | 0 | 1 | 1 | 1 (100.0%) | none | no | under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset |
+| 9JNn...DHDD | 16: 1 / 0 | 20,000+ | 24 Aug 2026 | 112.7 | 9 Dec 2026 | 557 | 8 | 2 | 0.00001 SOL (0.7%) | 0 | 8 | 1 | 1 (12.5%) | none | no | under 100 recipients in the sample |
+| FC49...YVn6 | 17: 46 / 357 | 2,005 | 14 Aug 2026 | 122.5 | 25 Aug 2026 | 600 | 597 | 596 | 0.02 SOL (99.7%) | 0 | 597 | 453 | 553 (92.6%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
+| EXLV...93VN | 17: 1 / 1 | 20,000+ | 30 Aug 2026 | 106.8 | 19 Oct 2026 | 571 | 7 | 2 | 0.00001 SOL (0.7%) | 0 | 7 | 1 | 1 (14.3%) | none | no | under 100 recipients in the sample |
+| E4Fc...bPHB | 17: 2 / 13 | 7,594 | 25 Aug 2026 | 111.9 | 25 Aug 2026 | 660 | 318 | 103 | 0.2 SOL (65.2%) | 0 | 318 | 80 | 80 (25.2%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
+| 9idS...PxJe | 17: 1 / 0 | 1 | 10 Sep 2026 | 95.4 | 10 Sep 2026 | 1 | 1 | 1 | 102.578693 SOL (100.0%) | 0 | 1 | 1 | 1 (100.0%) | none | no | under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset |
+| HuiF...pzHe | 22: 3 / 15 | 4,233 | 15 Sep 2025 | 455.7 | 7 Nov 2026 | 598 | 214 | 212 | 0.005 SOL (96.2%) | 4 | 571 | 34 | 77 (13.5%) | none | no | under 10,000 transactions |
+| 96dx...61ss | 22: 10 / 97 | 6,368 | 15 Sep 2025 | 455.7 | 16 Nov 2026 | 598 | 214 | 212 | 0.005 SOL (95.9%) | 4 | 562 | 200 | 200 (35.6%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
+| cYCW...xtMK | 22: 13 / 98 | 4,226 | 15 Sep 2025 | 455.5 | 3 Nov 2026 | 599 | 205 | 204 | 0.005 SOL (97.8%) | 4 | 564 | 200 | 200 (35.5%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
+| H8Sw...5czx | 22: 15 / 101 | 5,462 | 15 Sep 2025 | 455.7 | 21 Sep 2026 | 598 | 315 | 313 | 0.005 SOL (55.0%) | 5 | 315 | 200 | 200 (63.5%) | none | no | under 10,000 transactions, 25% or more of recipients are in the dataset |
+| F8Jt...TScH | 22: 5 / 50 | 367 | 30 Oct 2026 | 46.1 | 30 Oct 2026 | 367 | 105 | 103 | 0.01 SOL (96.2%) | 2 | 1,126 | 100 | 100 (8.9%) | none | no | under 10,000 transactions |
+| 8Eqa...VLRT | 22: 1 / 9 | 162 | 30 Oct 2026 | 45.3 | 4 Nov 2026 | 162 | 59 | 59 | 0.3 SOL (90.6%) | 0 | 59 | 23 | 37 (62.7%) | none | no | under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset |
+| FFhB...57n5 | 22: 1 / 1 | 20,000+ | 2 Oct 2026 | 73.7 | 9 Dec 2026 | 698 | 56 | 9 | 0.00001 SOL (39.0%) | 1 | 56 | 1 | 1 (1.8%) | none | no | under 100 recipients in the sample |
+| CUhv...p6i2 | 16: 0 / 10 | 62 | 4 Sep 2026 | 101.8 | 4 Sep 2026 | 62 | 59 | 58 | 3 SOL (84.8%) | 0 | 59 | 56 | 58 (98.3%) | none | no | under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset |
+| 5NWu...GtCy | 17: 0 / 4 | 48 | 14 Aug 2026 | 122.5 | 25 Aug 2026 | 48 | 44 | 43 | 5 SOL (90.9%) | 0 | 44 | 12 | 15 (34.1%) | none | no | under 10,000 transactions, under 100 recipients in the sample, 25% or more of recipients are in the dataset |
 
 Exchange or service check: 1 of 20 funders judged an exchange or service wallet (DEFR...cjA7 (map hub)); traced regulars it funded: 1 in the first study's sample, 0 in step 2.
 First transaction on 15 Sep 2025: 4 funders (HuiF...pzHe, 96dx...61ss, cYCW...xtMK, H8Sw...5czx).
@@ -106,11 +106,47 @@ First study (50 per group), for comparison:
 | group 16, 50 traced | 50 | 50 | 7 | 92.0% |
 | group 17, 50 traced | 50 | 50 | 4 | 98.0% |
 | group 22, 50 traced | 50 | 48 | 7 | 79.2% |
-| group 39, 50 traced | 50 | 50 | 50 | 6.0% |
-| group 56, 50 traced | 50 | 50 | 50 | 6.0% |
-| group 1 first-minute buyers (baseline), 50 traced | 50 | 49 | 44 | 12.2% |
+| group 23, 50 traced | 50 | 50 | 46 | 14.0% |
+| group 24, 50 traced | 50 | 49 | 49 | 6.1% |
+| group 25, 50 traced | 50 | 50 | 48 | 10.0% |
+| group 26, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 27, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 28, 50 traced | 50 | 50 | 12 | 82.0% |
+| group 29, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 30, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 31, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 32, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 33, 50 traced | 50 | 49 | 49 | 6.1% |
+| group 34, 50 traced | 50 | 50 | 46 | 14.0% |
+| group 36, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 38, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 39, 50 traced | 50 | 49 | 49 | 6.1% |
+| group 41, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 44, 50 traced | 50 | 50 | 38 | 30.0% |
+| group 45, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 46, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 48, 50 traced | 50 | 49 | 49 | 6.1% |
+| group 52, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 53, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 55, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 59, 50 traced | 50 | 49 | 48 | 8.2% |
+| group 60, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 62, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 64, 50 traced | 50 | 50 | 17 | 72.0% |
+| group 66, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 68, 50 traced | 50 | 48 | 48 | 6.2% |
+| group 78, 50 traced | 50 | 48 | 48 | 6.2% |
+| group 81, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 88, 50 traced | 50 | 50 | 50 | 6.0% |
+| group 91, 50 traced | 50 | 50 | 47 | 12.0% |
+| group 104, 50 traced | 50 | 50 | 49 | 8.0% |
+| group 115, 4 traced | 4 | 4 | 4 | 75.0% |
+| group 134, 16 traced | 16 | 16 | 7 | 75.0% |
+| group 1 first-minute buyers (baseline), 50 traced | 50 | 50 | 45 | 14.0% |
 
-Spread groups (3, 5, 9, 15, 39, 56): top three funders cover 6.0% to 28.0% of traced regulars.
+Spread groups (3, 5, 9, 15, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 36, 38, 39, 41, 44, 45, 46, 48, 52, 53, 55, 59, 60, 62, 66, 68, 78, 81, 88, 91, 104, 115): 37 groups; where 50 regulars were traced, top three funders cover 6.0% to 30.0% of traced regulars (group 115: 4 regulars, all traced, 4 funders).
+
+Concentrated in the first study (28, 64, 134): group 28, 39 of 50 traced regulars from the most common funder, top three funders cover 82.0%; group 64, 18 of 50 traced regulars from the most common funder, top three funders cover 72.0%; group 134, 9 of 16 traced regulars from the most common funder, top three funders cover 75.0%.
 
 ## 3. Creator link
 
@@ -190,7 +226,7 @@ Token addresses: MZGM...3tzk MZGMQoqgkYDWUTdkj8DtDPMsXv8vpVQJ8ZcYqXN3tzk; HPzZ..
 
 - Each confirmed group's page has a "Who funded the regulars" fold (web/public/data/funding.json, written by this
   script): traced regulars, distinct funders and the top three funders' share; groups 16, 17 and 22 from step 2,
-  the other six from the first study. Groups whose top three funders cover under 50% say they were funded by many
+  the other groups from the first study. Groups whose top three funders cover under 50%, or whose most common funder funded one regular, say they were funded by many
   wallets. The creator line appears where traced regulars received SOL from a creator of the group's tokens.
 - How it works: a section on the funding study and one on the fee study; the sentence on the map's starting view
   corrected (the map opens on every age).
@@ -200,10 +236,10 @@ Token addresses: MZGM...3tzk MZGMQoqgkYDWUTdkj8DtDPMsXv8vpVQJ8ZcYqXN3tzk; HPzZ..
 
 | token | group | first transaction | first-minute buyers | regulars among them | buys under $1 | median buy | first SOL from the most common funder | distinct first funders | any SOL from the token's creator |
 |---|---|---|---|---|---|---|---|---|---|
-| Port (61bf...8zUt) | 17 | 2026-09-06 | 369 | 296 | 77.2% | $0.0039 | 292 (FC49...YVn6) | 25 | 0 |
-| Rob (7EmR...UuDV) | 17 | 2026-09-06 | 315 | 252 | 71.7% | $0.0040 | 245 (FC49...YVn6) | 35 | 0 |
-| MarsCoin (MZGM...3tzk) | 22 | 2026-10-30 | 80 | 66 | 95.7% | $0.4788 | 63 (96dx...61ss) | 17 | 64 |
+| Port (61bf...8zUt) | 17 | 2026-09-06 | 369 | 298 | 77.2% | $0.0039 | 292 (FC49...YVn6) | 25 | 0 |
+| Rob (7EmR...UuDV) | 17 | 2026-09-06 | 315 | 253 | 71.7% | $0.0040 | 245 (FC49...YVn6) | 35 | 0 |
+| MarsCoin (MZGM...3tzk) | 22 | 2026-10-30 | 80 | 67 | 95.7% | $0.4788 | 63 (96dx...61ss) | 17 | 64 |
 
-Proposed: Port (61bf6EKDCEZ7ZStTpPo5vaB49qcUPmGJSXHnWX538zUt), group 17. Panel title in the Goku form: "Port: 369 buyers in 60 seconds. 296 were regulars." A second line the numbers support: "292 of them got their first SOL from the same wallet."
+Proposed: Port (61bf6EKDCEZ7ZStTpPo5vaB49qcUPmGJSXHnWX538zUt), group 17. Panel title in the Goku form: "Port: 369 buyers in 60 seconds. 298 were regulars." A second line the numbers support: "292 of them got their first SOL from the same wallet."
 Applying it needs the token in web/public/data/lookup_examples.json (analysis/lookup_examples.py) and new share images.
 

@@ -10,22 +10,24 @@ its first 60 seconds, read from the Solana chain, and where those wallets have s
 Live site: **https://cutouts-henna.vercel.app**. It answers the 50,000 tokens of the dataset from the snapshot taken on
 2 Dec 2026, and reads any other Solana token's first minute live: a Vercel function (`web/api`, set up as in
 `docs/hosted-lookup.md`) reads the chain and CoinGecko, at most 5 uncached lookups per visitor in 10 minutes and 5,000
-chain calls and 1,000 CoinGecko calls a day (counted per server instance). The local server (see "Run it") does the same.
+chain calls and 1,000 CoinGecko calls a day. The local server (see "Run it") does the same.
 
 Built for the CoinGecko "Long Tail" hackathon (Track 01). Data provided by [CoinGecko](https://www.coingecko.com).
 Past patterns, not a prediction or a recommendation.
 
 ## The finding: same wallets at launch, and who funded them
 
-In nine groups, the same wallets come back among the first-minute buyers at launch after launch: the regulars (10,450
-distinct wallets). Who funded them is the sharpest part. 369 wallets bought Port in its first minute; 292 of them got their first SOL from the same wallet. MarsCoin had 80
+In 43 of the 136 groups, the same wallets come back among the first-minute buyers at launch after launch: the regulars
+(27,495 distinct wallets). Who funded them is the sharpest part. 369 wallets bought Port in its first minute; 292 of them got their first SOL from the same wallet. MarsCoin had 80
 first-minute buyers; 64 of them were sent SOL by the token's creator. For 30 tokens in each of groups 16, 17 and 22,
 every first-minute buyer was traced to the wallet that sent its first SOL: in group 16, 2,301 of 3,638 buyers (63.2%)
 got their first SOL from their token's most common funder; in group 17, 2,796 of 4,383 (63.8%); in group 22, 1,617 of
-2,058 (78.6%), and in 29 of group 22's 30 tokens the creator sent SOL to at least one buyer. That is three of the nine
-groups whose launch pattern is confirmed. In the other six, the regulars have many funders: the three most common
-funders funded 6.0% to 28.0% of the regulars traced. Funding says where a wallet's first SOL came from. It does not say
-who controls a wallet.
+2,058 (78.6%), and in 29 of group 22's 30 tokens the creator sent SOL to at least one buyer. In each of the other 40
+confirmed groups, 50 regulars (all of them where a group has fewer) were traced the same way. In groups 28, 64 and 134 a
+few wallets funded most of them too: one wallet funded 39 of 50, 18 of 50 and 9 of 16. In the other 37, the regulars
+have many funders: where 50 were traced, the three most common funders funded 6.0% to 30.0% of them; in group 62, all 50
+were sent SOL by a creator of the group's tokens in their first 25 transactions. Funding says where a wallet's first SOL
+came from. It does not say who controls a wallet.
 
 ## What the site does
 
@@ -84,7 +86,7 @@ and borrowed names. All calls go to the Pro API from scripts, never from the bro
 | `/onchain/pools/megafilter` and `/pools/{pool}/trades` (one-day census) | first minutes of new launches | 3,151 |
 | `/coins/solana/market_chart/range` | SOL/USD by the hour: first-minute buys in USD | 2 |
 | re-test windows and probes | | 30 |
-| tests of the local server's live check (endpoints above) | | 88 |
+| tests of the local server's live check (endpoints above) | | 104 |
 | **all CoinGecko calls** | | **about 178,900** |
 
 **How to run it.** See "Run it" below: one virtual environment, then `npm ci`, `npm run build-data`, `npm run build`,
@@ -92,15 +94,15 @@ and borrowed names. All calls go to the Pro API from scripts, never from the bro
 committed data; the steps were run from a clean clone.
 
 **How Solana is used.** CoinGecko's trades cover only the last 24 hours, so who bought at launch, and who funded them,
-had to come from the chain. The scripts read Solana through a JSON-RPC provider (`SOLANA_RPC_URL`); 95,312 calls in all
+had to come from the chain. The scripts read Solana through a JSON-RPC provider (`SOLANA_RPC_URL`); 135,695 calls in all
 (ledgers in `data/derived/rpc_calls*.json`):
 
 | Method | Used for | Calls |
 |---|---|---|
-| `getSignaturesForAddress`, `getTransaction` | launch reads: every transaction of 775 sampled tokens' mints, listing pools and migrated pools in 39 groups, kept to the first 60 seconds | 73,129 |
-| `getTransactionsForAddress`, ascending (a provider method) | the token check's reader: a token's first minute in a few calls (local server, out-of-sample check, fee study) | 6,235 |
-| `getSignaturesForAddress`, `getTransaction` | funding: the first 25 transactions of regulars and first-minute buyers, for the wallet that sent their first SOL | 8,499 |
-| same methods | token creators, the bot-trace check, fee-study sampling and probes | 7,449 |
+| `getSignaturesForAddress`, `getTransaction` | launch reads: every transaction of 2,356 sampled tokens' mints, listing pools and migrated pools in 116 groups, kept to the first 60 seconds | 99,394 |
+| `getTransactionsForAddress`, ascending (a provider method) | the token check's reader: a token's first minute in a few calls (local server, out-of-sample check, fee study) | 6,819 |
+| `getSignaturesForAddress`, `getTransaction` | funding: the first 25 transactions of regulars and first-minute buyers, for the wallet that sent their first SOL | 11,781 |
+| same methods | token creators, the bot-trace check, fee-study sampling and probes | 17,701 |
 
 A first-minute buyer is a wallet, other than the token's creator, that buys the token in the 60 seconds after its
 first transaction. The creator is the fee payer of the first successful transaction.
@@ -108,7 +110,7 @@ first transaction. The creator is the fee payer of the first successful transact
 **Design and demo.** The site is built as a sticker album: each token's first-minute buyers are the slots of an album
 page, and regulars are the stickers already in it. Colour has one meaning each: yellow for regulars, blue for new
 faces, magenta for a confirmed group. The map is a night pitch where the confirmed groups are outlined. The demo video
-is in `docs/video/` (`cutouts-demo.mp4`, with a timed narration script).
+is in `docs/video/` (`cutouts-demo.mp4`, with burned-in subtitles and a timed narration script).
 
 ## What we found about the data
 
@@ -128,12 +130,12 @@ is in `docs/video/` (`cutouts-demo.mp4`, with a timed narration script).
 ## What did not hold
 
 - **Bot traces.** Holder and buy bots leave three traces, with rules fixed before the numbers were seen. None matched:
-  5.5% of the confirmed groups' first-minute buys are at the 5 most common exact SOL amounts (trace at 50% or more);
-  the regulars were a median 37.9 days old at their first observed launch buy (trace under 1 day); 49.1% of those with
+  4.4% of the confirmed groups' first-minute buys are at the 5 most common exact SOL amounts (trace at 50% or more);
+  the regulars were a median 38.5 days old at their first observed launch buy (trace under 1 day); 49.4% of those with
   a saved top-trader record ever sold (trace under 25%).
-- **The census of new pools.** Of 2,682 new launches whose first minute was recovered from CoinGecko's trades
-  endpoint, 19 (0.7%) had 20 or more first-minute buys under one cent, and none of those 19 had 5 or more first-minute
-  buyers from one group's regulars.
+- **The census of new pools.** Launches swarmed by sub-cent buys are rare among new pools: of 2,682 new launches whose
+  first minute was recovered from CoinGecko's trades endpoint, 19 (0.7%) had 20 or more first-minute buys under one
+  cent. 4 of those 19 had 5 or more first-minute buyers from one group's regulars (3 from group 68, 1 from group 31).
 - **The fee study.** Pump.fun's first-block fee showed no effect on how many launches draw 20 or more first-minute buys
   under one cent, or under $1: on Pump.fun (300 sampled launches a period) and on Meteora DBC (150), the 95% ranges
   before (20 to 30 Nov 2026) and after (6 to 8 Dec 2026) overlap.
@@ -155,7 +157,9 @@ is in `docs/video/` (`cutouts-demo.mp4`, with a timed narration script).
    least 8 of the 10 runs. 136 groups.
 6. Layout: force-directed (igraph DrL) on the links.
 7. Launch badge: a group is "Pattern confirmed" when at least 25% of its first-minute buyers appear on 2 or more of its
-   read launches and its median first-minute buy is under $1: 9 confirmed, 30 not confirmed, 97 not checked.
+   read launches and its median first-minute buy is under $1: 43 confirmed, 73 not confirmed, 20 not checked. Every
+   group was tried, up to 30 launches each (120 for group 1); the 20 not checked are groups in which every token has
+   more than 2,000 transactions, too many to read.
 8. Checks: an out-of-sample check on tokens never read before, the census, the fee study, the bot traces and the
    out-of-time test (above), and a shuffle baseline for names shared between groups.
 

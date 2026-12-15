@@ -1,14 +1,14 @@
 {
  "cap": 3000,
- "calls": 1834,
+ "calls": 2574,
  "by_method": {
-  "getTransactionsForAddress": 1834
+  "getTransactionsForAddress": 2574
  },
  "statuses": {
-  "200": 1834
+  "200": 2574
  },
  "retries": 0,
  "rate_limited": 0,
  "rate_per_s_now": 5.0,
- "updated_at": "2026-12-08T23:23:14.231711+00:00"
+ "updated_at": "2026-12-15T06:21:11.797700+00:00"
 }

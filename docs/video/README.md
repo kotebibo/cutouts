@@ -2,10 +2,10 @@
 
 | File | What |
 |---|---|
-| `cutouts-demo.mp4` | the launch video: 2:28, 1920x1080, 30 fps, H.264, with voiceover and sound effects (AAC, -16 LUFS) |
-| `cutouts-demo.srt` | its subtitles: each line as written (SOL, digits), timed by the running order |
-| `map-clip.mp4` | the opening alone, square (1080x1080): all 50,000 tokens forming the map, with its voice line, for X |
-| `fan-clip.mp4` | Port's funding fan alone, square (1080x1080), with its own voice line, for X |
+| `cutouts-demo.mp4` | the launch video: 2:30, 1920x1080, 30 fps, H.264, with voiceover, burned-in subtitles and sound effects (AAC, -16 LUFS) |
+| `cutouts-demo.srt` | the same subtitles as a file (the phrases the video shows, timed as on screen), for players that add their own; not needed on top of the burned-in ones |
+| `map-clip.mp4` | the opening alone, square (1080x1080): all 50,000 tokens forming the map, with its voice line and subtitles, for X |
+| `fan-clip.mp4` | Port's funding fan alone, square (1080x1080), with its own voice line and subtitles, for X |
 | `narration.md` | the voiceover script, scene by scene |
 | `launch/` | the project that makes all of the above |
 
@@ -20,7 +20,7 @@ map and a group's page, the regulars read from Solana, the token check and who f
 live, and the one command that checks every number.
 
 1. **Data** (`launch/scripts/assets.mjs`, which runs `launch/scripts/map-data.py`): copies what the custom screens show
-   from the site: its fonts, the funding fans of Port, MarsCoin and Goku, the regular seen most and its 67 launches,
+   from the site: its fonts, the funding fans of Port, MarsCoin and Goku, the regular seen most and its 277 launches,
    Port's first minute, and `public/data/figures.json` (every number a custom screen shows, read from
    `web/lib/facts.json`, the site's data files and the README's CoinGecko call table). The map's dots are every
    token's position in the site's layout (`data/derived/tokens.parquet`), coloured by the site's rule.
@@ -39,7 +39,13 @@ live, and the one command that checks every number.
    no samples, nothing to license.
 5. **Video** (`launch/src/`): the running order is `src/timeline.js`; each scene lasts its voice line, recordings play
    at whatever speed fills their scene, and each number on a custom screen lands on the word that says it.
-6. **Render** (`launch/scripts/render.mjs`): Remotion draws the frames and mixes the soundtrack; the system ffmpeg
+6. **Subtitles** (`launch/src/phrases.js`, `launch/src/Captions.tsx`): each line as written (SOL, digits), cut into
+   phrases of at most 38 characters (26 in the square clips), each word timed by the transcript. The words still to
+   come show faintly, each word pops up as it is said, the word being said takes the accent colour, and numbers are
+   set in the display face. The colours follow the background: white type on the navy scenes, navy type on a white
+   card on the light scenes, and a navy plate on the screen recordings, which sit higher in a slightly smaller window
+   so the subtitles never cover the site.
+7. **Render** (`launch/scripts/render.mjs`): Remotion draws the frames and mixes the soundtrack; the system ffmpeg
    encodes them (Remotion's bundled encoder stopped part way on this PC).
 
 ## Re-make it

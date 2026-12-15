@@ -355,7 +355,157 @@
    "funders_with_sol_from_a_creator_in_first_txs": 0,
    "funders_read_errors": 0
   },
-  "39": {
+  "23": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 46,
+    "top3_share": 0.14,
+    "top3": [
+     {
+      "funder": "5Hb7...UBEv",
+      "wallets": 5
+     },
+     {
+      "funder": "3Kez...Laf2",
+      "wallets": 1
+     },
+     {
+      "funder": "7d1p...mJfj",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 1,
+   "wallets_funded_by_known": 1,
+   "without_known": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 45,
+    "top3_share": 0.1429,
+    "top3": [
+     {
+      "funder": "5Hb7...UBEv",
+      "wallets": 5
+     },
+     {
+      "funder": "3Kez...Laf2",
+      "wallets": 1
+     },
+     {
+      "funder": "7d1p...mJfj",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 225,
+   "funders_that_are_creators": 1,
+   "wallets_with_sol_from_a_creator_in_first_txs": 7,
+   "funders_with_sol_from_a_creator_in_first_txs": 2,
+   "funders_read_errors": 0
+  },
+  "24": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 1,
+   "all": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 49,
+    "top3_share": 0.0612,
+    "top3": [
+     {
+      "funder": "6Mwm...XHHw",
+      "wallets": 1
+     },
+     {
+      "funder": "4gbb...mQu6",
+      "wallets": 1
+     },
+     {
+      "funder": "GxWo...Ph6f",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 49,
+    "top3_share": 0.0612,
+    "top3": [
+     {
+      "funder": "6Mwm...XHHw",
+      "wallets": 1
+     },
+     {
+      "funder": "4gbb...mQu6",
+      "wallets": 1
+     },
+     {
+      "funder": "GxWo...Ph6f",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 209,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 1,
+   "funders_read_errors": 0
+  },
+  "25": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 48,
+    "top3_share": 0.1,
+    "top3": [
+     {
+      "funder": "957S...2JFU",
+      "wallets": 3
+     },
+     {
+      "funder": "AAZg...gr7t",
+      "wallets": 1
+     },
+     {
+      "funder": "4cGv...tvjn",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 1,
+   "wallets_funded_by_known": 1,
+   "without_known": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 47,
+    "top3_share": 0.102,
+    "top3": [
+     {
+      "funder": "957S...2JFU",
+      "wallets": 3
+     },
+     {
+      "funder": "AAZg...gr7t",
+      "wallets": 1
+     },
+     {
+      "funder": "4cGv...tvjn",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 248,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "26": {
    "sampled": 50,
    "read_errors": 0,
    "no_sol_in_first_txs": 0,
@@ -365,15 +515,15 @@
     "top3_share": 0.06,
     "top3": [
      {
-      "funder": "4YLu...2FYU",
+      "funder": "BW2p...D7Uv",
       "wallets": 1
      },
      {
-      "funder": "CJvi...U5pA",
+      "funder": "9QBh...K8dE",
       "wallets": 1
      },
      {
-      "funder": "GcX2...s2Qk",
+      "funder": "ESLp...KpvE",
       "wallets": 1
      }
     ]
@@ -386,15 +536,565 @@
     "top3_share": 0.06,
     "top3": [
      {
-      "funder": "4YLu...2FYU",
+      "funder": "BW2p...D7Uv",
       "wallets": 1
      },
      {
-      "funder": "CJvi...U5pA",
+      "funder": "9QBh...K8dE",
       "wallets": 1
      },
      {
-      "funder": "GcX2...s2Qk",
+      "funder": "ESLp...KpvE",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 81,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "27": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "6Vz7...krVG",
+      "wallets": 1
+     },
+     {
+      "funder": "CwMn...wCM4",
+      "wallets": 1
+     },
+     {
+      "funder": "8dQV...z3FF",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 1,
+   "wallets_funded_by_known": 1,
+   "without_known": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 49,
+    "top3_share": 0.0612,
+    "top3": [
+     {
+      "funder": "6Vz7...krVG",
+      "wallets": 1
+     },
+     {
+      "funder": "CwMn...wCM4",
+      "wallets": 1
+     },
+     {
+      "funder": "8dQV...z3FF",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 63,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "28": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 12,
+    "top3_share": 0.82,
+    "top3": [
+     {
+      "funder": "2jFR...EWBE",
+      "wallets": 39
+     },
+     {
+      "funder": "FdDz...oudC",
+      "wallets": 1
+     },
+     {
+      "funder": "BnA9...jVzp",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 12,
+    "top3_share": 0.82,
+    "top3": [
+     {
+      "funder": "2jFR...EWBE",
+      "wallets": 39
+     },
+     {
+      "funder": "FdDz...oudC",
+      "wallets": 1
+     },
+     {
+      "funder": "BnA9...jVzp",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 222,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "29": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "6jLY...fjtk",
+      "wallets": 1
+     },
+     {
+      "funder": "GCxK...tseU",
+      "wallets": 1
+     },
+     {
+      "funder": "A8j5...kBm1",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "6jLY...fjtk",
+      "wallets": 1
+     },
+     {
+      "funder": "GCxK...tseU",
+      "wallets": 1
+     },
+     {
+      "funder": "A8j5...kBm1",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 219,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "30": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "2wnd...wyGo",
+      "wallets": 1
+     },
+     {
+      "funder": "9QT7...aizd",
+      "wallets": 1
+     },
+     {
+      "funder": "56cb...JXoz",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "2wnd...wyGo",
+      "wallets": 1
+     },
+     {
+      "funder": "9QT7...aizd",
+      "wallets": 1
+     },
+     {
+      "funder": "56cb...JXoz",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 87,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 1,
+   "funders_read_errors": 0
+  },
+  "31": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "58n9...c1vr",
+      "wallets": 1
+     },
+     {
+      "funder": "ERtM...kg9v",
+      "wallets": 1
+     },
+     {
+      "funder": "FSxo...P9se",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 3,
+   "wallets_funded_by_known": 3,
+   "without_known": {
+    "wallets_with_funder": 47,
+    "distinct_funders": 47,
+    "top3_share": 0.0638,
+    "top3": [
+     {
+      "funder": "58n9...c1vr",
+      "wallets": 1
+     },
+     {
+      "funder": "ERtM...kg9v",
+      "wallets": 1
+     },
+     {
+      "funder": "FSxo...P9se",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 40,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 1,
+   "funders_read_errors": 0
+  },
+  "32": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "JuBv...h5MM",
+      "wallets": 1
+     },
+     {
+      "funder": "G8ns...eZRY",
+      "wallets": 1
+     },
+     {
+      "funder": "G51p...BawY",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 1,
+   "wallets_funded_by_known": 1,
+   "without_known": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 49,
+    "top3_share": 0.0612,
+    "top3": [
+     {
+      "funder": "JuBv...h5MM",
+      "wallets": 1
+     },
+     {
+      "funder": "G8ns...eZRY",
+      "wallets": 1
+     },
+     {
+      "funder": "G51p...BawY",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 141,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 1,
+   "funders_read_errors": 0
+  },
+  "33": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 1,
+   "all": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 49,
+    "top3_share": 0.0612,
+    "top3": [
+     {
+      "funder": "95Ya...zEYb",
+      "wallets": 1
+     },
+     {
+      "funder": "APPH...MB86",
+      "wallets": 1
+     },
+     {
+      "funder": "AwH4...H7To",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 49,
+    "top3_share": 0.0612,
+    "top3": [
+     {
+      "funder": "95Ya...zEYb",
+      "wallets": 1
+     },
+     {
+      "funder": "APPH...MB86",
+      "wallets": 1
+     },
+     {
+      "funder": "AwH4...H7To",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 36,
+   "funders_that_are_creators": 1,
+   "wallets_with_sol_from_a_creator_in_first_txs": 1,
+   "funders_with_sol_from_a_creator_in_first_txs": 13,
+   "funders_read_errors": 0
+  },
+  "34": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 46,
+    "top3_share": 0.14,
+    "top3": [
+     {
+      "funder": "3wr4...EAv6",
+      "wallets": 5
+     },
+     {
+      "funder": "63fN...wxU4",
+      "wallets": 1
+     },
+     {
+      "funder": "Grv5...Fu9a",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 1,
+   "wallets_funded_by_known": 1,
+   "without_known": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 45,
+    "top3_share": 0.1429,
+    "top3": [
+     {
+      "funder": "3wr4...EAv6",
+      "wallets": 5
+     },
+     {
+      "funder": "63fN...wxU4",
+      "wallets": 1
+     },
+     {
+      "funder": "Grv5...Fu9a",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 33,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 1,
+   "funders_read_errors": 0
+  },
+  "36": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "63Xj...NTeQ",
+      "wallets": 1
+     },
+     {
+      "funder": "AobV...SyrS",
+      "wallets": 1
+     },
+     {
+      "funder": "DZ7E...t5R2",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "63Xj...NTeQ",
+      "wallets": 1
+     },
+     {
+      "funder": "AobV...SyrS",
+      "wallets": 1
+     },
+     {
+      "funder": "DZ7E...t5R2",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 80,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "38": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "J82u...A2Nz",
+      "wallets": 1
+     },
+     {
+      "funder": "2zP7...R2S8",
+      "wallets": 1
+     },
+     {
+      "funder": "27Zz...7NMo",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "J82u...A2Nz",
+      "wallets": 1
+     },
+     {
+      "funder": "2zP7...R2S8",
+      "wallets": 1
+     },
+     {
+      "funder": "27Zz...7NMo",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 27,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "39": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 1,
+   "all": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 49,
+    "top3_share": 0.0612,
+    "top3": [
+     {
+      "funder": "4uhu...yPb4",
+      "wallets": 1
+     },
+     {
+      "funder": "8an3...hek6",
+      "wallets": 1
+     },
+     {
+      "funder": "5zBT...wpzp",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 49,
+    "top3_share": 0.0612,
+    "top3": [
+     {
+      "funder": "4uhu...yPb4",
+      "wallets": 1
+     },
+     {
+      "funder": "8an3...hek6",
+      "wallets": 1
+     },
+     {
+      "funder": "5zBT...wpzp",
       "wallets": 1
      }
     ]
@@ -402,10 +1102,10 @@
    "creators_of_core": 25,
    "funders_that_are_creators": 0,
    "wallets_with_sol_from_a_creator_in_first_txs": 0,
-   "funders_with_sol_from_a_creator_in_first_txs": 1,
+   "funders_with_sol_from_a_creator_in_first_txs": 2,
    "funders_read_errors": 0
   },
-  "56": {
+  "41": {
    "sampled": 50,
    "read_errors": 0,
    "no_sol_in_first_txs": 0,
@@ -415,15 +1115,15 @@
     "top3_share": 0.06,
     "top3": [
      {
-      "funder": "2TfD...yjFW",
+      "funder": "GGea...bt1W",
       "wallets": 1
      },
      {
-      "funder": "ByfJ...SPSy",
+      "funder": "2gqZ...eAgQ",
       "wallets": 1
      },
      {
-      "funder": "G5GF...Gyph",
+      "funder": "Bt2D...mNs2",
       "wallets": 1
      }
     ]
@@ -436,61 +1136,1057 @@
     "top3_share": 0.06,
     "top3": [
      {
-      "funder": "2TfD...yjFW",
+      "funder": "GGea...bt1W",
       "wallets": 1
      },
      {
-      "funder": "ByfJ...SPSy",
+      "funder": "2gqZ...eAgQ",
       "wallets": 1
      },
      {
-      "funder": "G5GF...Gyph",
+      "funder": "Bt2D...mNs2",
       "wallets": 1
      }
     ]
    },
-   "creators_of_core": 22,
+   "creators_of_core": 83,
    "funders_that_are_creators": 0,
    "wallets_with_sol_from_a_creator_in_first_txs": 0,
-   "funders_with_sol_from_a_creator_in_first_txs": 1,
+   "funders_with_sol_from_a_creator_in_first_txs": 2,
    "funders_read_errors": 0
   },
-  "core1_baseline": {
+  "44": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 38,
+    "top3_share": 0.3,
+    "top3": [
+     {
+      "funder": "GrBL...c34t",
+      "wallets": 13
+     },
+     {
+      "funder": "4hXv...2KaA",
+      "wallets": 1
+     },
+     {
+      "funder": "6szn...AVns",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 38,
+    "top3_share": 0.3,
+    "top3": [
+     {
+      "funder": "GrBL...c34t",
+      "wallets": 13
+     },
+     {
+      "funder": "4hXv...2KaA",
+      "wallets": 1
+     },
+     {
+      "funder": "6szn...AVns",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 24,
+   "funders_that_are_creators": 1,
+   "wallets_with_sol_from_a_creator_in_first_txs": 13,
+   "funders_with_sol_from_a_creator_in_first_txs": 34,
+   "funders_read_errors": 0
+  },
+  "45": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "HCSm...r1eb",
+      "wallets": 1
+     },
+     {
+      "funder": "6aoc...zkAM",
+      "wallets": 1
+     },
+     {
+      "funder": "3XCr...6XcE",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "HCSm...r1eb",
+      "wallets": 1
+     },
+     {
+      "funder": "6aoc...zkAM",
+      "wallets": 1
+     },
+     {
+      "funder": "3XCr...6XcE",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 122,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "46": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "2vdM...PXgT",
+      "wallets": 1
+     },
+     {
+      "funder": "6jDV...zDxr",
+      "wallets": 1
+     },
+     {
+      "funder": "Dmzb...iYMm",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "2vdM...PXgT",
+      "wallets": 1
+     },
+     {
+      "funder": "6jDV...zDxr",
+      "wallets": 1
+     },
+     {
+      "funder": "Dmzb...iYMm",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 142,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "48": {
    "sampled": 50,
    "read_errors": 0,
    "no_sol_in_first_txs": 1,
    "all": {
     "wallets_with_funder": 49,
-    "distinct_funders": 44,
-    "top3_share": 0.1224,
+    "distinct_funders": 49,
+    "top3_share": 0.0612,
     "top3": [
      {
-      "funder": "A77H...4RiR",
+      "funder": "Ap2V...pVEL",
+      "wallets": 1
+     },
+     {
+      "funder": "DFgc...rZCG",
+      "wallets": 1
+     },
+     {
+      "funder": "87w4...araz",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 49,
+    "top3_share": 0.0612,
+    "top3": [
+     {
+      "funder": "Ap2V...pVEL",
+      "wallets": 1
+     },
+     {
+      "funder": "DFgc...rZCG",
+      "wallets": 1
+     },
+     {
+      "funder": "87w4...araz",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 107,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 1,
+   "funders_read_errors": 0
+  },
+  "52": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "76oM...zjKj",
+      "wallets": 1
+     },
+     {
+      "funder": "BDEY...5zS2",
+      "wallets": 1
+     },
+     {
+      "funder": "8NY8...zWGo",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "76oM...zjKj",
+      "wallets": 1
+     },
+     {
+      "funder": "BDEY...5zS2",
+      "wallets": 1
+     },
+     {
+      "funder": "8NY8...zWGo",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 3,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "53": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "Fszu...C8TP",
+      "wallets": 1
+     },
+     {
+      "funder": "6CBp...yhny",
+      "wallets": 1
+     },
+     {
+      "funder": "E8Ei...ji7X",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 1,
+   "wallets_funded_by_known": 1,
+   "without_known": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 49,
+    "top3_share": 0.0612,
+    "top3": [
+     {
+      "funder": "Fszu...C8TP",
+      "wallets": 1
+     },
+     {
+      "funder": "6CBp...yhny",
+      "wallets": 1
+     },
+     {
+      "funder": "E8Ei...ji7X",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 6,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "55": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "5Q3E...mPrH",
+      "wallets": 1
+     },
+     {
+      "funder": "9hC6...fpzE",
+      "wallets": 1
+     },
+     {
+      "funder": "FWeg...HXqU",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "5Q3E...mPrH",
+      "wallets": 1
+     },
+     {
+      "funder": "9hC6...fpzE",
+      "wallets": 1
+     },
+     {
+      "funder": "FWeg...HXqU",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 4,
+   "funders_that_are_creators": 1,
+   "wallets_with_sol_from_a_creator_in_first_txs": 1,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "59": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 1,
+   "all": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 48,
+    "top3_share": 0.0816,
+    "top3": [
+     {
+      "funder": "5tzF...uAi9",
       "wallets": 2
      },
      {
-      "funder": "B48k...KAAn",
+      "funder": "BxDP...pw35",
+      "wallets": 1
+     },
+     {
+      "funder": "7dmB...wzkA",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 1,
+   "wallets_funded_by_known": 2,
+   "without_known": {
+    "wallets_with_funder": 47,
+    "distinct_funders": 47,
+    "top3_share": 0.0638,
+    "top3": [
+     {
+      "funder": "BxDP...pw35",
+      "wallets": 1
+     },
+     {
+      "funder": "7dmB...wzkA",
+      "wallets": 1
+     },
+     {
+      "funder": "5LmU...9RQT",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 7,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "60": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "BCwY...3UeC",
+      "wallets": 1
+     },
+     {
+      "funder": "GXiy...Nexb",
+      "wallets": 1
+     },
+     {
+      "funder": "5gfy...vTVZ",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "BCwY...3UeC",
+      "wallets": 1
+     },
+     {
+      "funder": "GXiy...Nexb",
+      "wallets": 1
+     },
+     {
+      "funder": "5gfy...vTVZ",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 5,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "62": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "7kXZ...1Jqh",
+      "wallets": 1
+     },
+     {
+      "funder": "dnjR...unsj",
+      "wallets": 1
+     },
+     {
+      "funder": "C6SH...pz6n",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "7kXZ...1Jqh",
+      "wallets": 1
+     },
+     {
+      "funder": "dnjR...unsj",
+      "wallets": 1
+     },
+     {
+      "funder": "C6SH...pz6n",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 86,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 50,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "64": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 17,
+    "top3_share": 0.72,
+    "top3": [
+     {
+      "funder": "q4Vv...eEan",
+      "wallets": 18
+     },
+     {
+      "funder": "CV8Q...YdG5",
+      "wallets": 17
+     },
+     {
+      "funder": "9wpq...ZfsX",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 17,
+    "top3_share": 0.72,
+    "top3": [
+     {
+      "funder": "q4Vv...eEan",
+      "wallets": 18
+     },
+     {
+      "funder": "CV8Q...YdG5",
+      "wallets": 17
+     },
+     {
+      "funder": "9wpq...ZfsX",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 78,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "66": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "12iD...E8Sy",
+      "wallets": 1
+     },
+     {
+      "funder": "DE54...Foni",
+      "wallets": 1
+     },
+     {
+      "funder": "9Hss...ccMx",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "12iD...E8Sy",
+      "wallets": 1
+     },
+     {
+      "funder": "DE54...Foni",
+      "wallets": 1
+     },
+     {
+      "funder": "9Hss...ccMx",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 3,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "68": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 2,
+   "all": {
+    "wallets_with_funder": 48,
+    "distinct_funders": 48,
+    "top3_share": 0.0625,
+    "top3": [
+     {
+      "funder": "FcYL...dhwJ",
+      "wallets": 1
+     },
+     {
+      "funder": "H6Rt...s2Ho",
+      "wallets": 1
+     },
+     {
+      "funder": "GGS4...zZnv",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 48,
+    "distinct_funders": 48,
+    "top3_share": 0.0625,
+    "top3": [
+     {
+      "funder": "FcYL...dhwJ",
+      "wallets": 1
+     },
+     {
+      "funder": "H6Rt...s2Ho",
+      "wallets": 1
+     },
+     {
+      "funder": "GGS4...zZnv",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 62,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 29,
+   "funders_read_errors": 0
+  },
+  "78": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 2,
+   "all": {
+    "wallets_with_funder": 48,
+    "distinct_funders": 48,
+    "top3_share": 0.0625,
+    "top3": [
+     {
+      "funder": "8LtL...SJnH",
+      "wallets": 1
+     },
+     {
+      "funder": "FpwQ...E99Q",
+      "wallets": 1
+     },
+     {
+      "funder": "9H45...CrG5",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 48,
+    "distinct_funders": 48,
+    "top3_share": 0.0625,
+    "top3": [
+     {
+      "funder": "8LtL...SJnH",
+      "wallets": 1
+     },
+     {
+      "funder": "FpwQ...E99Q",
+      "wallets": 1
+     },
+     {
+      "funder": "9H45...CrG5",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 19,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 45,
+   "funders_read_errors": 0
+  },
+  "81": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "HbW9...YTea",
+      "wallets": 1
+     },
+     {
+      "funder": "3jTK...mfRS",
+      "wallets": 1
+     },
+     {
+      "funder": "FSSx...AiJD",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "HbW9...YTea",
+      "wallets": 1
+     },
+     {
+      "funder": "3jTK...mfRS",
+      "wallets": 1
+     },
+     {
+      "funder": "FSSx...AiJD",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 23,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "88": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "5oUW...qc4W",
+      "wallets": 1
+     },
+     {
+      "funder": "Gw62...g4H8",
+      "wallets": 1
+     },
+     {
+      "funder": "8C82...5vRK",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 50,
+    "top3_share": 0.06,
+    "top3": [
+     {
+      "funder": "5oUW...qc4W",
+      "wallets": 1
+     },
+     {
+      "funder": "Gw62...g4H8",
+      "wallets": 1
+     },
+     {
+      "funder": "8C82...5vRK",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 9,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 10,
+   "funders_read_errors": 0
+  },
+  "91": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 47,
+    "top3_share": 0.12,
+    "top3": [
+     {
+      "funder": "7Bm6...ND5o",
+      "wallets": 4
+     },
+     {
+      "funder": "9nbr...GJdq",
+      "wallets": 1
+     },
+     {
+      "funder": "wd2r...PdSy",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 0,
+   "wallets_funded_by_known": 0,
+   "without_known": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 47,
+    "top3_share": 0.12,
+    "top3": [
+     {
+      "funder": "7Bm6...ND5o",
+      "wallets": 4
+     },
+     {
+      "funder": "9nbr...GJdq",
+      "wallets": 1
+     },
+     {
+      "funder": "wd2r...PdSy",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 1,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 3,
+   "funders_read_errors": 0
+  },
+  "104": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 49,
+    "top3_share": 0.08,
+    "top3": [
+     {
+      "funder": "BHzU...u2EG",
       "wallets": 2
      },
      {
-      "funder": "F7p3...gmNe",
+      "funder": "CnTN...9FDf",
+      "wallets": 1
+     },
+     {
+      "funder": "6oKr...LpA9",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 1,
+   "wallets_funded_by_known": 1,
+   "without_known": {
+    "wallets_with_funder": 49,
+    "distinct_funders": 48,
+    "top3_share": 0.0816,
+    "top3": [
+     {
+      "funder": "BHzU...u2EG",
+      "wallets": 2
+     },
+     {
+      "funder": "CnTN...9FDf",
+      "wallets": 1
+     },
+     {
+      "funder": "6oKr...LpA9",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 9,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "115": {
+   "sampled": 4,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 4,
+    "distinct_funders": 4,
+    "top3_share": 0.75,
+    "top3": [
+     {
+      "funder": "GJRs...7npE",
+      "wallets": 1
+     },
+     {
+      "funder": "6tvS...c449",
+      "wallets": 1
+     },
+     {
+      "funder": "2c3U...QWHN",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 2,
+   "wallets_funded_by_known": 2,
+   "without_known": {
+    "wallets_with_funder": 2,
+    "distinct_funders": 2,
+    "top3_share": 1.0,
+    "top3": [
+     {
+      "funder": "GJRs...7npE",
+      "wallets": 1
+     },
+     {
+      "funder": "2c3U...QWHN",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 4,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "134": {
+   "sampled": 16,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 16,
+    "distinct_funders": 7,
+    "top3_share": 0.75,
+    "top3": [
+     {
+      "funder": "H33i...T1En",
+      "wallets": 9
+     },
+     {
+      "funder": "6nbX...B3U4",
+      "wallets": 2
+     },
+     {
+      "funder": "8Czz...RKdr",
+      "wallets": 1
+     }
+    ]
+   },
+   "known_exchange_or_hub_funders": 1,
+   "wallets_funded_by_known": 1,
+   "without_known": {
+    "wallets_with_funder": 15,
+    "distinct_funders": 6,
+    "top3_share": 0.8,
+    "top3": [
+     {
+      "funder": "H33i...T1En",
+      "wallets": 9
+     },
+     {
+      "funder": "6nbX...B3U4",
+      "wallets": 2
+     },
+     {
+      "funder": "8Czz...RKdr",
+      "wallets": 1
+     }
+    ]
+   },
+   "creators_of_core": 4,
+   "funders_that_are_creators": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_with_sol_from_a_creator_in_first_txs": 0,
+   "funders_read_errors": 0
+  },
+  "core1_baseline": {
+   "sampled": 50,
+   "read_errors": 0,
+   "no_sol_in_first_txs": 0,
+   "all": {
+    "wallets_with_funder": 50,
+    "distinct_funders": 45,
+    "top3_share": 0.14,
+    "top3": [
+     {
+      "funder": "5tzF...uAi9",
+      "wallets": 3
+     },
+     {
+      "funder": "2UPz...Mt4s",
+      "wallets": 2
+     },
+     {
+      "funder": "6LY1...zkzF",
       "wallets": 2
      }
     ]
    },
-   "known_exchange_or_hub_funders": 4,
-   "wallets_funded_by_known": 6,
+   "known_exchange_or_hub_funders": 1,
+   "wallets_funded_by_known": 3,
    "without_known": {
-    "wallets_with_funder": 43,
-    "distinct_funders": 40,
-    "top3_share": 0.1395,
+    "wallets_with_funder": 47,
+    "distinct_funders": 44,
+    "top3_share": 0.1277,
     "top3": [
      {
-      "funder": "A77H...4RiR",
+      "funder": "2UPz...Mt4s",
       "wallets": 2
      },
      {
-      "funder": "B48k...KAAn",
+      "funder": "6LY1...zkzF",
       "wallets": 2
      },
      {
@@ -501,10 +2197,10 @@
    },
    "creators_of_core": 304,
    "funders_that_are_creators": 0,
-   "wallets_with_sol_from_a_creator_in_first_txs": 0,
+   "wallets_with_sol_from_a_creator_in_first_txs": 1,
    "funders_with_sol_from_a_creator_in_first_txs": 0,
    "funders_read_errors": 0
   }
  },
- "rpc_calls_ledger": 913
+ "rpc_calls_ledger": 4195
 }

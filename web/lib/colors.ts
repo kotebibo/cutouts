@@ -39,7 +39,7 @@ export const NONE = "#5d6573";
 export const IN_CORE_NO_SUB = "#8f98a6";
 /**
  * The largest group (group 1, about 22,000 tokens, not confirmed) when colouring by group: a dim slate, OKLCH L 0.42,
- * chroma 0.07, hue 272, 2.04:1 on the map's navy (#121638), so the nine confirmed groups are seen first (owner, 11 Dec:
+ * chroma 0.07, hue 272, 2.04:1 on the map's navy (#121638), so the confirmed groups are seen first (owner, 11 Dec:
  * "Group 1 is drawn in a dim, low-contrast tone"). Its points still show the shape of the crowd. The map's key and
  * its "Largest group" swatch use the same tone. When the group itself is selected it is redrawn in slot 1
  * (LARGEST_GROUP_LIT), its validated colour.

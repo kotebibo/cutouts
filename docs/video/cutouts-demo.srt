@@ -1,67 +1,307 @@
 1
-00:00:00,300 --> 00:00:07,446
-50,000 Solana tokens. Every dot is one token, and tokens that share wallets end up side by side.
+00:00:00,220 --> 00:00:02,600
+50,000 Solana tokens.
 
 2
-00:00:09,133 --> 00:00:12,164
-Same wallets. Different tokens. This is Cutouts.
+00:00:02,600 --> 00:00:04,380
+Every dot is one token,
 
 3
-00:00:13,367 --> 00:00:24,223
-When a token launches, hundreds of wallets buy in its first minute. Is that new interest, or the same crowd that turns up every time? From the token's own page, you can't tell.
+00:00:04,380 --> 00:00:05,480
+and tokens that share
 
 4
-00:00:25,433 --> 00:00:45,317
-So we pulled 50,000 long-tail Solana tokens from CoinGecko, with the top traders and holders of each one: about 179,000 calls in all. When 3 or more of the same wallets turn up on two tokens, we tie them together. That makes 3.9 million ties, and 136 groups.
+00:00:05,480 --> 00:00:08,080
+wallets end up side by side.
 
 5
-00:00:46,933 --> 00:00:52,457
-Here's the map. Press play, and it fills in by creation date. Click any group to fly to it.
+00:00:09,053 --> 00:00:10,073
+Same wallets.
 
 6
-00:00:56,433 --> 00:01:01,029
-Every group has its own page: its tokens, its regulars, and who funded them.
+00:00:10,073 --> 00:00:11,233
+Different tokens.
 
 7
-00:01:01,833 --> 00:01:19,357
-Then we went on chain. For 775 launches, we read every buy in the first 60 seconds straight from Solana. In 9 groups, the same wallets come back at launch after launch. One wallet bought in the first minute of 67 launches, with a median buy under half a cent.
+00:00:11,233 --> 00:00:12,793
+This is Cutouts.
 
 8
-00:01:20,867 --> 00:01:23,491
-Paste a token, and see who bought its first minute.
+00:00:13,287 --> 00:00:14,807
+When a token launches,
 
 9
-00:01:24,433 --> 00:01:30,874
-Every square is one buyer. Yellow ones are regulars: wallets seen together at other launches of the same group.
+00:00:14,807 --> 00:00:15,947
+hundreds of wallets buy
 
 10
-00:01:31,767 --> 00:01:34,031
-Scrub through the minute, second by second.
+00:00:15,947 --> 00:00:17,467
+in its first minute.
 
 11
-00:01:36,533 --> 00:01:45,726
-Then see who funded them. 369 wallets bought Port in its first minute. 292 of them got their first SOL from the same wallet.
+00:00:17,467 --> 00:00:18,467
+Is that new interest,
 
 12
-00:01:47,033 --> 00:01:50,129
-Click it, and every number links to its evidence on chain.
+00:00:18,467 --> 00:00:19,707
+or the same crowd
 
 13
-00:01:51,133 --> 00:02:02,327
-MarsCoin: 64 of its 80 buyers were sent SOL by the token's creator. Goku, for contrast: 395 buyers, 392 funders.
+00:00:19,707 --> 00:00:21,627
+that turns up every time?
 
 14
-00:02:03,633 --> 00:02:07,878
-And it works on any Solana token, live. This one was 12 minutes old.
+00:00:21,627 --> 00:00:23,327
+From the token's own page,
 
 15
-00:02:08,567 --> 00:02:13,260
-Cutouts read its first minute from the chain in seconds, and found a regular of group 3.
+00:00:23,327 --> 00:00:24,827
+you can't tell.
 
 16
-00:02:14,067 --> 00:02:19,978
-Every number on the site is recomputed from the data by one command, and it all runs from the README.
+00:00:25,353 --> 00:00:27,373
+So we pulled 50,000 long-tail
 
 17
-00:02:21,267 --> 00:02:25,813
-Cutouts. Same wallets, different tokens. Data provided by CoinGecko.
+00:00:27,373 --> 00:00:29,373
+Solana tokens from CoinGecko,
+
+18
+00:00:29,373 --> 00:00:30,733
+with the top traders
+
+19
+00:00:30,733 --> 00:00:32,513
+and holders of each one:
+
+20
+00:00:32,513 --> 00:00:35,933
+about 179,000 calls in all.
+
+21
+00:00:35,933 --> 00:00:37,573
+When 3 or more of the same wallets
+
+22
+00:00:37,573 --> 00:00:39,313
+turn up on two tokens,
+
+23
+00:00:39,313 --> 00:00:40,793
+we tie them together.
+
+24
+00:00:40,793 --> 00:00:42,993
+That makes 3.9 million ties,
+
+25
+00:00:42,993 --> 00:00:45,853
+and 136 groups.
+
+26
+00:00:46,853 --> 00:00:47,993
+Here's the map.
+
+27
+00:00:47,993 --> 00:00:48,693
+Press play,
+
+28
+00:00:48,693 --> 00:00:50,893
+and it fills in by creation date.
+
+29
+00:00:50,893 --> 00:00:53,133
+Click any group to fly to it.
+
+30
+00:00:56,353 --> 00:00:58,413
+Every group has its own page:
+
+31
+00:00:58,413 --> 00:00:59,313
+its tokens,
+
+32
+00:00:59,313 --> 00:01:00,113
+its regulars,
+
+33
+00:01:00,113 --> 00:01:01,533
+and who funded them.
+
+34
+00:01:01,753 --> 00:01:03,373
+Then we went on chain.
+
+35
+00:01:03,373 --> 00:01:06,073
+For 2,356 launches,
+
+36
+00:01:06,073 --> 00:01:07,493
+we read every buy in the first
+
+37
+00:01:07,493 --> 00:01:10,073
+60 seconds straight from Solana.
+
+38
+00:01:10,073 --> 00:01:11,433
+In 43 groups,
+
+39
+00:01:11,433 --> 00:01:12,673
+the same wallets come back
+
+40
+00:01:12,673 --> 00:01:14,533
+at launch after launch.
+
+41
+00:01:14,533 --> 00:01:15,413
+One wallet bought
+
+42
+00:01:15,413 --> 00:01:18,153
+in the first minute of 277 launches,
+
+43
+00:01:18,153 --> 00:01:21,533
+with a median buy of 46 cents.
+
+44
+00:01:22,420 --> 00:01:23,160
+Paste a token,
+
+45
+00:01:23,160 --> 00:01:25,720
+and see who bought its first minute.
+
+46
+00:01:26,020 --> 00:01:28,060
+Every square is one buyer.
+
+47
+00:01:28,060 --> 00:01:29,860
+Yellow ones are regulars:
+
+48
+00:01:29,860 --> 00:01:30,640
+wallets seen together
+
+49
+00:01:30,640 --> 00:01:33,133
+at other launches of the same group.
+
+50
+00:01:33,353 --> 00:01:34,513
+Scrub through the minute,
+
+51
+00:01:34,513 --> 00:01:36,253
+second by second.
+
+52
+00:01:38,120 --> 00:01:40,420
+Then see who funded them.
+
+53
+00:01:40,420 --> 00:01:42,120
+369 wallets bought Port
+
+54
+00:01:42,120 --> 00:01:43,860
+in its first minute.
+
+55
+00:01:43,860 --> 00:01:46,080
+292 of them got their first SOL
+
+56
+00:01:46,080 --> 00:01:47,980
+from the same wallet.
+
+57
+00:01:48,620 --> 00:01:49,240
+Click it,
+
+58
+00:01:49,240 --> 00:01:50,240
+and every number links
+
+59
+00:01:50,240 --> 00:01:52,360
+to its evidence on chain.
+
+60
+00:01:52,653 --> 00:01:53,833
+MarsCoin:
+
+61
+00:01:53,833 --> 00:01:56,173
+64 of its 80 buyers were sent SOL
+
+62
+00:01:56,173 --> 00:01:58,613
+by the token's creator.
+
+63
+00:01:58,613 --> 00:02:00,933
+Goku, for contrast:
+
+64
+00:02:00,933 --> 00:02:02,233
+395 buyers,
+
+65
+00:02:02,233 --> 00:02:04,553
+392 funders.
+
+66
+00:02:05,153 --> 00:02:07,833
+And it works on any Solana token, live.
+
+67
+00:02:07,833 --> 00:02:09,867
+This one was 12 minutes old.
+
+68
+00:02:10,087 --> 00:02:11,447
+Cutouts read its first minute
+
+69
+00:02:11,447 --> 00:02:12,687
+from the chain in seconds,
+
+70
+00:02:12,687 --> 00:02:15,367
+and found a regular of group 3.
+
+71
+00:02:15,587 --> 00:02:17,727
+Every number on the site is recomputed
+
+72
+00:02:17,727 --> 00:02:19,827
+from the data by one command,
+
+73
+00:02:19,827 --> 00:02:22,207
+and it all runs from the README.
+
+74
+00:02:22,787 --> 00:02:23,607
+Cutouts.
+
+75
+00:02:23,607 --> 00:02:24,207
+Same wallets,
+
+76
+00:02:24,207 --> 00:02:25,567
+different tokens.
+
+77
+00:02:25,567 --> 00:02:28,047
+Data provided by CoinGecko.
