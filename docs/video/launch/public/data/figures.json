@@ -1,0 +1,66 @@
+{
+ "source": "web/lib/facts.json, web/public/data (token_funding.json, cores.json) and README.md (CoinGecko calls), copied by scripts/assets.mjs",
+ "cg_calls": "178,900",
+ "dataset_tokens": "50,000",
+ "linked_tokens": "43,647",
+ "links": "3,901,325",
+ "cores": "136",
+ "vol24_stale": "19,196",
+ "launch_confirmed": "9",
+ "launch_tokens_read": "775",
+ "regular_top_launches": "67",
+ "regular_top_median_buy": "$0.0047",
+ "funded_groups": 3,
+ "confirmed_ids": [
+  3,
+  5,
+  9,
+  15,
+  16,
+  17,
+  22,
+  39,
+  56
+ ],
+ "funded_ids": [
+  16,
+  17,
+  22
+ ],
+ "port": {
+  "core_id": 17,
+  "buyers": 369,
+  "with_funder": 369,
+  "distinct_funders": 25,
+  "top_funder": "FC49Hwkgcupq1jjmTV1bV8fzrbtk42KYZQPGCntrYVn6",
+  "top_funder_buyers": 292,
+  "creator": "6SovGFLsXTeLH42iz5tLGHNKoVVXgKuRfgDqCunr1ABd",
+  "creator_any": 0,
+  "creator_first": 0,
+  "bubbles": true
+ },
+ "mars": {
+  "core_id": 22,
+  "buyers": 80,
+  "with_funder": 80,
+  "distinct_funders": 17,
+  "top_funder": "96dxaLq8y1PabkfUEvm2B2Mi8uhAuUTkoZCd949P61ss",
+  "top_funder_buyers": 63,
+  "creator": "9NHxG8tPD4PeFNMiv6oKkcXj6eDK4oFLfnjJoVd9j9L8",
+  "creator_any": 64,
+  "creator_first": 1,
+  "bubbles": true
+ },
+ "goku": {
+  "core_id": 3,
+  "buyers": 395,
+  "with_funder": 395,
+  "distinct_funders": 392,
+  "top_funder": "4AV2Qzp3N4c9RfzyEbNZs2wqWfW4EwKnnxFAZCndvfGh",
+  "top_funder_buyers": 2,
+  "creator": "EVevTeqvFPK5cMRoV44wGnfTCwenboyKtif7hP6nv8Wn",
+  "creator_any": 0,
+  "creator_first": 0,
+  "bubbles": true
+ }
+}

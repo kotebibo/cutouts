@@ -1,0 +1,115 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "model": "kokoro-v1.0 (fp32)",
+ "lines": {
+  "hook": {
+   "file": "vo/hook.wav",
+   "seconds": 7.146,
+   "text": "Fifty thousand Solana tokens. Every dot is one token, and tokens that share wallets end up side by side.",
+   "caption": "50,000 Solana tokens. Every dot is one token, and tokens that share wallets end up side by side."
+  },
+  "title": {
+   "file": "vo/title.wav",
+   "seconds": 3.031,
+   "text": "Same wallets. Different tokens. This is Cutouts.",
+   "caption": "Same wallets. Different tokens. This is Cutouts."
+  },
+  "problem": {
+   "file": "vo/problem.wav",
+   "seconds": 10.856,
+   "text": "When a token launches, hundreds of wallets buy in its first minute. Is that new interest, or the same crowd that turns up every time? From the token's own page, you can't tell.",
+   "caption": "When a token launches, hundreds of wallets buy in its first minute. Is that new interest, or the same crowd that turns up every time? From the token's own page, you can't tell."
+  },
+  "built": {
+   "file": "vo/built.wav",
+   "seconds": 19.884,
+   "text": "So we pulled fifty thousand long-tail Solana tokens from Coin Gecko, with the top traders and holders of each one: about a hundred and seventy-nine thousand calls in all. When three or more of the same wallets turn up on two tokens, we tie them together. That makes three point nine million ties, and a hundred and thirty-six groups.",
+   "caption": "So we pulled 50,000 long-tail Solana tokens from CoinGecko, with the top traders and holders of each one: about 179,000 calls in all. When 3 or more of the same wallets turn up on two tokens, we tie them together. That makes 3.9 million ties, and 136 groups."
+  },
+  "map": {
+   "file": "vo/map.wav",
+   "seconds": 5.524,
+   "text": "Here's the map. Press play, and it fills in by creation date. Click any group to fly to it.",
+   "caption": "Here's the map. Press play, and it fills in by creation date. Click any group to fly to it."
+  },
+  "group": {
+   "file": "vo/group.wav",
+   "seconds": 4.596,
+   "text": "Every group has its own page: its tokens, its regulars, and who funded them.",
+   "caption": "Every group has its own page: its tokens, its regulars, and who funded them."
+  },
+  "chain": {
+   "file": "vo/chain.wav",
+   "seconds": 17.524,
+   "text": "Then we went on chain. For seven hundred seventy-five launches, we read every buy in the first sixty seconds straight from Solana. In nine groups, the same wallets come back at launch after launch. One wallet bought in the first minute of sixty-seven launches, with a median buy under half a cent.",
+   "caption": "Then we went on chain. For 775 launches, we read every buy in the first 60 seconds straight from Solana. In 9 groups, the same wallets come back at launch after launch. One wallet bought in the first minute of 67 launches, with a median buy under half a cent."
+  },
+  "home": {
+   "file": "vo/home.wav",
+   "seconds": 2.624,
+   "text": "Paste a token, and see who bought its first minute.",
+   "caption": "Paste a token, and see who bought its first minute."
+  },
+  "album": {
+   "file": "vo/album.wav",
+   "seconds": 6.441,
+   "text": "Every square is one buyer. Yellow ones are regulars: wallets seen together at other launches of the same group.",
+   "caption": "Every square is one buyer. Yellow ones are regulars: wallets seen together at other launches of the same group."
+  },
+  "scrub": {
+   "file": "vo/scrub.wav",
+   "seconds": 2.264,
+   "text": "Scrub through the minute, second by second.",
+   "caption": "Scrub through the minute, second by second."
+  },
+  "fan": {
+   "file": "vo/fan.wav",
+   "seconds": 9.193,
+   "text": "Then see who funded them. Three hundred sixty-nine wallets bought Port in its first minute. Two hundred ninety-two of them got their first soul from the same wallet.",
+   "caption": "Then see who funded them. 369 wallets bought Port in its first minute. 292 of them got their first SOL from the same wallet."
+  },
+  "funding": {
+   "file": "vo/funding.wav",
+   "seconds": 3.096,
+   "text": "Click it, and every number links to its evidence on chain.",
+   "caption": "Click it, and every number links to its evidence on chain."
+  },
+  "compare": {
+   "file": "vo/compare.wav",
+   "seconds": 11.194,
+   "text": "Mars coin: sixty-four of its eighty buyers were sent soul, by the token's creator. Goku, for contrast: three hundred ninety-five buyers, three hundred ninety-two funders.",
+   "caption": "MarsCoin: 64 of its 80 buyers were sent SOL by the token's creator. Goku, for contrast: 395 buyers, 392 funders."
+  },
+  "live": {
+   "file": "vo/live.wav",
+   "seconds": 4.245,
+   "text": "And it works on any Solana token, live. This one was twelve minutes old.",
+   "caption": "And it works on any Solana token, live. This one was 12 minutes old."
+  },
+  "liveResult": {
+   "file": "vo/liveResult.wav",
+   "seconds": 4.693,
+   "text": "Cutouts read its first minute from the chain in seconds, and found a regular of group three.",
+   "caption": "Cutouts read its first minute from the chain in seconds, and found a regular of group 3."
+  },
+  "verify": {
+   "file": "vo/verify.wav",
+   "seconds": 5.911,
+   "text": "Every number on the site is recomputed from the data by one command, and it all runs from the read me.",
+   "caption": "Every number on the site is recomputed from the data by one command, and it all runs from the README."
+  },
+  "outro": {
+   "file": "vo/outro.wav",
+   "seconds": 4.546,
+   "text": "Cutouts. Same wallets, different tokens. Data provided by Coin Gecko.",
+   "caption": "Cutouts. Same wallets, different tokens. Data provided by CoinGecko."
+  },
+  "fanclip": {
+   "file": "vo/fanclip.wav",
+   "seconds": 8.014,
+   "text": "Three hundred sixty-nine wallets bought this token in its first minute. Two hundred ninety-two of them got their first soul from the same wallet.",
+   "caption": "369 wallets bought this token in its first minute. 292 of them got their first SOL from the same wallet."
+  }
+ }
+}
